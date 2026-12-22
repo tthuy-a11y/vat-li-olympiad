@@ -1,0 +1,3219 @@
+/* ==========================================================================
+   VẬT LÍ OLYMPIAD STUDIO — PHÒNG THÍ NGHIỆM ẢO TƯƠNG TÁC CẤP ĐỘ 1 & 2
+   12 Mô Hình Gốc (VIZ_REGISTRY: 101..106, 201..206)
+   + 36 Mô Hình Biến Thể (VARIANT_VIZ_REGISTRY: 101-2..206-4)
+   = 48 Phòng Thí Nghiệm Vật Lí SVG 5 Bước (Zero-CDN, Anti-Spoiler Stage 0)
+   ========================================================================== */
+
+(function () {
+  window.VIZ_REGISTRY = window.VIZ_REGISTRY || {};
+  window.VIZ_STAGE_CAPTIONS_EXT = window.VIZ_STAGE_CAPTIONS_EXT || {};
+  window.VARIANT_VIZ_REGISTRY = window.VARIANT_VIZ_REGISTRY || {};
+  window.VARIANT_STAGE_CAPTIONS = window.VARIANT_STAGE_CAPTIONS || {};
+
+  /* ------------------------------------------------------------------------
+     BỘ CÔNG CỤ DỰNG HÌNH VẬT LÍ SVG CHUẨN (viewBox="0 0 520 276")
+     ------------------------------------------------------------------------ */
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function svgDefs() {
+    return `
+      <defs>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+        </marker>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+        </marker>
+        <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+        </marker>
+      </defs>
+    `;
+  }
+
+  function badgeStage4(x, y, w, text) {
+    return `
+      <g>
+        <rect x="${x}" y="${y}" width="${w}" height="26" rx="7" fill="var(--card)" stroke="#10b981" stroke-width="2.2"/>
+        <text x="${(x + w / 2).toFixed(1)}" y="${(y + 17).toFixed(1)}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#059669">${text}</text>
+      </g>
+    `;
+  }
+
+  function pillNote(x, y, w, text, color) {
+    const col = color || '#0284c7';
+    return `
+      <g>
+        <rect x="${x}" y="${y}" width="${w}" height="22" rx="6" fill="var(--card-alt)" stroke="${col}" stroke-width="1.3"/>
+        <text x="${(x + w / 2).toFixed(1)}" y="${(y + 14.8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${text}</text>
+      </g>
+    `;
+  }
+
+  function springPath(x, y1, y2, coils, amp) {
+    const n = coils || 7;
+    const a = amp || 7;
+    const dy = (y2 - y1) / (n * 2 + 2);
+    let d = `M ${x} ${y1.toFixed(1)} L ${x} ${(y1 + dy).toFixed(1)}`;
+    for (let i = 0; i < n * 2; i++) {
+      const dir = (i % 2 === 0) ? 1 : -1;
+      const ny = y1 + dy * (i + 1.5);
+      d += ` L ${(x + dir * a).toFixed(1)} ${ny.toFixed(1)}`;
+    }
+    d += ` L ${x} ${(y2 - dy).toFixed(1)} L ${x} ${y2.toFixed(1)}`;
+    return d;
+  }
+
+  function resistorBox(x, y, w, h, label, strokeCol) {
+    const c = strokeCol || 'var(--fg)';
+    return `
+      <g>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--card)" stroke="${c}" stroke-width="1.8"/>
+        <text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2 + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${c}">${label}</text>
+      </g>
+    `;
+  }
+
+  function mountInteractiveLab(mountEl, opts) {
+    mountEl.innerHTML = `
+      <div class="viz-svg-wrap">
+        <svg viewBox="0 0 520 276" class="viz-svg" role="img" aria-label="${opts.aria || 'Thí nghiệm Vật lí ảo'}"></svg>
+      </div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>${opts.sliderLabel}</span>
+          <strong id="phys-ctrl-val" class="readout-mono"></strong>
+        </div>
+        <input type="range" id="phys-ctrl-slider" class="ctrl-slider" min="${opts.min}" max="${opts.max}" step="${opts.step}" value="${opts.initVal}" />
+        ${opts.extraControlsHtml || ''}
+        <div class="readout-box" id="phys-readout"></div>
+      </div>
+    `;
+    const svg = mountEl.querySelector('svg');
+    const slider = mountEl.querySelector('#phys-ctrl-slider');
+    const valEl = mountEl.querySelector('#phys-ctrl-val');
+    const readout = mountEl.querySelector('#phys-readout');
+    let stage = 0;
+
+    function update() {
+      const val = parseFloat(slider.value);
+      const res = opts.render(val, stage, mountEl);
+      valEl.innerHTML = res.valText;
+      svg.innerHTML = svgDefs() + res.svgBody;
+      readout.innerHTML = res.readoutHtml;
+    }
+
+    slider.addEventListener('input', update);
+    if (typeof opts.bindExtra === 'function') {
+      opts.bindExtra(mountEl, () => stage, update, slider);
+    }
+
+    window.VIZ_ACTIVE_SET_STAGE = function (st) {
+      stage = clamp(Number(st) || 0, 0, 4);
+      if (opts.stageValues && typeof opts.stageValues[stage] === 'number') {
+        slider.value = String(opts.stageValues[stage]);
+      }
+      update();
+    };
+    window.VIZ_ACTIVE_SET_STAGE(0);
+  }
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 101 — ĐỒ THỊ CHUYỂN ĐỘNG & HAI XE GẶP NHAU (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_101_motion = [
+    '🖼️ <b>Bước 0/4 (Khởi tạo):</b> Hai xe xuất phát lúc <code>t = 0</code> trên tuyến <code>AB = 134 km</code> (Xe 1 từ A: <code>40 km/h</code> có nghỉ giữa đường; Xe 2 từ B: <code>30 km/h</code>). Kéo thanh trượt <code>t</code> để khảo sát!',
+    '👣 <b>Bước 1/4 (Giai đoạn dừng nghỉ):</b> Từ <code>t = 1.0 h</code> đến <code>t = 1.5 h</code>, đồ thị Xe 1 nằm ngang tại <code>x₁ = 40 km</code> trong khi Xe 2 tiến về tọa độ <code>x₂ = 89 km</code>.',
+    '🔎 <b>Bước 2/4 (Khoảng cách tại mốc 1.5 h):</b> Lúc <code>t = 1.5 h</code> hai xe còn cách nhau <code>Δx = 89 − 40 = 49 km</code> và bắt đầu khép kín với tổng tốc độ <code>70 km/h</code>.',
+    '📐 <b>Bước 3/4 (Giao điểm trên đồ thị x–t):</b> Hai đường thẳng cắt nhau sau <code>Δt = 49 ÷ 70 = 0.7 h</code> tính từ lúc hết nghỉ (tức tại thời điểm <code>t = 2.2 h</code>).',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Giao điểm hai đồ thị xác định chính xác vị trí hai xe gặp nhau cách trạm <code>A</code> một khoảng <b>68 km</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_101_motion = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⏱️ Thời điểm khảo sát <code>t</code>:',
+      min: 0, max: 2.8, step: 0.05, initVal: 0.6,
+      stageValues: [0.6, 1.5, 1.5, 2.0, 2.2],
+      render(t, st) {
+        const x1 = t <= 1.0 ? 40 * t : (t <= 1.5 ? 40 : Math.min(134, 40 + 40 * (t - 1.5)));
+        const x2 = Math.max(0, 134 - 30 * t);
+        const rx = (x) => 56 + (x / 134) * 424;
+        const gx = (tm) => 66 + (tm / 3.0) * 414;
+        const gy = (xm) => 242 - (xm / 140) * 144;
+
+        let stageOverlay = '';
+        if (st >= 1) {
+          stageOverlay += `
+            <rect x="${gx(1.0).toFixed(1)}" y="${gy(140).toFixed(1)}" width="${(gx(1.5) - gx(1.0)).toFixed(1)}" height="144" fill="rgba(245,158,11,0.13)"/>
+            <text x="${((gx(1.0) + gx(1.5)) / 2).toFixed(1)}" y="112" text-anchor="middle" font-size="9.3" font-weight="700" fill="#d97706">Nghỉ 0.5h</text>
+          `;
+        }
+        if (st >= 2) {
+          stageOverlay += `
+            <line x1="${gx(1.5).toFixed(1)}" y1="${gy(40).toFixed(1)}" x2="${gx(1.5).toFixed(1)}" y2="${gy(89).toFixed(1)}" stroke="#7c3aed" stroke-width="2.2" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+            <text x="${(gx(1.5) + 8).toFixed(1)}" y="${((gy(40) + gy(89)) / 2 + 3).toFixed(1)}" font-size="9.8" font-weight="800" fill="#7c3aed">Δx = 49 km</text>
+          `;
+        }
+        if (st >= 3) {
+          stageOverlay += `
+            <line x1="${gx(2.2).toFixed(1)}" y1="${gy(68).toFixed(1)}" x2="${gx(2.2).toFixed(1)}" y2="242" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="${gx(2.2).toFixed(1)}" y="256" text-anchor="middle" font-size="9.6" font-weight="800" fill="#059669">t = 2.2h</text>
+          `;
+        }
+        if (st === 4) {
+          stageOverlay += `
+            <line x1="66" y1="${gy(68).toFixed(1)}" x2="${gx(2.2).toFixed(1)}" y2="${gy(68).toFixed(1)}" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <circle cx="${gx(2.2).toFixed(1)}" cy="${gy(68).toFixed(1)}" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+            ${badgeStage4(288, 96, 208, 'Gặp tại x = 68 km (t = 2.2 h)')}
+          `;
+        }
+
+        const svgBody = `
+          <rect x="18" y="16" width="484" height="54" rx="9" fill="var(--card-alt)" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="56" y1="48" x2="480" y2="48" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <circle cx="56" cy="48" r="4.5" fill="#0284c7"/>
+          <text x="56" y="65" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--fg)">A (0 km)</text>
+          <circle cx="480" cy="48" r="4.5" fill="#d97706"/>
+          <text x="468" y="65" text-anchor="end" font-size="9.6" font-weight="800" fill="var(--fg)">B (134 km)</text>
+
+          <g transform="translate(${rx(x1).toFixed(1)}, 35)">
+            <rect x="-15" y="-8" width="30" height="14" rx="4" fill="#0284c7"/>
+            <text x="0" y="2.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Xe 1</text>
+          </g>
+          <g transform="translate(${rx(x2).toFixed(1)}, 52)">
+            <rect x="-15" y="-6" width="30" height="14" rx="4" fill="#d97706"/>
+            <text x="0" y="4.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Xe 2</text>
+          </g>
+
+          <line x1="66" y1="96" x2="66" y2="242" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="66" y1="242" x2="488" y2="242" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="24" y="102" font-size="9.8" font-weight="800" fill="var(--fg)">x (km)</text>
+          <text x="498" y="245" text-anchor="end" font-size="9.8" font-weight="800" fill="var(--fg)">t (h)</text>
+
+          ${[0, 40, 80, 134].map(yv => `
+            <line x1="62" y1="${gy(yv).toFixed(1)}" x2="482" y2="${gy(yv).toFixed(1)}" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="3 3"/>
+            <text x="58" y="${(gy(yv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.2" fill="var(--muted)">${yv}</text>
+          `).join('')}
+          ${[0, 1.0, 1.5, 2.5, 3.0].map(tv => `
+            <line x1="${gx(tv).toFixed(1)}" y1="242" x2="${gx(tv).toFixed(1)}" y2="246" stroke="var(--fg)" stroke-width="1.2"/>
+            <text x="${gx(tv).toFixed(1)}" y="257" text-anchor="middle" font-size="9.2" fill="var(--muted)">${tv}</text>
+          `).join('')}
+
+          <polyline points="${gx(0).toFixed(1)},${gy(0).toFixed(1)} ${gx(1.0).toFixed(1)},${gy(40).toFixed(1)} ${gx(1.5).toFixed(1)},${gy(40).toFixed(1)} ${gx(2.8).toFixed(1)},${gy(92).toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <line x1="${gx(0).toFixed(1)}" y1="${gy(134).toFixed(1)}" x2="${gx(2.8).toFixed(1)}" y2="${gy(50).toFixed(1)}" stroke="#d97706" stroke-width="2.4"/>
+
+          ${stageOverlay}
+
+          <line x1="${gx(t).toFixed(1)}" y1="98" x2="${gx(t).toFixed(1)}" y2="242" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="${gx(t).toFixed(1)}" cy="${gy(x1).toFixed(1)}" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+          <circle cx="${gx(t).toFixed(1)}" cy="${gy(x2).toFixed(1)}" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+        `;
+
+        const distNow = Math.abs(x2 - x1).toFixed(1);
+        const readoutHtml = st === 4
+          ? `Tại <code>t = 2.20 h</code>: <code>x₁ = x₂ = 68.0 km</code> (cách trạm <code>A</code> đúng <b>68 km</b>).`
+          : `Lúc <code>t = ${t.toFixed(2)} h</code>: tọa độ Xe 1 là <code>x₁ = ${x1.toFixed(1)} km</code>, tọa độ Xe 2 là <code>x₂ = ${x2.toFixed(1)} km</code> (cách nhau <code>|x₂ − x₁| = ${distNow} km</code>).`;
+
+        return { valText: `${t.toFixed(2)} h`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 101-2: Tốc độ trung bình kết hợp không gian & thời gian */
+  window.VARIANT_STAGE_CAPTIONS['101-2'] = {
+    title: 'Mô Hình Phân Đoạn Quãng Đường – Thời Gian & Tốc Độ Trung Bình',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Hành trình <code>MN</code> gồm nửa quãng đường đầu đi với <code>v₁ = 30 km/h</code> và nửa quãng đường sau chia thành hai nửa thời gian (<code>50 km/h</code> và <code>70 km/h</code>).',
+      '👣 <b>Bước 1/4:</b> Xét riêng nửa quãng đường sau (chia đôi theo <i>thời gian</i>): diện tích hình chữ nhật tương đương trên đồ thị <code>v–t</code> cho <code>v₂₃ = (50 + 70) ÷ 2 = 60 km/h</code>.',
+      '🔎 <b>Bước 2/4:</b> So sánh thời gian đi hai nửa quãng đường bằng nhau: đi ở <code>30 km/h</code> tốn thời gian gấp đôi đi ở <code>60 km/h</code> (<code>t₁ = 2 t₂</code>)!',
+      '📐 <b>Bước 3/4:</b> Áp dụng công thức trung bình điều hòa cho hai nửa quãng đường bằng nhau có tốc độ <code>30 km/h</code> và <code>60 km/h</code>.',
+      '🎯 <b>Bước 4/4:</b> Tốc độ trung bình trên toàn bộ quãng đường <code>MN</code> bằng <b>40 km/h</b> (nhỏ hơn trung bình cộng 50 km/h!).'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['101-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🚗 Tiến trình xe chạy trên tuyến <code>MN</code>:',
+      min: 0, max: 90, step: 5, initVal: 30,
+      stageValues: [30, 65, 80, 90, 100],
+      render(pct, st) {
+        const p = st === 4 ? 100 : pct;
+        // Total time normalized to 3.0 units (2.0 units for first half S=60, 0.5 + 0.5 for second half S=60)
+        const tFrac = (p / 100) * 3.0;
+        let sCur = 0, vCur = 30;
+        if (tFrac <= 2.0) { sCur = 30 * tFrac; vCur = 30; }
+        else if (tFrac <= 2.5) { sCur = 60 + 50 * (tFrac - 2.0); vCur = 50; }
+        else { sCur = 85 + 70 * (tFrac - 2.5); vCur = 70; }
+        const carX = 48 + (sCur / 120) * 424;
+
+        const svgBody = `
+          <rect x="20" y="18" width="480" height="58" rx="9" fill="var(--card-alt)" stroke="var(--border)"/>
+          <line x1="48" y1="52" x2="260" y2="52" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+          <line x1="260" y1="52" x2="348" y2="52" stroke="#d97706" stroke-width="5"/>
+          <line x1="348" y1="52" x2="472" y2="52" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <text x="154" y="34" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0284c7">Nửa đầu S/2 (v₁ = 30 km/h)</text>
+          <text x="366" y="34" text-anchor="middle" font-size="9.6" font-weight="800" fill="#d97706">Nửa sau S/2: τ đầu 50 • τ cuối 70</text>
+          <circle cx="${carX.toFixed(1)}" cy="52" r="7" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+          <text x="48" y="69" font-size="9.3" font-weight="700" fill="var(--fg)">M</text>
+          <text x="260" y="69" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--muted)">Giữa S/2</text>
+          <text x="472" y="69" text-anchor="end" font-size="9.3" font-weight="700" fill="var(--fg)">N</text>
+
+          <line x1="64" y1="100" x2="64" y2="238" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="64" y1="238" x2="484" y2="238" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="22" y="106" font-size="9.6" font-weight="800" fill="var(--fg)">v (km/h)</text>
+          <text x="486" y="254" text-anchor="end" font-size="9.6" font-weight="800" fill="var(--fg)">Trục thời gian t</text>
+
+          <rect x="64" y="${(238 - 30 * 1.7).toFixed(1)}" width="248" height="${(30 * 1.7).toFixed(1)}" fill="rgba(2,132,199,0.20)" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="188" y="208" text-anchor="middle" font-size="10" font-weight="800" fill="#0284c7">v₁ = 30 km/h (chiếm 2/3 tổng t)</text>
+
+          <rect x="312" y="${(238 - 50 * 1.7).toFixed(1)}" width="62" height="${(50 * 1.7).toFixed(1)}" fill="rgba(217,119,6,0.20)" stroke="#d97706" stroke-width="1.8"/>
+          <text x="343" y="176" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">50</text>
+          <rect x="374" y="${(238 - 70 * 1.7).toFixed(1)}" width="62" height="${(70 * 1.7).toFixed(1)}" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="405" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">70</text>
+
+          ${st >= 1 ? `
+            <line x1="312" y1="${(238 - 60 * 1.7).toFixed(1)}" x2="436" y2="${(238 - 60 * 1.7).toFixed(1)}" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <text x="374" y="${(238 - 60 * 1.7 - 6).toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#7c3aed">v₂₃ = 60 km/h</text>
+          ` : ''}
+          ${st >= 2 ? pillNote(76, 102, 224, 'Cùng diện tích S/2 ⇒ t₁ = 2 × t₂', '#0284c7') : ''}
+          ${st >= 3 ? pillNote(76, 128, 224, 'v(TB) = (2 × 30 × 60) ÷ (30 + 60)', '#7c3aed') : ''}
+          ${st === 4 ? `
+            <line x1="64" y1="${(238 - 40 * 1.7).toFixed(1)}" x2="436" y2="${(238 - 40 * 1.7).toFixed(1)}" stroke="#10b981" stroke-width="2.4" stroke-dasharray="6 3"/>
+            ${badgeStage4(268, 96, 224, 'Tốc độ TB: 40 km/h')}
+          ` : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Hoàn tất 100% tuyến <code>MN</code>: diện tích tổng chia tổng thời gian cho chính xác <b>40 km/h</b>.`
+          : `Đang ở <code>${p}%</code> thời gian hành trình: tốc độ tức thời hiện tại là <code>v = ${vCur} km/h</code> (đã đi được <code>${(sCur / 1.2).toFixed(1)}%</code> quãng đường).`;
+        return { valText: `${p}% thời gian`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 101-3: Đoàn tàu vượt người đi bộ và qua cầu */
+  window.VARIANT_STAGE_CAPTIONS['101-3'] = {
+    title: 'Mô Hình Đoàn Tàu Vượt Người Đi Bộ Ngược Chiều & Qua Cầu Thép',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Thử điều chỉnh tốc độ giả định <code>v</code> của đoàn tàu để đối chiếu chiều dài tàu tính từ phép đo vượt người đi bộ (<code>8 s</code>) và phép đo qua cầu (<code>328 m</code> trong <code>25 s</code>).',
+      '👣 <b>Bước 1/4:</b> Đổi tốc độ người đi bộ ngược chiều <code>v₀ = 5.4 km/h = 1.5 m/s</code> ⇒ Chiều dài tàu theo dữ kiện 1 là <code>L₁ = 8(v + 1.5)</code>.',
+      '🔎 <b>Bước 2/4:</b> Khi qua cầu dài <code>328 m</code> trong <code>25 s</code>, đầu tàu đi quãng đường <code>L + 328 = 25v</code> ⇒ <code>L₂ = 25v − 328</code>.',
+      '📐 <b>Bước 3/4:</b> Cân bằng hai biểu thức chiều dài <code>8v + 12 = 25v − 328 ⇒ 17v = 340 ⇒ v = 20 m/s</code>.',
+      '🎯 <b>Bước 4/4:</b> Tại <code>v = 20 m/s</code>, hai phép đo khớp khít tuyệt đối cho chiều dài đoàn tàu <b>L = 172 m</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['101-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🚆 Thử tốc độ đoàn tàu <code>v</code>:',
+      min: 14, max: 24, step: 0.5, initVal: 16,
+      stageValues: [16, 17, 18.5, 19.5, 20],
+      render(v, st) {
+        const L1 = 8 * (v + 1.5);
+        const L2 = 25 * v - 328;
+        const w1 = clamp(L1 * 0.9, 30, 210);
+        const w2 = clamp(L2 * 0.45, 20, 120);
+
+        const svgBody = `
+          <rect x="18" y="18" width="484" height="104" rx="9" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="30" y="37" font-size="10.2" font-weight="800" fill="#0284c7">Thí nghiệm 1: Vượt người đi ngược chiều (t₁ = 8 s, v₀ = 1.5 m/s)</text>
+          <line x1="30" y1="92" x2="488" y2="92" stroke="var(--muted)" stroke-width="2"/>
+          <rect x="74" y="60" width="${w1.toFixed(1)}" height="26" rx="5" fill="#0284c7"/>
+          <text x="${(74 + w1 / 2).toFixed(1)}" y="77" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">Tàu L₁ = ${L1.toFixed(0)} m (v →)</text>
+          <circle cx="${(96 + w1).toFixed(1)}" cy="70" r="5" fill="#d97706"/>
+          <line x1="${(96 + w1).toFixed(1)}" y1="75" x2="${(96 + w1).toFixed(1)}" y2="91" stroke="#d97706" stroke-width="2.2"/>
+          <text x="${(112 + w1).toFixed(1)}" y="76" font-size="9.5" font-weight="700" fill="#d97706">← Người (1.5 m/s)</text>
+          ${st >= 1 ? `<text x="30" y="113" font-size="9.5" font-weight="700" fill="#0284c7">Công thức 1: L₁ = (v + 1.5) × 8 = ${L1.toFixed(1)} m</text>` : ''}
+
+          <rect x="18" y="132" width="484" height="126" rx="9" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="30" y="151" font-size="10.2" font-weight="800" fill="#059669">Thí nghiệm 2: Đi trọn qua cầu dài 328 m (t₂ = 25 s)</text>
+          <line x1="30" y1="214" x2="488" y2="214" stroke="var(--muted)" stroke-width="2"/>
+          <rect x="150" y="204" width="180" height="10" fill="rgba(217,119,6,0.28)" stroke="#d97706" stroke-width="1.6"/>
+          <path d="M 150 204 L 172 186 L 195 204 L 218 186 L 240 204 L 262 186 L 285 204 L 308 186 L 330 204" fill="none" stroke="#d97706" stroke-width="1.4"/>
+          <text x="240" y="230" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">Cầu thép 328 m</text>
+          <rect x="330" y="182" width="${w2.toFixed(1)}" height="24" rx="4" fill="#059669"/>
+          <text x="${(330 + w2 / 2).toFixed(1)}" y="198" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">L₂=${L2.toFixed(0)}m</text>
+
+          ${st >= 2 ? `<text x="30" y="248" font-size="9.5" font-weight="700" fill="#059669">Công thức 2: L₂ = 25v − 328 = ${L2.toFixed(1)} m (Độ lệch |L₁ − L₂| = ${Math.abs(L1 - L2).toFixed(1)} m)</text>` : ''}
+          ${st === 3 ? pillNote(280, 140, 210, '17v = 340 ⇒ v tiến tới 20 m/s', '#7c3aed') : ''}
+          ${st === 4 ? badgeStage4(274, 138, 218, 'Khớp v = 20 m/s ⇒ L = 172 m') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>v = 20.0 m/s</code>: hai biểu thức hội tụ <code>L₁ = L₂ = 172 m</code> (độ lệch bằng <code>0</code>)!`
+          : `Với tốc độ thử <code>v = ${v.toFixed(1)} m/s</code>: phép đo 1 cho <code>L₁ = ${L1.toFixed(1)} m</code>, phép đo 2 cho <code>L₂ = ${L2.toFixed(1)} m</code> (lệch nhau <code>${Math.abs(L1 - L2).toFixed(1)} m</code>).`;
+        return { valText: `${v.toFixed(1)} m/s`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 101-4: Drone bay con thoi và đáp sớm 15 phút */
+  window.VARIANT_STAGE_CAPTIONS['101-4'] = {
+    title: 'Đồ Thị Không – Thời Gian Drone Bay Con Thoi & Mốc Hạ Cánh Sớm',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Xe tải (<code>28 km/h</code> từ P) và xe khách (<code>36 km/h</code> từ Q, cách <code>96 km</code>) tiến lại gần nhau; drone bay con thoi ở tốc độ không đổi <code>u = 60 km/h</code>.',
+      '👣 <b>Bước 1/4:</b> Drone chạm xe khách lần đầu tại <code>t = 1.00 h</code> rồi lập tức quay đầu bay ngược về phía xe tải.',
+      '🔎 <b>Bước 2/4:</b> Hai xe gặp nhau tại thời điểm <code>T = 96 ÷ (28 + 36) = 1.50 giờ</code>.',
+      '📐 <b>Bước 3/4:</b> Vạch ngắt sạc pin sớm <code>15 phút = 0.25 giờ</code> khóa thời gian bay thực tế của drone ở <code>t<sub>bay</sub> = 1.50 − 0.25 = 1.25 giờ</code>!',
+      '🎯 <b>Bước 4/4:</b> Quãng đường drone tự bay bằng tích tốc độ không đổi với thời gian thực bay: <code>60 × 1.25</code> = <b>75 km</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['101-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🛸 Thời gian trôi qua <code>t</code>:',
+      min: 0, max: 1.5, step: 0.05, initVal: 0.5,
+      stageValues: [0.5, 1.0, 1.5, 1.25, 1.25],
+      render(t, st) {
+        const gx = (tm) => 68 + (tm / 1.6) * 412;
+        const gy = (xm) => 236 - (xm / 100) * 186;
+        const xTruck = 28 * t;
+        const xBus = 96 - 36 * t;
+        const tFly = Math.min(t, 1.25);
+        let xDrone = 0;
+        if (t <= 1.0) xDrone = 60 * t;
+        else if (t <= 1.25) xDrone = 60 - 60 * (t - 1.0);
+        else xDrone = 28 * t; // landed on truck if past 1.25 (note at 1.25 drone is at 45, guided to land at 1.25 cutoff)
+
+        const svgBody = `
+          <line x1="68" y1="36" x2="68" y2="236" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="68" y1="236" x2="492" y2="236" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="20" y="44" font-size="9.6" font-weight="800" fill="var(--fg)">x (km)</text>
+          <text x="494" y="254" text-anchor="end" font-size="9.6" font-weight="800" fill="var(--fg)">t (giờ)</text>
+
+          ${[0, 32, 60, 96].map(yv => `
+            <line x1="64" y1="${gy(yv).toFixed(1)}" x2="484" y2="${gy(yv).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="60" y="${(gy(yv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.2" fill="var(--muted)">${yv}</text>
+          `).join('')}
+          ${[0, 0.5, 1.0, 1.25, 1.5].map(tv => `
+            <text x="${gx(tv).toFixed(1)}" y="252" text-anchor="middle" font-size="9.1" fill="var(--muted)">${tv}</text>
+          `).join('')}
+
+          <line x1="${gx(0).toFixed(1)}" y1="${gy(0).toFixed(1)}" x2="${gx(1.5).toFixed(1)}" y2="${gy(42).toFixed(1)}" stroke="#0284c7" stroke-width="2.3"/>
+          <text x="172" y="205" font-size="9.5" font-weight="800" fill="#0284c7">Xe tải (28 km/h)</text>
+          <line x1="${gx(0).toFixed(1)}" y1="${gy(96).toFixed(1)}" x2="${gx(1.5).toFixed(1)}" y2="${gy(42).toFixed(1)}" stroke="#d97706" stroke-width="2.3"/>
+          <text x="172" y="96" font-size="9.5" font-weight="800" fill="#d97706">Xe khách (36 km/h)</text>
+
+          <polyline points="${gx(0).toFixed(1)},${gy(0).toFixed(1)} ${gx(1.0).toFixed(1)},${gy(60).toFixed(1)} ${gx(1.25).toFixed(1)},${gy(45).toFixed(1)}" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+          ${st >= 2 ? `
+            <line x1="${gx(1.5).toFixed(1)}" y1="44" x2="${gx(1.5).toFixed(1)}" y2="236" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="${(gx(1.5) - 6).toFixed(1)}" y="56" text-anchor="end" font-size="9.4" font-weight="800" fill="#d97706">2 xe gặp: T = 1.50 h</text>
+          ` : ''}
+          ${st >= 3 ? `
+            <rect x="${gx(1.25).toFixed(1)}" y="44" width="${(gx(1.5) - gx(1.25)).toFixed(1)}" height="192" fill="rgba(220,38,38,0.12)"/>
+            <line x1="${gx(1.25).toFixed(1)}" y1="44" x2="${gx(1.25).toFixed(1)}" y2="236" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="${(gx(1.25) - 6).toFixed(1)}" y="74" text-anchor="end" font-size="9.4" font-weight="800" fill="#dc2626">Ngắt bay: 1.25 h (−15p)</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(84, 38, 224, 'S = 60 × 1.25 = 75 km') : ''}
+
+          <line x1="${gx(t).toFixed(1)}" y1="44" x2="${gx(t).toFixed(1)}" y2="236" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="2 2"/>
+          <circle cx="${gx(t).toFixed(1)}" cy="${gy(xTruck).toFixed(1)}" r="4" fill="#0284c7"/>
+          <circle cx="${gx(t).toFixed(1)}" cy="${gy(xBus).toFixed(1)}" r="4" fill="#d97706"/>
+          <circle cx="${gx(tFly).toFixed(1)}" cy="${gy(xDrone).toFixed(1)}" r="4.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+        `;
+
+        const sFly = (60 * tFly).toFixed(1);
+        const readoutHtml = st === 4
+          ? `Drone tự bay suốt <code>t<sub>bay</sub> = 1.50 − 0.25 = 1.25 h</code> với tốc độ <code>60 km/h</code> ⇒ Tổng quãng đường <b>75 km</b>.`
+          : `Tại <code>t = ${t.toFixed(2)} h</code>: hai xe còn cách nhau <code>${Math.max(0, xBus - xTruck).toFixed(1)} km</code>; thời gian drone đang tự bay tính tới mốc này là <code>${tFly.toFixed(2)} h</code> (${t > 1.25 ? 'đã ngắt sạc pin' : `quãng đường tạm tính <code>${sFly} km</code>`}).`;
+        return { valText: `${t.toFixed(2)} h`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 102 — ĐÒN BẨY, KHỐI LƯỢNG RIÊNG & ARCHIMEDES (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_102_archimedes = [
+    '🖼️ <b>Bước 0/4 (Cân thủy tĩnh):</b> Khối hợp kim nặng <code>P = 13.5 N</code> treo dưới lực kế đang được hạ dần vào bình nước (<code>D₀ = 1000 kg/m³</code>). Kéo thanh trượt độ ngập!',
+    '👣 <b>Bước 1/4 (Nhúng chìm 100%):</b> Khi ngập hoàn toàn, lực kế giảm xuống còn <code>F = 8.5 N</code> ⇒ Lực đẩy Archimedes <code>F<sub>A</sub> = 13.5 − 8.5 = 5.0 N</code>.',
+    '🔎 <b>Bước 2/4 (Thể tích nước dâng):</b> Từ <code>F<sub>A</sub> = d₀ V</code> với <code>d₀ = 10000 N/m³</code>, suy ra thể tích khối hợp kim <code>V = 500 cm³ = 5 × 10⁻⁴ m³</code>.',
+    '📐 <b>Bước 3/4 (Lập tỉ số bất biến):</b> Khối lượng vật <code>m = 1.35 kg</code>, hoặc dùng tỉ số trực tiếp <code>D ÷ D₀ = P ÷ F<sub>A</sub> = 13.5 ÷ 5.0 = 2.7</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Khối lượng riêng của hợp kim là <b>D = 2700 kg/m³</b> (hợp kim nhôm)!'
+  ];
+
+  window.VIZ_REGISTRY.phys_102_archimedes = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '💧 Phần trăm thể tích vật ngập trong nước:',
+      min: 0, max: 100, step: 5, initVal: 40,
+      stageValues: [40, 100, 100, 100, 100],
+      render(pct, st) {
+        const frac = pct / 100;
+        const FA = 5.0 * frac;
+        const Fread = 13.5 - FA;
+        const blockY = 128 + frac * 44;
+        const waterTop = 166 - frac * 14;
+        const springEnd = 74 + (Fread / 13.5) * 26;
+
+        const svgBody = `
+          <line x1="120" y1="18" x2="220" y2="18" stroke="var(--fg)" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="150" y="22" width="40" height="86" rx="6" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="1.6"/>
+          <path d="${springPath(170, 26, springEnd, 6, 8)}" fill="none" stroke="#0284c7" stroke-width="2"/>
+          <line x1="170" y1="${springEnd.toFixed(1)}" x2="170" y2="${blockY.toFixed(1)}" stroke="var(--fg)" stroke-width="1.8"/>
+          <text x="198" y="64" font-size="10.2" font-weight="800" fill="#0284c7">F = ${Fread.toFixed(2)} N</text>
+
+          <rect x="104" y="132" width="132" height="122" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+          <rect x="106" y="${waterTop.toFixed(1)}" width="128" height="${(252 - waterTop).toFixed(1)}" rx="3" fill="rgba(14,165,233,0.24)"/>
+          <line x1="106" y1="${waterTop.toFixed(1)}" x2="234" y2="${waterTop.toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+
+          <rect x="144" y="${blockY.toFixed(1)}" width="52" height="40" rx="5" fill="#64748b" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="170" y="${(blockY + 24).toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">Hợp kim</text>
+
+          <line x1="170" y1="${(blockY + 40).toFixed(1)}" x2="170" y2="${(blockY + 72).toFixed(1)}" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+          <text x="178" y="${(blockY + 68).toFixed(1)}" font-size="9.6" font-weight="800" fill="#dc2626">P = 13.5 N</text>
+          ${FA > 0.1 ? `
+            <line x1="136" y1="${(blockY + 34).toFixed(1)}" x2="136" y2="${(blockY + 34 - FA * 6).toFixed(1)}" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+            <text x="130" y="${(blockY + 22 - FA * 3).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="800" fill="#059669">Fₐ=${FA.toFixed(1)}N</text>
+          ` : ''}
+
+          <rect x="272" y="28" width="228" height="224" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="288" y="52" font-size="10.8" font-weight="800" fill="var(--fg)">Bảng Đo Thủy Tĩnh Trực Tuyến</text>
+          <text x="288" y="78" font-size="10" fill="var(--fg)">• Trọng lượng không khí: P = 13.50 N</text>
+          <text x="288" y="100" font-size="10" fill="#0284c7" font-weight="700">• Số chỉ lực kế hiện tại: F = ${Fread.toFixed(2)} N</text>
+          <text x="288" y="122" font-size="10" fill="#059669" font-weight="700">• Lực đẩy nước nâng: Fₐ = ${FA.toFixed(2)} N</text>
+          ${st >= 2 ? `<text x="288" y="150" font-size="10" font-weight="700" fill="#7c3aed">• Thể tích vật: V = 5.0 ÷ 10000 = 500 cm³</text>` : ''}
+          ${st >= 3 ? `<text x="288" y="174" font-size="10" font-weight="700" fill="#d97706">• Khối lượng: m = 1.35 kg (P/Fₐ = 2.7)</text>` : ''}
+          ${st === 4 ? badgeStage4(286, 206, 200, 'D = 2700 kg/m³') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khi ngập <code>100%</code>: <code>F<sub>A</sub> = 5.0 N</code>, <code>V = 500 cm³</code> ⇒ Khối lượng riêng hợp kim <b>D = 2700 kg/m³</b>.`
+          : `Đang nhúng ngập <code>${pct}%</code> thể tích vật: lực kế chỉ <code>F = ${Fread.toFixed(2)} N</code>, lực đẩy Archimedes hiện tại <code>F<sub>A</sub> = ${FA.toFixed(2)} N</code>.`;
+        return { valText: `${pct}%`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 102-2: Khối gỗ nổi giữa hai lớp Nước – Dầu */
+  window.VARIANT_STAGE_CAPTIONS['102-2'] = {
+    title: 'Khối Gỗ Lập Phương Cân Bằng Giữa Hai Lớp Chất Lỏng Nước – Dầu',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Kéo thử độ sâu ngập trong nước <code>h</code> của khối gỗ cạnh <code>a = 10 cm</code> (<code>D = 850 kg/m³</code>) nằm giữa lớp dầu (<code>750</code>) và lớp nước (<code>1000 kg/m³</code>).',
+      '👣 <b>Bước 1/4:</b> Vì lớp dầu dày <code>12 cm &gt; 10 cm</code>, phần khối gỗ cao <code>(10 − h)</code> nằm hoàn toàn trong dầu, chịu thêm lực đẩy <code>F<sub>A,dầu</sub></code>!',
+      '🔎 <b>Bước 2/4:</b> Phương trình cân bằng áp suất hiệu dụng: <code>1000 h + 750(10 − h) = 850 × 10</code>.',
+      '📐 <b>Bước 3/4:</b> Rút gọn <code>250 h = 1000</code> (tỉ lệ chia phần ngập Nước : Dầu là <code>2 : 3</code>).',
+      '🎯 <b>Bước 4/4:</b> Hợp lực bằng không chính xác khi phần khối gỗ ngập trong nước cao <b>h = 4 cm</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['102-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📏 Thử chiều cao ngập trong nước <code>h</code>:',
+      min: 0, max: 10, step: 0.5, initVal: 6.5,
+      stageValues: [6.5, 6.0, 5.0, 4.5, 4.0],
+      render(h, st) {
+        // Interface at y = 160; oil top at y = 64 (12 cm * 8 px/cm = 96 px)
+        const intY = 164;
+        const scale = 7.5; // px per cm
+        const oilTop = intY - 12 * scale; // 74
+        const cubeBottom = intY + h * scale;
+        const cubeTop = cubeBottom - 10 * scale;
+        const P = 85.0; // N for 10x10x10 cm? Actually V=1000 cm³ = 1e-3 m³, m=0.85 kg -> P = 8.50 N!
+        const FA1 = (h / 10) * 10.0;
+        const FA2 = ((10 - h) / 10) * 7.5;
+        const Ftot = FA1 + FA2;
+        const diff = Ftot - 8.5;
+
+        const svgBody = `
+          <rect x="64" y="34" width="184" height="222" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+          <rect x="66" y="${oilTop.toFixed(1)}" width="180" height="${(intY - oilTop).toFixed(1)}" fill="rgba(245,158,11,0.23)"/>
+          <rect x="66" y="${intY}" width="180" height="${(254 - intY)}" fill="rgba(2,132,199,0.26)"/>
+          <line x1="66" y1="${intY}" x2="246" y2="${intY}" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="74" y="${(oilTop + 16).toFixed(1)}" font-size="9.5" font-weight="800" fill="#d97706">Dầu (750 kg/m³, dày 12 cm)</text>
+          <text x="74" y="244" font-size="9.5" font-weight="800" fill="#0284c7">Nước (1000 kg/m³)</text>
+
+          <rect x="122" y="${cubeTop.toFixed(1)}" width="75" height="75" rx="4" fill="rgba(180,83,9,0.55)" stroke="var(--fg)" stroke-width="2"/>
+          <text x="159.5" y="${(cubeTop + 26).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Gỗ 10 cm</text>
+          <text x="159.5" y="${(cubeBottom - 8).toFixed(1)}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#ffffff">h = ${h.toFixed(1)} cm</text>
+
+          <rect x="272" y="34" width="228" height="222" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="288" y="58" font-size="10.6" font-weight="800" fill="var(--fg)">Cân Bằng Lực Trên Khối Gỗ (1 dm³)</text>
+          <text x="288" y="84" font-size="9.8" fill="#dc2626" font-weight="700">• Trọng lượng gỗ: P = 8.50 N (↓)</text>
+          <text x="288" y="106" font-size="9.8" fill="#0284c7" font-weight="700">• Nước đẩy (${h.toFixed(1)} cm): Fₐ₁ = ${FA1.toFixed(3)} N (↑)</text>
+          <text x="288" y="128" font-size="9.8" fill="#d97706" font-weight="700">• Dầu đẩy (${(10 - h).toFixed(1)} cm): Fₐ₂ = ${FA2.toFixed(3)} N (↑)</text>
+          <text x="288" y="152" font-size="10" fill="var(--fg)" font-weight="800">• Hợp lực nâng − P: ${(diff >= 0 ? '+' : '') + diff.toFixed(3)} N</text>
+          ${st >= 2 ? `<text x="288" y="178" font-size="9.6" font-weight="700" fill="#7c3aed">PT: 1000h + 750(10 − h) = 8500</text>` : ''}
+          ${st >= 3 ? `<text x="288" y="198" font-size="9.6" font-weight="700" fill="#059669">⇒ 250h = 1000 (Tỉ lệ Nước:Dầu = 2:3)</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 214, 196, 'Cân bằng tại h = 4 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>h = 4.0 cm</code>: <code>F<sub>A1</sub> (4.00 N) + F<sub>A2</sub> (4.50 N) = 8.50 N = P</code> ⇒ Khối gỗ cân bằng tại <b>h = 4 cm</b>!`
+          : `Thử <code>h = ${h.toFixed(1)} cm</code>: tổng lực đẩy <code>F<sub>A1</sub> + F<sub>A2</sub> = ${Ftot.toFixed(3)} N</code> so với <code>P = 8.50 N</code> (${Math.abs(diff) < 0.01 ? 'đã cân bằng' : (diff > 0 ? 'lực đẩy lớn hơn, gỗ bị đẩy trồi lên' : 'trọng lực lớn hơn, gỗ còn chìm xuống')}).`;
+        return { valText: `${h.toFixed(1)} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 102-3: Đòn bẩy hai quả cầu nhúng trong nước */
+  window.VARIANT_STAGE_CAPTIONS['102-3'] = {
+    title: 'Đòn Bẩy Cân Bằng Hai Quả Cầu Sắt Và Nhôm Nhúng Chìm Trong Nước',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Thanh đòn bẩy <code>AB = 55 cm</code> treo cầu sắt (<code>1.56 kg</code>) ở A và cầu nhôm (<code>0.81 kg</code>) ở B cùng ngập trong nước. Kéo thử vị trí điểm tựa <code>OA</code>!',
+      '👣 <b>Bước 1/4:</b> Cầu sắt thể tích <code>200 cm³</code> chịu lực đẩy <code>2.0 N</code> ⇒ Lực căng dây tại A là <code>T₁ = 15.6 − 2.0 = 13.6 N</code>.',
+      '🔎 <b>Bước 2/4:</b> Cầu nhôm thể tích <code>300 cm³</code> chịu lực đẩy <code>3.0 N</code> ⇒ Lực căng dây tại B là <code>T₂ = 8.1 − 3.0 = 5.1 N</code>.',
+      '📐 <b>Bước 3/4:</b> Tỉ số lực căng <code>T₁ : T₂ = 13.6 : 5.1 = 8 : 3</code> ⇒ Hai cánh tay đòn chia theo tỉ lệ nghịch <code>OA : OB = 3 : 8</code>.',
+      '🎯 <b>Bước 4/4:</b> Với <code>OA + OB = 55 cm</code>, thanh nằm ngang cân bằng chính xác tại <b>OA = 15 cm</b> (<code>OB = 40 cm</code>)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['102-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚖️ Dịch chuyển vị trí điểm tựa <code>OA</code>:',
+      min: 8, max: 42, step: 1, initVal: 27,
+      stageValues: [27, 24, 20, 17, 15],
+      render(oa, st) {
+        const ob = 55 - oa;
+        const T1 = 13.6, T2 = 5.1;
+        const M1 = T1 * oa, M2 = T2 * ob;
+        const tiltDeg = clamp((M2 - M1) * 0.04, -10, 10);
+        const ax = 90, bx = 430;
+        const ox = ax + (oa / 55) * (bx - ax);
+
+        const svgBody = `
+          <rect x="56" y="168" width="72" height="82" rx="5" fill="rgba(2,132,199,0.22)" stroke="#0284c7" stroke-width="1.6"/>
+          <rect x="394" y="168" width="72" height="82" rx="5" fill="rgba(2,132,199,0.22)" stroke="#0284c7" stroke-width="1.6"/>
+
+          <polygon points="${ox.toFixed(1)},92 ${(ox - 12).toFixed(1)},118 ${(ox + 12).toFixed(1)},118" fill="#7c3aed"/>
+          <text x="${ox.toFixed(1)}" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#7c3aed">O (OA=${oa} cm)</text>
+
+          <g transform="rotate(${tiltDeg.toFixed(2)}, ${ox.toFixed(1)}, 92)">
+            <line x1="${ax}" y1="92" x2="${bx}" y2="92" stroke="var(--fg)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="${ax}" cy="92" r="4" fill="#dc2626"/>
+            <circle cx="${bx}" cy="92" r="4" fill="#059669"/>
+            <text x="${ax}" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="var(--fg)">A</text>
+            <text x="${bx}" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="var(--fg)">B</text>
+          </g>
+
+          <line x1="90" y1="94" x2="90" y2="196" stroke="var(--fg)" stroke-width="1.6"/>
+          <circle cx="90" cy="208" r="14" fill="#475569" stroke="var(--fg)" stroke-width="1.5"/>
+          <text x="90" y="211.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Fe</text>
+
+          <line x1="430" y1="94" x2="430" y2="194" stroke="var(--fg)" stroke-width="1.6"/>
+          <circle cx="430" cy="208" r="17" fill="#0284c7" stroke="var(--fg)" stroke-width="1.5"/>
+          <text x="430" y="211.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Al</text>
+
+          ${st >= 1 ? pillNote(28, 22, 198, 'Đầu A (Sắt): T₁ = 15.6 − 2.0 = 13.6 N', '#dc2626') : ''}
+          ${st >= 2 ? pillNote(294, 22, 198, 'Đầu B (Nhôm): T₂ = 8.1 − 3.0 = 5.1 N', '#0284c7') : ''}
+          ${st >= 3 ? pillNote(162, 146, 198, `M₁ = ${M1.toFixed(0)} • M₂ = ${M2.toFixed(0)} (N·cm)`, '#7c3aed') : ''}
+          ${st === 4 ? badgeStage4(154, 186, 214, 'Cân bằng: OA = 15 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>OA = 15 cm</code> (<code>OB = 40 cm</code>): <code>M<sub>trái</sub> = 13.6 × 15 = 204 N·cm = M<sub>phải</sub> = 5.1 × 40</code>!`
+          : `Đang đặt <code>OA = ${oa} cm</code>, <code>OB = ${ob} cm</code>: mô-men bên trái <code>${M1.toFixed(1)} N·cm</code> ${Math.abs(M1 - M2) < 0.2 ? '=' : (M1 > M2 ? '&gt;' : '&lt;')} mô-men bên phải <code>${M2.toFixed(1)} N·cm</code>.`;
+        return { valText: `OA = ${oa} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 102-4: Bài toán Gamow–Feynman thả bi thép từ hộp nổi xuống đáy */
+  window.VARIANT_STAGE_CAPTIONS['102-4'] = {
+    title: 'Thí Nghiệm Gamow–Feynman: Nhấc Bi Thép Từ Hộp Nổi Thả Chìm Xuống Đáy Bể',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Ban đầu hòn bi thép (<code>m = 1.56 kg, D = 7800 kg/m³</code>) nằm trong chiếc hộp nhựa nổi trên mặt bể rộng <code>S = 400 cm²</code>.',
+      '👣 <b>Bước 1/4:</b> Khi nằm trong hộp nổi, riêng trọng lượng hòn bi ép hộp chiếm thêm thể tích nước <code>V₁ = m ÷ D₀ = 1560 cm³</code>!',
+      '🔎 <b>Bước 2/4:</b> Nhấc bi thép ra khỏi hộp: hộp nhựa nhẹ hẳn nên trồi cao lên khỏi mặt nước.',
+      '📐 <b>Bước 3/4:</b> Thả bi thép chìm xuống đáy bể: bi chỉ chiếm đúng thể tích hình học thật của nó là <code>V₂ = m ÷ D = 200 cm³</code> ⇒ Giảm <code>ΔV = 1360 cm³</code>!',
+      '🎯 <b>Bước 4/4:</b> Trên tiết diện bể <code>S = 400 cm²</code>, mực nước trong bể hạ xuống <code>1360 ÷ 400 = 3.4 cm</code> = <b>34 mm</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['102-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚓ Tiến trình chuyển hòn bi từ hộp xuống đáy:',
+      min: 0, max: 100, step: 5, initVal: 0,
+      stageValues: [0, 20, 50, 90, 100],
+      render(p, st) {
+        const frac = p / 100;
+        const waterY = 86 + frac * 22; // drops visually as ball transfers to bottom support
+        const boxY = 64 + (1 - frac) * 24 + frac * 8;
+        const ballY = p < 40 ? (boxY + 20 - (p / 40) * 32) : (boxY - 12 + ((p - 40) / 60) * (224 - (boxY - 12)));
+        const ballX = p < 40 ? 150 + (p / 40) * 56 : 206;
+
+        const svgBody = `
+          <rect x="64" y="42" width="212" height="210" rx="6" fill="none" stroke="var(--fg)" stroke-width="2.2"/>
+          <rect x="66" y="${waterY.toFixed(1)}" width="208" height="${(250 - waterY).toFixed(1)}" fill="rgba(14,165,233,0.25)"/>
+          <line x1="66" y1="86" x2="274" y2="86" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="66" y1="${waterY.toFixed(1)}" x2="274" y2="${waterY.toFixed(1)}" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="74" y="79" font-size="9.2" font-weight="700" fill="#dc2626">Mực nước ban đầu</text>
+
+          <rect x="112" y="${boxY.toFixed(1)}" width="76" height="36" rx="4" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="2"/>
+          <text x="150" y="${(boxY + 14).toFixed(1)}" text-anchor="middle" font-size="9.1" font-weight="800" fill="#d97706">Hộp nổi</text>
+
+          <circle cx="${ballX.toFixed(1)}" cy="${clamp(ballY, 48, 234).toFixed(1)}" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="${ballX.toFixed(1)}" y="${(clamp(ballY, 48, 234) + 3.5).toFixed(1)}" text-anchor="middle" font-size="8.9" font-weight="800" fill="#ffffff">Fe</text>
+
+          <rect x="296" y="42" width="204" height="210" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="310" y="66" font-size="10.4" font-weight="800" fill="var(--fg)">So Sánh Thể Tích Chiếm Chỗ</text>
+          <text x="310" y="92" font-size="9.6" fill="var(--fg)">• Bể trụ: S = 400 cm²</text>
+          <text x="310" y="114" font-size="9.6" fill="var(--fg)">• Bi thép: m = 1560 g</text>
+          ${st >= 1 ? `<text x="310" y="140" font-size="9.6" font-weight="700" fill="#d97706">• Lúc nổi: V₁ = 1560 cm³</text>` : ''}
+          ${st >= 3 ? `
+            <text x="310" y="162" font-size="9.6" font-weight="700" fill="#0284c7">• Chìm đáy: V₂ = 200 cm³</text>
+            <text x="310" y="184" font-size="9.6" font-weight="800" fill="#7c3aed">• Giảm: ΔV = 1360 cm³</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(308, 206, 180, 'Hạ Δh = 34 mm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khi bi thép nằm hẳn dưới đáy bể: <code>ΔV = 1560 − 200 = 1360 cm³</code> ⇒ Mực nước hạ xuống <b>Δh = 34 mm</b>.`
+          : `Tiến trình chuyển trạng thái: <code>${p}%</code> (${p === 0 ? 'bi thép đang đè hộp nhựa chìm sâu trong nước' : (p < 100 ? 'đang chuyển bi thép từ hộp xuống đáy bể' : 'bi đã chạm đáy bể, đáy bể gánh bớt trọng lực của bi')}).`;
+        return { valText: `${p}%`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 103 — TRUYỀN NHIỆT & CÂN BẰNG NHIỆT CƠ BẢN (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_103_calorim = [
+    '🖼️ <b>Bước 0/4 (Thử nhiệt độ cân bằng):</b> Bình nhôm (<code>250 g</code>) chứa nước (<code>400 g</code>) ở <code>20 °C</code> nhận quả cầu đồng (<code>500 g</code>) ở <code>130 °C</code>. Kéo thử nhiệt độ <code>t</code> để so sánh <code>Q<sub>thu</sub></code> và <code>Q<sub>tỏa</sub></code>!',
+    '👣 <b>Bước 1/4 (Nhiệt dung hệ thu):</b> Gộp vỏ nhôm và nước: <code>C<sub>thu</sub> = 0.25 × 880 + 0.40 × 4200 = 220 + 1680 = 1900 J/K</code>.',
+    '🔎 <b>Bước 2/4 (Nhiệt dung vật tỏa):</b> Quả cầu đồng có <code>C<sub>tỏa</sub> = 0.50 × 380 = 190 J/K</code> (bằng đúng <code>1/10</code> nhiệt dung hệ thu!).',
+    '📐 <b>Bước 3/4 (Giao điểm đường năng lượng):</b> Giải <code>1900(t − 20) = 190(130 − t) ⇔ 10(t − 20) = 130 − t</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Hai thanh năng lượng bằng nhau tại <code>19 000 J</code> ứng với nhiệt độ cân bằng <b>t = 30 °C</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_103_calorim = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🌡️ Thử nhiệt độ cân bằng giả định <code>t</code>:',
+      min: 22, max: 70, step: 1, initVal: 48,
+      stageValues: [48, 42, 36, 32, 30],
+      render(t, st) {
+        const Qthu = 1900 * (t - 20);
+        const Qtoa = 190 * (130 - t);
+        const wThu = clamp((Qthu / 100000) * 190, 4, 195);
+        const wToa = clamp((Qtoa / 100000) * 190, 4, 195);
+        const mercH = clamp(((t - 10) / 120) * 116, 10, 116);
+
+        const svgBody = `
+          <rect x="44" y="86" width="140" height="158" rx="10" fill="var(--card-alt)" stroke="#64748b" stroke-width="3"/>
+          <rect x="54" y="122" width="120" height="112" rx="5" fill="rgba(14,165,233,0.25)"/>
+          <circle cx="104" cy="196" r="22" fill="#d97706" stroke="#92400e" stroke-width="1.8"/>
+          <text x="104" y="200" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Cu 500g</text>
+          <text x="114" y="76" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--fg)">NLK Nhôm 250g + Nước 400g</text>
+
+          <rect x="150" y="34" width="10" height="134" rx="5" fill="var(--card)" stroke="var(--fg)" stroke-width="1.5"/>
+          <circle cx="155" cy="172" r="9" fill="#dc2626"/>
+          <rect x="152.5" y="${(168 - mercH).toFixed(1)}" width="5" height="${mercH.toFixed(1)}" fill="#dc2626"/>
+          <text x="170" y="54" font-size="10" font-weight="800" fill="#dc2626">${t} °C</text>
+
+          <rect x="224" y="32" width="276" height="214" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="240" y="56" font-size="10.6" font-weight="800" fill="var(--fg)">So Sánh Q(thu) Và Q(tỏa) Tại t = ${t} °C</text>
+
+          <text x="240" y="86" font-size="9.6" font-weight="700" fill="#0284c7">Q thu (Nhôm + Nước từ 20 °C):</text>
+          <rect x="240" y="94" width="${wThu.toFixed(1)}" height="18" rx="4" fill="#0284c7"/>
+          <text x="${(246 + wThu).toFixed(1)}" y="107" font-size="9.5" font-weight="800" fill="#0284c7">${(Qthu / 1000).toFixed(2)} kJ</text>
+
+          <text x="240" y="134" font-size="9.6" font-weight="700" fill="#d97706">Q tỏa (Quả cầu đồng từ 130 °C):</text>
+          <rect x="240" y="142" width="${wToa.toFixed(1)}" height="18" rx="4" fill="#d97706"/>
+          <text x="${(246 + wToa).toFixed(1)}" y="155" font-size="9.5" font-weight="800" fill="#d97706">${(Qtoa / 1000).toFixed(2)} kJ</text>
+
+          ${st >= 1 ? `<text x="240" y="182" font-size="9.5" font-weight="700" fill="var(--fg)">• C(thu) = 220 + 1680 = 1900 J/K</text>` : ''}
+          ${st >= 2 ? `<text x="240" y="200" font-size="9.5" font-weight="700" fill="#7c3aed">• C(tỏa) = 190 J/K (Tỉ số 10 : 1)</text>` : ''}
+          ${st === 4 ? badgeStage4(258, 210, 210, 'Cân bằng: t = 30 °C (19 kJ)') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>t = 30 °C</code>: <code>Q<sub>thu</sub> = 19 000 J = Q<sub>tỏa</sub></code> ⇒ Nhiệt độ cân bằng là <b>30 °C</b>!`
+          : `Thử <code>t = ${t} °C</code>: hệ lạnh cần thu <code>${Qthu.toFixed(0)} J</code> trong khi đồng tỏa ra <code>${Qtoa.toFixed(0)} J</code> (chênh lệch <code>${Math.abs(Qthu - Qtoa).toFixed(0)} J</code>).`;
+        return { valText: `${t} °C`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 103-2: Rót liên tiếp các ca nước nóng */
+  window.VARIANT_STAGE_CAPTIONS['103-2'] = {
+    title: 'Đồ Thị Hội Tụ Nhiệt Độ Khi Rót Liên Tiếp Các Ca Nước Nóng 80 °C',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Rót từng ca nước nóng <code>80 °C</code> (khối lượng <code>m</code>) vào bình nước lạnh <code>20 °C</code> (khối lượng <code>M</code>). Kéo thử tỉ số giả định <code>M ÷ m</code>!',
+      '👣 <b>Bước 1/4:</b> Ca thứ nhất đưa bình từ <code>20 °C</code> lên <code>35 °C</code> ⇒ <code>M(35 − 20) = m(80 − 35) ⇒ M = 3m</code>!',
+      '🔎 <b>Bước 2/4:</b> Rót thêm ca thứ hai (vào <code>4m</code> ở <code>35 °C</code>): nhiệt độ lên <code>44 °C</code> (chỉ tăng thêm <code>+9 °C</code>, không phải <code>+15 °C</code>!).',
+      '📐 <b>Bước 3/4:</b> Rót thêm ca thứ ba (tổng cộng <code>3m</code> nước nóng <code>80 °C</code> trộn với <code>M = 3m</code> nước lạnh <code>20 °C</code>).',
+      '🎯 <b>Bước 4/4:</b> Hai khối lượng nóng – lạnh bằng nhau (<code>3m = 3m</code>) nên nhiệt độ cân bằng cuối cùng là <b>50 °C</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['103-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🫗 Thử tỉ số khối lượng <code>k = M ÷ m</code>:',
+      min: 1.5, max: 5.0, step: 0.5, initVal: 2.0,
+      stageValues: [2.0, 3.0, 3.0, 3.0, 3.0],
+      render(k, st) {
+        const temps = [0, 1, 2, 3].map(n => (k * 20 + n * 80) / (k + n));
+        const gx = (n) => 92 + n * 116;
+        const gy = (tp) => 228 - ((tp - 15) / 70) * 172;
+        const maxShow = st === 0 ? 1 : (st === 1 ? 1 : (st === 2 ? 2 : 3));
+
+        let pts = '';
+        for (let n = 0; n <= maxShow; n++) {
+          pts += `${gx(n).toFixed(1)},${gy(temps[n]).toFixed(1)} `;
+        }
+
+        const svgBody = `
+          <line x1="72" y1="36" x2="72" y2="228" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="72" y1="228" x2="476" y2="228" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="20" y="44" font-size="9.6" font-weight="800" fill="var(--fg)">t (°C)</text>
+          <text x="266" y="261" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--fg)">Số ca nước nóng rót thêm</text>
+
+          <line x1="72" y1="${gy(80).toFixed(1)}" x2="466" y2="${gy(80).toFixed(1)}" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="462" y="${(gy(80) - 5).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="700" fill="#dc2626">Tiệm cận nước nóng 80 °C</text>
+
+          <line x1="72" y1="${gy(35).toFixed(1)}" x2="466" y2="${gy(35).toFixed(1)}" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <text x="66" y="${(gy(35) + 3).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="700" fill="#d97706">35°</text>
+          <text x="66" y="${(gy(20) + 3).toFixed(1)}" text-anchor="end" font-size="9.2" fill="var(--muted)">20°</text>
+
+          <polyline points="${pts.trim()}" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+          ${Array.from({ length: maxShow + 1 }, (_, n) => `
+            <circle cx="${gx(n)}" cy="${gy(temps[n]).toFixed(1)}" r="5" fill="${n === 3 && st === 4 ? '#10b981' : '#0284c7'}" stroke="#ffffff" stroke-width="1.6"/>
+            <text x="${gx(n)}" y="${(gy(temps[n]) - 10).toFixed(1)}" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--fg)">${temps[n].toFixed(1)}°C</text>
+            <text x="${gx(n)}" y="245" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--muted)">Ca ${n}</text>
+          `).join('')}
+
+          ${st >= 1 ? pillNote(92, 34, 186, 'Khớp Ca 1 = 35 °C ⇔ M = 3m', '#059669') : ''}
+          ${st === 4 ? badgeStage4(288, 32, 192, 'Sau 3 ca: t = 50 °C') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Với <code>M = 3m</code>: chuỗi nhiệt độ qua 3 ca là <code>20 °C → 35 °C → 44 °C → 50 °C</code> (đáp số <b>50 °C</b>).`
+          : `Với tỉ số thử <code>M ÷ m = ${k.toFixed(1)}</code>: sau Ca 1 nhiệt độ đạt <code>${temps[1].toFixed(1)} °C</code> (${Math.abs(temps[1] - 35) < 0.05 ? 'khớp giả thiết 35 °C!' : 'chưa khớp mốc 35 °C của đề'}).`;
+        return { valText: `M/m = ${k.toFixed(1)}`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 103-3: Bộ đun nước năng lượng mặt trời */
+  window.VARIANT_STAGE_CAPTIONS['103-3'] = {
+    title: 'Dòng Chảy Thu Nhiệt Mặt Trời & Giản Đồ Năng Lượng Sankey',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Bức xạ mặt trời <code>P₀ = 2100 W</code> chiếu lên ống thu có dòng nước chảy từ <code>t₁ = 24 °C</code>. Kéo thử lưu lượng dòng nước <code>q</code>!',
+      '👣 <b>Bước 1/4:</b> Tại lưu lượng đề bài <code>q = 1.5 lít/phút</code>, trong mỗi phút (<code>60 s</code>) có đúng <code>m = 1.5 kg</code> nước đi qua ống và tăng lên <code>t₂ = 36 °C</code>.',
+      '🔎 <b>Bước 2/4:</b> Nhiệt lượng có ích nước nhận trong <code>60 s</code> là <code>Q<sub>ích</sub> = 1.5 × 4200 × 12 = 75 600 J</code> (tức công suất có ích <code>1260 W</code>).',
+      '📐 <b>Bước 3/4:</b> Năng lượng mặt trời chiếu tới trong <code>60 s</code> là <code>E<sub>tp</sub> = 2100 × 60 = 126 000 J</code>.',
+      '🎯 <b>Bước 4/4:</b> Hiệu suất bộ thu nhiệt mặt trời là <code>H = (75 600 ÷ 126 000) × 100%</code> = <b>60%</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['103-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🚿 Khảo sát lưu lượng nước <code>q</code> (lít/phút):',
+      min: 1.0, max: 3.0, step: 0.25, initVal: 2.25,
+      stageValues: [2.25, 1.5, 1.5, 1.5, 1.5],
+      render(q, st) {
+        // At fixed useful power 1260 W, or at trial flow with deltaT=12 when st>=1
+        const mMin = q; // kg per minute
+        const Qich = mMin * 4200 * 12; // if deltaT = 12 C were maintained, required Qich
+        const reqH = (Qich / 126000) * 100;
+
+        const svgBody = `
+          <g>
+            ${[60, 105, 150, 195].map(x => `
+              <line x1="${x}" y1="24" x2="${x + 18}" y2="72" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+            `).join('')}
+            <text x="135" y="20" text-anchor="middle" font-size="9.8" font-weight="800" fill="#d97706">Bức xạ Mặt Trời P₀ = 2100 W</text>
+
+            <polygon points="44,82 232,82 252,188 64,188" fill="rgba(15,23,42,0.82)" stroke="#0284c7" stroke-width="2.2"/>
+            <path d="M 72 172 L 222 172 L 214 142 L 66 142 L 60 110 L 212 110" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="26" y="162" width="46" height="22" rx="5" fill="#0284c7"/>
+            <text x="49" y="177" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">24 °C</text>
+            <rect x="214" y="98" width="48" height="22" rx="5" fill="#dc2626"/>
+            <text x="238" y="113" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">36 °C</text>
+            <text x="148" y="214" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--fg)">Lưu lượng q = ${q.toFixed(2)} lít/phút</text>
+          </g>
+
+          <rect x="278" y="28" width="222" height="220" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="292" y="52" font-size="10.4" font-weight="800" fill="var(--fg)">Kiểm Toán Năng Lượng (1 phút)</text>
+          <text x="292" y="78" font-size="9.6" fill="#d97706" font-weight="700">• Năng lượng tới: E(tp) = 126.0 kJ</text>
+          <text x="292" y="102" font-size="9.6" fill="#0284c7" font-weight="700">• Khối lượng/phút: m = ${mMin.toFixed(2)} kg</text>
+          ${st >= 2 ? `
+            <text x="292" y="128" font-size="9.6" fill="#059669" font-weight="800">• Nhiệt thu (Δt=12°): 75.6 kJ</text>
+            <rect x="292" y="142" width="186" height="14" rx="4" fill="rgba(245,158,11,0.25)"/>
+            <rect x="292" y="142" width="${(186 * 0.6).toFixed(1)}" height="14" rx="4" fill="#10b981"/>
+          ` : ''}
+          ${st >= 3 ? `<text x="292" y="178" font-size="9.6" font-weight="700" fill="#7c3aed">• P(ích) = 1260 W ÷ 2100 W</text>` : ''}
+          ${st === 4 ? badgeStage4(294, 198, 190, 'Hiệu suất H = 60%') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Với <code>q = 1.50 lít/phút</code> tăng <code>12 °C</code>: <code>Q<sub>ích</sub> = 75.6 kJ</code> trên <code>E<sub>tp</sub> = 126.0 kJ</code> ⇒ Hiệu suất <b>H = 60%</b>.`
+          : `Nếu muốn làm nóng <code>${q.toFixed(2)} lít/phút</code> tăng thêm <code>12 °C</code> thì mỗi phút nước cần nhận <code>${(Qich / 1000).toFixed(1)} kJ</code> trên tổng bức xạ <code>126.0 kJ</code>${q > 2.0 ? ' (cần kiểm tra tại đúng mốc đề bài 1.50 lít/phút)' : ''}.`;
+        return { valText: `${q.toFixed(2)} L/phút`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 103-4: Trao đổi nhiệt phân tầng 2 bước không trộn lẫn */
+  window.VARIANT_STAGE_CAPTIONS['103-4'] = {
+    title: 'Trao Đổi Nhiệt Phân Tầng Hai Túi Nước Nóng Không Trộn Lẫn',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Bình A chứa <code>2 kg</code> nước ở <code>18 °C</code>; hai túi kín (mỗi túi <code>1 kg</code> nước ở <code>90 °C</code>) chuẩn bị nhúng tuần tự không trộn lẫn.',
+      '👣 <b>Bước 1/4:</b> Nhúng Túi 1 vào bình A: cân bằng <code>2(t₁ − 18) = 1(90 − t₁) ⇒ t₁ = 42 °C</code>, sau đó <b>nhấc bỏ Túi 1 ra ngoài</b>!',
+      '🔎 <b>Bước 2/4:</b> Đối chiếu: nếu nhúng cả <code>2 kg</code> cùng lúc một lần duy nhất thì bình A bị khóa cứng ở trần trung bình cộng <code>54 °C</code>.',
+      '📐 <b>Bước 3/4:</b> Nhúng Túi 2 mới tinh (<code>1 kg</code> ở <code>90 °C</code>) vào bình A (vẫn chỉ có <code>2 kg</code> đang ở <code>42 °C</code>): <code>2(t₂ − 42) = 1(90 − t₂)</code>!',
+      '🎯 <b>Bước 4/4:</b> Nhiệt độ bình A vượt qua mốc 54 °C lên tới <b>t₂ = 58 °C</b> (nguyên lý trao đổi nhiệt ngược chiều)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['103-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔄 Tiến trình 2 bước trao đổi nhiệt:',
+      min: 0, max: 100, step: 5, initVal: 20,
+      stageValues: [20, 50, 55, 85, 100],
+      render(p, st) {
+        let tA = 18, tBag1 = 90, tBag2 = 90;
+        if (p <= 50) {
+          const f = p / 50;
+          tA = 18 + f * (42 - 18);
+          tBag1 = 90 - f * (90 - 42);
+        } else {
+          tBag1 = 42;
+          const f = (p - 50) / 50;
+          tA = 42 + f * (58 - 42);
+          tBag2 = 90 - f * (90 - 58);
+        }
+        const gy = (tp) => 226 - ((tp - 10) / 90) * 172;
+
+        const svgBody = `
+          <rect x="26" y="42" width="186" height="196" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <rect x="52" y="106" width="134" height="112" rx="7" fill="rgba(14,165,233,0.22)" stroke="#0284c7" stroke-width="2"/>
+          <text x="119" y="206" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0284c7">Bình A (2 kg): ${tA.toFixed(1)} °C</text>
+
+          <rect x="${p <= 50 ? 78 : 34}" y="${p <= 50 ? 124 : 52}" width="54" height="36" rx="8" fill="rgba(245,158,11,0.25)" stroke="#d97706" stroke-width="1.8"/>
+          <text x="${p <= 50 ? 105 : 61}" y="${p <= 50 ? 146 : 74}" text-anchor="middle" font-size="9.1" font-weight="800" fill="#d97706">Túi 1: ${tBag1.toFixed(0)}°</text>
+
+          <rect x="${p > 50 ? 114 : 142}" y="${p > 50 ? 124 : 52}" width="54" height="36" rx="8" fill="rgba(220,38,38,0.22)" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="${p > 50 ? 141 : 169}" y="${p > 50 ? 146 : 74}" text-anchor="middle" font-size="9.1" font-weight="800" fill="#dc2626">Túi 2: ${tBag2.toFixed(0)}°</text>
+
+          <line x1="254" y1="42" x2="254" y2="226" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="254" y1="226" x2="494" y2="226" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="234" y="48" font-size="9.4" font-weight="800" fill="var(--fg)">°C</text>
+          ${[18, 42, 54, 90].map(tv => `
+            <line x1="250" y1="${gy(tv).toFixed(1)}" x2="488" y2="${gy(tv).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="246" y="${(gy(tv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--muted)">${tv}</text>
+          `).join('')}
+
+          ${st >= 2 ? `
+            <line x1="254" y1="${gy(54).toFixed(1)}" x2="488" y2="${gy(54).toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="484" y="${(gy(54) - 5).toFixed(1)}" text-anchor="end" font-size="9.1" font-weight="700" fill="#d97706">Trần nhúng 1 lần (54 °C)</text>
+          ` : ''}
+
+          <polyline points="254,${gy(18).toFixed(1)} ${p <= 50 ? `${(254 + (p / 50) * 115).toFixed(1)},${gy(tA).toFixed(1)}` : `369,${gy(42).toFixed(1)} ${(369 + ((p - 50) / 50) * 115).toFixed(1)},${gy(tA).toFixed(1)}`}" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+          ${st === 4 ? badgeStage4(288, 44, 198, 'Vượt trần: t₂ = 58 °C') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Hoàn tất 2 bước nhúng tuần tự: <code>18 °C → 42 °C (Bước 1) → 58 °C (Bước 2)</code> ⇒ Đáp số <b>58 °C</b>!`
+          : `Tiến trình <code>${p}%</code> (${p <= 50 ? 'Bước 1: Túi 1 đang trao đổi nhiệt trong bình A' : 'Bước 2: Túi 1 đã nhấc ra ở 42 °C, Túi 2 đang đun tiếp bình A'}): <code>t<sub>A</sub> = ${tA.toFixed(1)} °C</code>.`;
+        return { valText: `${p}%`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 104 — BÓNG TỐI, BÓNG NỬA TỐI & GƯƠNG PHẲNG (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_104_mirror = [
+    '🖼️ <b>Bước 0/4 (Bàn quang học):</b> Nguồn sáng đĩa <code>d₁ = 6 cm</code> chiếu qua vật cản tròn <code>d₂ = 12 cm</code> (cách nguồn <code>L₁ = 40 cm</code>). Kéo thử vị trí màn <code>L₂</code>!',
+    '👣 <b>Bước 1/4 (Tia giới hạn bóng tối):</b> Cặp tia tiếp tuyến ngoài đi qua mép cùng phía mở rộng bán kính thêm <code>6 − 3 = 3 cm</code> trên đoạn <code>L₁ = 40 cm</code>.',
+    '🔎 <b>Bước 2/4 (Vành bóng nửa tối):</b> Cặp tia tiếp tuyến trong bắt chéo qua trục tạo thành vành khăn bóng nửa tối bao quanh vùng bóng tối.',
+    '📐 <b>Bước 3/4 (Đồng dạng tới L₂ = 80 cm):</b> Vì <code>L₂ = 80 cm = 2 L₁</code>, bán kính bóng tối tăng thêm <code>2 × 3 = 6 cm</code> đạt <code>R<sub>t</sub> = 6 + 6 = 12 cm</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Đường kính vùng bóng tối hoàn toàn trên màn tại <code>L₂ = 80 cm</code> là <b>D<sub>t</sub> = 24 cm</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_104_mirror = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📐 Khoảng cách từ vật cản tới màn <code>L₂</code>:',
+      min: 20, max: 90, step: 5, initVal: 50,
+      stageValues: [50, 60, 70, 75, 80],
+      render(L2, st) {
+        const sx = 54, bx = 166; // L1 = 40 cm -> 112 px (2.8 px/cm)
+        const mx = bx + L2 * 2.4;
+        const cy = 142;
+        const r1 = 3 * 3.0; // 9 px
+        const r2 = 6 * 3.0; // 18 px
+        const RtCm = 6 + 3 * (L2 / 40);
+        const RntCm = 6 + 9 * (L2 / 40);
+        const rtPx = RtCm * 3.0;
+        const rntPx = clamp(RntCm * 3.0, 20, 88);
+
+        const svgBody = `
+          <line x1="26" y1="${cy}" x2="394" y2="${cy}" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/>
+
+          <polygon points="${bx},${cy - r2} ${mx.toFixed(1)},${(cy - rntPx).toFixed(1)} ${mx.toFixed(1)},${(cy + rntPx).toFixed(1)} ${bx},${cy + r2}" fill="rgba(148,163,184,0.20)"/>
+          <polygon points="${bx},${cy - r2} ${mx.toFixed(1)},${(cy - rtPx).toFixed(1)} ${mx.toFixed(1)},${(cy + rtPx).toFixed(1)} ${bx},${cy + r2}" fill="rgba(15,23,42,0.58)"/>
+
+          <line x1="${sx}" y1="${cy - r1}" x2="${sx}" y2="${cy + r1}" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+          <text x="${sx}" y="${cy - r1 - 10}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#d97706">Nguồn 6cm</text>
+
+          <line x1="${bx}" y1="${cy - r2}" x2="${bx}" y2="${cy + r2}" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/>
+          <text x="${bx}" y="${cy - r2 - 10}" text-anchor="middle" font-size="9.3" font-weight="800" fill="var(--fg)">Bìa 12cm</text>
+
+          <line x1="${sx}" y1="${cy - r1}" x2="${mx.toFixed(1)}" y2="${(cy - rtPx).toFixed(1)}" stroke="#0284c7" stroke-width="1.6"/>
+          <line x1="${sx}" y1="${cy + r1}" x2="${mx.toFixed(1)}" y2="${(cy + rtPx).toFixed(1)}" stroke="#0284c7" stroke-width="1.6"/>
+
+          ${st >= 2 ? `
+            <line x1="${sx}" y1="${cy - r1}" x2="${mx.toFixed(1)}" y2="${(cy + rntPx).toFixed(1)}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="${sx}" y1="${cy + r1}" x2="${mx.toFixed(1)}" y2="${(cy - rntPx).toFixed(1)}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+          ` : ''}
+
+          <line x1="${mx.toFixed(1)}" y1="40" x2="${mx.toFixed(1)}" y2="244" stroke="#059669" stroke-width="3"/>
+          <text x="${mx.toFixed(1)}" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">Màn (L₂=${L2} cm)</text>
+
+          <rect x="402" y="36" width="102" height="208" rx="9" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="453" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--fg)">Hình Trên Màn</text>
+          <circle cx="453" cy="134" r="${clamp(RntCm * 0.92, 16, 44).toFixed(1)}" fill="rgba(148,163,184,0.34)" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="453" cy="134" r="${clamp(RtCm * 0.92, 8, 26).toFixed(1)}" fill="#0f172a"/>
+          <text x="453" y="206" text-anchor="middle" font-size="9.4" font-weight="800" fill="#0284c7">R(tối) = ${RtCm.toFixed(2)} cm</text>
+          <text x="453" y="224" text-anchor="middle" font-size="9.1" fill="var(--muted)">D(tối) = ${(2 * RtCm).toFixed(1)} cm</text>
+
+          ${st === 4 ? badgeStage4(62, 232, 248, 'Tại L₂ = 80 cm: D(tối) = 24 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại đúng vị trí màn <code>L₂ = 80 cm</code>: bán kính bóng tối <code>R<sub>t</sub> = 12 cm</code> ⇒ Đường kính bóng tối <b>D<sub>t</sub> = 24 cm</b>!`
+          : `Đang đặt màn cách vật cản <code>L₂ = ${L2} cm</code> (với <code>L₁ = 40 cm</code>): bán kính bóng tối thu được là <code>R<sub>t</sub> = ${RtCm.toFixed(2)} cm</code> (vành nửa tối ngoài bán kính <code>${RntCm.toFixed(2)} cm</code>).`;
+        return { valText: `L₂ = ${L2} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 104-2: Gương phẳng tối thiểu soi toàn thân */
+  window.VARIANT_STAGE_CAPTIONS['104-2'] = {
+    title: 'Dựng Ảnh Đối Xứng & Chiều Cao Gương Phẳng Tối Thiểu Soi Toàn Thân',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Học sinh cao <code>H = 164 cm</code> (mắt cách đỉnh đầu <code>12 cm</code>) đứng trước gương phẳng. Kéo thử chiều dài tấm gương <code>L</code>!',
+      '👣 <b>Bước 1/4:</b> Dựng ảnh ảo <code>A\'B\' = 164 cm</code> đối xứng với học sinh <code>AB</code> qua mặt phẳng tường treo gương.',
+      '🔎 <b>Bước 2/4:</b> Nối mắt <code>M</code> tới ảnh đỉnh đầu <code>A\'</code> và ảnh gót chân <code>B\'</code> cắt tường tại vùng gương cần thiết <code>IJ</code>.',
+      '📐 <b>Bước 3/4:</b> Trong tam giác <code>△MA\'B\'</code>, đoạn gương <code>IJ</code> là <b>đường trung bình</b> (bất biến dù học sinh đứng gần hay lùi xa gương!).',
+      '🎯 <b>Bước 4/4:</b> Chiều cao tối thiểu của gương phẳng là <code>IJ = 164 ÷ 2</code> = <b>82 cm</b> (mép dưới cách sàn <code>76 cm</code>)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['104-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🪞 Thử chiều cao tấm gương <code>L</code> (treo từ mép trên 158 cm xuống):',
+      min: 50, max: 110, step: 2, initVal: 60,
+      stageValues: [60, 68, 76, 80, 82],
+      render(L, st) {
+        // Floor at y = 236, 1 cm = 1.15 px -> 164 cm = 188.6 px -> Head A at y = 47.4, Eye M at 152 cm -> y = 61.2
+        const floorY = 236;
+        const yOf = (cm) => floorY - cm * 1.12;
+        const px = 112, wx = 250, ix = 388;
+        const mirTopCm = 158;
+        const mirBotCm = 158 - L;
+        const fullSeen = L >= 82;
+
+        const svgBody = `
+          <line x1="40" y1="${floorY}" x2="480" y2="${floorY}" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="${wx}" y1="30" x2="${wx}" y2="${floorY}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="${wx}" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--muted)">Mặt tường gương</text>
+
+          <line x1="${px}" y1="${yOf(0)}" x2="${px}" y2="${yOf(148)}" stroke="#0284c7" stroke-width="3.5"/>
+          <circle cx="${px}" cy="${yOf(156)}" r="9" fill="#0284c7"/>
+          <circle cx="${px + 6}" cy="${yOf(152)}" r="2.6" fill="#ffffff"/>
+          <text x="${px - 16}" y="${yOf(85)}" text-anchor="end" font-size="9.5" font-weight="800" fill="#0284c7">AB = 164 cm</text>
+          <text x="${px - 14}" y="${yOf(152)}" text-anchor="end" font-size="9" font-weight="700" fill="#dc2626">Mắt M</text>
+
+          <line x1="${wx}" y1="${yOf(mirTopCm).toFixed(1)}" x2="${wx}" y2="${yOf(mirBotCm).toFixed(1)}" stroke="#0ea5e9" stroke-width="6" stroke-linecap="round"/>
+          <text x="${wx + 10}" y="${yOf(mirTopCm - L / 2).toFixed(1)}" font-size="9.5" font-weight="800" fill="#0284c7">Gương ${L} cm</text>
+
+          ${st >= 1 ? `
+            <line x1="${ix}" y1="${yOf(0)}" x2="${ix}" y2="${yOf(148)}" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 3"/>
+            <circle cx="${ix}" cy="${yOf(156)}" r="9" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 2"/>
+            <text x="${ix + 16}" y="${yOf(85)}" font-size="9.5" font-weight="800" fill="var(--muted)">Ảnh ảo A'B'</text>
+          ` : ''}
+
+          ${st >= 2 ? `
+            <line x1="${px + 6}" y1="${yOf(152).toFixed(1)}" x2="${ix}" y2="${yOf(164).toFixed(1)}" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="${px + 6}" y1="${yOf(152).toFixed(1)}" x2="${ix}" y2="${yOf(0).toFixed(1)}" stroke="${fullSeen ? '#059669' : '#dc2626'}" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <circle cx="${wx}" cy="${yOf(158).toFixed(1)}" r="3.8" fill="#059669"/>
+            <circle cx="${wx}" cy="${yOf(76).toFixed(1)}" r="3.8" fill="${fullSeen ? '#059669' : '#dc2626'}"/>
+            <text x="${wx - 8}" y="${yOf(158).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="800" fill="#059669">I (158cm)</text>
+            <text x="${wx - 8}" y="${(yOf(76) + 12).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="800" fill="${fullSeen ? '#059669' : '#dc2626'}">J (76cm)</text>
+          ` : ''}
+
+          ${st >= 3 ? pillNote(278, 34, 218, 'Đường trung bình △MA\'B\': IJ = H ÷ 2', '#7c3aed') : ''}
+          ${st === 4 ? badgeStage4(282, 200, 214, 'Gương tối thiểu: L(min) = 82 cm') : ''}
+        `;
+
+        const visibleDownTo = Math.max(0, 152 - 2 * (152 - mirBotCm));
+        const readoutHtml = st === 4
+          ? `Khi gương dài <b>82 cm</b> (treo từ độ cao <code>76 cm</code> đến <code>158 cm</code>): mắt thấy trọn vẹn từ đỉnh đầu (<code>164 cm</code>) tới gót chân (<code>0 cm</code>)!`
+          : `Thử gương dài <code>L = ${L} cm</code> (mép dưới cách sàn <code>${mirBotCm} cm</code>): ${fullSeen ? 'đã nhìn thấy trọn vẹn xuống tới gót chân!' : `tia nhìn qua mép dưới gương chỉ mới thấy tới độ cao <code>${visibleDownTo} cm</code> cách sàn (chưa thấy gót chân!)`}.`;
+        return { valText: `L = ${L} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 104-3: Nguyên lý Fermat tia phản xạ ngắn nhất */
+  window.VARIANT_STAGE_CAPTIONS['104-3'] = {
+    title: 'Nguyên Lý Fermat: Đường Truyền Tia Phản Xạ Ngắn Nhất Qua Ảnh Đối Xứng S\'',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Điểm sáng <code>S</code> (cao <code>5 cm</code>) và máy thu <code>M</code> (cao <code>13 cm</code>) đặt trên gương ngang <code>AB = 24 cm</code>. Kéo thử điểm chạm gương <code>AI = x</code>!',
+      '👣 <b>Bước 1/4:</b> Dựng ảnh ảo <code>S\'</code> đối xứng với <code>S</code> qua gương phẳng (<code>AS\' = AS = 5 cm</code>) ⇒ Với mọi điểm <code>I</code>, ta luôn có <code>SI = S\'I</code>!',
+      '🔎 <b>Bước 2/4:</b> Tổng đường đi <code>SI + IM = S\'I + IM ≥ S\'M</code> đạt nhỏ nhất (và góc tới bằng góc phản xạ) khi <code>S\', I, M</code> thẳng hàng!',
+      '📐 <b>Bước 3/4:</b> Dựng tam giác vuông <code>△S\'HM</code> có cạnh ngang <code>24 cm</code> và cạnh đứng <code>h₁ + h₂ = 5 + 13 = 18 cm</code>.',
+      '🎯 <b>Bước 4/4:</b> Theo định lý Pythagore: <code>S\'M = √(24² + 18²) = √900</code> = <b>30 cm</b> (tại <code>AI = 20/3 ≈ 6.67 cm</code>)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['104-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📍 Thử vị trí điểm tới <code>x = AI</code> trên gương:',
+      min: 1, max: 22, step: 0.5, initVal: 17,
+      stageValues: [17, 13, 9.5, 7.5, 6.6667],
+      render(xRaw, st) {
+        const x = st === 4 ? (20 / 3) : xRaw;
+        const mirY = 166;
+        const sc = 7.2; // px per cm
+        const ax = 86, bx = 86 + 24 * sc; // 258.8
+        const ix = ax + x * sc;
+        const sy = mirY - 5 * sc, sPy = mirY + 5 * sc, my = mirY - 13 * sc;
+        const d1 = Math.hypot(x, 5), d2 = Math.hypot(24 - x, 13);
+        const tot = d1 + d2;
+
+        const svgBody = `
+          <line x1="56" y1="${mirY}" x2="294" y2="${mirY}" stroke="#0284c7" stroke-width="3.2"/>
+          <text x="${ax}" y="${mirY + 15}" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--fg)">A(0)</text>
+          <text x="${bx.toFixed(1)}" y="${mirY + 15}" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--fg)">B(24cm)</text>
+
+          <line x1="${ax}" y1="${sy.toFixed(1)}" x2="${ax}" y2="${mirY}" stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <line x1="${bx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${mirY}" stroke="var(--muted)" stroke-dasharray="3 3"/>
+
+          <line x1="${ax}" y1="${sy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${mirY}" stroke="#d97706" stroke-width="2.3" marker-end="url(#arr-amber)"/>
+          <line x1="${ix.toFixed(1)}" y1="${mirY}" x2="${bx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#d97706" stroke-width="2.3" marker-end="url(#arr-amber)"/>
+          <circle cx="${ix.toFixed(1)}" cy="${mirY}" r="4.2" fill="#dc2626"/>
+          <text x="${ix.toFixed(1)}" y="${mirY - 8}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#dc2626">I</text>
+
+          <circle cx="${ax}" cy="${sy.toFixed(1)}" r="5.5" fill="#f59e0b"/>
+          <text x="${ax - 10}" y="${sy.toFixed(1)}" text-anchor="end" font-size="9.6" font-weight="800" fill="#d97706">S (5cm)</text>
+          <circle cx="${bx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.5" fill="#059669"/>
+          <text x="${(bx + 10).toFixed(1)}" y="${(my + 4).toFixed(1)}" font-size="9.6" font-weight="800" fill="#059669">M (13cm)</text>
+
+          ${st >= 1 ? `
+            <line x1="${ax}" y1="${mirY}" x2="${ax}" y2="${sPy.toFixed(1)}" stroke="#7c3aed" stroke-dasharray="3 3"/>
+            <line x1="${ax}" y1="${sPy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${mirY}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <circle cx="${ax}" cy="${sPy.toFixed(1)}" r="5" fill="none" stroke="#7c3aed" stroke-width="2"/>
+            <text x="${ax - 10}" y="${(sPy + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="800" fill="#7c3aed">S' (−5cm)</text>
+          ` : ''}
+
+          ${st >= 2 ? `
+            <line x1="${ax}" y1="${sPy.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 3"/>
+          ` : ''}
+
+          ${st >= 3 ? `
+            <line x1="${ax}" y1="${sPy.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${sPy.toFixed(1)}" stroke="#059669" stroke-width="1.4"/>
+            <line x1="${bx.toFixed(1)}" y1="${mirY}" x2="${bx.toFixed(1)}" y2="${sPy.toFixed(1)}" stroke="#059669" stroke-width="1.4"/>
+            <text x="${((ax + bx) / 2).toFixed(1)}" y="${(sPy + 15).toFixed(1)}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#059669">Cạnh ngang = 24 cm</text>
+          ` : ''}
+
+          <rect x="316" y="34" width="186" height="210" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="330" y="58" font-size="10.2" font-weight="800" fill="var(--fg)">Quãng Đường Thử SI + IM</text>
+          <text x="330" y="84" font-size="9.6" fill="var(--fg)">• AI = ${x.toFixed(2)} cm</text>
+          <text x="330" y="106" font-size="9.6" fill="var(--fg)">• SI = ${d1.toFixed(2)} cm</text>
+          <text x="330" y="128" font-size="9.6" fill="var(--fg)">• IM = ${d2.toFixed(2)} cm</text>
+          <text x="330" y="152" font-size="10" font-weight="800" fill="#d97706">• Tổng = ${tot.toFixed(2)} cm</text>
+          ${st >= 3 ? `<text x="330" y="178" font-size="9.5" font-weight="700" fill="#7c3aed">√(24² + 18²) = √900</text>` : ''}
+          ${st === 4 ? badgeStage4(326, 198, 166, 'S\'M = 30 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khi <code>S', I, M</code> thẳng hàng (<code>AI = 20/3 ≈ 6.67 cm</code>): góc tới bằng góc phản xạ và quãng đường đạt cực tiểu <b>30 cm</b>!`
+          : `Thử điểm chạm <code>AI = ${x.toFixed(2)} cm</code>: tổng đường gấp khúc <code>SI + IM = ${tot.toFixed(2)} cm</code> (góc tới và góc phản xạ chưa bằng nhau).`;
+        return { valText: `AI = ${x.toFixed(2)} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 104-4: Hệ hai gương phẳng góc 18° */
+  window.VARIANT_STAGE_CAPTIONS['104-4'] = {
+    title: 'Hệ Hai Gương Phẳng Hợp Góc Nhọn α = 18° & Quạt Trải Phẳng Gương Ảo',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Tia sáng đi vào song song với gương <code>G₁</code>, chạm gương <code>G₂</code> (góc giữa hai gương <code>α = 18°</code>). Kéo thanh trượt hành trình tia sáng!',
+      '👣 <b>Bước 1/4:</b> Phương pháp trải gương: lật đối xứng liên tiếp tạo quạt các vạch gương ảo ở các góc <code>18°, 36°, 54°, …</code> quanh đỉnh <code>O</code>; đường đi tia sáng duỗi thành 1 đường thẳng ngang!',
+      '🔎 <b>Bước 2/4:</b> Ở lần chạm thứ 5 (vạch quạt <code>5 × 18° = 90°</code>), tia sáng đập <b>vuông góc</b> vào gương <code>G₂</code>!',
+      '📐 <b>Bước 3/4:</b> Tia sáng bật ngược trùng khít lộ trình cũ ra ngoài qua các vạch quạt <code>108°, 126°, 144°, 162°</code> (còn vạch <code>180°</code> song song với đường ngang nên không cắt!).',
+      '🎯 <b>Bước 4/4:</b> Đường thẳng ngang cắt đúng 9 vạch quạt (<code>18°..162°</code>) tương ứng tổng cộng <b>9 lần phản xạ</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['104-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔦 Tiến trình truyền tia sáng qua hệ gương:',
+      min: 15, max: 100, step: 5, initVal: 25,
+      stageValues: [25, 45, 56, 85, 100],
+      render(pct, st) {
+        // Unfolded fan centered at O(260, 224), horizontal straight ray at y = 166 going from x = 470 leftward to x = 50
+        const ox = 260, oy = 224, rayY = 168, h = oy - rayY; // h = 56 px
+        const endX = 476 - (pct / 100) * 428;
+        let hits = 0;
+        let fanSvg = '';
+        for (let k = 1; k <= 9; k++) {
+          const deg = k * 18;
+          const rad = (deg * Math.PI) / 180;
+          const lx = ox + 178 * Math.cos(rad);
+          const ly = oy - 178 * Math.sin(rad);
+          const ix = ox + h / Math.tan(rad);
+          const hit = endX <= ix;
+          if (hit) hits++;
+          if (st >= 1 || k === 1) {
+            fanSvg += `
+              <line x1="${ox}" y1="${oy}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${k === 1 ? '#0284c7' : 'var(--border)'}" stroke-width="${k === 1 ? 2.4 : 1.3}" ${k > 1 ? 'stroke-dasharray="4 3"' : ''}/>
+              <text x="${(ox + 190 * Math.cos(rad)).toFixed(1)}" y="${(oy - 190 * Math.sin(rad) + 4).toFixed(1)}" text-anchor="middle" font-size="8.9" font-weight="700" fill="${k === 5 ? '#dc2626' : 'var(--muted)'}">${deg}°</text>
+            `;
+          }
+          if (hit && (st >= 1 || k <= 2)) {
+            fanSvg += `<circle cx="${ix.toFixed(1)}" cy="${rayY}" r="${k === 5 ? 5 : 3.8}" fill="${k === 5 ? '#dc2626' : '#10b981'}"/>`;
+          }
+        }
+
+        const svgBody = `
+          <line x1="${ox}" y1="${oy}" x2="486" y2="${oy}" stroke="#0284c7" stroke-width="3"/>
+          <text x="484" y="${oy + 16}" text-anchor="end" font-size="9.6" font-weight="800" fill="#0284c7">Gương G₁ (0°)</text>
+          ${st >= 3 ? `
+            <line x1="${ox}" y1="${oy}" x2="34" y2="${oy}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="38" y="${oy + 16}" font-size="9.2" font-weight="700" fill="var(--muted)">Vạch 180° (Song song, không cắt!)</text>
+          ` : ''}
+
+          ${fanSvg}
+
+          <circle cx="${ox}" cy="${oy}" r="4.5" fill="var(--fg)"/>
+          <text x="${ox}" y="${oy + 16}" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--fg)">Đỉnh O (α = 18°)</text>
+
+          <line x1="482" y1="${rayY}" x2="${endX.toFixed(1)}" y2="${rayY}" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+          <text x="482" y="${rayY - 8}" text-anchor="end" font-size="9.3" font-weight="800" fill="#d97706">Tia tới ∥ G₁</text>
+
+          ${st === 2 ? pillNote(26, 20, 232, 'Lần #5 tại 90°: Đập vuông góc vào G₂!', '#dc2626') : ''}
+          ${st === 4 ? badgeStage4(26, 20, 238, 'Cắt 9 vạch (18°..162°) ⇒ 9 lần!') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tia trải thẳng cắt đúng các vạch <code>18°, 36°, 54°, 72°, 90°, 108°, 126°, 144°, 162°</code> ⇒ Tổng cộng <b>9 lần phản xạ</b>!`
+          : `Tiến trình đường truyền: <code>${pct}%</code> — tia sáng đã cắt qua <code>${hits}</code> mặt phản xạ tính tới vị trí mũi tên hiện tại.`;
+        return { valText: `${pct}%`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 105 — TẦN SỐ ÂM & TIẾNG VANG SONAR (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_105_echo = [
+    '🖼️ <b>Bước 0/4 (Phát xung Sonar):</b> Tàu khảo sát phát xung siêu âm <code>40 kHz</code> (<code>v = 1500 m/s</code>) thẳng đứng xuống đáy đại dương. Kéo thanh trượt thời gian <code>t</code>!',
+    '👣 <b>Bước 1/4 (Chạm đáy biển tại nửa hành trình):</b> Tại <code>t = 0.90 s</code>, xung siêu âm chạm đúng mặt đáy đại dương ở độ sâu <code>h</code>.',
+    '🔎 <b>Bước 2/4 (Phản xạ khứ hồi):</b> Xung siêu âm dội ngược từ đáy biển hướng thẳng đứng lên đầu thu dưới đáy tàu (tổng đường đi khứ hồi là <code>2h</code>).',
+    '📐 <b>Bước 3/4 (Thu tín hiệu tại Δt = 1.80 s):</b> Tổng quãng đường sóng đi và về trong <code>1.80 s</code> là <code>S = 1500 × 1.80 = 2700 m = 2h</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Chia đôi quãng đường khứ hồi thu được độ sâu đáy biển <b>h = 1350 m</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_105_echo = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🌊 Thời gian truyền xung siêu âm <code>t</code>:',
+      min: 0.2, max: 1.8, step: 0.05, initVal: 0.55,
+      stageValues: [0.55, 0.9, 1.35, 1.8, 1.8],
+      render(t, st) {
+        const seaTop = 58, seaBot = 228;
+        const span = seaBot - seaTop; // 170 px
+        const goingDown = t <= 0.9;
+        const pulseY = goingDown
+          ? seaTop + (t / 0.9) * span
+          : seaBot - ((t - 0.9) / 0.9) * span;
+        const sTravel = 1500 * t;
+
+        const svgBody = `
+          <rect x="26" y="${seaTop}" width="234" height="${span}" rx="6" fill="rgba(2,132,199,0.20)" stroke="#0284c7" stroke-width="1.5"/>
+          <path d="M 26 ${seaBot} L 70 222 L 125 228 L 190 228 L 260 223 L 260 246 L 26 246 Z" fill="rgba(120,113,108,0.45)"/>
+          <text x="143" y="242" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--fg)">Đáy đại dương</text>
+
+          <polygon points="104,58 182,58 194,40 92,40" fill="#0284c7"/>
+          <rect x="128" y="26" width="28" height="14" rx="2" fill="#d97706"/>
+          <text x="143" y="21" text-anchor="middle" font-size="9.3" font-weight="800" fill="var(--fg)">Tàu Sonar (40 kHz)</text>
+
+          <line x1="143" y1="${seaTop}" x2="143" y2="${seaBot}" stroke="var(--muted)" stroke-dasharray="4 3"/>
+          <path d="M 121 ${pulseY.toFixed(1)} Q 143 ${(pulseY + (goingDown ? 12 : -12)).toFixed(1)} 165 ${pulseY.toFixed(1)}" fill="none" stroke="${goingDown ? '#0284c7' : '#059669'}" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="143" cy="${pulseY.toFixed(1)}" r="4.5" fill="${goingDown ? '#0284c7' : '#059669'}"/>
+
+          <rect x="280" y="34" width="218" height="212" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="294" y="56" font-size="10.3" font-weight="800" fill="var(--fg)">Máy Hiện Sóng Sonar A(t)</text>
+          <line x1="296" y1="126" x2="482" y2="126" stroke="var(--fg)" stroke-width="1.4"/>
+          <polyline points="296,126 308,126 312,84 316,126 ${t >= 1.78 ? '456,126 460,92 464,126 480,126' : '480,126'}" fill="none" stroke="#059669" stroke-width="2"/>
+          <text x="312" y="141" text-anchor="middle" font-size="8.9" font-weight="700" fill="#0284c7">Phát 0s</text>
+          ${t >= 1.78 ? `<text x="460" y="141" text-anchor="middle" font-size="8.9" font-weight="700" fill="#059669">Thu 1.8s</text>` : ''}
+
+          <text x="294" y="166" font-size="9.6" fill="var(--fg)">• v(nước biển) = 1500 m/s</text>
+          <text x="294" y="186" font-size="9.6" fill="#0284c7" font-weight="700">• Quãng đường sóng đi: ${sTravel.toFixed(0)} m</text>
+          ${st >= 3 ? `<text x="294" y="206" font-size="9.6" fill="#7c3aed" font-weight="800">• Khứ hồi: 2h = 2700 m</text>` : ''}
+          ${st === 4 ? badgeStage4(296, 214, 188, 'Độ sâu h = 1350 m') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Sau <code>Δt = 1.80 s</code>: tổng đường đi khứ hồi <code>2h = 2700 m</code> ⇒ Độ sâu đáy biển <b>h = 1350 m</b>!`
+          : `Tại <code>t = ${t.toFixed(2)} s</code>: xung siêu âm đang ${goingDown ? 'truyền thẳng xuống đáy biển' : 'phản xạ ngược lên mặt biển'}, tổng quãng đường sóng đã đi là <code>${sTravel.toFixed(0)} m</code>.`;
+        return { valText: `${t.toFixed(2)} s`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 105-2: Tiếng gõ ống thép 2 môi trường */
+  window.VARIANT_STAGE_CAPTIONS['105-2'] = {
+    title: 'Đua Tốc Độ Truyền Âm Một Chiều Qua Thành Ống Thép & Không Khí',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Nhát búa gõ ở đầu ống phát đồng thời sóng âm trong thép (<code>v₂ = 5100 m/s</code>) và trong không khí (<code>v₁ = 340 m/s</code>). Kéo thử chiều dài ống <code>L</code>!',
+      '👣 <b>Bước 1/4:</b> Nhận xét tỉ số vàng: <code>5100 ÷ 340 = 15</code> ⇒ Âm đi trong không khí tốn thời gian gấp đúng <code>15 lần</code> âm đi trong thép (<code>t₁ = 15 t₂</code>)!',
+      '🔎 <b>Bước 2/4:</b> Hiệu thời gian hai tiếng gõ đến tai kỹ sư là <code>Δt = t₁ − t₂ = 14 t₂</code>.',
+      '📐 <b>Bước 3/4:</b> Với <code>Δt = 2.80 s</code>, suy ra thời gian âm truyền trong thép là <code>t₂ = 2.80 ÷ 14 = 0.20 s</code> (và trong không khí là <code>3.00 s</code>).',
+      '🎯 <b>Bước 4/4:</b> Chiều dài đường ống thép là <code>L = 5100 × 0.20</code> = <b>1020 m</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['105-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔧 Thử chiều dài đường ống thép <code>L</code>:',
+      min: 340, max: 1360, step: 34, initVal: 680,
+      stageValues: [680, 816, 918, 986, 1020],
+      render(L, st) {
+        const tAir = L / 340;
+        const tSteel = L / 5100;
+        const dt = tAir - tSteel;
+        const pipeW = 120 + ((L - 340) / 1020) * 320;
+
+        const svgBody = `
+          <rect x="26" y="28" width="468" height="114" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="40" y="50" font-size="10.2" font-weight="800" fill="var(--fg)">Mô Hình Đường Ống Thép Dài L = ${L} m</text>
+
+          <rect x="48" y="68" width="${pipeW.toFixed(1)}" height="22" rx="4" fill="#64748b" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="54" y1="79" x2="${(42 + pipeW).toFixed(1)}" y2="79" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+          <text x="${clamp(48 + pipeW / 2, 165, 340).toFixed(1)}" y="62" text-anchor="middle" font-size="9.3" font-weight="800" fill="#d97706">Sóng trong thép: v₂ = 5100 m/s (t₂ = ${tSteel.toFixed(2)} s)</text>
+
+          <line x1="54" y1="112" x2="${(42 + pipeW).toFixed(1)}" y2="112" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#arr-blue)"/>
+          <text x="${clamp(48 + pipeW / 2, 175, 340).toFixed(1)}" y="130" text-anchor="middle" font-size="9.3" font-weight="800" fill="#0284c7">Sóng trong không khí: v₁ = 340 m/s (t₁ = ${tAir.toFixed(2)} s)</text>
+
+          <rect x="26" y="154" width="468" height="104" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="40" y="176" font-size="10.2" font-weight="800" fill="var(--fg)">So Sánh Độ Trễ Hai Tiếng Gõ Δt = t₁ − t₂</text>
+          <text x="40" y="200" font-size="9.8" fill="var(--fg)">• Với L = ${L} m ⇒ Độ trễ đo được: <tspan font-weight="800" fill="#7c3aed">Δt = ${dt.toFixed(2)} giây</tspan> (Mục tiêu đề bài: 2.80 giây)</text>
+          ${st >= 1 ? `<text x="40" y="222" font-size="9.5" font-weight="700" fill="#059669">• Tỉ số tốc độ: v₂ = 15 v₁ ⇒ Δt = 14 t₂</text>` : ''}
+          ${st >= 3 && st < 4 ? `<text x="40" y="242" font-size="9.5" font-weight="700" fill="#d97706">• Cần t₂ = 2.80 ÷ 14 = 0.20 s (t₁ = 3.00 s)</text>` : ''}
+          ${st === 4 ? badgeStage4(268, 218, 212, 'Khớp Δt = 2.8 s ⇒ L = 1020 m') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>L = 1020 m</code>: <code>t<sub>kk</sub> = 3.00 s</code>, <code>t<sub>thép</sub> = 0.20 s</code> ⇒ Độ trễ <code>3.00 − 0.20 = 2.80 s</code> ⇒ <b>L = 1020 m</b>!`
+          : `Thử chiều dài ống <code>L = ${L} m</code>: âm trong thép tới sau <code>${tSteel.toFixed(2)} s</code>, âm không khí tới sau <code>${tAir.toFixed(2)} s</code> ⇒ Cách nhau <code>Δt = ${dt.toFixed(2)} s</code>.`;
+        return { valText: `L = ${L} m`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 105-3: Hai vách núi song song */
+  window.VARIANT_STAGE_CAPTIONS['105-3'] = {
+    title: 'Phản Xạ Sóng Âm Giữa Hai Vách Núi Đá Song Song',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Nhà địa chất nổ pháo hiệu tại <code>M</code> giữa hai vách núi song song (<code>v = 340 m/s</code>). Kéo thanh trượt thời gian <code>t</code>!',
+      '👣 <b>Bước 1/4:</b> Lúc <code>t₁ = 1.20 s</code>, sóng phản xạ từ vách núi gần (bên trái) về tới <code>M</code> ⇒ <code>d₁ = 340 × 1.2 ÷ 2 = 204 m</code>.',
+      '🔎 <b>Bước 2/4:</b> Tiếng vang thứ hai đến "sau đó thêm 0.8 s", tức tại thời điểm tuyệt đối <code>t₂ = 1.2 + 0.8 = 2.00 s</code> kể từ lúc nổ pháo!',
+      '📐 <b>Bước 3/4:</b> Lúc <code>t₂ = 2.00 s</code>, sóng phản xạ từ vách núi xa (bên phải) về tới <code>M</code> ⇒ <code>d₂ = 340 × 2.0 ÷ 2 = 340 m</code>.',
+      '🎯 <b>Bước 4/4:</b> Khoảng cách giữa hai vách núi là <code>D = d₁ + d₂ = 204 + 340</code> = <b>544 m</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['105-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⏱️ Thời gian tính từ lúc nổ pháo <code>t</code>:',
+      min: 0.2, max: 2.4, step: 0.1, initVal: 0.7,
+      stageValues: [0.7, 1.2, 1.6, 2.0, 2.0],
+      render(t, st) {
+        // Left cliff at x = 66, Right cliff at x = 454 (span 388 px -> 544 m, ~0.713 px/m), M at 66 + 204*0.713 = 211.5
+        const lx = 66, rx = 454, mx = 211.5;
+        const pxPerM = (rx - lx) / 544;
+        const distM = 340 * t * pxPerM;
+        const dL = mx - lx, dR = rx - mx;
+        const xWaveL = distM <= dL ? (mx - distM) : Math.min(rx, lx + (distM - dL));
+        const xWaveR = distM <= dR ? (mx + distM) : Math.max(lx, rx - (distM - dR));
+
+        const svgBody = `
+          <rect x="44" y="42" width="22" height="176" rx="3" fill="#64748b"/>
+          <rect x="454" y="42" width="22" height="176" rx="3" fill="#64748b"/>
+          <line x1="44" y1="218" x2="476" y2="218" stroke="var(--fg)" stroke-width="2"/>
+          <text x="55" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--fg)">Vách 1</text>
+          <text x="465" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--fg)">Vách 2</text>
+
+          <circle cx="${mx}" cy="186" r="5.5" fill="#d97706"/>
+          <line x1="${mx}" y1="192" x2="${mx}" y2="218" stroke="#d97706" stroke-width="2.4"/>
+          <text x="${mx}" y="234" text-anchor="middle" font-size="9.8" font-weight="800" fill="#d97706">Vị trí M</text>
+
+          <line x1="${xWaveL.toFixed(1)}" y1="108" x2="${xWaveL.toFixed(1)}" y2="176" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+          <text x="${clamp(xWaveL, 84, 436).toFixed(1)}" y="100" text-anchor="middle" font-size="9.1" font-weight="800" fill="#0284c7">Sóng nhánh trái</text>
+
+          <line x1="${xWaveR.toFixed(1)}" y1="126" x2="${xWaveR.toFixed(1)}" y2="194" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+          <text x="${clamp(xWaveR, 84, 436).toFixed(1)}" y="120" text-anchor="middle" font-size="9.1" font-weight="800" fill="#7c3aed">Sóng nhánh phải</text>
+
+          ${st >= 1 ? `
+            <line x1="${lx}" y1="204" x2="${mx}" y2="204" stroke="#0284c7" stroke-width="1.8" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+            <text x="${((lx + mx) / 2).toFixed(1)}" y="198" text-anchor="middle" font-size="9.4" font-weight="800" fill="#0284c7">d₁ = 204 m (t₁ = 1.2s)</text>
+          ` : ''}
+          ${st >= 2 ? pillNote(142, 40, 240, 't₂ = 1.2 + 0.8 = 2.0 s kể từ lúc phát nổ!', '#d97706') : ''}
+          ${st >= 3 ? `
+            <line x1="${mx}" y1="204" x2="${rx}" y2="204" stroke="#7c3aed" stroke-width="1.8" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+            <text x="${((mx + rx) / 2).toFixed(1)}" y="198" text-anchor="middle" font-size="9.4" font-weight="800" fill="#7c3aed">d₂ = 340 m (t₂ = 2.0s)</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(154, 240, 214, 'D = 204 + 340 = 544 m') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Vách trái cách <code>204 m</code>, vách phải cách <code>340 m</code> ⇒ Khoảng cách giữa hai vách núi <b>D = 544 m</b>!`
+          : `Lúc <code>t = ${t.toFixed(1)} s</code>: mỗi mặt sóng đã truyền được tổng quãng đường <code>${(340 * t).toFixed(0)} m</code> (${t >= 1.2 ? 'đã nghe tiếng vang 1 lúc 1.2 s' : 'chưa có tiếng vang nào về tới M'}${t >= 2.0 ? ' và tiếng vang 2 lúc 2.0 s' : ''}).`;
+        return { valText: `t = ${t.toFixed(1)} s`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 105-4: Tàu hỏa kéo còi trước vách núi */
+  window.VARIANT_STAGE_CAPTIONS['105-4'] = {
+    title: 'Tiếng Vang Khi Đầu Máy Xe Lửa Đang Tiến Về Phía Vách Núi',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Tàu chạy đều <code>u = 72 km/h = 20 m/s</code> kéo còi tại <code>A</code> hướng về vách núi <code>H</code> (<code>v<sub>âm</sub> = 340 m/s</code>). Kéo thanh trượt thời gian <code>t</code>!',
+      '👣 <b>Bước 1/4:</b> Trong <code>Δt = 4.0 s</code>, đầu tàu tiến từ <code>A</code> đến <code>B</code> được đoạn <code>AB = 20 × 4.0 = 80 m</code>, còn sóng âm đi được tổng cộng <code>1360 m</code>.',
+      '🔎 <b>Bước 2/4:</b> Sóng âm đi từ <code>A → H</code> (<code>L₁ + 80</code>) rồi dội từ <code>H → B</code> (<code>L₁</code>) đón đầu tàu ngay tại <code>B</code>!',
+      '📐 <b>Bước 3/4:</b> Phương trình khép kín: <code>(L₁ + 80) + L₁ = 1360 ⇒ 2 L₁ = 1280</code> (lúc phát còi cách <code>L₀ = 720 m</code>).',
+      '🎯 <b>Bước 4/4:</b> Ngay tại thời điểm nghe thấy tiếng vang (tại <code>B</code>), đầu tàu cách vách núi <b>L₁ = 640 m</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['105-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🚂 Thời gian kể từ lúc kéo còi <code>t</code>:',
+      min: 0.4, max: 4.0, step: 0.2, initVal: 1.2,
+      stageValues: [1.2, 2.0, 3.0, 3.8, 4.0],
+      render(t, st) {
+        // A at x = 60, Cliff H at x = 444 (720 m -> 384 px, 0.5333 px/m)
+        const ax = 60, hx = 444, sc = 384 / 720;
+        const trainX = ax + 20 * t * sc;
+        const sSound = 340 * t;
+        const soundX = sSound <= 720 ? (ax + sSound * sc) : Math.max(trainX, hx - (sSound - 720) * sc);
+
+        const svgBody = `
+          <polygon points="444,44 494,44 494,206 444,206" fill="rgba(100,116,139,0.45)" stroke="var(--fg)" stroke-width="1.8"/>
+          <text x="469" y="130" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--fg)">Vách H</text>
+          <line x1="32" y1="206" x2="494" y2="206" stroke="var(--fg)" stroke-width="2.2"/>
+
+          <line x1="${ax}" y1="60" x2="${ax}" y2="206" stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <text x="${ax}" y="222" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--muted)">A (t=0)</text>
+
+          <rect x="${(trainX - 34).toFixed(1)}" y="178" width="34" height="26" rx="4" fill="#0284c7"/>
+          <text x="${(trainX - 17).toFixed(1)}" y="195" text-anchor="middle" font-size="8.9" font-weight="800" fill="#ffffff">Tàu</text>
+
+          <line x1="${ax}" y1="98" x2="${(sSound <= 720 ? soundX : hx).toFixed(1)}" y2="98" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+          ${sSound > 720 ? `<line x1="${hx}" y1="126" x2="${soundX.toFixed(1)}" y2="126" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>` : ''}
+          <circle cx="${soundX.toFixed(1)}" cy="${sSound <= 720 ? 98 : 126}" r="5" fill="${sSound <= 720 ? '#d97706' : '#059669'}"/>
+
+          ${st >= 1 ? pillNote(72, 34, 290, 'Sau 4.0 s: s(tàu) = 80 m (A→B) • s(âm) = 1360 m', '#0284c7') : ''}
+          ${st >= 2 ? pillNote(72, 62, 290, 'Quãng đường âm: (L₁ + 80) + L₁ = 1360 m', '#7c3aed') : ''}
+          ${st >= 3 ? `
+            <line x1="${(ax + 80 * sc).toFixed(1)}" y1="154" x2="${hx}" y2="154" stroke="#059669" stroke-width="2" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+            <text x="${(((ax + 80 * sc) + hx) / 2).toFixed(1)}" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">Đoạn cần tìm BH = L₁ (lúc nghe)</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(142, 232, 236, 'Lúc nghe vang: L₁ = 640 m') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Lúc kéo còi tại A cách vách <code>720 m</code>; sau <code>4.0 s</code> tàu tiến <code>80 m</code> tới B nên lúc nghe tiếng vang cách vách <b>640 m</b>!`
+          : `Tại <code>t = ${t.toFixed(1)} s</code>: đầu tàu đã tiến thêm <code>${(20 * t).toFixed(0)} m</code> kể từ mốc A, còn mặt sóng âm đã đi được <code>${sSound.toFixed(0)} m</code>.`;
+        return { valText: `t = ${t.toFixed(1)} s`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 106 — ĐỘ CHIA NHỎ NHẤT & ĐỒ THỊ THỰC NGHIỆM (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_106_measure = [
+    '🖼️ <b>Bước 0/4 (Bình chia độ thực nghiệm):</b> Giữa hai mốc <code>20 cm³</code> và <code>40 cm³</code> có <code>10 khoảng chia</code>; mực nước đầu ở <code>44 cm³</code>. Kéo thanh trượt thả dần từng viên bi!',
+    '👣 <b>Bước 1/4 (Xác định ĐCNN):</b> Mỗi khoảng chia nhỏ trên bình ứng với <code>ĐCNN = (40 − 20) ÷ 10 = 2 cm³</code> (lớn hơn thể tích 1 viên bi!).',
+    '🔎 <b>Bước 2/4 (Đo gộp N = 20 viên bi):</b> Thả đủ <code>20 viên bi</code> giống nhau, đáy mặt khum nước dâng lên đúng vạch thứ <code>7</code> trên mốc <code>60 cm³</code>, tức <code>V<sub>sau</sub> = 60 + 7 × 2 = 74 cm³</code>.',
+    '📐 <b>Bước 3/4 (Tổng thể tích chiếm chỗ):</b> Tổng thể tích 20 viên bi là <code>ΔV = 74 − 44 = 30 cm³</code> (giúp giảm sai số đọc vạch đi 20 lần!).',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Thể tích trung bình của một viên bi thép là <code>30 ÷ 20</code> = <b>1.5 cm³</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_106_measure = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚪ Số viên bi thép đã thả vào bình <code>n</code>:',
+      min: 0, max: 20, step: 2, initVal: 0,
+      stageValues: [0, 6, 20, 20, 20],
+      render(n, st) {
+        const vol = 44 + n * 1.5;
+        // Cylinder from y = 240 (0 cm³) to y = 40 (100 cm³) -> 2 px per cm³
+        const yOf = (v) => 240 - v * 2.0;
+        const wy = yOf(vol);
+
+        let ticks = '';
+        for (let v = 0; v <= 100; v += 2) {
+          const isMaj = v % 20 === 0;
+          const y = yOf(v);
+          ticks += `<line x1="152" y1="${y}" x2="${isMaj ? 172 : 162}" y2="${y}" stroke="var(--fg)" stroke-width="${isMaj ? 1.6 : 0.9}"/>`;
+          if (isMaj) {
+            ticks += `<text x="180" y="${y + 3.5}" font-size="9.4" font-weight="800" fill="var(--fg)">${v}</text>`;
+          }
+        }
+
+        let marbles = '';
+        for (let i = 0; i < n; i++) {
+          const col = i % 5;
+          const row = Math.floor(i / 5);
+          marbles += `<circle cx="${94 + col * 13}" cy="${233 - row * 11}" r="5" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>`;
+        }
+
+        const svgBody = `
+          <rect x="82" y="34" width="70" height="208" rx="4" fill="none" stroke="var(--fg)" stroke-width="2.2"/>
+          <line x1="72" y1="242" x2="162" y2="242" stroke="var(--fg)" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="84" y="${wy.toFixed(1)}" width="66" height="${(240 - wy).toFixed(1)}" fill="rgba(14,165,233,0.28)"/>
+          <path d="M 84 ${(wy - 2).toFixed(1)} Q 117 ${(wy + 3).toFixed(1)} 150 ${(wy - 2).toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+          ${ticks}
+          ${marbles}
+          <text x="117" y="24" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0284c7">cm³</text>
+
+          <rect x="230" y="34" width="268" height="210" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="246" y="58" font-size="10.5" font-weight="800" fill="var(--fg)">Kính Lúp Đọc Vạch Mặt Khum</text>
+          <text x="246" y="84" font-size="9.7" fill="var(--fg)">• Mực nước gốc (0 bi): V₀ = 44 cm³</text>
+          ${st >= 1 ? `<text x="246" y="108" font-size="9.7" font-weight="800" fill="#d97706">• 10 khoảng giữa 20..40 ⇒ ĐCNN = 2 cm³</text>` : ''}
+          ${st >= 2 ? `<text x="246" y="132" font-size="9.7" font-weight="800" fill="#0284c7">• Thả 20 bi: vạch #7 trên 60 ⇒ V = 74 cm³</text>` : ''}
+          ${st >= 3 ? `<text x="246" y="156" font-size="9.7" font-weight="800" fill="#7c3aed">• Tổng 20 bi dâng: ΔV = 74 − 44 = 30 cm³</text>` : ''}
+          ${st === 4 ? badgeStage4(258, 194, 214, '1 viên bi: V₁ = 1.5 cm³') : ''}
+        `;
+
+        const vachTren60 = ((vol - 60) / 2).toFixed(1);
+        const readoutHtml = st === 4
+          ? `Thả <code>20 viên bi</code> làm nước dâng từ <code>44 cm³</code> lên <code>74 cm³</code> (<code>ΔV = 30 cm³</code>) ⇒ Mỗi viên bi có thể tích <b>1.5 cm³</b>!`
+          : `Đã thả <code>n = ${n}</code> viên bi: đáy mặt khum đang ở mức${vol >= 60 ? ` cao hơn mốc <code>60 cm³</code> là <code>${vachTren60}</code> khoảng ĐCNN` : ` trên mốc <code>40 cm³</code> là <code>${((vol - 40) / 2).toFixed(1)}</code> khoảng ĐCNN`}.`;
+        return { valText: `${n} viên bi`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 106-2: Thước kẹp du xích Vernier 1/20 mm */
+  window.VARIANT_STAGE_CAPTIONS['106-2'] = {
+    title: 'Thước Kẹp Du Xích Vernier (Độ Chính Xác 1/20 = 0.05 mm)',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Kéo thử hàm trượt thước kẹp (<code>20 khoảng du xích = 19 mm</code> thước chính) để quan sát sự trùng vạch du xích!',
+      '👣 <b>Bước 1/4:</b> Áp khít hàm kẹp vào ống đồng: vạch số <code>0</code> của du xích vượt qua vạch <code>24 mm</code> (chưa tới <code>25 mm</code>) ⇒ Phần nguyên <code>L₀ = 24 mm</code>.',
+      '🔎 <b>Bước 2/4:</b> Độ chính xác của du xích là hiệu 1 khoảng thước chính và 1 khoảng du xích: <code>Δ = 1.00 − 0.95 = 0.05 mm</code>.',
+      '📐 <b>Bước 3/4:</b> Dò dọc du xích thấy <b>vạch thứ 13</b> trùng khít thẳng hàng tuyệt đối với vạch <code>37 mm</code> của thước chính ⇒ Phần lẻ <code>13 × 0.05 = 0.65 mm</code>.',
+      '🎯 <b>Bước 4/4:</b> Đường kính ngoài của ống đồng là <code>24 + 0.65</code> = <b>24.65 mm</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['106-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📐 Độ mở hàm thước kẹp (mm):',
+      min: 21.0, max: 26.0, step: 0.05, initVal: 22.35,
+      stageValues: [22.35, 24.65, 24.65, 24.65, 24.65],
+      render(d, st) {
+        // Scale zoom window from 20 mm to 45 mm: x = 44 + (mm - 20) * 17.6 (25 mm * 17.6 = 440 px)
+        const xMm = (mm) => 44 + (mm - 20) * 17.6;
+        const intPart = Math.floor(d + 1e-6);
+        const kMatch = Math.round((d - intPart) / 0.05) % 20;
+
+        let mainTicks = '';
+        for (let m = 20; m <= 45; m++) {
+          const x = xMm(m);
+          const is5 = m % 5 === 0;
+          mainTicks += `<line x1="${x.toFixed(1)}" y1="108" x2="${x.toFixed(1)}" y2="${is5 ? 80 : 92}" stroke="var(--fg)" stroke-width="${is5 ? 1.8 : 1.1}"/>`;
+          if (is5 || m === 24 || m === 37) {
+            mainTicks += `<text x="${x.toFixed(1)}" y="73" text-anchor="middle" font-size="9.4" font-weight="${m === 24 || m === 37 ? '800' : '600'}" fill="${m === 24 ? '#0284c7' : 'var(--fg)'}">${m}</text>`;
+          }
+        }
+
+        let vernTicks = '';
+        for (let k = 0; k <= 20; k++) {
+          const posMm = d + k * 0.95;
+          if (posMm > 45.4) continue;
+          const x = xMm(posMm);
+          const isHit = k === kMatch;
+          vernTicks += `<line x1="${x.toFixed(1)}" y1="110" x2="${x.toFixed(1)}" y2="${isHit && st >= 3 ? 140 : (k % 5 === 0 ? 134 : 124)}" stroke="${isHit && st >= 3 ? '#dc2626' : '#0284c7'}" stroke-width="${isHit && st >= 3 ? 2.4 : 1.2}"/>`;
+          if (k % 5 === 0 || (isHit && st >= 3)) {
+            vernTicks += `<text x="${x.toFixed(1)}" y="${isHit && st >= 3 ? 154 : 148}" text-anchor="middle" font-size="9.1" font-weight="800" fill="${isHit && st >= 3 ? '#dc2626' : '#0284c7'}">${k}</text>`;
+          }
+        }
+
+        const svgBody = `
+          <text x="36" y="34" font-size="10.4" font-weight="800" fill="var(--fg)">Cận Cảnh Thang Thước Chính (mm) &amp; Du Xích Trượt 20 Khoảng (0.05 mm)</text>
+          <rect x="28" y="54" width="468" height="54" rx="4" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="1.6"/>
+          ${mainTicks}
+
+          <rect x="${(xMm(d) - 10).toFixed(1)}" y="110" width="360" height="54" rx="4" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="1.6"/>
+          ${vernTicks}
+
+          ${st >= 1 ? pillNote(30, 178, 214, `Vạch 0 qua 24 mm ⇒ Phần nguyên = 24 mm`, '#0284c7') : ''}
+          ${st >= 2 ? pillNote(256, 178, 236, 'Độ chia du xích: Δ = 1 ÷ 20 = 0.05 mm', '#7c3aed') : ''}
+          ${st >= 3 ? `
+            <circle cx="${xMm(d + kMatch * 0.95).toFixed(1)}" cy="109" r="9" fill="none" stroke="#dc2626" stroke-width="2"/>
+            ${pillNote(30, 208, 240, 'Vạch #13 trùng khít vạch 37 mm (+0.65 mm)', '#dc2626')}
+          ` : ''}
+          ${st === 4 ? badgeStage4(284, 206, 208, 'Đường kính d = 24.65 mm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Ghép phần nguyên và phần du xích: <code>24 mm + 13 × 0.05 mm</code> = <b>24.65 mm</b>!`
+          : (st === 0
+            ? `Độ mở thử hiện tại: vạch <code>0</code> vượt qua <code>${intPart} mm</code> và vạch du xích thứ <code>k = ${kMatch}</code> đang trùng thẳng hàng với thước chính.`
+            : `Đã kẹp khít ống đồng của đề bài: vạch <code>0</code> nằm ngay sau vạch <code>24 mm</code>, hãy tìm vạch du xích trùng khít nhất!`);
+        return { valText: st === 0 ? `${d.toFixed(2)} mm` : (st === 4 ? '24.65 mm' : 'Đang đọc vạch...'), svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 106-3: Hiệu chuẩn lò xo đo khối lượng riêng dung dịch */
+  window.VARIANT_STAGE_CAPTIONS['106-3'] = {
+    title: 'Đồ Thị Hiệu Chuẩn Tuyến Tính Lò Xo ℓ(m) & Phép Cân Trừ Bì Cốc Dung Dịch',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Đường thẳng đàn hồi đi qua hai điểm chuẩn <code>(150 g; 18.0 cm)</code> và <code>(400 g; 23.0 cm)</code>. Kéo thử khối lượng treo <code>m</code>!',
+      '👣 <b>Bước 1/4:</b> Độ dốc hiệu chuẩn: <code>κ = (400 − 150) ÷ (23.0 − 18.0) = 50 g/cm</code> (tung độ gốc <code>ℓ₀ = 15.0 cm ≠ 0</code>!).',
+      '🔎 <b>Bước 2/4:</b> Treo cốc nhựa rỗng làm lò xo dài <code>ℓ<sub>c</sub> = 16.6 cm</code> (tương ứng bì cốc nặng <code>80 g</code>).',
+      '📐 <b>Bước 3/4:</b> Rót <code>200 cm³</code> dung dịch muối làm lò xo dãn lên <code>21.2 cm</code> ⇒ Độ dãn riêng do dung dịch <code>Δℓ = 4.6 cm ⇒ m<sub>dd</sub> = 50 × 4.6 = 230 g</code>!',
+      '🎯 <b>Bước 4/4:</b> Khối lượng riêng của dung dịch muối là <code>230 g ÷ 200 cm³ = 1.15 g/cm³</code> = <b>1150 kg/m³</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['106-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚖️ Khối lượng treo thử trên đồ thị <code>m</code>:',
+      min: 0, max: 450, step: 10, initVal: 250,
+      stageValues: [250, 150, 80, 310, 310],
+      render(m, st) {
+        const len = 15.0 + 0.02 * m;
+        const gx = (mv) => 224 + (mv / 450) * 256;
+        const gy = (lv) => 232 - ((lv - 14) / 11) * 184;
+        const spEnd = 62 + (len - 14) * 12;
+
+        const svgBody = `
+          <rect x="22" y="24" width="144" height="226" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <line x1="60" y1="42" x2="128" y2="42" stroke="var(--fg)" stroke-width="3"/>
+          <path d="${springPath(94, 44, spEnd, 7, 10)}" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+          <rect x="70" y="${spEnd.toFixed(1)}" width="48" height="36" rx="5" fill="rgba(16,185,129,0.25)" stroke="#059669" stroke-width="1.8"/>
+          <text x="94" y="${(spEnd + 22).toFixed(1)}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#059669">${m} g</text>
+          <text x="94" y="236" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0284c7">ℓ = ${len.toFixed(1)} cm</text>
+
+          <line x1="224" y1="36" x2="224" y2="232" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="224" y1="232" x2="492" y2="232" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="182" y="44" font-size="9.5" font-weight="800" fill="var(--fg)">ℓ (cm)</text>
+          <text x="494" y="250" text-anchor="end" font-size="9.5" font-weight="800" fill="var(--fg)">m (g)</text>
+
+          ${[15, 18, 21.2, 23].map(lv => `
+            <line x1="220" y1="${gy(lv).toFixed(1)}" x2="484" y2="${gy(lv).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="216" y="${(gy(lv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--muted)">${lv}</text>
+          `).join('')}
+
+          <line x1="${gx(0).toFixed(1)}" y1="${gy(15).toFixed(1)}" x2="${gx(450).toFixed(1)}" y2="${gy(24).toFixed(1)}" stroke="#0284c7" stroke-width="2.2"/>
+          <circle cx="${gx(150).toFixed(1)}" cy="${gy(18).toFixed(1)}" r="4.5" fill="#d97706"/>
+          <circle cx="${gx(400).toFixed(1)}" cy="${gy(23).toFixed(1)}" r="4.5" fill="#d97706"/>
+          <circle cx="${gx(m).toFixed(1)}" cy="${gy(len).toFixed(1)}" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+
+          ${st >= 1 ? pillNote(238, 34, 246, 'Hệ số dãn: κ = 250 g ÷ 5.0 cm = 50 g/cm', '#0284c7') : ''}
+          ${st >= 2 ? `<circle cx="${gx(80).toFixed(1)}" cy="${gy(16.6).toFixed(1)}" r="4.5" fill="#7c3aed"/>` : ''}
+          ${st >= 3 ? `
+            <line x1="${gx(310).toFixed(1)}" y1="${gy(16.6).toFixed(1)}" x2="${gx(310).toFixed(1)}" y2="${gy(21.2).toFixed(1)}" stroke="#dc2626" stroke-width="2" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+            <text x="${(gx(310) - 8).toFixed(1)}" y="${((gy(16.6) + gy(21.2)) / 2).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="800" fill="#dc2626">Δℓ=4.6cm ⇒ 230g</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(258, 198, 226, 'D = 230g ÷ 200cm³ = 1150 kg/m³') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Độ dãn thêm <code>Δℓ = 21.2 − 16.6 = 4.6 cm</code> ⇒ <code>m<sub>dd</sub> = 230 g</code> cho <code>200 cm³</code> ⇒ <b>D = 1150 kg/m³</b>!`
+          : `Tại tải treo <code>m = ${m} g</code>: chiều dài lò xo trên đường thẳng hiệu chuẩn là <code>ℓ = ${len.toFixed(1)} cm</code> (độ dãn so với tự nhiên <code>Δℓ = ${(len - 15).toFixed(1)} cm</code>).`;
+        return { valText: `m = ${m} g`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 106-4: Xử lý điểm dị biệt Outlier trong phép đo chu kỳ con lắc */
+  window.VARIANT_STAGE_CAPTIONS['106-4'] = {
+    title: 'Biểu Đồ Phân Tán 5 Lần Đo & Loại Bỏ Điểm Sai Số Thô (Outlier)',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Bảng 5 lần bấm giây cho <code>N = 20 dao động</code> con lắc: <code>31.8, 32.1, 31.9, 28.2, 32.2 s</code>. Kéo thanh chọn kiểm tra từng lần đo!',
+      '👣 <b>Bước 1/4:</b> Phát hiện điểm dị biệt: lần đo #4 (<code>28.2 s</code>) lệch tới <code>−3.8 s</code> so với cụm 4 điểm còn lại (do học sinh đếm thiếu số dao động!).',
+      '🔎 <b>Bước 2/4:</b> Loại bỏ điểm sai số thô <code>t₄ = 28.2 s</code>, giữ lại tập mẫu chuẩn gồm đúng <code>n = 4</code> lần đo hợp lệ.',
+      '📐 <b>Bước 3/4:</b> Thời gian trung bình của 20 dao động trên 4 lần hợp lệ là <code>t<sub>tb</sub> = (31.8 + 32.1 + 31.9 + 32.2) ÷ 4 = 32.0 s</code>.',
+      '🎯 <b>Bước 4/4:</b> Chia cho <code>N = 20</code> dao động thu được chu kỳ trung bình chính xác <b>T = 1.60 s</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['106-4'] = function (mountEl) {
+    const rawData = [31.8, 32.1, 31.9, 28.2, 32.2];
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔎 Rà soát lần đo thứ <code>i</code>:',
+      min: 1, max: 5, step: 1, initVal: 1,
+      stageValues: [1, 4, 4, 5, 5],
+      render(idx, st) {
+        const iSel = Math.round(idx) - 1;
+        const gx = (i) => 114 + i * 82;
+        const gy = (tv) => 226 - ((tv - 27.0) / 6.2) * 168;
+
+        const svgBody = `
+          <line x1="74" y1="40" x2="74" y2="226" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="74" y1="226" x2="482" y2="226" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="20" y="48" font-size="9.5" font-weight="800" fill="var(--fg)">t₂₀ (s)</text>
+
+          ${[28.0, 30.0, 32.0].map(tv => `
+            <line x1="70" y1="${gy(tv).toFixed(1)}" x2="476" y2="${gy(tv).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="66" y="${(gy(tv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.2" fill="var(--muted)">${tv.toFixed(1)}</text>
+          `).join('')}
+
+          <rect x="86" y="${gy(32.35).toFixed(1)}" width="386" height="${(gy(31.65) - gy(32.35)).toFixed(1)}" fill="rgba(16,185,129,0.14)"/>
+          ${st >= 3 ? `
+            <line x1="74" y1="${gy(32.0).toFixed(1)}" x2="476" y2="${gy(32.0).toFixed(1)}" stroke="#059669" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="472" y="${(gy(32.0) - 8).toFixed(1)}" text-anchor="end" font-size="9.4" font-weight="800" fill="#059669">t(TB) hợp lệ = 32.0 s</text>
+          ` : ''}
+
+          ${rawData.map((val, i) => {
+            const cx = gx(i), cy = gy(val);
+            const isOut = i === 3;
+            const col = isOut && st >= 1 ? '#dc2626' : '#0284c7';
+            return `
+              <circle cx="${cx}" cy="${cy.toFixed(1)}" r="${i === iSel ? 7 : 5}" fill="${col}" stroke="#ffffff" stroke-width="1.6"/>
+              ${isOut && st >= 2 ? `<line x1="${cx - 9}" y1="${cy - 9}" x2="${cx + 9}" y2="${cy + 9}" stroke="#dc2626" stroke-width="2.4"/><line x1="${cx + 9}" y1="${cy - 9}" x2="${cx - 9}" y2="${cy + 9}" stroke="#dc2626" stroke-width="2.4"/>` : ''}
+              <text x="${cx}" y="${(cy - 11).toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="800" fill="${col}">${val.toFixed(1)}s</text>
+              <text x="${cx}" y="244" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--fg)">Lần ${i + 1}</text>
+            `;
+          }).join('')}
+
+          ${st >= 1 && st < 4 ? pillNote(96, 36, 294, 'Lần 4 (28.2 s) là Outlier sai số thô (đếm thiếu chu kỳ)!', '#dc2626') : ''}
+          ${st === 4 ? badgeStage4(142, 34, 256, 'T = 32.0 ÷ 20 = 1.60 s') : ''}
+        `;
+
+        const vCur = rawData[iSel];
+        const readoutHtml = st === 4
+          ? `Loại <code>t₄ = 28.2 s</code>, trung bình 4 lần hợp lệ là <code>32.0 s</code> cho <code>20 dao động</code> ⇒ Chu kỳ <b>T = 1.60 s</b>!`
+          : `Đang kiểm tra <b>Lần đo ${iSel + 1}</b>: <code>t = ${vCur.toFixed(1)} s</code> cho 20 dao động (${iSel === 3 ? 'nằm tách biệt hẳn khỏi cụm dữ liệu 31.8..32.2 s!' : 'nằm gọn trong dải tản mạn ngẫu nhiên hẹp ±0.2 s'}).`;
+        return { valText: `Lần ${iSel + 1} (${vCur.toFixed(1)} s)`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 201 — HỆ RÒNG RỌC, LIÊN KẾT ĐỘNG HỌC & CÔNG CƠ HỌC (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_201_pulley = [
+    '🖼️ <b>Bước 0/4 (Hệ ròng rọc lũy thừa):</b> Tải <code>M = 68 kg</code> treo vào ròng rọc động <code>R₁</code>, nối tiếp lên ròng rọc động <code>R₂</code> (mỗi ròng rọc động nặng <code>4 kg</code>) và ròng rọc cố định <code>R₃</code>. Kéo thanh trượt độ nâng <code>h</code>!',
+    '👣 <b>Bước 1/4 (Lực căng dây tầng 1):</b> Ròng rọc động <code>R₁</code> gánh <code>680 + 40 = 720 N</code> chia đều cho 2 nhánh dây 1 ⇒ <code>T₁ = 360 N</code>.',
+    '🔎 <b>Bước 2/4 (Lực kéo tay người):</b> Ròng rọc động <code>R₂</code> chịu <code>T₁ + 40 = 400 N</code> chia đều cho 2 nhánh dây 2 ⇒ Lực kéo của người <code>F = 200 N</code>.',
+    '📐 <b>Bước 3/4 (Liên kết động học quãng đường):</b> Khi tải lên cao <code>h = 1.5 m</code>, <code>R₂</code> đi lên <code>2h = 3.0 m</code> và tay người kéo đi xuống <code>s = 4h = 6.0 m</code> (<code>A<sub>ích</sub> = 1020 J, A<sub>tp</sub> = 1200 J</code>)!',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Hiệu suất cơ học của hệ ròng rọc là <code>(1020 ÷ 1200) × 100%</code> = <b>85%</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_201_pulley = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🏗️ Độ cao nâng kiện hàng <code>h</code>:',
+      min: 0.2, max: 1.5, step: 0.1, initVal: 0.6,
+      stageValues: [0.6, 0.9, 1.2, 1.5, 1.5],
+      render(h, st) {
+        // Visual positions: R1 moves up by dh = h * 14, R2 moves up by 2*dh, pull hand moves down by 4*dh (scaled softly)
+        const dh = h * 13;
+        const yR1 = 186 - dh;
+        const yR2 = 124 - 2 * dh * 0.75;
+        const yR3 = 54;
+        const yHand = clamp(106 + 4 * dh * 0.65, 106, 236);
+
+        const svgBody = `
+          <line x1="56" y1="24" x2="268" y2="24" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+
+          <line x1="88" y1="24" x2="88" y2="${yR1.toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+          <line x1="120" y1="${yR1.toFixed(1)}" x2="120" y2="${(yR2 + 16).toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+          <circle cx="104" cy="${yR1.toFixed(1)}" r="16" fill="var(--card-alt)" stroke="#0284c7" stroke-width="2.4"/>
+          <text x="104" y="${(yR1 + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0284c7">R₁</text>
+
+          <line x1="104" y1="${(yR1 + 16).toFixed(1)}" x2="104" y2="${(yR1 + 30).toFixed(1)}" stroke="var(--fg)" stroke-width="2"/>
+          <rect x="78" y="${(yR1 + 30).toFixed(1)}" width="52" height="32" rx="5" fill="#d97706"/>
+          <text x="104" y="${(yR1 + 50).toFixed(1)}" text-anchor="middle" font-size="9.4" font-weight="800" fill="#ffffff">68 kg</text>
+
+          <line x1="104" y1="24" x2="104" y2="${yR2.toFixed(1)}" stroke="#7c3aed" stroke-width="1.9" stroke-dasharray="2 0"/>
+          <line x1="136" y1="${yR2.toFixed(1)}" x2="136" y2="${yR3}" stroke="#7c3aed" stroke-width="2"/>
+          <circle cx="120" cy="${yR2.toFixed(1)}" r="16" fill="var(--card-alt)" stroke="#7c3aed" stroke-width="2.4"/>
+          <text x="120" y="${(yR2 + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7c3aed">R₂</text>
+
+          <line x1="152" y1="24" x2="152" y2="38" stroke="var(--fg)" stroke-width="2.4"/>
+          <circle cx="152" cy="${yR3}" r="16" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="2.4"/>
+          <text x="152" y="${yR3 + 3.5}" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--fg)">R₃</text>
+
+          <line x1="168" y1="${yR3}" x2="168" y2="${yHand.toFixed(1)}" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+          <text x="178" y="${yHand.toFixed(1)}" font-size="9.5" font-weight="800" fill="#059669">F kéo (s=${(4 * h).toFixed(1)}m)</text>
+
+          <rect x="266" y="28" width="234" height="222" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="280" y="52" font-size="10.4" font-weight="800" fill="var(--fg)">Động Học &amp; Công Cơ Học (h = ${h.toFixed(1)} m)</text>
+          <text x="280" y="76" font-size="9.6" fill="var(--fg)">• R₁ đi lên: h = ${h.toFixed(1)} m (m₀ = 4 kg)</text>
+          <text x="280" y="96" font-size="9.6" fill="#7c3aed" font-weight="700">• R₂ đi lên: 2h = ${(2 * h).toFixed(1)} m (gấp đôi R₁!)</text>
+          <text x="280" y="116" font-size="9.6" fill="#059669" font-weight="700">• Dây kéo đi: s = 4h = ${(4 * h).toFixed(1)} m</text>
+          ${st >= 1 ? `<text x="280" y="140" font-size="9.6" font-weight="700" fill="#0284c7">• Lực căng dây 1: T₁ = 720 ÷ 2 = 360 N</text>` : ''}
+          ${st >= 2 ? `<text x="280" y="160" font-size="9.6" font-weight="700" fill="#d97706">• Lực kéo tay: F = (360 + 40) ÷ 2 = 200 N</text>` : ''}
+          ${st >= 3 ? `<text x="280" y="182" font-size="9.6" font-weight="800" fill="var(--fg)">• A(ích) = ${(680 * h).toFixed(0)} J • A(tp) = ${(200 * 4 * h).toFixed(0)} J</text>` : ''}
+          ${st === 4 ? badgeStage4(284, 204, 198, 'Hiệu suất H = 85%') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khi nâng tải <code>h = 1.5 m</code>: <code>A<sub>ích</sub> = 1020 J</code>, <code>A<sub>tp</sub> = 200 × 6.0 = 1200 J</code> ⇒ Hiệu suất <b>H = 85%</b>!`
+          : `Khi tải đi lên <code>h = ${h.toFixed(1)} m</code>: ròng rọc động <code>R₁</code> đi lên <code>${h.toFixed(1)} m</code>, ròng rọc động <code>R₂</code> đi lên <code>${(2 * h).toFixed(1)} m</code> và đầu dây kéo dịch chuyển <code>s = ${(4 * h).toFixed(1)} m</code>.`;
+        return { valText: `h = ${h.toFixed(1)} m`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 201-2: Người đứng trên sàn tự nâng mình */
+  window.VARIANT_STAGE_CAPTIONS['201-2'] = {
+    title: 'Phương Pháp Biên Hệ Kín {Người + Sàn} Tự Nâng Qua 3 Nhánh Dây',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Người thợ (<code>60 kg</code>) đứng trên sàn treo (<code>24 kg</code>) tự kéo nhánh dây thứ 3 thẳng đứng xuống. Kéo thử lực kéo <code>F</code>!',
+      '👣 <b>Bước 1/4:</b> Khoanh đường biên hệ kín <code>{Người + Sàn + R₂}</code>: phản lực giữa chân người và mặt sàn trở thành nội lực tự triệt tiêu!',
+      '🔎 <b>Bước 2/4:</b> Đếm số nhánh dây cắt qua biên hệ hướng lên: 2 nhánh ở ròng rọc động <code>R₂</code> CỘNG 1 nhánh dây kéo ngược lên tay người = <b>3 nhánh</b> (<code>3F</code>)!',
+      '📐 <b>Bước 3/4:</b> Tổng trọng lượng hệ là <code>(60 + 24) × 10 = 840 N</code> ⇒ Cần <code>3F = 840 N</code> (kiểm tra áp lực chân lên sàn <code>N = 600 − F &gt; 0</code>).',
+      '🎯 <b>Bước 4/4:</b> Hệ đi lên đều khi người kéo dây với lực <b>F = 280 N</b> (áp lực chân nén sàn là <code>320 N</code>)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['201-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '💪 Thử lực kéo dây của người thợ <code>F</code>:',
+      min: 160, max: 420, step: 10, initVal: 210,
+      stageValues: [210, 240, 260, 270, 280],
+      render(F, st) {
+        const Fup = 3 * F;
+        const Ptot = 840;
+        const Nfoot = 600 - F;
+
+        const svgBody = `
+          <line x1="76" y1="22" x2="236" y2="22" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="156" cy="46" r="16" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="2.4"/>
+          <text x="156" y="50" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--fg)">R₁</text>
+
+          <line x1="156" y1="62" x2="116" y2="152" stroke="#0284c7" stroke-width="2.1"/>
+          <line x1="140" y1="46" x2="140" y2="152" stroke="#0284c7" stroke-width="2.1"/>
+          <circle cx="128" cy="152" r="13" fill="var(--card-alt)" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="128" y="155.5" text-anchor="middle" font-size="8.9" font-weight="800" fill="#0284c7">R₂</text>
+
+          <line x1="172" y1="46" x2="172" y2="162" stroke="#059669" stroke-width="2.3"/>
+
+          <rect x="86" y="206" width="132" height="14" rx="4" fill="#d97706"/>
+          <line x1="128" y1="165" x2="128" y2="206" stroke="var(--fg)" stroke-width="2.2"/>
+          <circle cx="182" cy="144" r="9" fill="#0284c7"/>
+          <line x1="182" y1="153" x2="182" y2="206" stroke="#0284c7" stroke-width="3.2"/>
+          <line x1="182" y1="164" x2="172" y2="160" stroke="#0284c7" stroke-width="2.4"/>
+
+          ${st >= 1 ? `
+            <rect x="74" y="122" width="156" height="108" rx="10" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="152" y="246" text-anchor="middle" font-size="9.4" font-weight="800" fill="#7c3aed">Hệ kín {Người + Sàn}: P = 840 N</text>
+          ` : ''}
+
+          ${st >= 2 ? `
+            <line x1="116" y1="122" x2="116" y2="96" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <line x1="140" y1="122" x2="140" y2="96" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <line x1="172" y1="122" x2="172" y2="96" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <text x="200" y="108" font-size="9.5" font-weight="800" fill="#059669">3 nhánh × T</text>
+          ` : ''}
+
+          <rect x="256" y="28" width="244" height="220" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="272" y="52" font-size="10.4" font-weight="800" fill="var(--fg)">Kiểm Tra Cân Bằng Hệ (F = ${F} N)</text>
+          <text x="272" y="78" font-size="9.7" fill="#dc2626" font-weight="700">• Tổng trọng lượng hệ: 840 N (↓)</text>
+          <text x="272" y="102" font-size="9.7" fill="#059669" font-weight="700">• Tổng 3 nhánh dây nâng: 3F = ${Fup} N (↑)</text>
+          <text x="272" y="126" font-size="9.7" fill="var(--fg)" font-weight="800">• Hợp lực (3F − 840): ${(Fup - Ptot >= 0 ? '+' : '') + (Fup - Ptot)} N</text>
+          ${st >= 3 ? `<text x="272" y="154" font-size="9.6" font-weight="700" fill="#0284c7">• Áp lực chân lên sàn: N = ${Nfoot} N</text>` : ''}
+          ${st >= 3 ? `<text x="272" y="176" font-size="9.4" fill="var(--muted)">(N &gt; 0 ⇒ Người đứng vững trên sàn)</text>` : ''}
+          ${st === 4 ? badgeStage4(276, 198, 204, 'Cân bằng: F = 280 N') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>F = 280 N</code>: <code>3F = 840 N = (60 + 24)g</code> và chân nén sàn <code>N = 320 N &gt; 0</code> ⇒ Đáp số <b>280 N</b>!`
+          : `Với lực kéo thử <code>F = ${F} N</code>: tổng 3 nhánh dây nâng hệ một lực <code>3F = ${Fup} N</code> (${Fup === 840 ? 'cân bằng vừa khít 840 N!' : (Fup < 840 ? 'chưa đủ nâng tổng trọng lượng 840 N' : 'vượt quá 840 N, hệ tăng tốc đi lên')}).`;
+        return { valText: `F = ${F} N`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 201-3: Công suất kéo qua ròng rọc động trên mặt phẳng nghiêng */
+  window.VARIANT_STAGE_CAPTIONS['201-3'] = {
+    title: 'Hệ Ròng Rọc Động Trên Mặt Phẳng Nghiêng Có Ma Sát & Công Suất Động Cơ',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Xe <code>A</code> (<code>50 kg</code>) đi lên mặt nghiêng (<code>L = 5 m, h = 3 m</code>) nhờ động cơ cuốn cáp ở tốc độ dây <code>v<sub>d</sub> = 1.2 m/s</code>.',
+      '👣 <b>Bước 1/4:</b> Thành phần trọng lực dọc dốc là <code>mg(h ÷ L) = 500 × 3/5 = 300 N</code>; cộng ma sát <code>50 N</code> cho tổng lực cản tại xe <code>F<sub>xe</sub> = 350 N</code>.',
+      '🔎 <b>Bước 2/4:</b> Ròng rọc động gắn đầu xe chia đôi lực kéo cho 2 nhánh cáp song song mặt dốc ⇒ Lực căng cáp vào động cơ <code>F = 350 ÷ 2 = 175 N</code>.',
+      '📐 <b>Bước 3/4:</b> Liên kết vận tốc: dây thu vào <code>v<sub>d</sub> = 1.2 m/s</code> thì xe chỉ tiến lên với tốc độ một nửa <code>v<sub>xe</sub> = 0.6 m/s</code>!',
+      '🎯 <b>Bước 4/4:</b> Công suất cơ học của động cơ là <code>P = 175 × 1.2 = 350 × 0.6</code> = <b>210 W</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['201-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⏱️ Thời gian động cơ cuốn dây <code>t</code>:',
+      min: 0.5, max: 5.0, step: 0.5, initVal: 1.0,
+      stageValues: [1.0, 2.0, 3.0, 4.0, 5.0],
+      render(t, st) {
+        // Slope from (46, 224) to (266, 92): dx = 220, dy = -132 (exact 5:3 slope ratio? cos:sin = 4:3 -> dx=200, dy=-150!)
+        // Let's use exact 4:3 triangle: base (48, 228) to top (248, 78): dx = 200, dy = -150, hyp = 250 px (= 5 m -> 50 px/m!)
+        const sXe = Math.min(3.4, 0.6 * t); // m along slope
+        const u = (0.6 + sXe) / 5.0;
+        const cx = 48 + u * 200, cy = 228 - u * 150;
+
+        const svgBody = `
+          <polygon points="48,228 248,228 248,78" fill="rgba(148,163,184,0.18)" stroke="var(--fg)" stroke-width="2"/>
+          <text x="152" y="246" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--fg)">Dốc L = 5 m • Cao h = 3 m</text>
+
+          <rect x="238" y="48" width="26" height="24" rx="4" fill="#7c3aed"/>
+          <text x="251" y="42" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7c3aed">Động cơ</text>
+
+          <line x1="${(cx + 8).toFixed(1)}" y1="${(cy - 18).toFixed(1)}" x2="240" y2="62" stroke="#059669" stroke-width="2"/>
+          <line x1="${(cx + 14).toFixed(1)}" y1="${(cy - 10).toFixed(1)}" x2="246" y2="74" stroke="#059669" stroke-width="2"/>
+
+          <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(-36.87)">
+            <rect x="-24" y="-22" width="44" height="20" rx="4" fill="#0284c7"/>
+            <text x="-2" y="-9" text-anchor="middle" font-size="8.9" font-weight="800" fill="#ffffff">50 kg</text>
+            <circle cx="24" cy="-12" r="6" fill="var(--card)" stroke="#059669" stroke-width="2"/>
+          </g>
+
+          <rect x="278" y="32" width="222" height="214" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="292" y="56" font-size="10.3" font-weight="800" fill="var(--fg)">Bảng Đo Động Lực &amp; Công Suất</text>
+          <text x="292" y="80" font-size="9.6" fill="var(--fg)">• Dây đã cuốn: s(dây) = ${(1.2 * t).toFixed(2)} m</text>
+          <text x="292" y="100" font-size="9.6" fill="#0284c7" font-weight="700">• Xe tiến dọc dốc: s(xe) = ${(0.6 * t).toFixed(2)} m</text>
+          ${st >= 1 ? `<text x="292" y="124" font-size="9.6" font-weight="700" fill="#dc2626">• Lực cản tại xe: 300 + 50 = 350 N</text>` : ''}
+          ${st >= 2 ? `<text x="292" y="146" font-size="9.6" font-weight="700" fill="#059669">• Lực căng 1 nhánh cáp: F = 175 N</text>` : ''}
+          ${st >= 3 ? `<text x="292" y="168" font-size="9.6" font-weight="700" fill="#7c3aed">• v(dây) = 1.2 m/s • v(xe) = 0.6 m/s</text>` : ''}
+          ${st === 4 ? badgeStage4(296, 196, 190, 'Công suất P = 210 W') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Bảo toàn công suất: <code>P = F × v<sub>d</sub> = 175 × 1.2 = 350 × 0.6</code> = <b>210 W</b>!`
+          : `Sau <code>t = ${t.toFixed(1)} s</code>: tang động cơ đã thu vào <code>${(1.2 * t).toFixed(2)} m</code> dây cáp trong khi xe goòng đi lên được <code>${(0.6 * t).toFixed(2)} m</code> dọc mặt dốc.`;
+        return { valText: `t = ${t.toFixed(1)} s`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 201-4: Liên kết dây liên tục 4 ròng rọc Kvant */
+  window.VARIANT_STAGE_CAPTIONS['201-4'] = {
+    title: 'Hệ Bốn Ròng Rọc Một Dây Liên Tục & Phương Trình Bảo Toàn Dây 3y₁ + 2y₂ = L',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Vật <code>A</code> (<code>21 kg</code>) treo ở <code>D₁</code> (có thêm đầu dây cuối từ <code>C₂</code> buộc xuống <code>D₁</code>!), vật <code>B</code> treo ở <code>D₂</code>. Kéo thử khối lượng <code>m<sub>B</sub></code>!',
+      '👣 <b>Bước 1/4:</b> Toàn hệ chỉ có <b>1 sợi dây liên tục duy nhất</b> không ma sát nên mọi nhánh dây thẳng đứng đều có cùng lực căng <code>T</code>!',
+      '🔎 <b>Bước 2/4:</b> Cụm <code>{D₁ + A}</code> được nâng bởi 2 nhánh vành + 1 đầu dây buộc từ <code>C₂</code> thả xuống = <b>3 nhánh hướng lên</b> ⇒ <code>3T = 210 N ⇒ T = 70 N</code>.',
+      '📐 <b>Bước 3/4:</b> Cụm <code>{D₂ + B}</code> chỉ có <b>2 nhánh hướng lên</b> (<code>2T</code>), khớp bảo toàn chiều dài dây <code>3y₁ + 2y₂ = const ⇒ Δy₂ = −1.5 Δy₁</code>!',
+      '🎯 <b>Bước 4/4:</b> Hệ nằm cân bằng chính xác khi <code>m<sub>B</sub> = (2/3) × 21</code> = <b>14 kg</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['201-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚖️ Thử khối lượng vật B (kg):',
+      min: 8, max: 22, step: 1, initVal: 18,
+      stageValues: [18, 17, 16, 15, 14],
+      render(mB, st) {
+        // Imbalance shifts y1 and y2 slightly while preserving 3*y1 + 2*y2 = const!
+        const delta = clamp((mB - 14) * 2.2, -16, 16);
+        const y1 = 152 + delta; // if B heavy (mB > 14), B goes down (y2 increases) and A goes up? Wait: if mB > 14, B goes down -> y2 increases, y1 decreases!
+        const y1Real = 152 - delta;
+        const y2Real = 152 + 1.5 * delta;
+
+        const svgBody = `
+          <line x1="48" y1="24" x2="264" y2="24" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+
+          <circle cx="136" cy="52" r="14" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="2.2"/>
+          <text x="136" y="55.5" text-anchor="middle" font-size="8.9" font-weight="800" fill="var(--fg)">C₁</text>
+          <circle cx="212" cy="52" r="14" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="2.2"/>
+          <text x="212" y="55.5" text-anchor="middle" font-size="8.9" font-weight="800" fill="var(--fg)">C₂</text>
+
+          <line x1="94" y1="24" x2="94" y2="${y1Real.toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+          <line x1="122" y1="${y1Real.toFixed(1)}" x2="122" y2="52" stroke="#0284c7" stroke-width="2"/>
+          <line x1="150" y1="52" x2="150" y2="${y2Real.toFixed(1)}" stroke="#0284c7" stroke-width="2"/>
+          <line x1="198" y1="${y2Real.toFixed(1)}" x2="198" y2="52" stroke="#0284c7" stroke-width="2"/>
+          <path d="M 226 52 L 226 ${(y1Real - 22).toFixed(1)} L 108 ${(y1Real - 22).toFixed(1)} L 108 ${(y1Real - 14).toFixed(1)}" fill="none" stroke="#dc2626" stroke-width="2"/>
+
+          <circle cx="108" cy="${y1Real.toFixed(1)}" r="14" fill="var(--card-alt)" stroke="#0284c7" stroke-width="2.3"/>
+          <text x="108" y="${(y1Real + 3.5).toFixed(1)}" text-anchor="middle" font-size="8.9" font-weight="800" fill="#0284c7">D₁</text>
+          <rect x="86" y="${(y1Real + 20).toFixed(1)}" width="44" height="28" rx="4" fill="#0284c7"/>
+          <text x="108" y="${(y1Real + 38).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">A: 21kg</text>
+
+          <circle cx="174" cy="${y2Real.toFixed(1)}" r="14" fill="var(--card-alt)" stroke="#059669" stroke-width="2.3"/>
+          <text x="174" y="${(y2Real + 3.5).toFixed(1)}" text-anchor="middle" font-size="8.9" font-weight="800" fill="#059669">D₂</text>
+          <rect x="152" y="${(y2Real + 20).toFixed(1)}" width="44" height="28" rx="4" fill="#059669"/>
+          <text x="174" y="${(y2Real + 38).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">B: ${mB}kg</text>
+
+          <rect x="274" y="28" width="226" height="220" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="288" y="52" font-size="10.3" font-weight="800" fill="var(--fg)">Phân Tích Lực Căng &amp; Công Ảo</text>
+          <text x="288" y="78" font-size="9.5" fill="var(--fg)">• Vật A cố định: P(A) = 210 N</text>
+          <text x="288" y="100" font-size="9.5" fill="#059669" font-weight="700">• Vật B đang thử: P(B) = ${mB * 10} N</text>
+          ${st >= 1 ? `<text x="288" y="124" font-size="9.5" font-weight="700" fill="#0284c7">• 1 sợi dây duy nhất ⇒ Mọi nhánh = T</text>` : ''}
+          ${st >= 2 ? `<text x="288" y="146" font-size="9.5" font-weight="700" fill="#dc2626">• D₁ có 3 nhánh kéo lên ⇒ T = 70 N</text>` : ''}
+          ${st >= 3 ? `<text x="288" y="168" font-size="9.5" font-weight="700" fill="#7c3aed">• D₂ có 2 nhánh: 3y₁ + 2y₂ = const</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 198, 198, 'Cân bằng: m(B) = 14 kg') : ''}
+        `;
+
+        const diffWork = 210 * 2 - (mB * 10) * 3; // per unit virtual step (dy1=+2, dy2=-3)
+        const readoutHtml = st === 4
+          ? `Cân bằng tuyệt đối: <code>D₁</code> chịu <code>3T = 210 N</code> (<code>T = 70 N</code>) ⇒ <code>D₂</code> chịu <code>2T = 140 N</code> ⇒ <b>m<sub>B</sub> = 14 kg</b>!`
+          : `Thử <code>m<sub>B</sub> = ${mB} kg</code>: xét dịch chuyển ảo nhỏ, độ lệch cân bằng lực quy đổi là <code>${diffWork === 0 ? '0 (cân bằng!)' : (diffWork > 0 ? 'vật A thắng kéo vật B đi lên' : 'vật B quá nặng kéo vật A đi lên')}</code>.`;
+        return { valText: `m(B) = ${mB} kg`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 202 — CÂN BẰNG NHIỆT CHUYỂN PHA NƯỚC ĐÁ – HƠI NƯỚC (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_202_phase = [
+    '🖼️ <b>Bước 0/4 (Giản đồ chuyển pha T–Q):</b> Thả <code>200 g</code> đá ở <code>−16 °C</code> vào <code>400 g</code> nước ở <code>25 °C</code>. Kéo thanh trượt nhiệt lượng trao đổi <code>Q</code>!',
+    '👣 <b>Bước 1/4 (Làm ấm đá lên 0 °C):</b> Đá chỉ cần <code>Q₁ = 0.2 × 2100 × 16 = 6.72 kJ</code> để tăng từ <code>−16 °C</code> lên chạm thềm nóng chảy <code>0 °C</code>.',
+    '🔎 <b>Bước 2/4 (Khóa tại thềm 0 °C):</b> Nước hạ về <code>0 °C</code> tỏa tối đa <code>42.0 kJ</code> — nhỏ hơn mức <code>6.72 + 67.2 = 73.92 kJ</code> cần để tan hết đá ⇒ Hệ dừng ở <code>0 °C</code>!',
+    '📐 <b>Bước 3/4 (Lượng đá nóng chảy):</b> Nhiệt dư trên thềm <code>0 °C</code> là <code>42.0 − 6.72 = 35.28 kJ</code> làm tan được <code>Δm = 35 280 ÷ 336 000 = 105 g</code> đá!',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Tổng khối lượng nước lỏng trong bình là <code>400 + 105</code> = <b>505 g</b> (còn <code>95 g</code> đá ở <code>0 °C</code>)!'
+  ];
+
+  window.VIZ_REGISTRY.phys_202_phase = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔥 Nhiệt lượng đã trao đổi từ nước sang đá <code>Q</code>:',
+      min: 0, max: 42, step: 1.5, initVal: 15,
+      stageValues: [15, 6.72, 27, 42, 42],
+      render(QkJ, st) {
+        const Q = st === 1 ? 6.72 : QkJ;
+        const tWater = 25 - (Q / 42) * 25;
+        const tIce = Q <= 6.72 ? (-16 + (Q / 6.72) * 16) : 0;
+        const meltedG = Q <= 6.72 ? 0 : ((Q - 6.72) * 1000) / 336;
+        const gx = (qk) => 68 + (qk / 75) * 412;
+        const gy = (tp) => 166 - (tp / 30) * 112;
+
+        const svgBody = `
+          <line x1="68" y1="36" x2="68" y2="236" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="68" y1="${gy(0).toFixed(1)}" x2="492" y2="${gy(0).toFixed(1)}" stroke="var(--fg)" stroke-width="1.5"/>
+          <text x="20" y="44" font-size="9.5" font-weight="800" fill="var(--fg)">T (°C)</text>
+          <text x="494" y="${(gy(0) + 15).toFixed(1)}" text-anchor="end" font-size="9.4" font-weight="800" fill="var(--fg)">Q (kJ)</text>
+
+          ${[-16, 0, 25].map(tv => `
+            <text x="60" y="${(gy(tv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="700" fill="var(--muted)">${tv}°</text>
+          `).join('')}
+
+          <polyline points="${gx(0).toFixed(1)},${gy(-16).toFixed(1)} ${gx(6.72).toFixed(1)},${gy(0).toFixed(1)} ${gx(73.92).toFixed(1)},${gy(0).toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 3"/>
+          <text x="${gx(52).toFixed(1)}" y="${(gy(0) - 8).toFixed(1)}" font-size="9.1" font-weight="700" fill="#0284c7">Thềm tan hết 200g đá (73.92 kJ)</text>
+
+          <line x1="${gx(0).toFixed(1)}" y1="${gy(25).toFixed(1)}" x2="${gx(42).toFixed(1)}" y2="${gy(0).toFixed(1)}" stroke="#d97706" stroke-width="2.4"/>
+          <text x="${gx(18).toFixed(1)}" y="${gy(18).toFixed(1)}" font-size="9.4" font-weight="800" fill="#d97706">Nước 400g nguội dần (tối đa 42 kJ)</text>
+
+          <circle cx="${gx(Q).toFixed(1)}" cy="${gy(tWater).toFixed(1)}" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="${gx(Q).toFixed(1)}" cy="${gy(tIce).toFixed(1)}" r="4.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+
+          ${st >= 1 ? pillNote(84, 206, 178, 'Q(đá → 0 °C) = 6.72 kJ', '#0284c7') : ''}
+          ${st >= 2 ? `
+            <line x1="${gx(42).toFixed(1)}" y1="42" x2="${gx(42).toFixed(1)}" y2="232" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="${(gx(42) - 6).toFixed(1)}" y="54" text-anchor="end" font-size="9.3" font-weight="800" fill="#7c3aed">Ngân sách tối đa 42.0 kJ</text>
+          ` : ''}
+          ${st >= 3 && st < 4 ? pillNote(274, 206, 214, 'ΔQ = 35.28 kJ ⇒ Đá tan Δm = 105 g', '#7c3aed') : ''}
+          ${st === 4 ? badgeStage4(268, 204, 222, 'Nước lỏng: 400 + 105 = 505 g') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>Q = 42.00 kJ</code>: cả hệ dừng ở <code>0 °C</code>, đá tan <code>105 g</code> ⇒ Tổng khối lượng nước lỏng là <b>505 g</b>!`
+          : `Đã truyền <code>Q = ${Q.toFixed(2)} kJ</code>: nước hạ xuống <code>${tWater.toFixed(1)} °C</code>, đá ở <code>${tIce.toFixed(1)} °C</code>${meltedG > 0 ? ` (đã tan được <code>${meltedG.toFixed(1)} g</code> đá)` : ''}.`;
+        return { valText: `${Q.toFixed(2)} kJ`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 202-2: Sục hơi nước 100 °C vào hỗn hợp đá + nước ở 0 °C */
+  window.VARIANT_STAGE_CAPTIONS['202-2'] = {
+    title: 'Cân Bằng Nhiệt Chuyển Pha Kép: Sục Hơi Nước 100 °C Vào Đá – Nước 0 °C',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Dẫn <code>50 g</code> hơi nước <code>100 °C</code> vào hỗn hợp <code>300 g</code> nước + <code>150 g</code> đá ở <code>0 °C</code>. Kéo thử nhiệt độ cuối <code>t</code>!',
+      '👣 <b>Bước 1/4:</b> Chỉ riêng quá trình ngưng tụ <code>50 g</code> hơi ở <code>100 °C</code> đã tỏa <code>m₃L = 113.4 kJ</code> &gt; nhiệt làm tan hết <code>150 g</code> đá (<code>50.4 kJ</code>)!',
+      '🔎 <b>Bước 2/4:</b> Cộng thêm phần nhiệt lượng của <code>50 g</code> nước sôi vừa ngưng tụ hạ từ <code>100 °C</code> xuống <code>t</code>: <code>Q<sub>tỏa</sub> = 113.4 + 0.21(100 − t)</code> (kJ).',
+      '📐 <b>Bước 3/4:</b> Đá tan hết thành nước ở <code>0 °C</code> rồi cùng <code>300 g</code> nước tăng lên <code>t</code> ⇒ Tổng khối lượng nước cuối cùng là <code>300 + 150 + 50 = 500 g</code>!',
+      '🎯 <b>Bước 4/4:</b> Cân bằng tại <code>126.0 kJ</code> cho nhiệt độ cuối cùng của <code>500 g</code> nước là <b>t = 40 °C</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['202-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🌡️ Thử nhiệt độ cân bằng cuối cùng <code>t</code>:',
+      min: 10, max: 75, step: 5, initVal: 25,
+      stageValues: [25, 30, 35, 45, 40],
+      render(t, st) {
+        const Qtoa = 113.4 + 0.05 * 4.2 * (100 - t); // kJ
+        const Qthu = 50.4 + 0.45 * 4.2 * t; // kJ
+        const hToa = clamp(Qtoa * 0.72, 18, 116);
+        const hThu = clamp(Qthu * 0.72, 18, 116);
+
+        const svgBody = `
+          <rect x="28" y="34" width="186" height="212" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="121" y="56" text-anchor="middle" font-size="10.1" font-weight="800" fill="var(--fg)">Bình Hỗn Hợp Kín</text>
+          <path d="M 60 72 L 106 72 L 106 146" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <text x="44" y="68" font-size="9.1" font-weight="800" fill="#dc2626">Hơi 50g (100°C)</text>
+          <rect x="58" y="122" width="126" height="104" rx="6" fill="rgba(14,165,233,0.24)" stroke="#0284c7" stroke-width="2"/>
+          <text x="121" y="182" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0284c7">300g Nước + 150g Đá</text>
+          <text x="121" y="202" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--fg)">Tổng sau cùng: 500g</text>
+
+          <rect x="232" y="34" width="264" height="212" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="364" y="56" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--fg)">Đối Chiếu Ngân Sách Nhiệt Tại t = ${t} °C</text>
+
+          <rect x="284" y="${(222 - hToa).toFixed(1)}" width="54" height="${hToa.toFixed(1)}" rx="5" fill="#dc2626"/>
+          <text x="311" y="${(215 - hToa).toFixed(1)}" text-anchor="middle" font-size="9.4" font-weight="800" fill="#dc2626">${Qtoa.toFixed(1)} kJ</text>
+          <text x="311" y="238" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--fg)">Hơi tỏa</text>
+
+          <rect x="388" y="${(222 - hThu).toFixed(1)}" width="54" height="${hThu.toFixed(1)}" rx="5" fill="#0284c7"/>
+          <text x="415" y="${(215 - hThu).toFixed(1)}" text-anchor="middle" font-size="9.4" font-weight="800" fill="#0284c7">${Qthu.toFixed(1)} kJ</text>
+          <text x="415" y="238" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--fg)">Đá+Nước thu</text>
+
+          ${st >= 1 && st < 4 ? pillNote(246, 66, 236, 'Ngưng tụ: 113.4 kJ • Tan đá: 50.4 kJ', '#7c3aed') : ''}
+          ${st === 4 ? badgeStage4(258, 66, 214, 'Cân bằng: t = 40 °C (126 kJ)') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>t = 40 °C</code>: <code>Q<sub>tỏa</sub> = 113.4 + 12.6 = 126.0 kJ = Q<sub>thu</sub> = 50.4 + 75.6 kJ</code> ⇒ Đáp số <b>40 °C</b>!`
+          : `Thử <code>t = ${t} °C</code>: hơi ngưng tụ và hạ nhiệt tỏa <code>${Qtoa.toFixed(2)} kJ</code>, trong khi đá tan và tăng nhiệt thu <code>${Qthu.toFixed(2)} kJ</code> (lệch <code>${Math.abs(Qtoa - Qthu).toFixed(2)} kJ</code>).`;
+        return { valText: `t = ${t} °C`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 202-3: Đồ thị đun nóng khối nước đá theo thời gian T(τ) */
+  window.VARIANT_STAGE_CAPTIONS['202-3'] = {
+    title: 'Đọc Độ Dốc Đồ Thị Đun Nóng Chuyển Pha T(τ) Với Công Suất Không Đổi',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Đun khối nước đá từ <code>−20 °C</code> bằng công suất không đổi <code>P</code>. Kéo con trỏ thời gian đun <code>τ</code> trên đồ thị!',
+      '👣 <b>Bước 1/4:</b> Giai đoạn 1 (<code>0 → 2 phút</code>): nước đá tăng <code>20 °C</code> trong <code>2 phút</code> ⇒ Tốc độ tăng nhiệt ở pha rắn là <code>10 °C/phút</code>.',
+      '🔎 <b>Bước 2/4:</b> Giai đoạn 2 (<code>2 → 18 phút</code>, kéo dài <code>16 phút</code>): thềm nằm ngang <code>0 °C</code> đến khi toàn bộ khối đá nóng chảy hoàn toàn.',
+      '📐 <b>Bước 3/4:</b> Giai đoạn 3 (<code>18 → 28 phút</code>): cùng khối lượng <code>m</code> nhưng nước lỏng có <code>c<sub>n</sub> = 2 c<sub>đ</sub></code> nên độ dốc giảm một nửa còn <code>5 °C/phút</code>!',
+      '🎯 <b>Bước 4/4:</b> Sau <code>10 phút</code> đun tiếp từ <code>0 °C</code> (tại <code>τ = 28 phút</code>), nhiệt độ nước đạt <code>5 × 10</code> = <b>50 °C</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['202-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⏱️ Thời điểm đun trên đồ thị <code>τ</code>:',
+      min: 0, max: 26, step: 1, initVal: 10,
+      stageValues: [10, 2, 18, 24, 26],
+      render(tauRaw, st) {
+        const tau = st === 4 ? 28 : tauRaw;
+        const tempAt = (tm) => tm <= 2 ? (-20 + 10 * tm) : (tm <= 18 ? 0 : 5 * (tm - 18));
+        const tCur = tempAt(tau);
+        const gx = (tm) => 68 + (tm / 30) * 412;
+        const gy = (tp) => 192 - (tp / 55) * 136;
+
+        const maxPlot = st === 4 ? 28 : Math.max(18, tau);
+        const endY = gy(tempAt(maxPlot));
+
+        const svgBody = `
+          <line x1="68" y1="36" x2="68" y2="244" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="68" y1="${gy(0).toFixed(1)}" x2="490" y2="${gy(0).toFixed(1)}" stroke="var(--fg)" stroke-width="1.4"/>
+          <text x="20" y="44" font-size="9.5" font-weight="800" fill="var(--fg)">T (°C)</text>
+          <text x="492" y="${(gy(0) + 15).toFixed(1)}" text-anchor="end" font-size="9.4" font-weight="800" fill="var(--fg)">τ (phút)</text>
+
+          ${[-20, 0, 30].map(tv => `
+            <text x="60" y="${(gy(tv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.1" fill="var(--muted)">${tv}°</text>
+          `).join('')}
+          ${[2, 18, 28].map(tm => `
+            <line x1="${gx(tm).toFixed(1)}" y1="44" x2="${gx(tm).toFixed(1)}" y2="240" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="${gx(tm).toFixed(1)}" y="254" text-anchor="middle" font-size="9.1" font-weight="700" fill="var(--muted)">${tm}p</text>
+          `).join('')}
+
+          <polyline points="${gx(0).toFixed(1)},${gy(-20).toFixed(1)} ${gx(2).toFixed(1)},${gy(0).toFixed(1)} ${gx(18).toFixed(1)},${gy(0).toFixed(1)} ${gx(maxPlot).toFixed(1)},${endY.toFixed(1)}" fill="none" stroke="#0284c7" stroke-width="2.7"/>
+          <circle cx="${gx(tau).toFixed(1)}" cy="${gy(tCur).toFixed(1)}" r="5.2" fill="${st === 4 ? '#10b981' : '#d97706'}" stroke="#ffffff" stroke-width="1.6"/>
+
+          ${st >= 1 ? pillNote(84, 40, 178, 'Đá: +10 °C/phút (c = 2100)', '#0284c7') : ''}
+          ${st >= 2 ? `<text x="${gx(10).toFixed(1)}" y="${(gy(0) - 8).toFixed(1)}" text-anchor="middle" font-size="9.3" font-weight="800" fill="#7c3aed">Nóng chảy 16 phút (0 °C)</text>` : ''}
+          ${st >= 3 ? pillNote(274, 40, 206, 'Nước: +5 °C/phút (c = 4200 = 2c(đá))', '#059669') : ''}
+          ${st === 4 ? badgeStage4(268, 72, 212, 'Tại τ = 28 phút: t = 50 °C') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Đun tiếp <code>10 phút</code> sau khi tan hết (<code>τ = 28 phút</code>) với tốc độ <code>5 °C/phút</code> ⇒ Nhiệt độ nước đạt <b>50 °C</b>!`
+          : `Tại phút thứ <code>τ = ${tau}</code>: mẫu đang ở trạng thái <b>${tau < 2 ? 'nước đá rắn' : (tau <= 18 ? 'hỗn hợp đá đang tan ở 0 °C' : 'nước lỏng hoàn toàn')}</b> với nhiệt độ <code>${tCur.toFixed(1)} °C</code>.`;
+        return { valText: `τ = ${tau} phút`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 202-4: Tảng nước đá ngậm viên bạc tan trong bình trụ */
+  window.VARIANT_STAGE_CAPTIONS['202-4'] = {
+    title: 'Định Lý Bất Biến Nước Đá Tan & Độ Hạ Mực Nước Khi Viên Bạc Rơi Xuống Đáy',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Tảng đá (<code>2500 g</code>) ngậm viên bi bạc (<code>210 g, D = 10.5 g/cm³</code>) nổi tự do trong bình trụ <code>S = 100 cm²</code>. Kéo thanh trượt tiến trình đá tan!',
+      '👣 <b>Bước 1/4:</b> Khi đang nổi, khối <code>{đá + bạc}</code> chiếm tổng thể tích nước <code>V<sub>đầu</sub> = 2500 + 210 = 2710 cm³</code>.',
+      '🔎 <b>Bước 2/4:</b> Riêng <code>2500 g</code> đá khi tan tạo ra đúng <code>2500 cm³</code> nước — lấp vừa khít 100% phần thể tích nước mà đá từng chiếm (bất biến với <code>m<sub>đ</sub></code>!).',
+      '📐 <b>Bước 3/4:</b> Viên bi bạc rơi xuống đáy chỉ còn chiếm thể tích thật <code>210 ÷ 10.5 = 20 cm³</code> thay vì <code>210 cm³</code> ⇒ Giảm <code>ΔV = 210 − 20 = 190 cm³</code>!',
+      '🎯 <b>Bước 4/4:</b> Trên diện tích đáy <code>S = 100 cm²</code>, mực nước hạ xuống <code>190 ÷ 100 = 1.9 cm</code> = <b>19 mm</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['202-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🧊 Phần trăm khối nước đá đã tan:',
+      min: 0, max: 100, step: 5, initVal: 20,
+      stageValues: [20, 40, 65, 95, 100],
+      render(pct, st) {
+        // Until ice is too small to float silver (around ~85% melted), system floats and water level DOES NOT CHANGE AT ALL! Then drops smoothly to +19 px lower!
+        const dropFrac = pct <= 80 ? 0 : (pct - 80) / 20;
+        const wy = 78 + dropFrac * 18;
+        const iceSize = Math.max(0, (1 - pct / 100) * 74);
+        const agY = pct <= 80 ? (wy + 16) : (wy + 16 + dropFrac * (228 - (wy + 16)));
+
+        const svgBody = `
+          <rect x="66" y="38" width="188" height="210" rx="6" fill="none" stroke="var(--fg)" stroke-width="2.2"/>
+          <rect x="68" y="${wy.toFixed(1)}" width="184" height="${(246 - wy).toFixed(1)}" fill="rgba(14,165,233,0.24)"/>
+          <line x1="68" y1="78" x2="252" y2="78" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="68" y1="${wy.toFixed(1)}" x2="252" y2="${wy.toFixed(1)}" stroke="#0284c7" stroke-width="2.2"/>
+
+          ${iceSize > 3 ? `
+            <rect x="${(160 - iceSize / 2).toFixed(1)}" y="${(wy - iceSize * 0.14).toFixed(1)}" width="${iceSize.toFixed(1)}" height="${(iceSize * 0.85).toFixed(1)}" rx="6" fill="rgba(186,230,253,0.75)" stroke="#0284c7" stroke-width="1.6"/>
+          ` : ''}
+
+          <circle cx="160" cy="${clamp(agY, 86, 234).toFixed(1)}" r="10" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="160" y="${(clamp(agY, 86, 234) + 3.2).toFixed(1)}" text-anchor="middle" font-size="8.9" font-weight="800" fill="#ffffff">Ag</text>
+
+          <rect x="278" y="38" width="222" height="210" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="292" y="62" font-size="10.2" font-weight="800" fill="var(--fg)">Kiểm Toán Thể Tích Dưới Mặt Nước</text>
+          <text x="292" y="88" font-size="9.5" fill="var(--fg)">• Bình trụ: S = 100 cm²</text>
+          <text x="292" y="108" font-size="9.5" fill="var(--fg)">• Bi bạc: 210 g (D = 10.5 g/cm³)</text>
+          ${st >= 1 ? `<text x="292" y="132" font-size="9.5" font-weight="700" fill="#0284c7">• Đá tan 100% bù khít V(đá chìm)!</text>` : ''}
+          ${st >= 3 ? `
+            <text x="292" y="156" font-size="9.5" font-weight="700" fill="#d97706">• Bạc lúc nổi chiếm: 210 cm³</text>
+            <text x="292" y="176" font-size="9.5" font-weight="700" fill="#7c3aed">• Bạc chìm đáy chiếm: 20 cm³</text>
+            <text x="292" y="196" font-size="9.5" font-weight="800" fill="#dc2626">⇒ Giảm ΔV = 190 cm³</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(296, 208, 188, 'Hạ Δh = 19 mm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khi đá tan <code>100%</code> và bi bạc nằm ở đáy: <code>ΔV = 210 − 20 = 190 cm³</code> ⇒ Mực nước hạ <b>Δh = 19 mm</b>!`
+          : `Đá đã tan <code>${pct}%</code>: ${pct <= 80 ? 'phần đá còn lại vẫn đủ sức giữ viên bạc nổi nên mực nước CHƯA hề thay đổi!' : 'phao đá không còn đỡ nổi viên bạc, bạc chìm xuống làm mực nước sụt giảm!'}`;
+        return { valText: `${pct}% đá tan`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 203 — MẠCH CẦU ĐIỆN TRỞ & CÔNG SUẤT BIẾN TRỞ (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_203_bridge = [
+    '🖼️ <b>Bước 0/4 (Sơ đồ mạch cầu ampe kế):</b> Mạch cầu <code>R₁ = 3 Ω, R₂ = 12 Ω, R₃ = 6 Ω, R₄ = 4 Ω</code> với ampe kế lý tưởng (<code>R<sub>A</sub> = 0</code>) nối giữa <code>M</code> và <code>N</code>. Kéo thử điện áp nguồn <code>U</code>!',
+    '👣 <b>Bước 1/4 (Chập nút thế M ≡ N):</b> Vì <code>R<sub>A</sub> = 0</code> nên <code>V<sub>M</sub> = V<sub>N</sub></code>; mạch chập thành <code>(R₁ ∥ R₃ = 2 Ω)</code> nối tiếp <code>(R₂ ∥ R₄ = 3 Ω) ⇒ R<sub>td</sub> = 5 Ω</code>.',
+    '🔎 <b>Bước 2/4 (Phân áp tại U = 60 V):</b> Dòng mạch chính <code>I = 60 ÷ 5 = 12 A</code> ⇒ <code>U<sub>AM</sub> = 24 V</code> và <code>U<sub>MB</sub> = 36 V</code>.',
+    '📐 <b>Bước 3/4 (Định luật nút dòng tại M):</b> Dòng qua <code>R₁</code> vào M là <code>I₁ = 24 ÷ 3 = 8 A</code>; dòng qua <code>R₂</code> rời M là <code>I₂ = 36 ÷ 12 = 3 A</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Dòng điện chạy qua ampe kế từ <code>M → N</code> có số chỉ <code>8 − 3</code> = <b>5 A</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_203_bridge = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚡ Hiệu điện thế nguồn cấp <code>U<sub>AB</sub></code>:',
+      min: 15, max: 60, step: 5, initVal: 25,
+      stageValues: [25, 40, 60, 60, 60],
+      render(U, st) {
+        const Itot = U / 5;
+        const Uam = Itot * 2, Umb = Itot * 3;
+        const I1 = Uam / 3, I2 = Umb / 12, I3 = Uam / 6, I4 = Umb / 4;
+        const IA = I1 - I2;
+
+        const svgBody = `
+          <line x1="36" y1="138" x2="74" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="74" y1="138" x2="176" y2="60" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="74" y1="138" x2="176" y2="216" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="176" y1="60" x2="278" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="176" y1="216" x2="278" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="278" y1="138" x2="306" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="176" y1="60" x2="176" y2="216" stroke="#059669" stroke-width="2.3"/>
+
+          ${resistorBox(96, 86, 52, 22, 'R₁=3Ω', '#0284c7')}
+          ${resistorBox(204, 86, 56, 22, 'R₂=12Ω', '#0284c7')}
+          ${resistorBox(96, 168, 52, 22, 'R₃=6Ω', '#d97706')}
+          ${resistorBox(204, 168, 52, 22, 'R₄=4Ω', '#d97706')}
+
+          <circle cx="176" cy="138" r="16" fill="var(--card)" stroke="#059669" stroke-width="2.4"/>
+          <text x="176" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">A</text>
+
+          <circle cx="74" cy="138" r="4" fill="var(--fg)"/>
+          <text x="64" y="130" text-anchor="end" font-size="10" font-weight="800" fill="var(--fg)">A(+)</text>
+          <circle cx="278" cy="138" r="4" fill="var(--fg)"/>
+          <text x="292" y="130" font-size="10" font-weight="800" fill="var(--fg)">B(−)</text>
+          <circle cx="176" cy="60" r="4" fill="#0284c7"/>
+          <text x="176" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#0284c7">M</text>
+          <circle cx="176" cy="216" r="4" fill="#d97706"/>
+          <text x="176" y="234" text-anchor="middle" font-size="10" font-weight="800" fill="#d97706">N</text>
+
+          <rect x="316" y="28" width="186" height="220" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="330" y="52" font-size="10.2" font-weight="800" fill="var(--fg)">Thông Số Mạch (U = ${U} V)</text>
+          <text x="330" y="76" font-size="9.5" fill="var(--fg)">• I₁ = ${I1.toFixed(2)} A • I₂ = ${I2.toFixed(2)} A</text>
+          <text x="330" y="96" font-size="9.5" fill="var(--fg)">• I₃ = ${I3.toFixed(2)} A • I₄ = ${I4.toFixed(2)} A</text>
+          ${st >= 1 ? `<text x="330" y="120" font-size="9.5" font-weight="700" fill="#7c3aed">• R(td) = (3∥6) + (12∥4) = 5 Ω</text>` : ''}
+          ${st >= 2 ? `<text x="330" y="142" font-size="9.5" font-weight="700" fill="#0284c7">• U(AM) = 24 V • U(MB) = 36 V</text>` : ''}
+          ${st >= 3 ? `<text x="330" y="164" font-size="9.5" font-weight="800" fill="#059669">• Nút M: I(A) = I₁ − I₂ (M → N)</text>` : ''}
+          ${st === 4 ? badgeStage4(326, 196, 166, 'I(A) = 8 − 3 = 5 A') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>U<sub>AB</sub> = 60 V</code>: <code>I₁ = 8 A</code> vào M, <code>I₂ = 3 A</code> rời M ⇒ Dòng qua ampe kế là <b>5 A</b> (từ M sang N)!`
+          : `Với điện áp thử <code>U = ${U} V</code>: dòng chính <code>I = ${Itot.toFixed(2)} A</code>, dòng nhánh <code>I₁ = ${I1.toFixed(2)} A</code> và <code>I₂ = ${I2.toFixed(2)} A</code>.`;
+        return { valText: `U = ${U} V`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 203-2: Mạch cầu tổng quát 5 điện trở */
+  window.VARIANT_STAGE_CAPTIONS['203-2'] = {
+    title: 'Phương Pháp Điện Thế Nút Trên Mạch Cầu Không Cân Bằng 5 Điện Trở',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Mạch cầu 5 điện trở (<code>R₁ = R₄ = 2 Ω, R₂ = R₃ = 6 Ω, R₅ = 2 Ω</code>, <code>U<sub>AB</sub> = 30 V</code>). Kéo thử điện thế nút <code>V<sub>M</sub></code>!',
+      '👣 <b>Bước 1/4:</b> Chọn <code>V<sub>B</sub> = 0 V, V<sub>A</sub> = 30 V</code>; nhờ tính đối xứng chéo của cầu, ta luôn có <code>V<sub>M</sub> + V<sub>N</sub> = 30 V</code>!',
+      '🔎 <b>Bước 2/4:</b> Viết định luật bảo toàn dòng tại nút <code>M</code>: tổng dòng đi vào <code>I₁</code> phải bằng tổng dòng đi ra <code>I₂ + I₅</code>.',
+      '📐 <b>Bước 3/4:</b> Sự mất cân bằng dòng tại nút <code>M</code> triệt tiêu về <code>0</code> khi <code>V<sub>M</sub> = 18.0 V</code> và <code>V<sub>N</sub> = 12.0 V</code> (<code>U<sub>MN</sub> = 6.0 V</code>).',
+      '🎯 <b>Bước 4/4:</b> Cường độ dòng điện qua điện trở cầu <code>R₅ = 2 Ω</code> là <code>6.0 ÷ 2</code> = <b>3 A</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['203-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔋 Thử điện thế nút <code>V<sub>M</sub></code> (với <code>V<sub>N</sub> = 30 − V<sub>M</sub></code>):',
+      min: 12, max: 24, step: 0.5, initVal: 21.5,
+      stageValues: [21.5, 20.0, 19.0, 18.0, 18.0],
+      render(Vm, st) {
+        const Vn = 30 - Vm;
+        const I1 = (30 - Vm) / 2;
+        const I2 = Vm / 6;
+        const I5 = (Vm - Vn) / 2;
+        const errM = I1 - (I2 + I5);
+
+        const svgBody = `
+          <line x1="42" y1="138" x2="72" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="72" y1="138" x2="174" y2="56" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="72" y1="138" x2="174" y2="220" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="174" y1="56" x2="276" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="174" y1="220" x2="276" y2="138" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="174" y1="56" x2="174" y2="220" stroke="#7c3aed" stroke-width="2.2"/>
+
+          ${resistorBox(94, 82, 52, 22, 'R₁=2Ω', '#0284c7')}
+          ${resistorBox(202, 82, 52, 22, 'R₂=6Ω', '#0284c7')}
+          ${resistorBox(94, 172, 52, 22, 'R₃=6Ω', '#d97706')}
+          ${resistorBox(202, 172, 52, 22, 'R₄=2Ω', '#d97706')}
+          ${resistorBox(148, 127, 52, 22, 'R₅=2Ω', '#7c3aed')}
+
+          <text x="64" y="130" text-anchor="end" font-size="9.6" font-weight="800" fill="var(--fg)">30V</text>
+          <text x="284" y="130" font-size="9.6" font-weight="800" fill="var(--fg)">0V</text>
+          <text x="174" y="44" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0284c7">M (${Vm.toFixed(1)}V)</text>
+          <text x="174" y="238" text-anchor="middle" font-size="9.8" font-weight="800" fill="#d97706">N (${Vn.toFixed(1)}V)</text>
+
+          <rect x="310" y="28" width="192" height="220" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="324" y="52" font-size="10.2" font-weight="800" fill="var(--fg)">Kiểm Tra Định Luật Nút M</text>
+          <text x="324" y="78" font-size="9.5" fill="#0284c7" font-weight="700">• Dòng vào I₁ = ${I1.toFixed(2)} A</text>
+          <text x="324" y="100" font-size="9.5" fill="var(--fg)">• Dòng sang B: I₂ = ${I2.toFixed(2)} A</text>
+          <text x="324" y="122" font-size="9.5" fill="#7c3aed" font-weight="700">• Dòng cầu I₅ = ${I5.toFixed(2)} A</text>
+          <text x="324" y="146" font-size="9.6" font-weight="800" fill="${Math.abs(errM) < 0.02 ? '#059669' : '#dc2626'}">• Lệch dòng ΔI = ${errM.toFixed(2)} A</text>
+          ${st >= 1 ? `<text x="324" y="170" font-size="9.3" font-weight="700" fill="var(--muted)">Đối xứng: V(M)+V(N) = 30 V</text>` : ''}
+          ${st === 4 ? badgeStage4(322, 196, 168, 'Cầu R₅: I₅ = 3 A') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Nghiệm nút duy nhất <code>V<sub>M</sub> = 18.0 V, V<sub>N</sub> = 12.0 V</code> cho <code>ΔI = 0</code> ⇒ Dòng qua cầu <b>I₅ = 3 A</b>!`
+          : `Thử <code>V<sub>M</sub> = ${Vm.toFixed(1)} V</code> (<code>V<sub>N</sub> = ${Vn.toFixed(1)} V</code>): dòng vào M là <code>${I1.toFixed(2)} A</code> trong khi tổng dòng rời M là <code>${(I2 + I5).toFixed(2)} A</code> (dư <code>${errM.toFixed(2)} A</code>).`;
+        return { valText: `V(M) = ${Vm.toFixed(1)} V`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 203-3: Cực đại công suất biến trở P(Rx) */
+  window.VARIANT_STAGE_CAPTIONS['203-3'] = {
+    title: 'Đường Cong Công Suất Biến Trở P(Rₓ) & Điểm Rơi Bất Đẳng Thức Cauchy',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Nguồn <code>U = 30 V</code> cấp cho <code>R₀ = 6 Ω</code> nối tiếp <code>(R₁ = 12 Ω ∥ R<sub>x</sub>)</code>. Kéo con chạy biến trở <code>R<sub>x</sub></code> để khảo sát công suất!',
+      '👣 <b>Bước 1/4:</b> Biểu diễn điện áp trên nhánh song song rút gọn nhân tử <code>(12 + R<sub>x</sub>)</code> còn <code>U<sub>x</sub> = 20 R<sub>x</sub> ÷ (R<sub>x</sub> + 4)</code>.',
+      '🔎 <b>Bước 2/4:</b> Điện trở ra tương đương nhìn từ hai chốt biến trở là <code>R<sub>th</sub> = R₀ ∥ R₁ = (6 × 12) ÷ 18 = 4 Ω</code> (không phải 6 Ω!).',
+      '📐 <b>Bước 3/4:</b> Áp dụng bất đẳng thức Cauchy: <code>√R<sub>x</sub> + 4 ÷ √R<sub>x</sub> ≥ 4</code>, dấu bằng đạt đúng tại điểm rơi <code>R<sub>x</sub> = 4 Ω</code>.',
+      '🎯 <b>Bước 4/4:</b> Tại đỉnh <code>R<sub>x</sub> = 4 Ω</code>, công suất tỏa nhiệt trên biến trở đạt cực đại <b>P<sub>max</sub> = 25 W</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['203-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🎛️ Giá trị biến trở con chạy <code>R<sub>x</sub></code>:',
+      min: 0.5, max: 16.0, step: 0.5, initVal: 10.0,
+      stageValues: [10.0, 8.0, 6.0, 4.5, 4.0],
+      render(Rx, st) {
+        const pOf = (r) => (400 * r) / ((r + 4) * (r + 4));
+        const Px = pOf(Rx);
+        const Ux = (20 * Rx) / (Rx + 4);
+        const gx = (r) => 242 + (r / 16.5) * 246;
+        const gy = (p) => 228 - (p / 28) * 168;
+
+        let curvePts = '242,228 ';
+        for (let r = 0.25; r <= 16.5; r += 0.5) {
+          curvePts += `${gx(r).toFixed(1)},${gy(pOf(r)).toFixed(1)} `;
+        }
+
+        const svgBody = `
+          <rect x="20" y="32" width="182" height="210" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="111" y="54" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--fg)">Mạch Hỗn Hợp U = 30 V</text>
+          <line x1="34" y1="126" x2="54" y2="126" stroke="var(--fg)" stroke-width="2"/>
+          ${resistorBox(54, 115, 46, 22, 'R₀=6Ω', 'var(--fg)')}
+          <line x1="100" y1="126" x2="116" y2="126" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="116" y1="92" x2="116" y2="160" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="116" y1="92" x2="126" y2="92" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="116" y1="160" x2="126" y2="160" stroke="var(--fg)" stroke-width="2"/>
+          ${resistorBox(126, 81, 54, 22, 'R₁=12Ω', '#0284c7')}
+          ${resistorBox(126, 149, 54, 22, `Rₓ=${Rx}Ω`, '#059669')}
+          <line x1="180" y1="92" x2="190" y2="92" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="180" y1="160" x2="190" y2="160" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="190" y1="92" x2="190" y2="160" stroke="var(--fg)" stroke-width="2"/>
+          <text x="111" y="200" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0284c7">Uₓ = ${Ux.toFixed(2)} V</text>
+          <text x="111" y="220" text-anchor="middle" font-size="9.8" font-weight="800" fill="#059669">Pₓ = ${Px.toFixed(2)} W</text>
+
+          <line x1="242" y1="42" x2="242" y2="228" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="242" y1="228" x2="494" y2="228" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="216" y="48" font-size="9.3" font-weight="800" fill="var(--fg)">P(W)</text>
+          <text x="494" y="245" text-anchor="end" font-size="9.3" font-weight="800" fill="var(--fg)">Rₓ (Ω)</text>
+          ${[0, 4, 8, 12, 16].map(rv => `<text x="${gx(rv).toFixed(1)}" y="243" text-anchor="middle" font-size="8.9" fill="var(--muted)">${rv}</text>`).join('')}
+
+          <polyline points="${curvePts.trim()}" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          ${st >= 2 ? `
+            <line x1="${gx(4).toFixed(1)}" y1="${gy(25).toFixed(1)}" x2="${gx(4).toFixed(1)}" y2="228" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="${(gx(4) + 6).toFixed(1)}" y="216" font-size="9.2" font-weight="800" fill="#7c3aed">R(th) = 6∥12 = 4 Ω</text>
+          ` : ''}
+          <circle cx="${gx(Rx).toFixed(1)}" cy="${gy(Px).toFixed(1)}" r="5.2" fill="${st === 4 ? '#10b981' : '#d97706'}" stroke="#ffffff" stroke-width="1.6"/>
+
+          ${st >= 1 && st < 4 ? pillNote(256, 36, 232, 'Uₓ = 20 Rₓ ÷ (Rₓ + 4)', '#0284c7') : ''}
+          ${st === 4 ? badgeStage4(264, 36, 224, 'Đỉnh Rₓ = 4 Ω ⇒ P(max) = 25 W') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Đạt đỉnh cực đại tại <code>R<sub>x</sub> = 4.0 Ω</code>: <code>U<sub>x</sub> = 10.0 V</code> ⇒ Công suất cực đại <b>P<sub>max</sub> = 25 W</b>!`
+          : `Tại <code>R<sub>x</sub> = ${Rx.toFixed(1)} Ω</code>: hiệu điện thế trên biến trở là <code>U<sub>x</sub> = ${Ux.toFixed(2)} V</code> và công suất tỏa nhiệt là <code>P<sub>x</sub> = ${Px.toFixed(2)} W</code>.`;
+        return { valText: `Rₓ = ${Rx.toFixed(1)} Ω`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 203-4: Hai giá trị biến trở cùng công suất — Viète */
+  window.VARIANT_STAGE_CAPTIONS['203-4'] = {
+    title: 'Hai Nghiệm Biến Trở Cùng Công Suất & Định Lý Viète r = √(R₁R₂)',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Tại <code>R₁ = 2 Ω</code> và <code>R₂ = 8 Ω</code>, biến trở cho cùng một công suất <code>P₀ = 32 W</code>. Kéo con chạy <code>R<sub>x</sub></code> dọc đường cong!',
+      '👣 <b>Bước 1/4:</b> Đường cắt ngang <code>P = 32 W</code> cắt đồ thị tại hai nghiệm <code>R₁ = 2 Ω</code> và <code>R₂ = 8 Ω</code> của phương trình <code>P₀ R² − (U² − 2P₀r)R + P₀r² = 0</code>.',
+      '🔎 <b>Bước 2/4:</b> Áp dụng Định lý Viète cho tích hai nghiệm: <code>R₁ R₂ = r² ⇒ r = √(2 × 8) = 4 Ω</code> (trung bình nhân, không phải trung bình cộng 5 Ω!).',
+      '📐 <b>Bước 3/4:</b> Thay <code>r = 4 Ω, R₁ = 2 Ω, P₀ = 32 W</code> tìm được bình phương điện áp nguồn <code>U² = 576</code> (<code>U = 24 V</code>).',
+      '🎯 <b>Bước 4/4:</b> Tại đỉnh <code>R<sub>x</sub> = r = 4 Ω</code>, công suất đạt cực đại <code>576 ÷ (4 × 4)</code> = <b>36 W</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['203-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🎛️ Quét giá trị biến trở <code>R<sub>x</sub></code>:',
+      min: 1.0, max: 12.0, step: 0.5, initVal: 2.0,
+      stageValues: [2.0, 8.0, 5.0, 3.0, 4.0],
+      render(Rx, st) {
+        const pOf = (r) => (576 * r) / ((r + 4) * (r + 4));
+        const Px = pOf(Rx);
+        const gx = (r) => 68 + (r / 12.5) * 412;
+        const gy = (p) => 228 - (p / 40) * 172;
+
+        let pts = '';
+        for (let r = 0.4; r <= 12.5; r += 0.3) {
+          pts += `${gx(r).toFixed(1)},${gy(pOf(r)).toFixed(1)} `;
+        }
+
+        const svgBody = `
+          <line x1="68" y1="40" x2="68" y2="228" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="68" y1="228" x2="492" y2="228" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="22" y="48" font-size="9.5" font-weight="800" fill="var(--fg)">P (W)</text>
+          <text x="492" y="246" text-anchor="end" font-size="9.5" font-weight="800" fill="var(--fg)">Rₓ (Ω)</text>
+          ${[2, 4, 8, 12].map(rv => `<text x="${gx(rv).toFixed(1)}" y="244" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--muted)">${rv}Ω</text>`).join('')}
+
+          <line x1="68" y1="${gy(32).toFixed(1)}" x2="480" y2="${gy(32).toFixed(1)}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="476" y="${(gy(32) + 14).toFixed(1)}" text-anchor="end" font-size="9.2" font-weight="800" fill="#d97706">Mức P₀ = 32 W</text>
+
+          <polyline points="${pts.trim()}" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="${gx(2).toFixed(1)}" cy="${gy(32).toFixed(1)}" r="4.5" fill="#d97706"/>
+          <circle cx="${gx(8).toFixed(1)}" cy="${gy(32).toFixed(1)}" r="4.5" fill="#d97706"/>
+
+          ${st >= 2 ? `
+            <line x1="${gx(4).toFixed(1)}" y1="54" x2="${gx(4).toFixed(1)}" y2="228" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="4 3"/>
+            <text x="${(gx(4) + 6).toFixed(1)}" y="216" font-size="9.3" font-weight="800" fill="#7c3aed">r = √(2×8) = 4 Ω</text>
+          ` : ''}
+          ${st >= 3 && st < 4 ? pillNote(238, 38, 240, 'Từ P(2Ω) = 32 W ⇒ U² = 576 (U = 24 V)', '#0284c7') : ''}
+          ${st === 4 ? badgeStage4(236, 36, 244, 'Đỉnh Rₓ = 4 Ω ⇒ P(max) = 36 W') : ''}
+
+          <circle cx="${gx(Rx).toFixed(1)}" cy="${gy(Px).toFixed(1)}" r="5.5" fill="${st === 4 ? '#10b981' : '#059669'}" stroke="#ffffff" stroke-width="1.6"/>
+        `;
+
+        const readoutHtml = st === 4
+          ? `Trung bình nhân Viète <code>r = √(2 × 8) = 4 Ω</code>, <code>U = 24 V</code> ⇒ Đỉnh cực đại <b>P<sub>max</sub> = 36 W</b>!`
+          : `Đang đặt con chạy tại <code>R<sub>x</sub> = ${Rx.toFixed(1)} Ω</code>${st === 0 ? ' (một trong hai mốc đề cho có <code>P₀ = 32.0 W</code>)' : `: công suất tương ứng trên đường cong là <code>${Px.toFixed(2)} W</code>`}.`;
+        return { valText: `Rₓ = ${Rx.toFixed(1)} Ω`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 204 — KHÚC XẠ, PHẢN XẠ TOÀN PHẦN & THẤU KÍNH (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_204_lens = [
+    '🖼️ <b>Bước 0/4 (Khúc xạ qua bản thủy tinh):</b> Điểm sáng <code>S</code> ở mặt dưới bản thủy tinh dày <code>h = 24 cm</code> (chiết suất <code>n = 5/3</code>). Kéo thử bán kính điểm tới <code>r</code> trên mặt trên!',
+    '👣 <b>Bước 1/4 (Tiệm cận góc giới hạn):</b> Theo định luật Snell <code>(5/3) sin i = sin r<sub>kk</sub></code>; khi <code>sin i<sub>gh</sub> = 3/5</code> thì tia khúc xạ là là sát mặt thoáng (<code>r<sub>kk</sub> = 90°</code>)!',
+    '🔎 <b>Bước 2/4 (Vùng phản xạ toàn phần):</b> Mọi tia chạm mặt trên ở ngoài bán kính tới hạn đều bị <b>phản xạ toàn phần 100%</b> trở lại lòng thủy tinh mà không cần che!',
+    '📐 <b>Bước 3/4 (Tam giác vuông 3–4–5):</b> Với <code>sin i<sub>gh</sub> = 3/5 ⇒ cos i<sub>gh</sub> = 4/5 ⇒ tan i<sub>gh</sub> = 3/4</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Bán kính đĩa chắn sáng tối thiểu là <code>R<sub>min</sub> = 24 × (3/4)</code> = <b>18 cm</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_204_lens = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔦 Bán kính điểm tới từ tâm <code>O</code> trên mặt trên (cm):',
+      min: 4, max: 28, step: 1, initVal: 10,
+      stageValues: [10, 17, 23, 20, 18],
+      render(radCm, st) {
+        const ox = 246, topY = 98, botY = 224; // h = 24 cm -> 126 px (5.25 px/cm)
+        const sc = 5.25;
+        const ix = ox + radCm * sc;
+        const sinI = radCm / Math.hypot(radCm, 24);
+        const sinR = (5 / 3) * sinI;
+        const isTIR = sinR >= 0.9999;
+
+        let outRay = '';
+        if (!isTIR) {
+          const cosR = Math.sqrt(Math.max(0, 1 - sinR * sinR));
+          const ex = ix + 68 * sinR;
+          const ey = topY - 68 * cosR;
+          outRay = `<line x1="${ix.toFixed(1)}" y1="${topY}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>`;
+        } else {
+          const rx = ix + 56 * sinI;
+          const ry = topY + 56 * (24 / Math.hypot(radCm, 24));
+          outRay = `<line x1="${ix.toFixed(1)}" y1="${topY}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>`;
+        }
+
+        const diskR = 18 * sc;
+
+        const svgBody = `
+          <rect x="28" y="${topY}" width="464" height="${botY - topY}" rx="4" fill="rgba(14,165,233,0.18)" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="42" y="88" font-size="9.4" font-weight="700" fill="var(--muted)">Không khí (n₀ = 1)</text>
+          <text x="42" y="212" font-size="9.4" font-weight="800" fill="#0284c7">Bản thủy tinh flin (n = 5/3, dày h = 24 cm)</text>
+
+          <line x1="${ox}" y1="42" x2="${ox}" y2="238" stroke="var(--muted)" stroke-dasharray="4 3"/>
+          <circle cx="${ox}" cy="${botY}" r="5.5" fill="#f59e0b"/>
+          <text x="${ox}" y="246" text-anchor="middle" font-size="9.6" font-weight="800" fill="#d97706">Nguồn điểm S</text>
+          <text x="${ox - 8}" y="${topY - 6}" text-anchor="end" font-size="9.4" font-weight="800" fill="var(--fg)">O</text>
+
+          <line x1="${ox}" y1="${botY}" x2="${ix.toFixed(1)}" y2="${topY}" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="${ix.toFixed(1)}" y1="${topY - 40}" x2="${ix.toFixed(1)}" y2="${topY + 46}" stroke="var(--muted)" stroke-dasharray="3 3"/>
+          ${outRay}
+
+          ${st >= 2 ? `
+            <line x1="${(ox - diskR).toFixed(1)}" y1="${topY}" x2="${(ox + diskR).toFixed(1)}" y2="${topY}" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+            <text x="${(ox - diskR / 2).toFixed(1)}" y="${topY - 10}" text-anchor="middle" font-size="9.4" font-weight="800" fill="#059669">Đĩa chắn</text>
+          ` : ''}
+          ${st >= 1 && st < 4 ? pillNote(30, 26, 232, 'sin i(gh) = 3/5 ⇒ tan i(gh) = 3/4', '#7c3aed') : ''}
+          ${st === 4 ? badgeStage4(30, 24, 248, 'Bán kính đĩa: R(min) = 18 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại mép giới hạn <code>OI = 24 × (3/4) = 18 cm</code>: mọi tia ngoài đĩa đều phản xạ toàn phần ⇒ <b>R<sub>min</sub> = 18 cm</b>!`
+          : `Tia tới chạm mặt trên cách tâm O đoạn <code>${radCm} cm</code> (<code>sin i = ${sinI.toFixed(3)}</code>): ${isTIR ? '<b>đã xảy ra PHẢN XẠ TOÀN PHẦN</b> (không ló ra không khí!)' : `tia sáng vẫn KHÚC XẠ thoát ra không khí với <code>sin r = ${sinR.toFixed(3)}</code>`}.`;
+        return { valText: `r = ${radCm} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 204-2: Phương pháp Bessel hai vị trí thấu kính */
+  window.VARIANT_STAGE_CAPTIONS['204-2'] = {
+    title: 'Băng Quang Học Bessel: Hai Vị Trí Thấu Kính Hội Tụ Cho Ảnh Nét Trên Màn',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Vật <code>AB</code> và màn <code>E</code> cố định cách nhau <code>L = 90 cm</code>. Kéo dịch chuyển thấu kính hội tụ dọc băng quang học để dò vị trí ảnh rõ nét!',
+      '👣 <b>Bước 1/4:</b> Vị trí ảnh nét thứ nhất tại <code>d₁ = 30 cm</code> (<code>d₁\' = 60 cm</code>): ảnh thật trên màn ngược chiều, cao gấp 2 lần vật.',
+      '🔎 <b>Bước 2/4:</b> Dịch thấu kính thêm đúng <code>ℓ = 30 cm</code> sang vị trí đối xứng <code>d₂ = 60 cm</code> (<code>d₂\' = 30 cm</code>): ảnh thật lại nét căng trên màn (thu nhỏ 1/2 lần)!',
+      '📐 <b>Bước 3/4:</b> Giải hệ tổng – hiệu <code>d₁ + d₁\' = 90 cm</code> và <code>d₁\' − d₁ = 30 cm</code> (hoặc công thức Bessel <code>f = (L² − ℓ²) ÷ 4L</code>).',
+      '🎯 <b>Bước 4/4:</b> Tiêu cự của thấu kính hội tụ là <code>1 ÷ (1/30 + 1/60)</code> = <b>20 cm</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['204-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔍 Vị trí thấu kính cách vật <code>d</code>:',
+      min: 24, max: 68, step: 2, initVal: 44,
+      stageValues: [44, 30, 60, 60, 30],
+      render(d, st) {
+        // Object at x = 58, Screen at x = 418 (90 cm -> 360 px, 4 px/cm!), axis at y = 142
+        const ax = 58, ex = 418, cy = 142, sc = 4.0;
+        const lx = ax + d * sc;
+        const f = 20;
+        const dp = (d * f) / (d - f); // image distance from lens in cm
+        const imgX = lx + dp * sc;
+        const hObj = 32; // px upward
+        const hImg = -hObj * (dp / d); // inverted
+        const sharp = Math.abs(d - 30) < 0.5 || Math.abs(d - 60) < 0.5;
+
+        // Ray 1 (parallel -> through image tip -> clamp to screen ex)
+        const tToScreen = (ex - lx) / (imgX - lx);
+        const yRay1AtScreen = (cy - hObj) + tToScreen * ((cy - hImg) - (cy - hObj));
+        const yRay2AtScreen = cy + tToScreen * ((cy - hImg) - cy);
+
+        const svgBody = `
+          <line x1="34" y1="${cy}" x2="486" y2="${cy}" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+          <line x1="${ax}" y1="${cy}" x2="${ax}" y2="${cy - hObj}" stroke="#0284c7" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+          <text x="${ax}" y="${cy + 18}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0284c7">Vật AB</text>
+
+          <line x1="${ex}" y1="42" x2="${ex}" y2="242" stroke="var(--fg)" stroke-width="3.2"/>
+          <text x="${ex + 10}" y="54" font-size="9.5" font-weight="800" fill="var(--fg)">Màn E (90cm)</text>
+
+          <line x1="${lx.toFixed(1)}" y1="62" x2="${lx.toFixed(1)}" y2="222" stroke="#059669" stroke-width="2.6" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+          <text x="${lx.toFixed(1)}" y="52" text-anchor="middle" font-size="9.4" font-weight="800" fill="#059669">TK (d=${d}cm)</text>
+
+          <polyline points="${ax},${cy - hObj} ${lx.toFixed(1)},${cy - hObj} ${ex},${clamp(yRay1AtScreen, 44, 240).toFixed(1)}" fill="none" stroke="#d97706" stroke-width="1.7"/>
+          <polyline points="${ax},${cy - hObj} ${lx.toFixed(1)},${cy} ${ex},${clamp(yRay2AtScreen, 44, 240).toFixed(1)}" fill="none" stroke="#d97706" stroke-width="1.7"/>
+
+          ${sharp ? `
+            <line x1="${ex}" y1="${cy}" x2="${ex}" y2="${(cy - hImg).toFixed(1)}" stroke="#10b981" stroke-width="3.4" marker-end="url(#arr-green)"/>
+            <text x="${ex + 10}" y="${(cy - hImg / 2).toFixed(1)}" font-size="9.5" font-weight="800" fill="#059669">Ảnh nét!</text>
+          ` : `
+            <line x1="${ex}" y1="${clamp(yRay1AtScreen, 44, 240).toFixed(1)}" x2="${ex}" y2="${clamp(yRay2AtScreen, 44, 240).toFixed(1)}" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+            <text x="${ex + 10}" y="156" font-size="9.2" font-weight="700" fill="#dc2626">Vệt mờ</text>
+          `}
+
+          ${st >= 2 ? `
+            <line x1="${ax + 30 * sc}" y1="234" x2="${ax + 60 * sc}" y2="234" stroke="#7c3aed" stroke-width="2" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+            <text x="${ax + 45 * sc}" y="252" text-anchor="middle" font-size="9.4" font-weight="800" fill="#7c3aed">Khoảng dịch ℓ = 60 − 30 = 30 cm</text>
+          ` : ''}
+          ${st === 3 ? pillNote(64, 24, 252, 'd₁ = 30 cm, d₁\' = 60 cm (L = 90 cm)', '#0284c7') : ''}
+          ${st === 4 ? badgeStage4(64, 22, 244, 'Tiêu cự Bessel: f = 20 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Hai vị trí đối xứng <code>(30 cm; 60 cm)</code> và <code>(60 cm; 30 cm)</code> cách nhau <code>ℓ = 30 cm</code> ⇒ Tiêu cự <b>f = 20 cm</b>!`
+          : `Đang đặt thấu kính tại <code>d = ${d} cm</code> (cách màn <code>${90 - d} cm</code>): ${sharp ? '<b>chùm tia hội tụ đúng trên màn E tạo ảnh thật sắc nét!</b>' : 'điểm hội tụ nằm lệch khỏi mặt màn E nên trên màn chỉ thu được vệt sáng mờ'}.`;
+        return { valText: `d = ${d} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 204-3: Dịch vật qua tiêu điểm đổi từ ảnh thật sang ảnh ảo gấp đôi */
+  window.VARIANT_STAGE_CAPTIONS['204-3'] = {
+    title: 'Đổi Bản Chất Ảnh Thật → Ảnh Ảo Khi Dịch Vật Qua Tiêu Điểm Chính F',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Vật đặt ở <code>d₁ = 24 cm</code> cho ảnh thật, dịch vào <code>d₂ = 12 cm</code> cho ảnh ảo cao gấp 2 lần ảnh đầu. Kéo thử tiêu cự <code>f</code> trong miền <code>(12; 24) cm</code>!',
+      '👣 <b>Bước 1/4:</b> Điều kiện tạo ảnh khóa chặt miền tiêu cự: <code>d₂ = 12 cm &lt; f &lt; d₁ = 24 cm</code>.',
+      '🔎 <b>Bước 2/4:</b> Độ phóng đại ảnh thật <code>k₁ = f ÷ (24 − f)</code> (ngược chiều) và độ phóng đại ảnh ảo <code>k₂ = f ÷ (f − 12)</code> (cùng chiều)!',
+      '📐 <b>Bước 3/4:</b> Giải điều kiện tỉ số độ cao <code>k₂ ÷ k₁ = (24 − f) ÷ (f − 12) = 2</code>.',
+      '🎯 <b>Bước 4/4:</b> Tỉ số độ cao bằng đúng <code>2.00</code> khi tiêu cự thấu kính là <b>f = 16 cm</b> (<code>k₁ = 2, k₂ = 4</code>)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['204-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔬 Thử giá trị tiêu cự thấu kính <code>f</code>:',
+      min: 13.5, max: 21.5, step: 0.5, initVal: 19.0,
+      stageValues: [19.0, 18.0, 17.0, 16.5, 16.0],
+      render(f, st) {
+        const k1 = f / (24 - f);
+        const k2 = f / (f - 12);
+        const ratio = k2 / k1;
+        const lx = 240, cy = 148, h0 = 18;
+        const h1Px = clamp(h0 * k1, 8, 76);
+        const h2Px = clamp(h0 * k2, 8, 92);
+
+        const svgBody = `
+          <line x1="26" y1="${cy}" x2="494" y2="${cy}" stroke="var(--muted)" stroke-dasharray="4 3"/>
+          <line x1="${lx}" y1="42" x2="${lx}" y2="246" stroke="#059669" stroke-width="2.8" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+          <text x="${lx}" y="32" text-anchor="middle" font-size="9.6" font-weight="800" fill="#059669">Thấu kính O (f = ${f.toFixed(1)} cm)</text>
+
+          <circle cx="${(lx - f * 4).toFixed(1)}" cy="${cy}" r="3.8" fill="#dc2626"/>
+          <text x="${(lx - f * 4).toFixed(1)}" y="${cy + 15}" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">F</text>
+
+          <line x1="${lx - 24 * 4}" y1="${cy}" x2="${lx - 24 * 4}" y2="${cy - h0}" stroke="#0284c7" stroke-width="2.8"/>
+          <text x="${lx - 24 * 4}" y="${cy + 15}" text-anchor="middle" font-size="8.9" font-weight="700" fill="#0284c7">d₁=24</text>
+
+          <line x1="${lx - 12 * 4}" y1="${cy}" x2="${lx - 12 * 4}" y2="${cy - h0}" stroke="#7c3aed" stroke-width="2.8"/>
+          <text x="${lx - 12 * 4}" y="${cy + 15}" text-anchor="middle" font-size="8.9" font-weight="700" fill="#7c3aed">d₂=12</text>
+
+          <line x1="396" y1="${cy}" x2="396" y2="${(cy + h1Px).toFixed(1)}" stroke="#0284c7" stroke-width="3" marker-end="url(#arr-blue)"/>
+          <text x="396" y="${(cy + h1Px + 14).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0284c7">A₁B₁ (k₁=${k1.toFixed(2)})</text>
+
+          <line x1="68" y1="${cy}" x2="68" y2="${(cy - h2Px).toFixed(1)}" stroke="#7c3aed" stroke-width="3" stroke-dasharray="4 2" marker-end="url(#arr-violet)"/>
+          <text x="68" y="${(cy - h2Px - 8).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7c3aed">A₂B₂ ảo (k₂=${k2.toFixed(2)})</text>
+
+          <rect x="278" y="42" width="222" height="82" rx="8" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="290" y="64" font-size="9.6" font-weight="800" fill="var(--fg)">Tỉ số k₂ ÷ k₁ = ${ratio.toFixed(2)} (Cần = 2.00)</text>
+          ${st >= 2 ? `<text x="290" y="84" font-size="9.3" font-weight="700" fill="#7c3aed">(24 − f) ÷ (f − 12) = 2</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 92, 200, 'Khớp tỉ số 2 ⇒ f = 16 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>f = 16.0 cm</code>: ảnh thật cao <code>k₁ = 2</code> lần vật, ảnh ảo cao <code>k₂ = 4</code> lần vật (đúng gấp <code>2.00 lần</code>) ⇒ <b>f = 16 cm</b>!`
+          : `Với tiêu cự thử <code>f = ${f.toFixed(1)} cm</code>: <code>k₁ = ${k1.toFixed(2)}</code>, <code>k₂ = ${k2.toFixed(2)}</code> ⇒ Tỉ số <code>k₂ ÷ k₁ = ${ratio.toFixed(2)}</code> (chưa bằng 2.00).`;
+        return { valText: `f = ${f.toFixed(1)} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 204-4: Quang hệ hai thấu kính đồng trục (Hội tụ + Phân kỳ) */
+  window.VARIANT_STAGE_CAPTIONS['204-4'] = {
+    title: 'Quang Hệ Đồng Trục: Thấu Kính Hội Tụ L₁ Ghép Với Thấu Kính Phân Kỳ L₂',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Thấu kính hội tụ <code>L₁ (f₁ = 20 cm)</code> đặt cách thấu kính phân kỳ <code>L₂ (|f₂| = 30 cm)</code> một khoảng <code>a = 80 cm</code>. Kéo thử khoảng cách vật <code>d₁</code>!',
+      '👣 <b>Bước 1/4:</b> Tại đúng giả thiết <code>d₁ = 30 cm</code>, <code>L₁</code> tạo ảnh thật trung gian <code>A₁B₁</code> nằm sau <code>O₁</code> một đoạn <code>d₁\' = 60 cm</code>.',
+      '🔎 <b>Bước 2/4:</b> Vì <code>a = 80 cm &gt; 60 cm</code>, <code>A₁B₁</code> nằm ở phía trước <code>L₂</code> một khoảng <code>d₂ = 80 − 60 = 20 cm</code> (đóng vai trò vật thật của <code>L₂</code>!).',
+      '📐 <b>Bước 3/4:</b> Qua thấu kính phân kỳ <code>L₂</code>: <code>1 ÷ |d₂\'| = 1/20 + 1/30 = 5/60 = 1/12</code>.',
+      '🎯 <b>Bước 4/4:</b> Ảnh cuối cùng <code>A₂B₂</code> là ảnh ảo nằm trước quang tâm <code>O₂</code> một khoảng <b>12 cm</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['204-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📏 Khoảng cách vật trước thấu kính L₁ (<code>d₁</code>):',
+      min: 25, max: 45, step: 1, initVal: 40,
+      stageValues: [40, 30, 30, 30, 30],
+      render(d1, st) {
+        // Scale 1 cm = 3.25 px: O1 at x = 178, O2 at x = 178 + 80*3.25 = 438
+        const sc = 3.25, o1 = 178, o2 = 438, cy = 144;
+        const objX = o1 - d1 * sc;
+        const d1p = (d1 * 20) / (d1 - 20);
+        const a1X = o1 + d1p * sc;
+        const d2 = 80 - d1p; // >0 if a1 in front of L2
+        const absD2p = (d2 * 30) / (d2 + 30);
+        const a2X = o2 - absD2p * sc;
+        const h0 = 24;
+        const h1 = clamp(h0 * (d1p / d1), 10, 68);
+        const h2 = h1 * (absD2p / Math.max(1, Math.abs(d2)));
+
+        const svgBody = `
+          <line x1="20" y1="${cy}" x2="500" y2="${cy}" stroke="var(--muted)" stroke-dasharray="4 3"/>
+
+          <line x1="${o1}" y1="54" x2="${o1}" y2="234" stroke="#0284c7" stroke-width="2.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+          <text x="${o1}" y="44" text-anchor="middle" font-size="9.4" font-weight="800" fill="#0284c7">L₁ (f₁=+20cm)</text>
+
+          <line x1="${o2}" y1="54" x2="${o2}" y2="234" stroke="#7c3aed" stroke-width="2.6"/>
+          <polyline points="${o2 - 6},50 ${o2},58 ${o2 + 6},50" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+          <polyline points="${o2 - 6},238 ${o2},230 ${o2 + 6},238" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+          <text x="${o2}" y="44" text-anchor="middle" font-size="9.4" font-weight="800" fill="#7c3aed">L₂ (f₂=−30cm)</text>
+
+          <line x1="${objX.toFixed(1)}" y1="${cy}" x2="${objX.toFixed(1)}" y2="${cy - h0}" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)"/>
+          <text x="${objX.toFixed(1)}" y="${cy + 16}" text-anchor="middle" font-size="9.1" font-weight="800" fill="#d97706">AB</text>
+
+          <line x1="${clamp(a1X, 180, 490).toFixed(1)}" y1="${cy}" x2="${clamp(a1X, 180, 490).toFixed(1)}" y2="${(cy + h1).toFixed(1)}" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+          <text x="${clamp(a1X, 180, 490).toFixed(1)}" y="${(cy + h1 + 14).toFixed(1)}" text-anchor="middle" font-size="9.1" font-weight="800" fill="#0284c7">A₁B₁</text>
+
+          ${st >= 3 || d1 !== 30 ? `
+            <line x1="${clamp(a2X, 180, 480).toFixed(1)}" y1="${cy}" x2="${clamp(a2X, 180, 480).toFixed(1)}" y2="${(cy + h2).toFixed(1)}" stroke="#059669" stroke-width="2.8" stroke-dasharray="4 2" marker-end="url(#arr-green)"/>
+            <text x="${clamp(a2X, 180, 480).toFixed(1)}" y="${cy - 8}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#059669">A₂B₂</text>
+          ` : ''}
+
+          ${st === 1 ? pillNote(186, 54, 232, `Qua L₁: d₁' = (30 × 20) ÷ 10 = 60 cm`, '#0284c7') : ''}
+          ${st >= 2 && st < 4 ? `
+            ${pillNote(186, 54, 232, `d₁' = 60 cm ⇒ d₂ = 80 − 60 = 20 cm`, '#7c3aed')}
+            <line x1="${clamp(a1X, 180, 430).toFixed(1)}" y1="224" x2="${o2}" y2="224" stroke="#7c3aed" stroke-width="1.8" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+            <text x="${((clamp(a1X, 180, 430) + o2) / 2).toFixed(1)}" y="240" text-anchor="middle" font-size="9.1" font-weight="800" fill="#7c3aed">d₂ = 20 cm</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(192, 52, 224, 'Cách O₂: |d₂\'| = 12 cm') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Với <code>d₁ = 30 cm</code>: <code>d₁' = 60 cm</code> ⇒ <code>d₂ = 20 cm</code> trước <code>L₂</code> ⇒ Ảnh cuối cách <code>O₂</code> đúng <b>12 cm</b>!`
+          : `Đang đặt vật tại <code>d₁ = ${d1} cm</code>: ảnh trung gian <code>A₁B₁</code> hiện ở <code>d₁' = ${d1p.toFixed(1)} cm</code> sau <code>O₁</code> (cách <code>O₂</code> một đoạn <code>d₂ = ${d2.toFixed(1)} cm</code>).`;
+        return { valText: `d₁ = ${d1} cm`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 205 — LỰC TỪ & CẢM ỨNG ĐIỆN TỪ LENZ (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_205_emag = [
+    '🖼️ <b>Bước 0/4 (Cân từ trường Ampere):</b> Thanh đồng (<code>ℓ = 40 cm, m = 48 g</code>) treo nằm ngang trong từ trường đều <code>B = 0.50 T</code> hướng vào mặt giấy (<code>⊗</code>). Kéo thử dòng điện <code>I</code>!',
+    '👣 <b>Bước 1/4 (Quy tắc bàn tay trái):</b> Đường sức từ <code>⊗</code> xuyên vào lòng bàn tay, dòng điện <code>I</code> từ phải sang trái ⇒ Ngón cái chỉ thẳng <b>xuống dưới</b> (lực từ cùng chiều trọng lực <code>P</code>)!',
+    '🔎 <b>Bước 2/4 (Tính lực tại I = 1.2 A):</b> Trọng lượng thanh <code>P = 480 mN</code>; độ lớn lực từ <code>F<sub>t</sub> = 0.50 × 1.2 × 0.40 = 0.24 N = 240 mN</code>.',
+    '📐 <b>Bước 3/4 (Cân bằng tĩnh học):</b> Hai sợi dây treo phải đỡ đồng thời cả trọng lực lẫn lực điện từ hướng xuống: <code>F<sub>căng</sub> = P + F<sub>t</sub></code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Tổng lực căng của hai sợi dây treo là <code>480 + 240</code> = <b>720 mN</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_205_emag = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '⚡ Cường độ dòng điện qua thanh đồng <code>I</code> (chiều Phải → Trái):',
+      min: 0.0, max: 2.0, step: 0.1, initVal: 0.5,
+      stageValues: [0.5, 0.8, 1.2, 1.2, 1.2],
+      render(I, st) {
+        const PmN = 480;
+        const FtmN = Math.round(0.5 * I * 0.4 * 1000);
+        const Ttot = PmN + FtmN;
+
+        let crosses = '';
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 5; c++) {
+            const cx = 62 + c * 42, cy = 84 + r * 44;
+            crosses += `
+              <circle cx="${cx}" cy="${cy}" r="7.5" fill="none" stroke="rgba(2,132,199,0.45)" stroke-width="1.2"/>
+              <line x1="${cx - 4}" y1="${cy - 4}" x2="${cx + 4}" y2="${cy + 4}" stroke="#0284c7" stroke-width="1.3"/>
+              <line x1="${cx + 4}" y1="${cy - 4}" x2="${cx - 4}" y2="${cy + 4}" stroke="#0284c7" stroke-width="1.3"/>
+            `;
+          }
+        }
+
+        const svgBody = `
+          <line x1="56" y1="30" x2="236" y2="30" stroke="var(--fg)" stroke-width="3.6" stroke-linecap="round"/>
+          ${crosses}
+          <text x="146" y="206" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0284c7">Từ trường đều B = 0.50 T (⊗ vào trong)</text>
+
+          <line x1="88" y1="30" x2="88" y2="124" stroke="#059669" stroke-width="2.2"/>
+          <line x1="204" y1="30" x2="204" y2="124" stroke="#059669" stroke-width="2.2"/>
+
+          <rect x="72" y="120" width="148" height="16" rx="4" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="196" y1="128" x2="96" y2="128" stroke="#ffffff" stroke-width="2" marker-end="url(#arr-blue)"/>
+          <text x="146" y="114" text-anchor="middle" font-size="9.4" font-weight="800" fill="#d97706">Dòng I = ${I.toFixed(1)} A (←)</text>
+
+          <line x1="138" y1="136" x2="138" y2="176" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+          <text x="128" y="172" text-anchor="end" font-size="9.3" font-weight="800" fill="#dc2626">P=480mN</text>
+
+          ${FtmN > 0 ? `
+            <line x1="156" y1="136" x2="156" y2="${(136 + FtmN * 0.14).toFixed(1)}" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-violet)"/>
+            <text x="164" y="${(136 + FtmN * 0.14).toFixed(1)}" font-size="9.3" font-weight="800" fill="#7c3aed">F(t)=${FtmN}mN</text>
+          ` : ''}
+
+          <rect x="274" y="28" width="226" height="220" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="288" y="52" font-size="10.2" font-weight="800" fill="var(--fg)">Cân Lực Từ Bàn Tay Trái</text>
+          <text x="288" y="78" font-size="9.5" fill="var(--fg)">• Trọng lực thanh: P = 480 mN (↓)</text>
+          <text x="288" y="100" font-size="9.5" fill="#7c3aed" font-weight="700">• Lực từ B·I·ℓ: F(t) = ${FtmN} mN (↓)</text>
+          ${st >= 1 ? `<text x="288" y="124" font-size="9.4" font-weight="700" fill="#0284c7">• Bàn tay trái: B⊗ + I(←) ⇒ F(t) hướng xuống!</text>` : ''}
+          ${st >= 3 ? `<text x="288" y="150" font-size="9.6" font-weight="800" fill="#059669">• Tổng lực căng: 2T = P + F(t)</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 194, 198, 'Tổng lực căng = 720 mN') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>I = 1.2 A</code>: <code>P = 480 mN</code> cùng chiều xuống với <code>F<sub>t</sub> = 240 mN</code> ⇒ Tổng lực căng hai dây là <b>720 mN</b>!`
+          : `Với dòng điện thử <code>I = ${I.toFixed(1)} A</code>: lực từ hướng xuống có độ lớn <code>${FtmN} mN</code>, tổng hai dây treo đang chịu <code>${Ttot} mN</code>.`;
+        return { valText: `I = ${I.toFixed(1)} A`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 205-2: Thanh trượt trên hai ray ngang trong từ trường */
+  window.VARIANT_STAGE_CAPTIONS['205-2'] = {
+    title: 'Thanh Dẫn MN Trượt Trên Hai Ray Ngang & Định Luật Bảo Toàn Năng Lượng Lenz',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Thanh <code>MN</code> (<code>ℓ = 0.50 m, r = 0.2 Ω</code>) trượt trên hai ray kín qua <code>R = 0.3 Ω</code> trong từ trường <code>B = 1.0 T</code>. Kéo thử tốc độ trượt <code>v</code>!',
+      '👣 <b>Bước 1/4:</b> Tại <code>v = 8.0 m/s</code>, hiệu điện thế cảm ứng sinh ra trên thanh là <code>e = B ℓ v = 1.0 × 0.50 × 8.0 = 4.0 V</code>.',
+      '🔎 <b>Bước 2/4:</b> Dòng điện cảm ứng chạy qua vòng mạch tổng trở <code>R + r = 0.5 Ω</code> đạt <code>I<sub>c</sub> = 4.0 ÷ 0.5 = 8.0 A</code>.',
+      '📐 <b>Bước 3/4:</b> Quy tắc Lenz sinh lực phanh từ ngược chiều vận tốc; công suất kéo cơ học <code>F × v</code> bằng đúng công suất tỏa nhiệt Joule <code>I<sub>c</sub>²(R + r) = 32 W</code>!',
+      '🎯 <b>Bước 4/4:</b> Lực kéo ngang không đổi cần tác dụng là <code>F = 32 ÷ 8.0</code> = <b>4 N</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['205-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🚀 Tốc độ kéo thanh dẫn <code>v</code>:',
+      min: 2.0, max: 10.0, step: 0.5, initVal: 5.0,
+      stageValues: [5.0, 8.0, 8.0, 8.0, 8.0],
+      render(v, st) {
+        const emf = 1.0 * 0.5 * v;
+        const Ic = emf / 0.5;
+        const Fpull = 1.0 * Ic * 0.5;
+        const Pjoule = Ic * Ic * 0.5;
+        const rodX = 136 + (v / 10) * 86;
+
+        const svgBody = `
+          <line x1="56" y1="74" x2="262" y2="74" stroke="var(--fg)" stroke-width="2.6"/>
+          <line x1="56" y1="194" x2="262" y2="194" stroke="var(--fg)" stroke-width="2.6"/>
+          <line x1="56" y1="74" x2="56" y2="194" stroke="var(--fg)" stroke-width="2.2"/>
+          ${resistorBox(32, 122, 48, 24, 'R=0.3Ω', '#0284c7')}
+
+          <rect x="${(rodX - 5).toFixed(1)}" y="64" width="10" height="140" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+          <text x="${rodX.toFixed(1)}" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">M (r=0.2Ω)</text>
+          <text x="${rodX.toFixed(1)}" y="218" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">N</text>
+
+          <line x1="${(rodX + 6).toFixed(1)}" y1="134" x2="${(rodX + 46).toFixed(1)}" y2="134" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+          <text x="${(rodX + 26).toFixed(1)}" y="124" text-anchor="middle" font-size="9.4" font-weight="800" fill="#059669">F kéo</text>
+
+          <line x1="${(rodX - 6).toFixed(1)}" y1="134" x2="${(rodX - 46).toFixed(1)}" y2="134" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+          <text x="${(rodX - 28).toFixed(1)}" y="124" text-anchor="middle" font-size="9.4" font-weight="800" fill="#dc2626">F(t) Lenz</text>
+
+          <rect x="278" y="30" width="222" height="216" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="292" y="54" font-size="10.2" font-weight="800" fill="var(--fg)">Máy Phát Tuyến Tính (v = ${v.toFixed(1)} m/s)</text>
+          <text x="292" y="80" font-size="9.5" fill="var(--fg)">• Suất điện động: e = ${emf.toFixed(2)} V</text>
+          <text x="292" y="102" font-size="9.5" fill="#0284c7" font-weight="700">• Dòng cảm ứng: I(c) = ${Ic.toFixed(2)} A</text>
+          <text x="292" y="124" font-size="9.5" fill="#7c3aed" font-weight="700">• Công suất nhiệt: P = ${Pjoule.toFixed(1)} W</text>
+          ${st >= 2 ? `<text x="292" y="150" font-size="9.4" font-weight="700" fill="#dc2626">• Tổng trở kín: R + r = 0.50 Ω</text>` : ''}
+          ${st >= 3 ? `<text x="292" y="172" font-size="9.4" font-weight="800" fill="#059669">• Bảo toàn: F × v = I²(R + r) = 32 W</text>` : ''}
+          ${st === 4 ? badgeStage4(294, 196, 190, 'Lực kéo F = 4 N') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>v = 8.0 m/s</code>: <code>e = 4.0 V ⇒ I<sub>c</sub> = 8.0 A ⇒ F = B I<sub>c</sub> ℓ</code> = <b>4 N</b> (khớp <code>32 W ÷ 8.0 m/s</code>)!`
+          : `Với tốc độ thử <code>v = ${v.toFixed(1)} m/s</code>: suất điện động cảm ứng <code>e = ${emf.toFixed(2)} V</code>, dòng cảm ứng <code>${Ic.toFixed(2)} A</code> và lực phanh từ Lenz <code>${Fpull.toFixed(2)} N</code>.`;
+        return { valText: `v = ${v.toFixed(1)} m/s`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 205-3: Máy biến thế truyền tải điện đi xa */
+  window.VARIANT_STAGE_CAPTIONS['205-3'] = {
+    title: 'Máy Biến Thế Tăng Thế & Đường Cong Giảm Hao Phí ΔP ~ 1/U²',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Trạm phát <code>P = 110 kW, U₁ = 2.2 kV</code> (<code>N₁ = 400 vòng</code>) truyền qua đường dây <code>R<sub>d</sub> = 20 Ω</code>. Kéo thử hệ số tăng thế <code>k = N₂ ÷ N₁</code>!',
+      '👣 <b>Bước 1/4:</b> Khi chưa tăng thế (<code>k = 1</code>): dòng truyền tải <code>I₁ = 50 A</code> làm hao phí tới <code>ΔP₁ = 50² × 20 = 50 000 W</code> (mất 45.5% công suất!).',
+      '🔎 <b>Bước 2/4:</b> Vì <code>ΔP = R<sub>d</sub> P² ÷ U²</code> tỉ lệ nghịch với <code>k²</code>, muốn giảm hao phí từ <code>50 000 W</code> xuống <code>500 W</code> (<code>100 lần</code>) cần <code>k = √100 = 10</code>!',
+      '📐 <b>Bước 3/4:</b> Tại <code>k = 10</code>: điện áp tăng lên <code>U₂ = 22 kV</code>, dòng dây giảm còn <code>I₂ = 5 A ⇒ ΔP₂ = 5² × 20 = 500 W</code>.',
+      '🎯 <b>Bước 4/4:</b> Số vòng dây cuộn thứ cấp máy biến thế là <code>N₂ = 10 × 400</code> = <b>4000 vòng</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['205-3'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔌 Hệ số tăng thế thử nghiệm <code>k = N₂ ÷ N₁</code>:',
+      min: 1, max: 12, step: 1, initVal: 4,
+      stageValues: [4, 1, 6, 10, 10],
+      render(k, st) {
+        const U2 = 2.2 * k; // kV
+        const I2 = 50 / k; // A
+        const dP = 50000 / (k * k); // W
+        const N2 = 400 * k;
+
+        const svgBody = `
+          <rect x="28" y="42" width="194" height="196" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="125" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="var(--fg)">Lõi Thép Máy Biến Thế</text>
+          <rect x="74" y="84" width="102" height="106" rx="6" fill="none" stroke="#64748b" stroke-width="10"/>
+          <path d="${springPath(74, 96, 178, 5, 9)}" fill="none" stroke="#d97706" stroke-width="2.4"/>
+          <path d="${springPath(176, 92, 182, clamp(4 + k, 5, 11), 10)}" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <text x="74" y="214" text-anchor="middle" font-size="9.2" font-weight="800" fill="#d97706">N₁ = 400 vòng</text>
+          <text x="176" y="214" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0284c7">N₂ = k·N₁</text>
+
+          <rect x="242" y="42" width="256" height="196" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="258" y="66" font-size="10.2" font-weight="800" fill="var(--fg)">Đường Dây R(d) = 20 Ω (Hệ số k = ${k})</text>
+          <text x="258" y="92" font-size="9.6" fill="#0284c7" font-weight="700">• Điện áp truyền tải: U₂ = ${U2.toFixed(1)} kV</text>
+          <text x="258" y="114" font-size="9.6" fill="var(--fg)">• Dòng trên dây: I₂ = ${I2.toFixed(2)} A</text>
+          <text x="258" y="138" font-size="9.8" font-weight="800" fill="${Math.abs(dP - 500) < 1 ? '#059669' : '#dc2626'}">• Hao phí ΔP = ${dP.toFixed(0)} W (Mục tiêu: 500 W)</text>
+          ${st >= 2 ? `<text x="258" y="164" font-size="9.4" font-weight="700" fill="#7c3aed">• Giảm hao phí 100 lần ⇒ Tăng áp √100 = 10 lần!</text>` : ''}
+          ${st === 4 ? badgeStage4(264, 188, 214, 'k = 10 ⇒ N₂ = 4000 vòng') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tăng áp <code>k = 10 lần</code> (<code>U₂ = 22.0 kV, I₂ = 5.0 A</code>) đưa hao phí về đúng <code>500 W</code> ⇒ <b>N₂ = 4000 vòng</b>!`
+          : `Với hệ số tăng thế thử <code>k = ${k}</code>: điện áp đầu dây là <code>${U2.toFixed(1)} kV</code>, công suất tỏa nhiệt hao phí trên đường dây là <code>ΔP = ${dP.toFixed(0)} W</code>${st === 0 ? '' : ` (ứng với <code>N₂ = ${N2} vòng</code>)`}.`;
+        return { valText: `k = ${k} lần`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 205-4: Thả nam châm rơi về phía vòng dây đồng trên cân điện tử */
+  window.VARIANT_STAGE_CAPTIONS['205-4'] = {
+    title: 'Tương Tác Từ Cảm Ứng Lenz & Phản Lực Newton III Lên Mặt Cân Điện Tử',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Vòng dây đồng (<code>60 g → 600 mN</code>) đặt trên cân điện tử; nam châm (<code>50 g</code>) rơi thẳng đứng xuống tâm vòng. Kéo thử gia tốc rơi <code>a</code> của nam châm!',
+      '👣 <b>Bước 1/4:</b> Khi nam châm tiến lại gần làm từ thông tăng, dòng cảm ứng trong vòng dây sinh lực đẩy từ <code>F<sub>t</sub></code> hướng <b>thẳng đứng lên trên</b> hãm nam châm lại!',
+      '🔎 <b>Bước 2/4:</b> Với gia tốc đo được <code>a = 6.4 m/s² &lt; g</code>: lực đẩy từ lên nam châm là <code>F<sub>t</sub> = 0.050 × (10 − 6.4) = 0.18 N = 180 mN</code>.',
+      '📐 <b>Bước 3/4:</b> Theo Định luật III Newton, nam châm đẩy ngược vòng dây <b>hướng thẳng đứng xuống mặt cân</b> một lực <code>F\'<sub>t</sub> = 180 mN</code>!',
+      '🎯 <b>Bước 4/4:</b> Số chỉ của cân điện tử đỡ vòng dây tại thời điểm đó là <code>600 + 180</code> = <b>780 mN</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['205-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🧲 Gia tốc rơi tức thời của nam châm <code>a</code>:',
+      min: 2.0, max: 10.0, step: 0.4, initVal: 10.0,
+      stageValues: [10.0, 8.0, 6.4, 6.4, 6.4],
+      render(a, st) {
+        const Ft = Math.round(0.05 * (10 - a) * 1000); // mN
+        const scaleRead = 600 + Ft;
+
+        const svgBody = `
+          <rect x="98" y="34" width="32" height="62" rx="4" fill="#dc2626"/>
+          <rect x="98" y="65" width="32" height="31" rx="2" fill="#0284c7"/>
+          <text x="114" y="53" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">N</text>
+          <text x="114" y="85" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">S</text>
+          <text x="140" y="66" font-size="9.4" font-weight="700" fill="var(--fg)">50 g (a=${a.toFixed(1)} m/s² ↓)</text>
+
+          ${Ft > 0 ? `
+            <line x1="84" y1="88" x2="84" y2="${(88 - clamp(Ft * 0.16, 12, 46)).toFixed(1)}" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+            <text x="78" y="72" text-anchor="end" font-size="9.2" font-weight="800" fill="#059669">F(t)↑</text>
+          ` : ''}
+
+          <ellipse cx="114" cy="158" rx="68" ry="18" fill="none" stroke="#d97706" stroke-width="5"/>
+          <text x="192" y="162" font-size="9.4" font-weight="800" fill="#d97706">Vòng đồng 60 g</text>
+          ${Ft > 0 && st >= 3 ? `
+            <line x1="114" y1="162" x2="114" y2="196" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+            <text x="122" y="190" font-size="9.2" font-weight="800" fill="#7c3aed">F'(t)=${Ft}mN ↓</text>
+          ` : ''}
+
+          <rect x="44" y="198" width="140" height="44" rx="7" fill="var(--card-alt)" stroke="var(--fg)" stroke-width="2"/>
+          <rect x="66" y="208" width="96" height="24" rx="4" fill="#0f172a"/>
+          <text x="114" y="224" text-anchor="middle" font-size="11" font-weight="800" fill="#34d399">${scaleRead} mN</text>
+
+          <rect x="272" y="34" width="228" height="210" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="286" y="58" font-size="10.2" font-weight="800" fill="var(--fg)">Động Lực Học Cảm Ứng Lenz</text>
+          <text x="286" y="84" font-size="9.5" fill="var(--fg)">• Trọng lượng vòng đồng: 600 mN</text>
+          <text x="286" y="106" font-size="9.5" fill="#059669" font-weight="700">• Lực hãm nam châm: F(t) = ${Ft} mN (↑)</text>
+          ${st >= 2 ? `<text x="286" y="130" font-size="9.4" font-weight="700" fill="#0284c7">• m(nc)·(g − a) = 0.05 × 3.6 = 180 mN</text>` : ''}
+          ${st >= 3 ? `<text x="286" y="152" font-size="9.4" font-weight="700" fill="#7c3aed">• Newton III: nén vòng xuống +180 mN</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 192, 196, 'Số chỉ cân = 780 mN') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Tại <code>a = 6.4 m/s²</code>: phản lực từ Lenz nén thêm <code>180 mN</code> lên vòng dây <code>600 mN</code> ⇒ Cân chỉ <b>780 mN</b>!`
+          : `Khi nam châm rơi với gia tốc <code>a = ${a.toFixed(1)} m/s²</code>: lực đẩy từ hãm nam châm là <code>${Ft} mN</code> và đĩa cân chịu tổng lực nén <code>${scaleRead} mN</code>.`;
+        return { valText: `a = ${a.toFixed(1)} m/s²`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 206 — HỘP ĐEN ĐIỆN TRỞ & SAI SỐ VÔN–AMPE KẾ (4 LABS)
+     ======================================================================== */
+  window.VIZ_STAGE_CAPTIONS_EXT.phys_206_blackbox = [
+    '🖼️ <b>Bước 0/4 (Sơ đồ Ampe kế mắc trong):</b> Vôn kế chỉ <code>U<sub>V</sub> = 18.0 V</code> bao ngoài nhánh nối tiếp <code>{R<sub>x</sub> + Ampe kế}</code> (<code>I<sub>A</sub> = 15.0 mA</code>). Kéo thử điện trở nội <code>R<sub>A</sub></code>!',
+    '👣 <b>Bước 1/4 (Dòng thật tuyệt đối):</b> Dòng rẽ qua vôn kế đi ở vòng ngoài nên dòng qua <code>R<sub>x</sub></code> bằng chính xác <code>I<sub>A</sub> = 0.015 A</code> (độc lập hoàn toàn với <code>R<sub>V</sub></code>!).',
+    '🔎 <b>Bước 2/4 (Tổng trở nhánh trong):</b> Thương số đo <code>U<sub>V</sub> ÷ I<sub>A</sub> = 18.0 ÷ 0.015 = 1200 Ω</code> chính là tổng <code>R<sub>x</sub> + R<sub>A</sub></code>.',
+    '📐 <b>Bước 3/4 (Khử sụt áp dụng cụ):</b> Với thông số kỹ thuật <code>R<sub>A</sub> = 40 Ω</code>, ampe kế tự chiếm mất hiệu điện thế <code>U<sub>A</sub> = 0.6 V</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Hiệu chỉnh sai số hệ thống thu được giá trị thật <code>1200 − 40</code> = <b>1160 Ω</b>!'
+  ];
+
+  window.VIZ_REGISTRY.phys_206_blackbox = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔧 Điện trở nội của Ampe kế <code>R<sub>A</sub></code>:',
+      min: 0, max: 80, step: 5, initVal: 0,
+      stageValues: [0, 15, 25, 40, 40],
+      render(RA, st) {
+        const Rmeas = 18.0 / 0.015; // 1200
+        const RxTrue = Rmeas - RA;
+        const UA = 0.015 * RA;
+        const Ux = 18.0 - UA;
+
+        const svgBody = `
+          <rect x="24" y="34" width="234" height="208" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="141" y="56" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--fg)">Sơ Đồ Ampe Kế Mắc Trong</text>
+
+          <line x1="42" y1="158" x2="240" y2="158" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="62" y1="92" x2="62" y2="158" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="220" y1="92" x2="220" y2="158" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="62" y1="92" x2="220" y2="92" stroke="#7c3aed" stroke-width="2"/>
+
+          <circle cx="141" cy="92" r="15" fill="var(--card)" stroke="#7c3aed" stroke-width="2.2"/>
+          <text x="141" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c3aed">V</text>
+          <text x="141" y="72" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7c3aed">U(V) = 18.0 V</text>
+
+          ${resistorBox(76, 146, 56, 24, 'Rₓ = ?', '#0284c7')}
+          <circle cx="178" cy="158" r="15" fill="var(--card)" stroke="#059669" stroke-width="2.2"/>
+          <text x="178" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">A</text>
+          <text x="141" y="198" text-anchor="middle" font-size="9.2" font-weight="800" fill="#059669">I(A) = 15.0 mA • R(A) = ${RA} Ω</text>
+
+          <rect x="274" y="34" width="226" height="208" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="288" y="58" font-size="10.2" font-weight="800" fill="var(--fg)">Phân Tích Sai Số Hệ Thống</text>
+          <text x="288" y="84" font-size="9.5" fill="var(--fg)">• Tỉ số thô U÷I: 1200 Ω</text>
+          <text x="288" y="106" font-size="9.5" fill="#d97706" font-weight="700">• Sụt áp trên A: U(A) = ${UA.toFixed(2)} V</text>
+          <text x="288" y="128" font-size="9.5" fill="#0284c7" font-weight="700">• Áp thực trên Rₓ: Uₓ = ${Ux.toFixed(2)} V</text>
+          ${st >= 1 ? `<text x="288" y="152" font-size="9.3" font-weight="700" fill="#059669">• Dòng Iₓ = I(A) (không phụ thuộc R(V)!)</text>` : ''}
+          ${st >= 2 ? `<text x="288" y="172" font-size="9.4" font-weight="800" fill="#7c3aed">• Rₓ = 1200 − R(A)</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 192, 196, 'Giá trị thật Rₓ = 1160 Ω') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khử điện trở nội <code>R<sub>A</sub> = 40 Ω</code> khỏi tổng trở đo <code>1200 Ω</code> ⇒ Điện trở thật <b>R<sub>x</sub> = 1160 Ω</b>!`
+          : `Với <code>R<sub>A</sub> = ${RA} Ω</code>: sụt áp trên ampe kế là <code>${UA.toFixed(2)} V</code>, giá trị hiệu chỉnh tương ứng là <code>${RxTrue} Ω</code>.`;
+        return { valText: `R(A) = ${RA} Ω`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 206-2: Sơ đồ Vôn kế mắc trong (Short Shunt) */
+  window.VARIANT_STAGE_CAPTIONS['206-2'] = {
+    title: 'Sơ Đồ Vôn Kế Mắc Trong & Khử Dòng Rẽ Qua Vôn Kế Thực Tế',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Vôn kế (<code>U<sub>V</sub> = 12.0 V</code>) mắc song song trực tiếp với <code>R<sub>x</sub></code>; ampe kế ở ngoài chỉ <code>I<sub>A</sub> = 50.0 mA</code>. Kéo thử điện trở nội vôn kế <code>R<sub>V</sub></code>!',
+      '👣 <b>Bước 1/4:</b> Vôn kế ôm trực tiếp hai đầu <code>R<sub>x</sub></code> nên <code>U<sub>x</sub> = 12.0 V</code> đúng tuyệt đối (điện trở <code>R<sub>A</sub> = 2.5 Ω</code> bên ngoài không gây sai số!).',
+      '🔎 <b>Bước 2/4:</b> Với <code>R<sub>V</sub> = 1200 Ω</code>, dòng điện rẽ qua bản thân vôn kế là <code>I<sub>V</sub> = 12.0 ÷ 1200 = 0.010 A = 10.0 mA</code>.',
+      '📐 <b>Bước 3/4:</b> Dòng điện thật đi qua <code>R<sub>x</sub></code> là <code>I<sub>x</sub> = I<sub>A</sub> − I<sub>V</sub> = 50.0 − 10.0 = 40.0 mA = 0.040 A</code>.',
+      '🎯 <b>Bước 4/4:</b> Giá trị thật của điện trở là <code>R<sub>x</sub> = 12.0 ÷ 0.040</code> = <b>300 Ω</b> (lớn hơn hẳn giá trị thô 240 Ω)!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['206-2'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📟 Điện trở nội của Vôn kế <code>R<sub>V</sub></code>:',
+      min: 800, max: 2400, step: 200, initVal: 2400,
+      stageValues: [2400, 1800, 1200, 1200, 1200],
+      render(RV, st) {
+        const IVmA = (12.0 / RV) * 1000;
+        const IxmA = 50.0 - IVmA;
+        const Rx = 12.0 / (IxmA / 1000);
+
+        const svgBody = `
+          <rect x="22" y="34" width="238" height="208" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="141" y="56" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--fg)">Sơ Đồ Vôn Kế Mắc Trong</text>
+
+          <line x1="34" y1="154" x2="96" y2="154" stroke="var(--fg)" stroke-width="2"/>
+          <circle cx="66" cy="154" r="14" fill="var(--card)" stroke="#059669" stroke-width="2.2"/>
+          <text x="66" y="158" text-anchor="middle" font-size="10.2" font-weight="800" fill="#059669">A</text>
+          <text x="66" y="182" text-anchor="middle" font-size="8.9" font-weight="700" fill="#059669">50 mA</text>
+
+          <line x1="96" y1="154" x2="228" y2="154" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="112" y1="94" x2="112" y2="154" stroke="#7c3aed" stroke-width="2"/>
+          <line x1="210" y1="94" x2="210" y2="154" stroke="#7c3aed" stroke-width="2"/>
+          <line x1="112" y1="94" x2="210" y2="94" stroke="#7c3aed" stroke-width="2"/>
+          <circle cx="161" cy="94" r="14" fill="var(--card)" stroke="#7c3aed" stroke-width="2.2"/>
+          <text x="161" y="98" text-anchor="middle" font-size="10.2" font-weight="800" fill="#7c3aed">V</text>
+          <text x="161" y="74" text-anchor="middle" font-size="9.1" font-weight="800" fill="#7c3aed">12.0V (I(V)=${IVmA.toFixed(1)}mA)</text>
+
+          ${resistorBox(132, 142, 58, 24, 'Rₓ = ?', '#0284c7')}
+          <text x="161" y="198" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0284c7">Dòng thực Iₓ = ${IxmA.toFixed(1)} mA</text>
+
+          <rect x="274" y="34" width="226" height="208" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="288" y="58" font-size="10.2" font-weight="800" fill="var(--fg)">Tách Dòng Rẽ Tại Nút Đo</text>
+          <text x="288" y="84" font-size="9.5" fill="var(--fg)">• Phép chia thô 12÷0.05: 240 Ω</text>
+          <text x="288" y="106" font-size="9.5" fill="#7c3aed" font-weight="700">• Dòng rẽ qua V: ${IVmA.toFixed(1)} mA</text>
+          <text x="288" y="128" font-size="9.5" fill="#0284c7" font-weight="700">• Dòng qua Rₓ: ${IxmA.toFixed(1)} mA</text>
+          ${st >= 1 ? `<text x="288" y="152" font-size="9.3" font-weight="700" fill="#d97706">• R(A) = 2.5 Ω nằm ngoài ⇒ Không ảnh hưởng!</text>` : ''}
+          ${st >= 3 ? `<text x="288" y="172" font-size="9.4" font-weight="800" fill="#059669">• Rₓ = U(V) ÷ Iₓ = 12.0 ÷ 0.040</text>` : ''}
+          ${st === 4 ? badgeStage4(288, 190, 196, 'Giá trị thật Rₓ = 300 Ω') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Với <code>R<sub>V</sub> = 1200 Ω</code>: <code>I<sub>V</sub> = 10.0 mA ⇒ I<sub>x</sub> = 40.0 mA</code> ⇒ Giá trị thật <b>R<sub>x</sub> = 300 Ω</b>!`
+          : `Với <code>R<sub>V</sub> = ${RV} Ω</code>: vôn kế hút mất dòng rẽ <code>${IVmA.toFixed(1)} mA</code>, còn lại <code>${IxmA.toFixed(1)} mA</code> chạy qua <code>R<sub>x</sub></code> (ứng với <code>${Rx.toFixed(1)} Ω</code>).`;
+        return { valText: `R(V) = ${RV} Ω`, svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 206-3: Hộp đen 3 chốt hình Sao */
+  window.VARIANT_STAGE_CAPTIONS['206-3'] = {
+    title: 'Giải Mã Hộp Đen 3 Chốt Mạng Hình Sao & Phép Đo Chập Chốt B ≡ C',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Hộp đen 3 chốt <code>A, B, C</code> chứa mạng Sao ẩn bên trong. Kéo thanh chọn chế độ cắm que đo Ôm kế!',
+      '👣 <b>Bước 1/4:</b> Ba phép đo hở chốt thứ ba cho hệ tổng đối xứng: <code>R<sub>A</sub> + R<sub>B</sub> = 11 Ω</code>, <code>R<sub>B</sub> + R<sub>C</sub> = 18 Ω</code>, <code>R<sub>C</sub> + R<sub>A</sub> = 17 Ω</code>.',
+      '🔎 <b>Bước 2/4:</b> Mở tia X nắp hộp: nửa tổng bằng <code>(11 + 18 + 17) ÷ 2 = 23 Ω</code> ⇒ Giải ra <code>R<sub>A</sub> = 5 Ω, R<sub>B</sub> = 6 Ω, R<sub>C</sub> = 12 Ω</code>!',
+      '📐 <b>Bước 3/4:</b> Nối dây đồng chập tắt hai chốt ngoài <code>B ≡ C</code>: hai nhánh <code>R<sub>B</sub> = 6 Ω</code> và <code>R<sub>C</sub> = 12 Ω</code> mắc song song cho <code>(6 × 12) ÷ 18 = 4 Ω</code>.',
+      '🎯 <b>Bước 4/4:</b> Tổng trở đo giữa <code>A</code> và cụm <code>(BC)</code> là <code>5 + 4</code> = <b>9 Ω</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['206-3'] = function (mountEl) {
+    const modeNames = ['1: Đo A–B (hở C)', '2: Đo B–C (hở A)', '3: Đo C–A (hở B)', '4: Chập B≡C, đo A–(BC)'];
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '🔌 Chế độ cắm que đo Ôm kế:',
+      min: 1, max: 4, step: 1, initVal: 1,
+      stageValues: [1, 2, 3, 4, 4],
+      render(mRaw, st) {
+        const mode = Math.round(mRaw);
+        const showXray = st >= 2;
+        const meterText = mode === 1 ? '11.0 Ω' : (mode === 2 ? '18.0 Ω' : (mode === 3 ? '17.0 Ω' : (st === 4 ? '9.0 Ω' : '? Ω')));
+
+        const svgBody = `
+          <rect x="44" y="42" width="212" height="188" rx="14" fill="${showXray ? 'var(--card-alt)' : '#1e293b'}" stroke="#0284c7" stroke-width="2.4"/>
+          <text x="150" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="${showXray ? 'var(--fg)' : '#e2e8f0'}">${showXray ? 'Cấu Trúc Sao Bên Trong Hộp' : 'HỘP ĐEN KÍN 3 CHỐT'}</text>
+
+          <circle cx="44" cy="136" r="6" fill="#0284c7"/>
+          <text x="28" y="140" text-anchor="end" font-size="10.5" font-weight="800" fill="#0284c7">A</text>
+          <circle cx="256" cy="88" r="6" fill="#059669"/>
+          <text x="270" y="92" font-size="10.5" font-weight="800" fill="#059669">B</text>
+          <circle cx="256" cy="184" r="6" fill="#d97706"/>
+          <text x="270" y="188" font-size="10.5" font-weight="800" fill="#d97706">C</text>
+
+          ${showXray ? `
+            <line x1="50" y1="136" x2="150" y2="136" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="150" y1="136" x2="250" y2="88" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="150" y1="136" x2="250" y2="184" stroke="var(--fg)" stroke-width="2"/>
+            <circle cx="150" cy="136" r="4" fill="#dc2626"/>
+            ${resistorBox(74, 125, 52, 22, 'R₁(A)=5Ω', '#0284c7')}
+            ${resistorBox(176, 94, 54, 22, 'R₂(B)=6Ω', '#059669')}
+            ${resistorBox(176, 156, 58, 22, 'R₃(C)=12Ω', '#d97706')}
+          ` : `
+            <text x="150" y="144" text-anchor="middle" font-size="26" font-weight="900" fill="#38bdf8">?</text>
+          `}
+
+          ${mode === 4 ? `
+            <path d="M 256 88 C 288 88, 288 184, 256 184" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+            <text x="288" y="140" font-size="9.3" font-weight="800" fill="#dc2626">Dây nối tắt</text>
+          ` : ''}
+
+          <rect x="312" y="38" width="188" height="196" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
+          <text x="406" y="62" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--fg)">Đồng Hồ Ôm Kế Số</text>
+          <rect x="336" y="76" width="140" height="36" rx="6" fill="#0f172a"/>
+          <text x="406" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#38bdf8">${meterText}</text>
+
+          <text x="326" y="134" font-size="9.4" fill="var(--fg)">• R(AB) = 11 Ω • R(BC) = 18 Ω</text>
+          <text x="326" y="154" font-size="9.4" fill="var(--fg)">• R(CA) = 17 Ω ⇒ Tổng÷2 = 23 Ω</text>
+          ${st >= 3 ? `<text x="326" y="176" font-size="9.4" font-weight="700" fill="#7c3aed">• Chập B≡C: 5 + (6∥12) = 5 + 4</text>` : ''}
+          ${st === 4 ? badgeStage4(324, 192, 164, 'Ôm kế chỉ: 9 Ω') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Khi nối tắt <code>B ≡ C</code>: <code>R<sub>A</sub> = 5 Ω</code> nối tiếp <code>(6 Ω ∥ 12 Ω = 4 Ω)</code> ⇒ Ôm kế chỉ đúng <b>9 Ω</b>!`
+          : `Đang ở chế độ <b>${modeNames[mode - 1]}</b>: ${mode < 4 ? `ôm kế đo trực tiếp tổng hai nhánh nối tiếp bằng <code>${meterText}</code>.` : 'hãy giải 3 điện trở bên trong hộp để tính tổng trở tương đương khi chập B với C!'}`;
+        return { valText: modeNames[mode - 1], svgBody, readoutHtml };
+      }
+    });
+  };
+
+  /* 206-4: Phương pháp đường tải hộp nguồn & linh kiện phi tuyến */
+  window.VARIANT_STAGE_CAPTIONS['206-4'] = {
+    title: 'Phương Pháp Đường Tải Hộp Nguồn U = 12 − 4I Giao Với Đặc Tuyến U = I²',
+    caps: [
+      '🖼️ <b>Bước 0/4:</b> Hộp nguồn kín có 2 điểm đo chuẩn <code>(0.5 A; 10.0 V)</code> và <code>(2.5 A; 2.0 V)</code>, chuẩn bị đấu với linh kiện phi tuyến <code>U = I²</code>. Kéo thử dòng điện <code>I</code>!',
+      '👣 <b>Bước 1/4:</b> Kẻ đường thẳng tải đi qua 2 điểm đo: độ dốc cho điện trở trong <code>r = (10 − 2) ÷ (2.5 − 0.5) = 4 Ω</code> và tung độ gốc <code>U₀ = 12.0 V</code>.',
+      '🔎 <b>Bước 2/4:</b> Vẽ đường cong đặc tuyến Vôn–Ampe của linh kiện phi tuyến <code>U = I²</code> trên cùng hệ trục tọa độ <code>U–I</code>.',
+      '📐 <b>Bước 3/4:</b> Điểm làm việc ổn định là giao điểm duy nhất <code>I² = 12 − 4I ⇒ M(I = 2.0 A; U = 4.0 V)</code>.',
+      '🎯 <b>Bước 4/4:</b> Công suất điện tiêu thụ trên linh kiện phi tuyến tại điểm làm việc <code>M</code> là <code>4.0 × 2.0</code> = <b>8 W</b>!'
+    ]
+  };
+
+  window.VARIANT_VIZ_REGISTRY['206-4'] = function (mountEl) {
+    mountInteractiveLab(mountEl, {
+      sliderLabel: '📈 Quét dòng điện khảo sát <code>I</code> trên mặt phẳng U–I:',
+      min: 0.2, max: 2.8, step: 0.1, initVal: 1.0,
+      stageValues: [1.0, 1.5, 2.3, 2.0, 2.0],
+      render(I, st) {
+        const gx = (iv) => 68 + (iv / 3.2) * 392;
+        const gy = (uv) => 232 - (uv / 13.0) * 184;
+        const Usource = 12 - 4 * I;
+        const Udev = I * I;
+
+        let paraPts = '';
+        for (let iv = 0; iv <= 3.1; iv += 0.15) {
+          paraPts += `${gx(iv).toFixed(1)},${gy(iv * iv).toFixed(1)} `;
+        }
+
+        const svgBody = `
+          <line x1="68" y1="38" x2="68" y2="232" stroke="var(--fg)" stroke-width="1.6"/>
+          <line x1="68" y1="232" x2="478" y2="232" stroke="var(--fg)" stroke-width="1.6"/>
+          <text x="22" y="46" font-size="9.5" font-weight="800" fill="var(--fg)">U (V)</text>
+          <text x="486" y="248" text-anchor="end" font-size="9.5" font-weight="800" fill="var(--fg)">I (A)</text>
+
+          ${[2, 4, 10, 12].map(uv => `
+            <line x1="64" y1="${gy(uv).toFixed(1)}" x2="466" y2="${gy(uv).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <text x="58" y="${(gy(uv) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.1" fill="var(--muted)">${uv}</text>
+          `).join('')}
+          ${[0.5, 1.0, 2.0, 2.5, 3.0].map(iv => `
+            <text x="${gx(iv).toFixed(1)}" y="247" text-anchor="middle" font-size="9" fill="var(--muted)">${iv}</text>
+          `).join('')}
+
+          <circle cx="${gx(0.5).toFixed(1)}" cy="${gy(10).toFixed(1)}" r="4.8" fill="#0284c7"/>
+          <circle cx="${gx(2.5).toFixed(1)}" cy="${gy(2).toFixed(1)}" r="4.8" fill="#0284c7"/>
+
+          ${st >= 1 ? `
+            <line x1="${gx(0).toFixed(1)}" y1="${gy(12).toFixed(1)}" x2="${gx(3.0).toFixed(1)}" y2="${gy(0).toFixed(1)}" stroke="#0284c7" stroke-width="2.4"/>
+            <text x="${gx(0.75).toFixed(1)}" y="${gy(10.6).toFixed(1)}" font-size="9.4" font-weight="800" fill="#0284c7">Đường tải U = 12 − 4I</text>
+          ` : ''}
+
+          <polyline points="${paraPts.trim()}" fill="none" stroke="#d97706" stroke-width="2.4"/>
+          <text x="${gx(2.7).toFixed(1)}" y="${gy(8.6).toFixed(1)}" font-size="9.4" font-weight="800" fill="#d97706">U = I²</text>
+
+          <line x1="${gx(I).toFixed(1)}" y1="44" x2="${gx(I).toFixed(1)}" y2="232" stroke="var(--muted)" stroke-dasharray="2 2"/>
+          <circle cx="${gx(I).toFixed(1)}" cy="${gy(Udev).toFixed(1)}" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+          ${st >= 1 ? `<circle cx="${gx(I).toFixed(1)}" cy="${gy(Usource).toFixed(1)}" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>` : ''}
+
+          ${st >= 3 ? `
+            <circle cx="${gx(2.0).toFixed(1)}" cy="${gy(4.0).toFixed(1)}" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+            <text x="${(gx(2.0) + 10).toFixed(1)}" y="${(gy(4.0) + 4).toFixed(1)}" font-size="9.6" font-weight="800" fill="#059669">M(2.0 A; 4.0 V)</text>
+          ` : ''}
+          ${st === 4 ? badgeStage4(236, 40, 232, 'Điểm M(2A; 4V) ⇒ P = 8 W') : ''}
+        `;
+
+        const readoutHtml = st === 4
+          ? `Giao điểm đường tải và đặc tuyến tại <code>M(I = 2.0 A; U = 4.0 V)</code> ⇒ Công suất linh kiện phi tuyến <b>P = 8 W</b>!`
+          : `Tại dòng thử <code>I = ${I.toFixed(1)} A</code>: linh kiện phi tuyến đòi hỏi điện áp <code>U = I² = ${Udev.toFixed(2)} V</code>${st >= 1 ? `, trong khi hai cực hộp nguồn cấp <code>12 − 4I = ${Usource.toFixed(2)} V</code>` : ''}.`;
+        return { valText: `I = ${I.toFixed(1)} A`, svgBody, readoutHtml };
+      }
+    });
+  };
+})();
