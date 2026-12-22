@@ -2496,6 +2496,7 @@
       activeSolIdx = 0;
     } else if (clamped >= 3) {
       if (activeSolPane === 'idea') activeSolPane = 'proof';
+      if (clamped === 4) activeSolIdx = 'all';
     }
 
     const prob = problems.find(p => p.id === currentId);
@@ -4752,6 +4753,9 @@
       window.switchAppView('studio');
       selectProblem(probId, examIdx || 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    formatSolutionSteps: function (rawHtml) {
+      return formatEditorialSolutionHtml(rawHtml, '', true);
     },
     playSuccessChime: playGentleSuccessChime,
     enhanceMath: enhanceMathAndSvgLinks

@@ -29,6 +29,7 @@
   let examTimerHandle = null;
   let examUserAnswers = {};    // qIndex -> string (for 'short' / 'mcq') or {0:true/false,1:...,2:...,3:...} (for 'tf4')
   let examFlags = {};          // qIndex -> boolean
+  let examRevealedQuestions = {}; // qIndex -> boolean (per-question check in Open Practice mode)
   let examLastReport = null;
   let examHistory = {};        // examId -> { bestPct, bestScore, maxScore, attempts, lastAt }
 
@@ -162,8 +163,8 @@
         <b>💡 Công thức &amp; Hướng tính:</b> ${activeDrillInst.hintHtml || ''}
       </div>
       <div id="param-drill-sol" class="${drillSolShown ? '' : 'hidden'}" style="margin-top:9px;padding:10px 13px;border-radius:9px;background:var(--card);border-left:3.5px solid var(--primary);font-size:13.4px;line-height:1.6;">
-        <b>📖 Lời giải chi tiết với bộ tham số vừa sinh:</b>
-        <div style="margin-top:5px;">${activeDrillInst.solutionHtml || ''}</div>
+        <b>📖 Lời giải chi tiết từng bước với bộ tham số vừa sinh:</b>
+        <div class="sol-steps-timeline" style="margin-top:8px;">${(window.OLYMPIAD_RUNTIME && typeof window.OLYMPIAD_RUNTIME.formatSolutionSteps === 'function') ? window.OLYMPIAD_RUNTIME.formatSolutionSteps(activeDrillInst.solutionHtml || '') : (activeDrillInst.solutionHtml || '')}</div>
       </div>
     `;
     if (window.OLYMPIAD_RUNTIME && typeof window.OLYMPIAD_RUNTIME.enhanceMath === 'function') {
@@ -282,6 +283,7 @@
     examSubmitted = false;
     examUserAnswers = {};
     examFlags = {};
+    examRevealedQuestions = {};
     examLastReport = null;
     examElapsedSec = 0;
     examRemainingSec = (found.durationMinutes || 60) * 60;
@@ -336,6 +338,12 @@
 
   window.toggleExamQuestionFlag = function (qIdx) {
     examFlags[qIdx] = !examFlags[qIdx];
+    renderExamStudioPanel();
+  };
+
+  window.toggleOpenExamQuestionSolution = function (qIdx) {
+    if (examTimedMode || examSubmitted) return;
+    examRevealedQuestions[qIdx] = !examRevealedQuestions[qIdx];
     renderExamStudioPanel();
   };
 
@@ -540,6 +548,9 @@
         h1{font-size:18.5px;margin:3px 0;}
         .m-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;padding:0 2px;}
         .m-frac .num{border-bottom:1px solid currentColor;padding:0 2px;}
+        .math-block{margin:7px 0;padding:7px 11px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;font-weight:700;text-align:center;}
+        ul,ol{margin:5px 0;padding-left:19px;}
+        li{margin:3px 0;}
         code{font-family:Consolas,monospace;background:#f1f5f9;padding:1px 4px;border-radius:4px;}
       <` + `/style><` + `/head><body>
       <div class="head">
@@ -674,8 +685,15 @@
       `;
     }
 
+    const fmtSteps = (h) => (window.OLYMPIAD_RUNTIME && typeof window.OLYMPIAD_RUNTIME.formatSolutionSteps === 'function')
+      ? window.OLYMPIAD_RUNTIME.formatSolutionSteps(h || '')
+      : (h || '');
+
     const questionsHtml = ex.questions.map((q, idx) => {
-      const qRep = (examSubmitted && examLastReport) ? examLastReport.qReports[idx] : null;
+      const isQRevealed = examSubmitted || (!examTimedMode && Boolean(examRevealedQuestions[idx]));
+      const qRep = (examSubmitted && examLastReport)
+        ? examLastReport.qReports[idx]
+        : (isQRevealed ? gradeSingleExamQuestion(q, examUserAnswers[idx]) : null);
       const cardStateCls = qRep
         ? (qRep.status === 'correct' ? ' q-correct' : (qRep.status === 'partial' ? ' q-partial' : ' q-wrong'))
         : '';
@@ -692,7 +710,7 @@
             ${(q.options || []).map(opt => {
               const okKey = String(opt.key || '').toUpperCase();
               let oCls = 'exam-mcq-opt';
-              if (examSubmitted) {
+              if (isQRevealed) {
                 if (okKey === rightOpt) oCls += ' opt-right';
                 else if (curPick === okKey) oCls += ' opt-wrong';
               } else if (curPick === okKey) {
@@ -714,7 +732,7 @@
           <div class="exam-tf4-wrap">
             ${(q.statements || []).map((st, sIdx) => {
               const uVal = uMap[sIdx];
-              const verdictBadge = examSubmitted
+              const verdictBadge = isQRevealed
                 ? `<span style="font-size:11.6px;font-weight:850;color:${uVal === Boolean(st.isTrue) ? 'var(--primary)' : 'var(--rose)'};">${st.isTrue ? 'Đáp án: ĐÚNG' : 'Đáp án: SAI'} ${uVal === Boolean(st.isTrue) ? '✓' : '✗'}</span>`
                 : '';
               return `
@@ -747,10 +765,20 @@
         `;
       }
 
-      const explainBlock = examSubmitted
+      const openModeQuickCheckBar = (!examTimedMode && !examSubmitted)
+        ? `
+          <div style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn ${isQRevealed ? '' : 'btn-amber'} stepper-btn" onclick="toggleOpenExamQuestionSolution(${idx})">
+              ${isQRevealed ? '▴ Ẩn lời giải chi tiết câu này' : '📖 Chấm thử &amp; Xem lời giải chi tiết từng bước'}
+            </button>
+          </div>
+        `
+        : '';
+
+      const explainBlock = (isQRevealed && qRep)
         ? `
           <div class="exam-q-explain">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
               <b style="color:${qRep.status === 'correct' ? 'var(--primary)' : (qRep.status === 'partial' ? 'var(--amber)' : 'var(--rose)')};">
                 ${qRep.status === 'correct' ? '✓ ' : (qRep.status === 'partial' ? '◐ ' : '✗ ')}${qRep.detail}
               </b>
@@ -760,7 +788,7 @@
                 </div>
               ` : ''}
             </div>
-            <div>${q.explanationHtml || ''}</div>
+            <div class="sol-steps-timeline">${fmtSteps(q.explanationHtml || '')}</div>
           </div>
         `
         : '';
@@ -778,6 +806,7 @@
           <div style="font-size:14.5px;line-height:1.64;">${q.promptHtml}</div>
           ${q.svgHtml ? `<div class="viz-svg-wrap" style="margin-top:10px;max-width:520px;">${q.svgHtml}</div>` : ''}
           ${interactionHtml}
+          ${openModeQuickCheckBar}
           ${explainBlock}
         </div>
       `;
