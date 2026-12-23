@@ -602,7 +602,7 @@
               ${bestBadge}
             </div>
             <h4 class="exam-set-title">${ex.title}</h4>
-            <div class="exam-set-desc">${ex.description || ''}</div>
+            <div class="exam-set-desc">${ex.description || ex.subtitle || ''}</div>
             <div class="exam-set-specs">
               <span class="exam-spec-tag">⏱ ${ex.durationMinutes} phút</span>
               <span class="exam-spec-tag">📝 ${ex.questions.length} câu</span>
@@ -677,7 +677,7 @@
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary stepper-btn" onclick="startCuratedExamSet('${ex.id}', ${examTimedMode})">↺ Thi lại đề này</button>
               <button type="button" class="btn stepper-btn" onclick="printCuratedExamPacket('${ex.id}', true)">🖨️ In Đề + Đáp án A4</button>
-              <button type="button" class="btn stepper-btn" onclick="exitActiveExamSet()">← Danh sách 8 Bộ đề</button>
+              <button type="button" class="btn stepper-btn" onclick="exitActiveExamSet()">← Danh sách ${EXAM_SETS.length} Bộ đề</button>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px;">${domBars}</div>
@@ -888,7 +888,7 @@
         <div style="padding:26px 18px;text-align:center;background:var(--card-alt);border-radius:13px;border:1.5px dashed var(--border-bright);">
           <div style="font-size:16.5px;font-weight:900;color:var(--primary);margin-bottom:6px;">✓ Sổ Tay Bài Cần Ôn Sâu hiện đang trống!</div>
           <div style="font-size:13.3px;color:var(--muted);max-width:590px;margin:0 auto 14px;">Các câu chưa làm đúng trong <b>Phòng Luyện Bộ Đề Thi</b> hoặc các bài bạn thử sai từ 2 lần trở lên ở Phòng Học sẽ tự động được lưu tại đây để bạn ôn lại kèm mô hình thí nghiệm ảo SVG.</div>
-          <button type="button" class="btn btn-primary stepper-btn" onclick="switchVaultMode('exams')">⏱ Thử sức với 8 Bộ Đề Thi Tuyển Chọn →</button>
+          <button type="button" class="btn btn-primary stepper-btn" onclick="switchVaultMode('exams')">⏱ Thử sức với ${EXAM_SETS.length} Bộ Đề Thi Tuyển Chọn →</button>
         </div>
       `;
       return;

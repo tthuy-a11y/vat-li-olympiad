@@ -72,27 +72,27 @@ window.MATH_HELPERS = window.SCIENCE_HELPERS;
     if (!merged.grade && merged.level) merged.grade = merged.level;
     if (!merged.gradeLabel) merged.gradeLabel = levelShortMap[merged.grade] || `Cấp ${merged.grade}`;
     const tax = taxMap[merged.id] || {};
-    const domKey = merged.domain || tax.domain || (domainList[0] ? domainList[0].key : 'core');
+    const domKey = tax.domain || merged.domain || (domainList[0] ? domainList[0].key : 'core');
     const dMeta = domainByKey[domKey] || { key: domKey, order: 9, icon: '①', short: 'Chuyên đề', label: 'Chuyên đề Olympiad' };
     merged.domain = dMeta.key;
     merged.domainOrder = dMeta.order;
     merged.domainIcon = dMeta.icon;
     merged.domainShort = dMeta.short;
     merged.domainLabel = dMeta.label;
-    merged.curriculumRank = typeof merged.curriculumRank === 'number'
-      ? merged.curriculumRank
-      : (tax.rank || 50);
-    merged.traditions = Array.isArray(merged.traditions) && merged.traditions.length
-      ? merged.traditions.slice()
-      : (Array.isArray(tax.traditions) ? tax.traditions.slice() : ['vn', 'intl']);
+    merged.curriculumRank = typeof tax.rank === 'number'
+      ? tax.rank
+      : (typeof merged.curriculumRank === 'number' ? merged.curriculumRank : 50);
+    merged.traditions = Array.isArray(tax.traditions) && tax.traditions.length
+      ? tax.traditions.slice()
+      : (Array.isArray(merged.traditions) && merged.traditions.length ? merged.traditions.slice() : ['vn', 'intl']);
     if (!merged.legacyCode) merged.legacyCode = merged.code || '';
     return merged;
   });
 
   normalized.sort((a, b) =>
     (a.grade - b.grade) ||
-    (a.domainOrder - b.domainOrder) ||
     (a.curriculumRank - b.curriculumRank) ||
+    (a.domainOrder - b.domainOrder) ||
     (a.id - b.id)
   );
 
@@ -109,7 +109,12 @@ window.MATH_HELPERS = window.SCIENCE_HELPERS;
     const exCnt = 1 + (p.exam2 ? 1 : 0) + (p.exam3 ? 1 : 0) + (p.exam4 ? 1 : 0);
     examCounterByGrade[g] = (examCounterByGrade[g] || 0) + exCnt;
     const pre = levelCodePrefix[g] || ('C' + g);
-    p.code = `${pre} • CĐ ${String(rankCounterByGrade[g]).padStart(2, '0')}`;
+    const seqStr = String(rankCounterByGrade[g]).padStart(2, '0');
+    p.code = `${pre} • CĐ ${seqStr}`;
+    if (p.topic) {
+      const cleanT = String(p.topic).replace(/^(?:Dạng|Chuyên\s*đề)\s*\d+\s*:\s*/i, '').trim();
+      p.topic = `Chuyên đề ${seqStr}: ${cleanT}`;
+    }
   });
 
   window.LEVEL_METADATA = window.LEVEL_METADATA || {};

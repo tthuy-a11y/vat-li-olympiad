@@ -20,7 +20,7 @@
         </div>
       </div>
       <button type="button" id="hero-total-pill" class="hero-pill" style="cursor:pointer;border:1px solid var(--border-bright);" onclick="toggleStemHubPopover(event)" title="Chuyển nhanh giữa 4 Chuyên trang STEM Olympiad (Toán–Tin • Vật Lí • Hóa Học • Sinh Học)">
-        L6–12 • 96 Bài ▾
+        L6–12 • 128 Bài ▾
       </button>
 
       <!-- Popover Chuyển Nhanh Hệ Sinh Thái 4 Môn STEM Olympiad -->
@@ -33,15 +33,15 @@
           </a>
           <a class="stem-hub-link active-portal" href="https://tthuy-a11y.github.io/vat-li-olympiad/" target="_blank" rel="noopener">
             <span>⚡ <b>Vật Lí Olympiad</b></span>
-            <span style="font-size:11.2px;color:var(--muted);">8 Đề · Lab SVG →</span>
+            <span style="font-size:11.2px;color:var(--muted);">128 Bài · 12 Đề →</span>
           </a>
           <a class="stem-hub-link " href="https://tthuy-a11y.github.io/hoa-hoc-olympiad/" target="_blank" rel="noopener">
             <span>🧪 <b>Hóa Học Olympiad</b></span>
-            <span style="font-size:11.2px;color:var(--muted);">8 Đề · Lab SVG →</span>
+            <span style="font-size:11.2px;color:var(--muted);">128 Bài · 12 Đề →</span>
           </a>
           <a class="stem-hub-link " href="https://tthuy-a11y.github.io/sinh-hoc-olympiad/" target="_blank" rel="noopener">
             <span>🧬 <b>Sinh Học Olympiad</b></span>
-            <span style="font-size:11.2px;color:var(--muted);">8 Đề · Lab SVG →</span>
+            <span style="font-size:11.2px;color:var(--muted);">128 Bài · 12 Đề →</span>
           </a>
         </div>
       </div>
@@ -55,12 +55,12 @@
       <button type="button" class="win-tab" data-appview="curriculum" onclick="switchAppView('curriculum')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span>Lộ Trình 4 Cấp</span>
-        <span id="tab-cnt-curriculum" class="win-tab-count">24</span>
+        <span id="tab-cnt-curriculum" class="win-tab-count">32</span>
       </button>
       <button type="button" class="win-tab" data-appview="vault" onclick="switchAppView('vault')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Bộ Đề &amp; Kho Bài</span>
-        <span id="tab-cnt-vault" class="win-tab-count">8 Đề·96</span>
+        <span id="tab-cnt-vault" class="win-tab-count">12 Đề·128</span>
       </button>
       <button type="button" class="win-tab" data-appview="library" onclick="switchAppView('library')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -70,7 +70,7 @@
 
     <div class="topbar-right">
       <button type="button" id="progress-pill" class="progress-pill" onclick="switchAppView('curriculum')" title="Xem bản đồ tiến độ & năng lực 6 trục chuyên môn">
-        ✓ 0 / 96
+        ✓ 0 / 128
       </button>
       <div class="settings-dropdown-wrap">
         <button type="button" id="btn-display-settings" class="theme-btn" onclick="toggleDisplayPopover(event)" title="Tùy chỉnh cỡ chữ, bố cục khung hình, bảng màu và chuyển môn STEM">
@@ -152,11 +152,11 @@
 
           <select id="studio-prob-select" class="studio-prob-select" aria-label="Chọn nhanh chuyên đề trong cấp độ" onchange="selectProblem(parseInt(this.value, 10), 1)"></select>
 
-          <button type="button" id="btn-ctx-curriculum" class="btn stepper-btn" onclick="switchAppView('curriculum')" title="Xem bản đồ 24 chuyên đề 4 cấp độ & 6 trục chuyên môn">
-            Lộ trình 24 CĐ
+          <button type="button" id="btn-ctx-curriculum" class="btn stepper-btn" onclick="switchAppView('curriculum')" title="Xem bản đồ 32 chuyên đề 4 cấp độ & 6 trục chuyên môn">
+            Lộ trình 32 CĐ
           </button>
-          <button type="button" class="btn btn-amber stepper-btn" onclick="switchAppView('vault');switchVaultMode('exams');" title="Mở Phòng luyện 8 Bộ Đề Thi Tuyển Chọn theo 4 cấp độ">
-            ⏱ 8 Bộ Đề Thi
+          <button type="button" id="btn-ctx-exams" class="btn btn-amber stepper-btn" onclick="switchAppView('vault');switchVaultMode('exams');" title="Mở Phòng luyện 12 Bộ Đề Thi Tuyển Chọn Quốc Tế theo 4 cấp độ">
+            ⏱ 12 Bộ Đề Thi
           </button>
         </div>
 
@@ -495,11 +495,21 @@
             <span id="lib-strip-title" class="window-strip-title">BÁCH KHOA ĐỊNH LUẬT • 6 NGUỒN QUỐC TẾ &amp; TỦ SÁCH KINH ĐIỂN</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-lib-tab-orgs" class="btn btn-primary stepper-btn" onclick="switchLibrarySubTab('orgs')">🌐 Tổ chức &amp; Kho đề mở</button>
             <button type="button" id="btn-lib-tab-formulas" class="btn stepper-btn" onclick="switchLibrarySubTab('formulas')">📐 Bách khoa Lý thuyết</button>
-            <button type="button" id="btn-lib-tab-books" class="btn btn-primary stepper-btn" onclick="switchLibrarySubTab('books')">Tủ sách Kinh điển</button>
-            <button type="button" id="btn-lib-tab-atlas" class="btn stepper-btn" onclick="switchLibrarySubTab('atlas')">Bản đồ 6 Nguồn &amp; Kỳ thi</button>
+            <button type="button" id="btn-lib-tab-books" class="btn stepper-btn" onclick="switchLibrarySubTab('books')">📚 Giáo trình Kinh điển</button>
+            <button type="button" id="btn-lib-tab-atlas" class="btn stepper-btn" onclick="switchLibrarySubTab('atlas')">🗺️ Nguồn &amp; Kỳ thi</button>
             <button type="button" class="btn stepper-btn" onclick="switchAppView('studio')">Về Phòng học →</button>
           </div>
+        </div>
+
+        <div id="orgs-archives-panel">
+          <div style="margin-bottom:12px;">
+            <h3 id="orgs-main-heading" class="vault-main-title">20 Tổ Chức Vật Lí, Hiệp Hội Khoa Học &amp; Kho Đề Mở Chính Thức Trên Khắp Thế Giới</h3>
+            <div class="vault-sub-note">Kết nối trực tiếp với kho đề &amp; học liệu chính thức của IPhO, AAPT (F=ma &amp; USAPhO Mỹ), ĐH Oxford (BPhO Anh), Isaac Physics (Cambridge), Jaan Kalda &amp; Physics Cup (TalTech), EuPhO, Tạp chí Kvant &amp; Vseros (Nga), FYKOS (ĐH Charles Praha), IPN Kiel (Đức), Olimpiada Fizyczna (Ba Lan), Princeton PUPC, ĐH Waterloo SIN (Canada), CPS CPhO (Trung Quốc), HBCSE INPhO (Ấn Độ), APhO, IPS (Singapore), JPhO/ASOE (Nhật – Úc), EOES, OIbF/OBF &amp; IYPT — kèm liên kết mở thẳng chuyên đề &amp; đề thi mô phỏng trong Studio.</div>
+          </div>
+          <div id="orgs-filters" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;"></div>
+          <div id="orgs-body"></div>
         </div>
 
         <div id="formulas-atlas-panel" class="hidden">
@@ -513,10 +523,10 @@
           <div id="formula-atlas-body"></div>
         </div>
 
-        <div id="books-library-panel">
+        <div id="books-library-panel" class="hidden">
           <div style="margin-bottom:12px;">
             <h3 id="books-main-heading" class="vault-main-title">Giáo Trình &amp; Tuyển Tập Olympiad Kinh Điển Trong Nước &amp; Quốc Tế</h3>
-            <div class="vault-sub-note">Lọc theo nguồn học thuật hoặc cấp độ và bấm vào chuyên đề tiêu biểu để mở trực tiếp trong Phòng học &amp; Thí nghiệm ảo.</div>
+            <div class="vault-sub-note">Lọc theo 8 trường phái học thuật thế giới hoặc 4 cấp độ và bấm vào chuyên đề tiêu biểu để mở trực tiếp trong Phòng học &amp; Thí nghiệm ảo.</div>
           </div>
           <div id="library-filters" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;"></div>
           <div id="library-body"></div>
@@ -524,8 +534,8 @@
 
         <div id="recent-panel" class="hidden">
           <div style="margin-bottom:12px;">
-            <h3 class="vault-main-title">Bản Đồ 6 Hệ Thống Kỳ Thi &amp; Nguồn Đề Từ THCS Chuyên Đến Olympiad Quốc Tế</h3>
-            <div class="vault-sub-note">Tổng quan thể thức, đặc trưng ra đề của các kỳ thi chuẩn quốc gia &amp; quốc tế và danh mục toàn bộ 96 bài thực hành phân theo nguồn xuất xứ.</div>
+            <h3 id="atlas-main-heading" class="vault-main-title">Bản Đồ 8 Trường Phái &amp; 22 Kỳ Thi Vật Lí Quốc Tế Từ THCS Đến Olympiad Đỉnh Cao</h3>
+            <div class="vault-sub-note">Tổng quan thể thức, tổ chức chủ trì, đặc trưng ra đề của 22 kỳ thi Vật lí uy tín khắp 5 châu lục và danh mục toàn bộ 128 bài thực hành phân theo nguồn xuất xứ.</div>
           </div>
           <div id="recent-filters" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;"></div>
           <div id="recent-body" style="overflow-x:auto;"></div>

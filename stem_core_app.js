@@ -30,7 +30,10 @@
   let activeSolIdx = 0;          // 0 = Cách 1 focused by default
   let currentStage = 0;          // 0 = Tự giải, 1 = Ý tưởng, 2 = Nhịp chứng minh đầu, 3 = Trọn chứng minh & Đa cách, 4 = Đáp án cuối
   let activeAppView = 'studio';  // 'studio' | 'curriculum' | 'vault' | 'library'
-  let libSubTab = 'books';       // 'books' | 'atlas' | 'formulas'
+  let libSubTab = (Array.isArray(window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES) && window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES.length > 0) ? 'orgs' : 'books'; // 'orgs' | 'books' | 'atlas' | 'formulas'
+  let orgsTradFilter = 'all';
+  let orgsGradeFilter = 'all';
+  let orgsSearchQuery = '';
   let activeSolPane = 'idea';    // 'idea' | 'proof' | 'formula' | 'trap' | 'variants'
   let problemCollapsed = false;
   let formulaDrawerOpen = false; // Spoiler-free formula, operation & application primer
@@ -953,20 +956,33 @@
   };
 
   window.switchLibrarySubTab = function (sub) {
-    libSubTab = (sub === 'atlas' || sub === 'formulas') ? sub : 'books';
+    const hasOrgs = Array.isArray(window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES) && window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES.length > 0;
+    if (sub === 'orgs' && hasOrgs) libSubTab = 'orgs';
+    else if (sub === 'atlas' || sub === 'formulas' || sub === 'books') libSubTab = sub;
+    else libSubTab = hasOrgs ? 'orgs' : 'books';
+
+    const orgsP = document.getElementById('orgs-archives-panel');
     const booksP = document.getElementById('books-library-panel');
     const atlasP = document.getElementById('recent-panel');
     const formP = document.getElementById('formulas-atlas-panel');
+    const bOrgs = document.getElementById('btn-lib-tab-orgs');
     const bBooks = document.getElementById('btn-lib-tab-books');
     const bAtlas = document.getElementById('btn-lib-tab-atlas');
     const bForm = document.getElementById('btn-lib-tab-formulas');
+
+    if (bOrgs) bOrgs.classList.toggle('hidden', !hasOrgs);
+    if (orgsP) orgsP.classList.toggle('hidden', !hasOrgs || libSubTab !== 'orgs');
     if (booksP) booksP.classList.toggle('hidden', libSubTab !== 'books');
     if (atlasP) atlasP.classList.toggle('hidden', libSubTab !== 'atlas');
     if (formP) formP.classList.toggle('hidden', libSubTab !== 'formulas');
+
+    if (bOrgs) bOrgs.classList.toggle('btn-primary', libSubTab === 'orgs');
     if (bBooks) bBooks.classList.toggle('btn-primary', libSubTab === 'books');
     if (bAtlas) bAtlas.classList.toggle('btn-primary', libSubTab === 'atlas');
     if (bForm) bForm.classList.toggle('btn-primary', libSubTab === 'formulas');
-    if (libSubTab === 'books') renderLibraryPanel();
+
+    if (libSubTab === 'orgs') renderOrgsArchivesPanel();
+    else if (libSubTab === 'books') renderLibraryPanel();
     else if (libSubTab === 'atlas') renderRecentVault();
     else renderFormulaAtlasPanel();
   };
@@ -1917,7 +1933,7 @@
 
   function renderChipHtml(p) {
     const active = p.id === currentId;
-    const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
+    const shortTopic = p.topic.replace(/^(?:Dạng|Chuyên\s*đề)\s*\d+:\s*/i, '');
     const examPills = [1, 2, 3, 4].map(k => {
       const key = p.id + '-' + k;
       const st = masteryStatusOf(key);
@@ -4110,16 +4126,117 @@
     const trads = window.TRADITION_CATALOG_V15 || [];
     if (rawReg && trads.some(t => t.key === rawReg)) return rawReg;
     const s = String(contestName || '').toLowerCase();
-    if (/chuyên|hà nội|khtn|sư phạm|ptnk|lam sơn|phan bội châu|ams|hsg|olympic 30\/4|duyên hải|vpho|vcho|vbo/.test(s) && trads.some(t => t.key === 'vn')) return 'vn';
-    if (/kvant|russian|savchenko|irodov|mendeleev|imcho|lomonosov|nga/.test(s) && trads.some(t => t.key === 'ru_eu')) return 'ru_eu';
-    if (/f=ma|usapho|usnco|usabo|physics bowl|pupc|waterloo|avogadro|toronto/.test(s) && trads.some(t => t.key === 'us')) return 'us';
-    if (/bpho|ukcho|bbo|eupho|eoes|cambridge|british/.test(s) && trads.some(t => t.key === 'uk_eu')) return 'uk_eu';
-    if (/ijso|apho|sjpo|scho|sjbo|ancq|vanda|singapore|úc|nhật/.test(s) && trads.some(t => t.key === 'asia')) return 'asia';
-    if (/ipho|icho|ibo/.test(s) && trads.some(t => t.key === 'intl')) return 'intl';
+    if (/chuyên|hà nội|khtn|sư phạm|ptnk|lam sơn|phan bội châu|ams|hsg|olympic 30\/4|duyên hải|hùng vương|vpho|vcho|vbo/.test(s) && trads.some(t => t.key === 'vn')) return 'vn';
+    if (/kvant|russian|vseros|savchenko|irodov|mendeleev|imcho|lomonosov|bekturov|nga/.test(s) && trads.some(t => t.key === 'ru_eu')) return 'ru_eu';
+    if (/chemie\s*[–\-]\s*die\s*stimmt|gdch|chemická|všcht|praha|séc|olimpiada chemiczna|ba lan|bcho|baltic|nordic|ncho|onc|pháp|concours|eoes|irinyi|oktv|đức/.test(s) && trads.some(t => t.key === 'eu_cont')) return 'eu_cont';
+    if (/oiaq|iberoamericana|obq|brazil|mỹ latinh/.test(s) && trads.some(t => t.key === 'latam')) return 'latam';
+    if (/f=ma|usapho|usnco|usabo|physics bowl|pupc|waterloo|chem 13|avogadro|cco|cef|you be the chemist|acs|toronto/.test(s) && trads.some(t => t.key === 'us')) return 'us';
+    if (/bpho|ukcho|bbo|eupho|eoes|cambridge|c3l6|chemistry race|rsc|top of the bench|schools' analyst|british/.test(s) && trads.some(t => t.key === 'uk_eu')) return 'uk_eu';
+    if (/ijso|apho|sjpo|scho|sjcho|sjbo|ancq|asoe|raci|ccho|trung quốc|kagaku|grand prix|incho|nsec|hbcse|ấn độ|kcho|hàn quốc|vanda|singapore|úc|nhật/.test(s) && trads.some(t => t.key === 'asia')) return 'asia';
+    if (/ipho|icho|ibo|iupac|ichto/.test(s) && trads.some(t => t.key === 'intl')) return 'intl';
     if (fallbackProb && Array.isArray(fallbackProb.traditions) && fallbackProb.traditions.length) {
       return fallbackProb.traditions[0];
     }
     return trads[0] ? trads[0].key : 'vn';
+  }
+
+  window.setOrgsFilter = function (tr, gr) {
+    orgsTradFilter = tr || 'all';
+    orgsGradeFilter = gr || 'all';
+    renderOrgsArchivesPanel();
+  };
+
+  window.onOrgsSearch = function (val) {
+    orgsSearchQuery = String(val || '').trim().toLowerCase();
+    renderOrgsArchivesPanel();
+  };
+
+  window.openExamSetFromOrg = function (examSetId) {
+    window.switchAppView('vault');
+    if (typeof window.switchVaultMode === 'function') window.switchVaultMode('exams');
+    if (examSetId && typeof window.startCuratedExamSet === 'function') {
+      window.startCuratedExamSet(examSetId, false);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  function renderOrgsArchivesPanel() {
+    const orgs = window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES || [];
+    const trads = window.TRADITION_CATALOG_V15 || [];
+    const fEl = document.getElementById('orgs-filters');
+    if (fEl) {
+      const tOpts = [{ k: 'all', lbl: `Tất cả (${orgs.length} tổ chức)` }]
+        .concat(trads.map(t => ({ k: t.key, lbl: t.flag || t.short || t.key })));
+      const gOpts = [{ k: 'all', lbl: 'Mọi cấp độ' }]
+        .concat(LEVELS.map(lv => ({ k: String(lv), lbl: levelPill(lv) })));
+      fEl.innerHTML =
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;">` +
+        tOpts.map(o => `<button type="button" class="btn stepper-btn ${orgsTradFilter === o.k ? 'btn-primary' : ''}" onclick="setOrgsFilter('${o.k}', '${orgsGradeFilter}')">${o.lbl}</button>`).join('') +
+        `<span style="margin:0 3px;color:var(--border);">|</span>` +
+        gOpts.map(o => `<button type="button" class="btn stepper-btn ${orgsGradeFilter === o.k ? 'btn-amber' : ''}" onclick="setOrgsFilter('${orgsTradFilter}', '${o.k}')">${o.lbl}</button>`).join('') +
+        `<input type="search" class="search-input" style="max-width:250px;padding:6px 11px;margin-left:auto;" placeholder="Tìm IUPAC, RSC, ACS, Đức, Séc, Nhật..." value="${orgsSearchQuery.replace(/"/g, '&quot;')}" oninput="onOrgsSearch(this.value)" />` +
+        `</div>`;
+    }
+
+    const filtered = orgs.filter(o => {
+      const okT = orgsTradFilter === 'all' || o.tradition === orgsTradFilter;
+      const okG = orgsGradeFilter === 'all' || (Array.isArray(o.grades) && o.grades.includes(parseInt(orgsGradeFilter, 10)));
+      if (!okT || !okG) return false;
+      if (!orgsSearchQuery) return true;
+      const hay = [o.code, o.region, o.name, o.host, o.openResources, o.howToUse].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(orgsSearchQuery);
+    });
+
+    const bodyEl = document.getElementById('orgs-body');
+    if (!bodyEl) return;
+    if (!filtered.length) {
+      bodyEl.innerHTML = `<div style="padding:16px;border-radius:11px;background:var(--card-alt);border:1px dashed var(--border-bright);color:var(--muted);">Không có tổ chức nào khớp bộ lọc hiện tại. <button type="button" class="btn stepper-btn" onclick="setOrgsFilter('all','all');onOrgsSearch('');">↺ Hiện toàn bộ ${orgs.length} tổ chức</button></div>`;
+      return;
+    }
+
+    const examSets = window.EXAM_SETS_DATA || [];
+    bodyEl.innerHTML = `
+      <div style="font-size:12.6px;font-weight:750;color:var(--muted);margin-bottom:10px;">Đang hiển thị <b>${filtered.length} / ${orgs.length}</b> hiệp hội khoa học, viện đại học &amp; kho đề mở chính thức trên thế giới</div>
+      <div class="library-grid">
+        ${filtered.map(o => {
+          const lvlBadges = (o.grades || []).map(g => `<span class="cat-tier-tag">${levelPill(g)}</span>`).join(' ');
+          const topicLinks = (o.sampleTopicIds || []).map(tid => {
+            const pr = problems.find(x => x.id === tid);
+            if (!pr) return '';
+            return `<button type="button" class="btn-calm-link" onclick="jumpFromLibrary(${pr.id})"><span><b>${pr.code}:</b> ${pr.shortTitle}</span><span class="btn-calm-arrow">→</span></button>`;
+          }).join('');
+          const exObj = o.sampleExamSetId ? examSets.find(e => e.id === o.sampleExamSetId) : null;
+          const exBtn = exObj
+            ? `<button type="button" class="btn btn-amber stepper-btn" onclick="openExamSetFromOrg('${exObj.id}')" title="${exObj.title}">⏱ Luyện đề mô phỏng (${exObj.id.replace('chem_exam_', 'Đề #')}) →</button>`
+            : '';
+          const extLink = o.officialUrl
+            ? `<a href="${o.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn stepper-btn" style="text-decoration:none;">↗ Kho tài liệu chính thức</a>`
+            : '';
+          return `
+            <div class="library-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                  <span style="font-size:11.2px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:0.03em;">🌐 ${o.region}</span>
+                  <div>${lvlBadges}</div>
+                </div>
+                <div style="font-size:15.2px;font-weight:850;color:var(--fg);line-height:1.35;">${o.name}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:3px;">Đơn vị chủ trì: ${o.host}</div>
+                <div style="font-size:12.4px;color:var(--fg);margin-top:8px;line-height:1.54;"><b>📂 Học liệu &amp; Kho đề mở:</b> ${o.openResources}</div>
+                <div style="font-size:12.2px;color:var(--muted);margin-top:6px;line-height:1.54;"><b>🧭 Cách khai thác hiệu quả:</b> ${o.howToUse}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;">
+                  ${extLink}
+                  ${exBtn}
+                </div>
+              </div>
+              <div style="margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
+                <div style="font-size:11.2px;font-weight:800;color:var(--muted);margin-bottom:6px;">🔬 Chuyên đề &amp; Thí nghiệm ảo SVG tương ứng trong Studio:</div>
+                <div style="display:flex;flex-direction:column;gap:5px;">${topicLinks}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
 
   function renderLibraryPanel() {
@@ -4514,7 +4631,7 @@
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
               <th style="padding:8px;">Mã CĐ</th>
-              <th style="padding:8px;">Bài 1 • Bài Mẫu (3 Cách)</th>
+              <th style="padding:8px;">Bài 1 • Bài Mẫu (Đa Cách)</th>
               <th style="padding:8px;">Bài 2 • Biến Đổi Tương Tự</th>
               <th style="padding:8px;">Bài 3 • Vận Dụng Thực Chiến</th>
               <th style="padding:8px;">Bài 4 • Thử Thách Nâng Cao</th>
@@ -4663,6 +4780,8 @@
     const nExams = countAllExams(problems);
     const nFormulas = Object.keys(window.FORMULA_ENCYCLOPEDIA_V22 || {}).length || nProbs;
     const nBooks = (window.WORLD_OLYMPIAD_LIBRARY_V15 || []).length || 8;
+    const nOrgs = (window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES || []).length || 0;
+    const nContests = (window.US_INTL_CONTEST_GUIDE || []).length || 8;
     const nTrads = (window.TRADITION_CATALOG_V15 || []).length || 6;
     const nExamSets = (window.EXAM_SETS_DATA || []).length || 8;
     const brandName = CFG.brandTitle || 'STEM Olympiad';
@@ -4671,7 +4790,7 @@
     if (CFG.subjectKey) {
       document.documentElement.setAttribute('data-subject', CFG.subjectKey);
     }
-    document.title = `${brandName} Studio | 4 Cấp Độ (L6–12) • ${nProbs} Chuyên Đề • ${nExams} Bài & ${nExamSets} Bộ Đề Thi`;
+    document.title = `${brandName} Studio | 4 Cấp Độ (L6–12) • ${nProbs} Chuyên Đề • ${nExams} Bài & ${nExamSets} Bộ Đề Thi Quốc Tế`;
     const setTxt = (id, txt) => {
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
@@ -4682,15 +4801,23 @@
     setTxt('tab-cnt-curriculum', String(nProbs));
     setTxt('tab-cnt-vault', `${nExamSets} Đề·${nExams}`);
     setTxt('btn-ctx-curriculum', `Lộ trình ${nProbs} CĐ`);
+    setTxt('btn-ctx-exams', `⏱ ${nExamSets} Bộ Đề Thi`);
     setTxt('cur-strip-title', `LỘ TRÌNH ${nProbs} CHUYÊN ĐỀ (4 CẤP ĐỘ) & BẢN ĐỒ LÀM CHỦ 6 TRỤC CHUYÊN MÔN`);
     setTxt('vault-strip-title', `${nExamSets} BỘ ĐỀ THI ĐA CẤP ĐỘ & DANH MỤC ${nExams} BÀI CHUYÊN KHẢO`);
     setTxt('vault-main-heading', `Mục Lục Học Sâu ${nProbs} Chuyên Đề × 4 Bài Phân Bậc (${nExams} Bài Chuyên Khảo)`);
-    setTxt('lib-strip-title', `BÁCH KHOA ${nFormulas} ${encTitle.toUpperCase()} • ${nTrads} NGUỒN QUỐC TẾ & TỦ SÁCH KINH ĐIỂN`);
+    setTxt('lib-strip-title', nOrgs > 0
+      ? `BÁCH KHOA ${nFormulas} ${encTitle.toUpperCase()} • ${nOrgs} TỔ CHỨC THẾ GIỚI • ${nContests} KỲ THI & ${nBooks} GIÁO TRÌNH`
+      : `BÁCH KHOA ${nFormulas} ${encTitle.toUpperCase()} • ${nTrads} NGUỒN QUỐC TẾ & TỦ SÁCH KINH ĐIỂN`);
+    if (nOrgs > 0) {
+      setTxt('btn-lib-tab-orgs', `🌐 ${nOrgs} Tổ chức & Kho đề mở`);
+      setTxt('orgs-main-heading', `${nOrgs} Tổ Chức Hóa Học, Hiệp Hội Khoa Học & Kho Đề Mở Chính Thức Trên Khắp Thế Giới`);
+    }
     setTxt('btn-lib-tab-formulas', `📐 ${nFormulas} ${encTitle}`);
-    setTxt('btn-lib-tab-books', `${nBooks} Bộ Giáo trình Kinh điển`);
-    setTxt('btn-lib-tab-atlas', `Bản đồ ${nTrads} Nguồn & Kỳ thi`);
+    setTxt('btn-lib-tab-books', `📚 ${nBooks} Giáo trình Kinh điển`);
+    setTxt('btn-lib-tab-atlas', `🗺️ ${nTrads} Nguồn & ${nContests} Kỳ thi`);
     setTxt('formula-main-heading', `Bách Khoa ${nFormulas} ${encTitle}, Bản Chất & Ứng Dụng Thực Tiễn (Lớp 6 – Lớp 12)`);
     setTxt('books-main-heading', `${nBooks} Bộ Giáo Trình & Tuyển Tập ${brandName} Quốc Tế (THCS – THPT – Quốc Tế)`);
+    setTxt('atlas-main-heading', `Bản Đồ ${nTrads} Trường Phái & ${nContests} Kỳ Thi Quốc Tế Từ THCS Đến Olympiad Đỉnh Cao`);
     setTxt('btn-vmode-catalog-lbl', `📋 Danh Mục ${nExams} Bài Theo ${nProbs} Chuyên Đề`);
 
     // Render subject-specific quick symbol keypad if configured

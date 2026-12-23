@@ -1,6 +1,6 @@
 /* ==========================================================================
-   VẬT LÍ OLYMPIAD STUDIO — INTERACTIVE 5-STAGE SVG VIRTUAL LABS (LEVELS 3 & 4)
-   12 Primary Labs (301..306, 401..406) + 36 Variant Labs (301-2..406-4) = 48 Labs
+   VẬT LÍ OLYMPIAD STUDIO v3.5 — INTERACTIVE 5-STAGE SVG VIRTUAL LABS (LEVELS 3 & 4)
+   16 Primary Labs (301..308, 401..408) + 48 Variant Labs (301-2..408-4) = 64 Labs
    ViewBox: 0 0 520 276 • Strict Stage-0 Anti-Spoiler • High-Contrast Dual Theme
    ========================================================================== */
 
@@ -52,17 +52,17 @@
     const stroke = st === 4 ? C.green : (st > 1 ? C.blue : C.border);
     const fill = st === 4 ? 'rgba(5,150,105,0.12)' : C.alt;
     const tCol = st === 4 ? C.green : C.fg;
-    if (!(msg.length > 78)) {
+    if (!(msg.length > 74)) {
       return `<rect x="14" y="242" width="492" height="26" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
         <text x="22" y="259" font-size="9.3" font-weight="600" fill="${tCol}">${msg}</text>`;
     }
-    let cut = msg.lastIndexOf(' ', 78);
-    if (cut < 40) cut = 78;
+    let cut = msg.lastIndexOf(' ', 74);
+    if (cut < 38) cut = 74;
     const line1 = msg.slice(0, cut).trim();
     const line2 = msg.slice(cut).trim();
-    return `<rect x="14" y="239" width="492" height="30" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
-      <text x="22" y="251" font-size="9.0" font-weight="600" fill="${tCol}">${line1}</text>
-      <text x="22" y="263" font-size="9.0" font-weight="600" fill="${tCol}">${line2}</text>`;
+    return `<rect x="14" y="238" width="492" height="31" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
+      <text x="22" y="250" font-size="9.2" font-weight="600" fill="${tCol}">${line1}</text>
+      <text x="22" y="263" font-size="9.2" font-weight="600" fill="${tCol}">${line2}</text>`;
   }
 
   function ansBadge(x, y, w, text) {
@@ -154,6 +154,10 @@
 
   function registerPrimary(vizId, caps, spec) {
     window.VIZ_STAGE_CAPTIONS_EXT[vizId] = caps;
+    const idMatch = String(vizId).match(/^phys_(\d+)_/);
+    if (idMatch) {
+      window.VIZ_STAGE_CAPTIONS_EXT[Number(idMatch[1])] = caps;
+    }
     window.VIZ_REGISTRY[vizId] = function (mountEl) {
       mountPhysicsLab(mountEl, spec);
     };
@@ -182,7 +186,7 @@
     fmtVal: (u) => `${u}%`,
     render: (st, u) => {
       const f = u / 100;
-      const wx = 135 + 85 * f;
+      const wx = 104 + 66 * f;
       const climb = f;
       const bx = wx + 18 + 78 * climb;
       const by = 202 - 66 * climb;
@@ -190,8 +194,15 @@
       const vWedge = (2 * f).toFixed(2);
       let svg = `<rect x="20" y="210" width="295" height="12" fill="url(#hatchGnd)"/>
         <line x1="20" y1="210" x2="315" y2="210" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="56" y1="210" x2="48" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="88" y1="210" x2="80" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="120" y1="210" x2="112" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="152" y1="210" x2="144" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="184" y1="210" x2="176" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="216" y1="210" x2="208" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="248" y1="210" x2="240" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
         <polygon points="${wx},210 ${wx + 124},210 ${wx + 124},118" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="2"/>
-        <text x="${wx + 82}" y="196" font-size="10.5" font-weight="700" fill="${C.blue}">M = 2 kg</text>
+        <text x="${(wx + 66).toFixed(1)}" y="196" font-size="10.2" font-weight="700" fill="${C.blue}">M = 2 kg</text>
         <circle cx="${bx.toFixed(1)}" cy="${(by - 8).toFixed(1)}" r="9" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
         <text x="${(bx - 18).toFixed(1)}" y="${(by - 22).toFixed(1)}" font-size="10" font-weight="700" fill="${C.amber}">m</text>
         ${arrow(bx + 10, by - 8, bx + 10 + 7 * parseFloat(vBlock), by - 8, 'A', 2.2)}
@@ -249,6 +260,13 @@
       const by = 104 + 102 * Math.pow(f, 0.75);
       let svg = `<rect x="20" y="212" width="300" height="12" fill="url(#hatchGnd)"/>
         <line x1="20" y1="212" x2="320" y2="212" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="60" y1="212" x2="52" y2="222" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="120" y1="212" x2="112" y2="222" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="180" y1="212" x2="172" y2="222" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="240" y1="212" x2="232" y2="222" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="42" y1="96" x2="42" y2="212" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="38" y1="96" x2="46" y2="96" stroke="${C.muted}" stroke-width="1.3"/>
+        <circle cx="${(wx + 22).toFixed(1)}" cy="97" r="4" fill="none" stroke="${C.muted}" stroke-dasharray="2,2"/>
         <path d="M ${wx} 96 L ${wx} 212 L ${wx + 138} 212 Q ${wx + 42} 210 ${wx + 18} 96 Z" fill="rgba(124,58,237,0.15)" stroke="${C.violet}" stroke-width="2"/>
         <text x="${wx + 12}" y="198" font-size="10.2" font-weight="700" fill="${C.violet}">M = 3 kg</text>
         <circle cx="${bx.toFixed(1)}" cy="${(by - 7).toFixed(1)}" r="8.5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.3"/>
@@ -301,6 +319,10 @@
       const wEl = 27 * comp * comp;
       let svg = `<rect x="18" y="198" width="302" height="10" fill="url(#hatchGnd)"/>
         <line x1="18" y1="198" x2="320" y2="198" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="60" y1="198" x2="52" y2="207" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="130" y1="198" x2="122" y2="207" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="200" y1="198" x2="192" y2="207" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="270" y1="198" x2="262" y2="207" stroke="${C.muted}" stroke-width="1.2"/>
         <rect x="${x1.toFixed(1)}" y="156" width="62" height="34" rx="6" fill="rgba(2,132,199,0.2)" stroke="${C.blue}" stroke-width="2"/>
         <circle cx="${(x1 + 15).toFixed(1)}" cy="194" r="4" fill="${C.fg}"/><circle cx="${(x1 + 47).toFixed(1)}" cy="194" r="4" fill="${C.fg}"/>
         <text x="${(x1 + 31).toFixed(1)}" y="177" font-size="10" font-weight="700" fill="${C.blue}" text-anchor="middle">m₁=2kg</text>
@@ -347,12 +369,14 @@
     fmtVal: (deg) => `${deg}°`,
     render: (st, deg) => {
       const rad = (deg * Math.PI) / 180;
-      const cx = 115 + 45 * (deg / 60);
+      const cx = 88 + 36 * (deg / 60);
       const px = cx + 48;
       const py = 82;
       const Lpx = 96;
       const bx = px + Lpx * Math.sin(rad);
       const by = py + Lpx * Math.cos(rad);
+      const arcR = 26;
+      const arcPath = deg > 2 ? `<path d="M ${px.toFixed(1)} ${(py + arcR).toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${(px + arcR * Math.sin(rad)).toFixed(1)} ${(py + arcR * Math.cos(rad)).toFixed(1)}" fill="none" stroke="${C.violet}" stroke-width="1.5"/>` : '';
       let svg = `<rect x="18" y="206" width="302" height="10" fill="url(#hatchGnd)"/>
         <line x1="18" y1="206" x2="320" y2="206" stroke="${C.fg}" stroke-width="1.8"/>
         <rect x="${cx.toFixed(1)}" y="66" width="96" height="16" rx="4" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
@@ -362,9 +386,11 @@
         <circle cx="${(cx + 22).toFixed(1)}" cy="203" r="4" fill="${C.fg}"/><circle cx="${(cx + 74).toFixed(1)}" cy="203" r="4" fill="${C.fg}"/>
         <text x="${(cx + 48).toFixed(1)}" y="78" font-size="9.6" font-weight="700" fill="${C.blue}" text-anchor="middle">M = 3 kg</text>
         <line x1="${px.toFixed(1)}" y1="${py}" x2="${px.toFixed(1)}" y2="${py + Lpx}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
+        ${arcPath}
         <line x1="${px.toFixed(1)}" y1="${py}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${C.fg}" stroke-width="2"/>
+        <circle cx="${px.toFixed(1)}" cy="${py}" r="3" fill="${C.fg}"/>
         <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="10.5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.5"/>
-        <text x="${(bx + 15).toFixed(1)}" y="${(by + 4).toFixed(1)}" font-size="9.6" font-weight="700" fill="${C.amber}">m₀+m₁</text>
+        <text x="${(bx + 13).toFixed(1)}" y="${(by + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.amber}">m₀+m₁</text>
         <text x="22" y="52" font-size="9.8" font-weight="700" fill="${C.fg}">m₀=0.5kg (16 m/s) → m₁=1.5kg</text>`;
       if (deg === 0) svg += arrow(42, py + Lpx, bx - 16, py + Lpx, 'R', 2.2);
       svg += `<rect x="332" y="42" width="170" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
@@ -412,9 +438,22 @@
       const pB = pts[(seg + 1) % 4];
       const dx = pA[0] + (pB[0] - pA[0]) * t;
       const dy = pA[1] + (pB[1] - pA[1]) * t;
+      let isoMin = '';
+      let isoMax = '';
+      for (let v = 1.45; v <= 3.35; v += 0.1) {
+        const vx = 25 + 55 * v;
+        const p1 = 2.0 / v;
+        const y1i = 280 - 96 * p1;
+        if (y1i >= 54 && y1i <= 212) isoMin += (isoMin ? ' L ' : 'M ') + `${vx.toFixed(1)} ${y1i.toFixed(1)}`;
+        const p3 = 6.0 / v;
+        const y3i = 280 - 96 * p3;
+        if (y3i >= 54 && y3i <= 212) isoMax += (isoMax ? ' L ' : 'M ') + `${vx.toFixed(1)} ${y3i.toFixed(1)}`;
+      }
       let svg = `${arrow(58, 218, 58, 46, 'B', 1.8)}${arrow(58, 218, 302, 218, 'B', 1.8)}
         <text x="44" y="54" font-size="10.5" font-weight="700" fill="${C.fg}">p</text>
         <text x="294" y="233" font-size="10.5" font-weight="700" fill="${C.fg}">V</text>
+        <path d="${isoMin}" fill="none" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <path d="${isoMax}" fill="none" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="3,3"/>
         <line x1="58" y1="88" x2="135" y2="88" stroke="${C.muted}" stroke-dasharray="3,3"/>
         <line x1="58" y1="184" x2="135" y2="184" stroke="${C.muted}" stroke-dasharray="3,3"/>
         <line x1="135" y1="184" x2="135" y2="218" stroke="${C.muted}" stroke-dasharray="3,3"/>
@@ -488,6 +527,13 @@
         <text x="96" y="198" font-size="9.2" fill="${C.muted}">Đẳng nhiệt 900K</text>
         ${st > 1 ? `<path d="${iso4}" fill="none" stroke="${C.green}" stroke-width="1.6" stroke-dasharray="4,2"/>` : ''}
         <polygon points="${sx(1)},${sy(1)} ${sx(1)},${sy(3)} ${sx(3)},${sy(1)}" fill="rgba(2,132,199,0.09)" stroke="${C.blue}" stroke-width="2"/>
+        <line x1="62" y1="${sy(3)}" x2="${sx(1)}" y2="${sy(3)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <line x1="62" y1="${sy(1)}" x2="${sx(1)}" y2="${sy(1)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <line x1="${sx(1)}" y1="${sy(1)}" x2="${sx(1)}" y2="214" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <line x1="${sx(3)}" y1="${sy(1)}" x2="${sx(3)}" y2="214" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <circle cx="${sx(1)}" cy="${sy(1)}" r="3.2" fill="${C.blue}"/>
+        <circle cx="${sx(1)}" cy="${sy(3)}" r="3.2" fill="${C.red}"/>
+        <circle cx="${sx(3)}" cy="${sy(1)}" r="3.2" fill="${C.red}"/>
         <line x1="${sx(1)}" y1="${sy(3)}" x2="${sx(3)}" y2="${sy(1)}" stroke="${C.red}" stroke-width="2.5"/>
         <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
         <text x="${sx(1) - 16}" y="${sy(3) + 4}" font-size="9.6" font-weight="700" fill="${C.fg}">2(3p₀)</text>
@@ -531,11 +577,23 @@
       const sy = (p) => 214 - (p - 0.3) * 48;
       const y = 4 - x;
       const dqRate = 10 - 4 * x;
+      let adTan = '';
+      for (let v = 1.65; v <= 3.25; v += 0.1) {
+        const pad = 1.5 * Math.pow(2.5 / v, 5 / 3);
+        if (pad <= 3.5 && pad >= 0.5) {
+          adTan += (adTan ? ' L ' : 'M ') + `${sx(v).toFixed(1)} ${sy(pad).toFixed(1)}`;
+        }
+      }
       let svg = `${arrow(60, 214, 60, 44, 'B', 1.8)}${arrow(60, 214, 304, 214, 'B', 1.8)}
         <text x="44" y="52" font-size="10.2" font-weight="700" fill="${C.fg}">p</text>
         <text x="294" y="230" font-size="10.2" font-weight="700" fill="${C.fg}">V</text>
         <polygon points="${sx(1)},214 ${sx(1)},${sy(3)} ${sx(2.5)},${sy(1.5)} ${sx(2.5)},214" fill="rgba(220,38,38,0.13)"/>
         <polygon points="${sx(2.5)},214 ${sx(2.5)},${sy(1.5)} ${sx(3)},${sy(1)} ${sx(3)},214" fill="rgba(2,132,199,0.15)"/>
+        <path d="${adTan}" fill="none" stroke="${C.violet}" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <line x1="60" y1="${sy(3)}" x2="${sx(1)}" y2="${sy(3)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <line x1="60" y1="${sy(1)}" x2="${sx(3)}" y2="${sy(1)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <circle cx="${sx(1)}" cy="${sy(3)}" r="3.5" fill="${C.red}"/>
+        <circle cx="${sx(3)}" cy="${sy(1)}" r="3.5" fill="${C.blue}"/>
         <line x1="${sx(1)}" y1="${sy(3)}" x2="${sx(2.5)}" y2="${sy(1.5)}" stroke="${C.red}" stroke-width="2.8"/>
         <line x1="${sx(2.5)}" y1="${sy(1.5)}" x2="${sx(3)}" y2="${sy(1)}" stroke="${C.blue}" stroke-width="2.8"/>`;
       if (st > 1) {
@@ -583,6 +641,11 @@
       const py = 212 - hGas;
       let svg = `<rect x="42" y="48" width="96" height="166" rx="4" fill="none" stroke="${C.fg}" stroke-width="2.2"/>
         <rect x="44" y="${py.toFixed(1)}" width="92" height="${hGas.toFixed(1)}" fill="rgba(217,119,6,0.18)"/>
+        <circle cx="62" cy="${(py + hGas * 0.35).toFixed(1)}" r="2.4" fill="${C.amber}"/>
+        <circle cx="92" cy="${(py + hGas * 0.42).toFixed(1)}" r="2.4" fill="${C.amber}"/>
+        <circle cx="118" cy="${(py + hGas * 0.34).toFixed(1)}" r="2.4" fill="${C.amber}"/>
+        <circle cx="76" cy="${(py + hGas * 0.65).toFixed(1)}" r="2.4" fill="${C.amber}"/>
+        <circle cx="108" cy="${(py + hGas * 0.68).toFixed(1)}" r="2.4" fill="${C.amber}"/>
         <rect x="44" y="${(py - 8).toFixed(1)}" width="92" height="8" fill="${C.blue}" stroke="${C.fg}" stroke-width="1.2"/>
         <path d="${springPath(90, 48, 90, py - 8, 6, 11)}" fill="none" stroke="${C.violet}" stroke-width="2"/>
         <text x="90" y="200" font-size="9.6" font-weight="700" fill="${C.amber}" text-anchor="middle">n = 2 mol (T=${T}K)</text>
@@ -910,22 +973,26 @@
       }
       const slopeY = 148 + (r1 - r2) * 0.9;
       let svg = `<polygon points="166,52 82,198 250,198" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="2.2"/>
+        <line x1="94" y1="122" x2="142" y2="150" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <line x1="190" y1="${(slopeY + 14).toFixed(1)}" x2="238" y2="${(slopeY - 14).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="2,2"/>
         <text x="166" y="78" font-size="10" font-weight="700" fill="${C.blue}" text-anchor="middle">A=60°</text>
         <text x="166" y="190" font-size="10" font-weight="700" fill="${C.blue}" text-anchor="middle">n = √2</text>
         <line x1="28" y1="${(168 + (i1 - 45) * 0.6).toFixed(1)}" x2="118" y2="136" stroke="${C.amber}" stroke-width="2.5"/>
         <line x1="118" y1="136" x2="214" y2="${slopeY.toFixed(1)}" stroke="${C.red}" stroke-width="2.5"/>
+        <line x1="214" y1="${slopeY.toFixed(1)}" x2="296" y2="${(slopeY + 42 + (i2 - 45) * 0.7).toFixed(1)}" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="3,2"/>
         ${arrow(214, slopeY, 298, slopeY + 34 + (i2 - 45) * 0.7, 'G', 2.5)}
         <line x1="118" y1="136" x2="278" y2="${(136 - (i1 - 45) * 0.5).toFixed(1)}" stroke="${C.muted}" stroke-dasharray="3,3"/>
         <text x="28" y="54" font-size="9.8" font-weight="700" fill="${C.fg}">i₁ = ${i1}° · r₁ = ${r1.toFixed(1)}° · r₂ = ${r2.toFixed(1)}°</text>`;
-      svg += `<rect x="318" y="42" width="186" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
-        <text x="330" y="58" font-size="10" font-weight="700" fill="${C.fg}">Đường cong Góc lệch D(i₁)</text>
-        <line x1="332" y1="182" x2="494" y2="182" stroke="${C.muted}" stroke-width="1.2"/>
-        <line x1="332" y1="74" x2="332" y2="182" stroke="${C.muted}" stroke-width="1.2"/>
+      svg += `<rect x="318" y="40" width="186" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="330" y="57" font-size="10" font-weight="700" fill="${C.fg}">Đường cong Góc lệch D(i₁)</text>
+        <line x1="332" y1="176" x2="494" y2="176" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="332" y1="72" x2="332" y2="176" stroke="${C.muted}" stroke-width="1.2"/>
         <path d="${curve}" fill="none" stroke="${C.violet}" stroke-width="2"/>
-        <circle cx="${(332 + (i1 - 24) * 3.1).toFixed(1)}" cy="${(178 - (D - 25) * 3.2).toFixed(1)}" r="5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.2"/>`;
-      if (st > 0) svg += `<text x="330" y="198" font-size="9.3" font-weight="700" fill="${C.violet}">Đối xứng: r₁ = r₂ = A/2 = 30°</text>`;
-      if (st > 1) svg += `<text x="330" y="213" font-size="9.3" font-weight="700" fill="${C.blue}">Snell: sin i = √2·(1/2) ⇒ i = 45°</text>`;
-      if (st === 4) svg += ansBadge(340, 84, 146, 'Dₘᵢₙ = 30°');
+        <circle cx="${(332 + (i1 - 24) * 3.1).toFixed(1)}" cy="${(172 - (D - 25) * 3.2).toFixed(1)}" r="5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.2"/>`;
+      if (st > 0) svg += `<text x="330" y="193" font-size="9.3" font-weight="700" fill="${C.violet}">① Đối xứng: r₁ = r₂ = A/2 = 30°</text>`;
+      if (st > 1) svg += `<text x="330" y="208" font-size="9.3" font-weight="700" fill="${C.blue}">② Snell: sin i = √2·(1/2) ⇒ i=45°</text>`;
+      if (st > 2) svg += `<text x="330" y="223" font-size="9.3" font-weight="700" fill="${C.amber}">③ Đáy cực tiểu: Dₘᵢₙ = 2i − A</text>`;
+      if (st === 4) svg += ansBadge(340, 80, 146, 'Dₘᵢₙ = 30°');
       const banners = [
         'Kéo góc tới i₁ qua lại để tìm đáy thấp nhất của đường cong chữ U góc lệch D(i₁)!',
         'Theo tính thuận nghịch ánh sáng, cực tiểu Dₘᵢₙ đạt được khi tia trong lăng kính song song đáy (r₁ = r₂).',
@@ -1017,6 +1084,10 @@
       let svg = `<line x1="58" y1="48" x2="58" y2="108" stroke="${C.fg}" stroke-width="3"/>
         <line x1="58" y1="118" x2="58" y2="178" stroke="${C.fg}" stroke-width="3"/>
         <line x1="58" y1="188" x2="58" y2="230" stroke="${C.fg}" stroke-width="3"/>
+        <line x1="38" y1="98" x2="38" y2="198" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <line x1="48" y1="98" x2="48" y2="198" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <circle cx="58" cy="113" r="2.8" fill="${C.blue}"/>
+        <circle cx="58" cy="183" r="2.8" fill="${C.amber}"/>
         <rect x="64" y="102" width="${6 + e * 0.7}" height="24" rx="2" fill="rgba(2,132,199,0.28)" stroke="${C.blue}" stroke-width="1.6"/>
         <text x="26" y="116" font-size="9.6" font-weight="700" fill="${C.blue}">S₁</text>
         <text x="26" y="186" font-size="9.6" font-weight="700" fill="${C.fg}">S₂</text>
@@ -1064,7 +1135,15 @@
     fmtVal: (x) => `${x.toFixed(1)} mm`,
     render: (st, x) => {
       const sx = (mm) => 46 + mm * 18.5;
+      const px = sx(x);
       let svg = `<line x1="46" y1="214" x2="306" y2="214" stroke="${C.fg}" stroke-width="1.6"/>
+        <line x1="46" y1="211" x2="46" y2="217" stroke="${C.fg}" stroke-width="1.4"/>
+        <line x1="${sx(2).toFixed(1)}" y1="211" x2="${sx(2).toFixed(1)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(4).toFixed(1)}" y1="211" x2="${sx(4).toFixed(1)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(6).toFixed(1)}" y1="211" x2="${sx(6).toFixed(1)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(7.2).toFixed(1)}" y1="210" x2="${sx(7.2).toFixed(1)}" y2="218" stroke="${C.blue}" stroke-width="1.6"/>
+        <line x1="${sx(10).toFixed(1)}" y1="211" x2="${sx(10).toFixed(1)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(12).toFixed(1)}" y1="211" x2="${sx(12).toFixed(1)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
         <text x="44" y="229" font-size="9.2" fill="${C.muted}">0</text>
         <text x="${sx(4) - 4}" y="229" font-size="9.2" fill="${C.muted}">4</text>
         <text x="${sx(7.2) - 8}" y="229" font-size="9.2" font-weight="700" fill="${C.blue}">7.2</text>
@@ -1078,9 +1157,12 @@
         if (hit) hits++;
         svg += `<rect x="${x1.toFixed(1)}" y="${yRow.toFixed(1)}" width="${Math.max(3, x2 - x1).toFixed(1)}" height="11" rx="3" fill="${hit ? 'rgba(5,150,105,0.32)' : 'rgba(124,58,237,0.16)'}" stroke="${hit ? C.green : C.violet}" stroke-width="${hit ? 1.8 : 1}"/>
           <text x="20" y="${(yRow + 9).toFixed(1)}" font-size="9.2" font-weight="700" fill="${hit ? C.green : C.muted}">k=${k}</text>`;
+        if (hit) {
+          svg += `<circle cx="${px.toFixed(1)}" cy="${(yRow + 5.5).toFixed(1)}" r="2.8" fill="${C.green}" stroke="${C.fg}" stroke-width="0.9"/>`;
+        }
       }
-      const px = sx(x);
       svg += `<line x1="${px.toFixed(1)}" y1="38" x2="${px.toFixed(1)}" y2="214" stroke="${C.red}" stroke-width="2" stroke-dasharray="4,2"/>
+        <circle cx="${px.toFixed(1)}" cy="214" r="3.5" fill="${C.red}"/>
         <rect x="318" y="42" width="186" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="330" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Máy Quét Phổ Tại Điểm Dò</text>
         <text x="330" y="80" font-size="9.5" fill="${C.red}">Vạch dò: x = ${x.toFixed(1)} mm</text>
@@ -1127,6 +1209,9 @@
       const isComp = yMass < yNat;
       let svg = `<rect x="44" y="38" width="96" height="8" fill="url(#hatchGnd)"/>
         <line x1="44" y1="46" x2="140" y2="46" stroke="${C.fg}" stroke-width="2"/>
+        <circle cx="92" cy="46" r="2.8" fill="${C.fg}"/>
+        <circle cx="334" cy="140" r="2.5" fill="${C.muted}"/>
+        <circle cx="390" cy="140" r="2.5" fill="${C.blue}"/>
         <line x1="32" y1="${yNat}" x2="220" y2="${yNat}" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="4,3"/>
         <text x="150" y="${yNat - 4}" font-size="9.4" font-weight="700" fill="${C.red}">Tự nhiên (x=−10cm)</text>
         <line x1="32" y1="${yO}" x2="220" y2="${yO}" stroke="${C.blue}" stroke-width="1.5" stroke-dasharray="3,3"/>
@@ -1180,6 +1265,14 @@
       const gap = detach ? (A - 10) * 2.5 : 0;
       let svg = `<rect x="44" y="214" width="120" height="10" fill="url(#hatchGnd)"/>
         <line x1="44" y1="214" x2="164" y2="214" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="68" y1="214" x2="60" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="104" y1="214" x2="96" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="140" y1="214" x2="132" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="34" y1="68" x2="34" y2="204" stroke="${C.muted}" stroke-width="1.4"/>
+        <line x1="30" y1="103" x2="38" y2="103" stroke="${C.red}" stroke-width="1.6"/>
+        <line x1="30" y1="148" x2="38" y2="148" stroke="${C.blue}" stroke-width="1.6"/>
+        <line x1="30" y1="193" x2="38" y2="193" stroke="${C.muted}" stroke-width="1.4"/>
+        <circle cx="34" cy="${yTop.toFixed(1)}" r="3.2" fill="${detach ? C.red : C.amber}"/>
         <line x1="36" y1="103" x2="232" y2="103" stroke="${C.red}" stroke-dasharray="4,3"/>
         <text x="152" y="98" font-size="9.3" font-weight="700" fill="${C.red}">Ngưỡng a = g</text>
         <line x1="36" y1="148" x2="232" y2="148" stroke="${C.blue}" stroke-dasharray="3,3"/>
@@ -1241,6 +1334,10 @@
         <line x1="42" y1="136" x2="288" y2="136" stroke="${C.muted}" stroke-dasharray="3,3"/>
         <path d="${topEnv}" fill="none" stroke="${C.blue}" stroke-width="2.4"/>
         <path d="${botEnv}" fill="none" stroke="${C.violet}" stroke-width="2" stroke-dasharray="4,2"/>
+        <line x1="${(x0 + w * 0.25).toFixed(1)}" y1="${(136 - 38 * Math.sin(m * Math.PI * 0.125)).toFixed(1)}" x2="${(x0 + w * 0.25).toFixed(1)}" y2="${(136 + 38 * Math.sin(m * Math.PI * 0.125)).toFixed(1)}" stroke="${C.blue}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <line x1="${(x0 + w * 0.5).toFixed(1)}" y1="${(136 - 38 * Math.sin(m * Math.PI * 0.25)).toFixed(1)}" x2="${(x0 + w * 0.5).toFixed(1)}" y2="${(136 + 38 * Math.sin(m * Math.PI * 0.25)).toFixed(1)}" stroke="${C.blue}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <line x1="${(x0 + w * 0.75).toFixed(1)}" y1="${(136 - 38 * Math.sin(m * Math.PI * 0.375)).toFixed(1)}" x2="${(x0 + w * 0.75).toFixed(1)}" y2="${(136 + 38 * Math.sin(m * Math.PI * 0.375)).toFixed(1)}" stroke="${C.blue}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <circle cx="${(x0 + w * 0.5).toFixed(1)}" cy="136" r="2.5" fill="${C.muted}"/>
         <circle cx="42" cy="136" r="4.5" fill="${C.red}"/>
         <circle cx="288" cy="${(136 - 38 * Math.sin(m * Math.PI * 0.5)).toFixed(1)}" r="6" fill="none" stroke="${C.amber}" stroke-width="2.6"/>
         <text x="42" y="216" font-size="9.5" font-weight="700" fill="${C.red}">Nút cố định</text>
@@ -1286,8 +1383,18 @@
       const clayY = hit ? panY - 10 : 64 + (u / 45) * (yO - 74);
       let svg = `<rect x="44" y="38" width="96" height="8" fill="url(#hatchGnd)"/>
         <line x1="44" y1="46" x2="140" y2="46" stroke="${C.fg}" stroke-width="2"/>
+        <circle cx="92" cy="46" r="2.8" fill="${C.fg}"/>
+        <line x1="64" y1="46" x2="72" y2="38" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="116" y1="46" x2="124" y2="38" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="34" y1="64" x2="34" y2="196" stroke="${C.muted}" stroke-width="1.3"/>
+        <line x1="30" y1="64" x2="38" y2="64" stroke="${C.amber}" stroke-width="1.5"/>
+        <line x1="30" y1="${yO}" x2="38" y2="${yO}" stroke="${C.blue}" stroke-width="1.5"/>
+        <circle cx="34" cy="${yO}" r="2.8" fill="${C.blue}"/>
         <line x1="34" y1="${yO}" x2="218" y2="${yO}" stroke="${C.blue}" stroke-dasharray="3,3"/>
         <text x="148" y="${yO - 4}" font-size="9.3" font-weight="700" fill="${C.blue}">VTCB cũ O</text>`;
+      if (!hit) {
+        svg += arrow(108, clayY - 6, 108, clayY + 14, 'A', 1.8);
+      }
       if (st > 1 || hit) {
         svg += `<line x1="34" y1="${yOp}" x2="218" y2="${yOp}" stroke="${C.red}" stroke-dasharray="4,2"/>
           <text x="148" y="${yOp + 12}" font-size="9.3" font-weight="700" fill="${C.red}">VTCB mới O' (+5cm)</text>`;
@@ -1349,8 +1456,13 @@
           <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="${C.blue}"/>`;
       });
       let svg = `${arrow(76, 210, 76, 44, 'B', 1.6)}${arrow(76, 210, 294, 210, 'B', 1.6)}
-        <text x="44" y="54" font-size="9.8" font-weight="700" fill="${C.fg}">T²(s²)</text>
+        <text x="40" y="54" font-size="9.8" font-weight="700" fill="${C.fg}">T²(s²)</text>
         <text x="278" y="227" font-size="9.8" font-weight="700" fill="${C.fg}">L(m)</text>
+        <line x1="102" y1="52" x2="130" y2="52" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="116" y1="52" x2="116" y2="88" stroke="${C.fg}" stroke-width="1.5"/>
+        <circle cx="116" cy="93" r="5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.1"/>
+        <path d="M 104 87 L 104 99 M 128 87 L 128 99" fill="none" stroke="${C.violet}" stroke-width="2"/>
+        <line x1="104" y1="93" x2="128" y2="93" stroke="${C.red}" stroke-width="1.1" stroke-dasharray="2,2"/>
         <line x1="${sx(0)}" y1="${sy(0.05)}" x2="${sx(1.12)}" y2="${sy(4.53)}" stroke="${C.blue}" stroke-width="2.2"/>
         ${ptsSvg}
         <circle cx="${sx(L).toFixed(1)}" cy="${sy(t2Cur).toFixed(1)}" r="5.5" fill="none" stroke="${C.red}" stroke-width="2"/>`;
@@ -1404,17 +1516,21 @@
         <circle cx="${sx(0)}" cy="${sy(0.12)}" r="4.5" fill="${C.violet}"/>
         <text x="120" y="${sy(0.12) + 3}" font-size="9.3" font-weight="700" fill="${C.violet}">b = 0.12 s²</text>
         <circle cx="${sx(L).toFixed(1)}" cy="${sy(t2).toFixed(1)}" r="5" fill="${C.amber}" stroke="${C.fg}"/>`;
-      svg += `<rect x="314" y="42" width="190" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
-        <text x="326" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Cấu Tạo Đầu Treo &amp; Hồi Quy</text>
-        <line x1="364" y1="74" x2="364" y2="108" stroke="${C.fg}" stroke-width="2"/>
-        <circle cx="364" cy="126" r="18" fill="rgba(2,132,199,0.2)" stroke="${C.blue}" stroke-width="2"/>
-        <circle cx="364" cy="126" r="2.5" fill="${C.red}"/>
-        <line x1="364" y1="108" x2="364" y2="126" stroke="${C.red}" stroke-width="1.6"/>
-        <text x="390" y="96" font-size="9.3" fill="${C.fg}">Dây đo L</text>
-        <text x="390" y="124" font-size="9.3" font-weight="700" fill="${C.red}">+ Bán kính r</text>`;
-      if (st > 0) svg += `<text x="326" y="160" font-size="9.4" font-weight="700" fill="${C.violet}">① T² = a(L + r) = aL + ar</text>`;
-      if (st > 1) svg += `<text x="326" y="177" font-size="9.4" font-weight="700" fill="${C.blue}">② a = 4.00, b = a·r = 0.12</text>`;
-      if (st === 4) svg += ansBadge(326, 192, 166, 'r = b/a = 3 cm');
+      svg += `<rect x="314" y="40" width="190" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="326" y="58" font-size="10.2" font-weight="700" fill="${C.fg}">Cấu Tạo Đầu Treo &amp; Hồi Quy</text>
+        <line x1="348" y1="72" x2="380" y2="72" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="364" y1="72" x2="364" y2="104" stroke="${C.fg}" stroke-width="2"/>
+        <circle cx="364" cy="120" r="16" fill="rgba(2,132,199,0.2)" stroke="${C.blue}" stroke-width="2"/>
+        <circle cx="364" cy="120" r="2.5" fill="${C.red}"/>
+        <line x1="364" y1="104" x2="364" y2="120" stroke="${C.red}" stroke-width="1.6"/>
+        <path d="M 343 113 L 343 127 M 385 113 L 385 127" fill="none" stroke="${C.violet}" stroke-width="2"/>
+        <line x1="343" y1="120" x2="385" y2="120" stroke="${C.amber}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <text x="392" y="94" font-size="9.3" fill="${C.fg}">Dây đo L</text>
+        <text x="392" y="123" font-size="9.3" font-weight="700" fill="${C.red}">+ Bán kính r</text>`;
+      if (st > 0) svg += `<text x="326" y="151" font-size="9.3" font-weight="700" fill="${C.violet}">① T² = a(L + r) = aL + ar</text>`;
+      if (st > 1) svg += `<text x="326" y="166" font-size="9.3" font-weight="700" fill="${C.blue}">② a = 4.00, b = a·r = 0.12</text>`;
+      if (st > 2) svg += `<text x="326" y="181" font-size="9.3" font-weight="700" fill="${C.amber}">③ Ngoại suy T²=0: L = −b/a = −r</text>`;
+      if (st === 4) svg += ansBadge(326, 195, 166, 'r = b/a = 3 cm');
       const banners = [
         'Kéo L về sát 0.00 m: khi dây L → 0 thì T² vẫn còn dư tung độ gốc b = 0.12 s² của riêng quả cầu!',
         'Khoảng cách từ điểm treo tới khối tâm quả cầu luôn là L(hd) = L + r.',
@@ -1445,16 +1561,26 @@
       const dL = 0.4;
       const dT = (0.3 / tTot) * 100;
       const dg = dL + 2 * dT;
-      const wL = Math.min(90, dL * 55);
-      const w2T = Math.min(180, 2 * dT * 55);
+      const wL = Math.min(80, dL * 45);
+      const w2T = Math.min(148, 2 * dT * 45);
       let svg = `<rect x="22" y="42" width="276" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="34" y="62" font-size="10.2" font-weight="700" fill="${C.fg}">Cơ Cấu Đóng Góp Sai Số δg (với N = ${N})</text>
-        <text x="34" y="88" font-size="9.5" fill="${C.blue}">Đóng góp chiều dài δL = ${dL.toFixed(2)}%</text>
-        <rect x="34" y="95" width="${wL.toFixed(1)}" height="16" rx="3" fill="${C.blue}"/>
-        <text x="34" y="132" font-size="9.5" fill="${C.amber}">Đóng góp thời gian 2·δT = ${(2 * dT).toFixed(2)}%</text>
-        <rect x="34" y="139" width="${w2T.toFixed(1)}" height="16" rx="3" fill="${C.amber}"/>
-        <text x="34" y="176" font-size="9.5" font-weight="700" fill="${C.violet}">Tổng hợp δL + 2·δT (N=${N}): ${dg.toFixed(2)}%</text>
-        <rect x="34" y="183" width="${(wL + w2T).toFixed(1)}" height="18" rx="4" fill="rgba(124,58,237,0.25)" stroke="${C.violet}" stroke-width="1.5"/>`;
+        <text x="34" y="88" font-size="9.4" fill="${C.blue}">Chiều dài δL = ${dL.toFixed(2)}%</text>
+        <rect x="34" y="95" width="${wL.toFixed(1)}" height="15" rx="3" fill="${C.blue}"/>
+        <text x="34" y="131" font-size="9.4" fill="${C.amber}">Thời gian 2·δT = ${(2 * dT).toFixed(2)}%</text>
+        <rect x="34" y="138" width="${w2T.toFixed(1)}" height="15" rx="3" fill="${C.amber}"/>
+        <text x="34" y="175" font-size="9.4" font-weight="700" fill="${C.violet}">Tổng δL+2δT: ${dg.toFixed(2)}%</text>
+        <rect x="34" y="182" width="${(wL + w2T).toFixed(1)}" height="17" rx="4" fill="rgba(124,58,237,0.25)" stroke="${C.violet}" stroke-width="1.5"/>
+        <line x1="234" y1="80" x2="278" y2="80" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="256" y1="80" x2="266" y2="132" stroke="${C.fg}" stroke-width="1.6"/>
+        <line x1="256" y1="80" x2="256" y2="140" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <circle cx="268" cy="138" r="7" fill="${C.blue}" stroke="${C.fg}" stroke-width="1.2"/>
+        <path d="M 244 132 L 244 146 M 278 132 L 278 146" fill="none" stroke="${C.violet}" stroke-width="1.8"/>
+        <line x1="244" y1="139" x2="278" y2="139" stroke="${C.red}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <circle cx="260" cy="182" r="16" fill="none" stroke="${C.amber}" stroke-width="1.8"/>
+        <line x1="260" y1="162" x2="260" y2="166" stroke="${C.amber}" stroke-width="2"/>
+        <line x1="260" y1="182" x2="270" y2="175" stroke="${C.red}" stroke-width="1.8"/>
+        <circle cx="260" cy="182" r="2.2" fill="${C.fg}"/>`;
       svg += `<rect x="312" y="42" width="192" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="324" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Quy Tắc Vi Phân Lôgarit</text>
         <text x="324" y="80" font-size="9.3" fill="${C.muted}">Δt bấm tay cố định = ±0.3 s</text>`;
@@ -1499,6 +1625,11 @@
       }
       const inPhase = n === 0 || n === 49;
       let svg = `<rect x="44" y="42" width="120" height="8" fill="url(#hatchGnd)"/>
+        <line x1="44" y1="50" x2="164" y2="50" stroke="${C.fg}" stroke-width="1.8"/>
+        <circle cx="104" cy="50" r="3" fill="${C.fg}"/>
+        <circle cx="104" cy="204" r="7" fill="none" stroke="${C.green}" stroke-width="1.4"/>
+        <line x1="95" y1="204" x2="113" y2="204" stroke="${C.green}" stroke-width="1.2"/>
+        <line x1="204" y1="140" x2="304" y2="140" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="2,2"/>
         <line x1="104" y1="50" x2="${xRef}" y2="182" stroke="${C.blue}" stroke-width="2.2"/>
         <circle cx="${xRef}" cy="188" r="11" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
         <line x1="104" y1="50" x2="${xTest.toFixed(1)}" y2="172" stroke="${C.amber}" stroke-width="2.2"/>
@@ -1554,13 +1685,32 @@
       const cy = y1 + (y2 - y1) * f - 18;
       const ang = f * 7.2;
       const vCur = 6.0 * Math.pow(f, 0.5);
+      const ux = 0.885;
+      const uy = 0.466;
+      const nx = 0.466;
+      const ny = -0.885;
+      const cpx = cx - 16 * nx;
+      const cpy = cy - 16 * ny;
+      const tpx = cx + 16 * nx;
+      const tpy = cy + 16 * ny;
       let svg = `<polygon points="36,84 36,216 296,216" fill="rgba(2,132,199,0.12)" stroke="${C.blue}" stroke-width="2"/>
+        <line x1="36" y1="216" x2="296" y2="216" stroke="${C.fg}" stroke-width="1.8"/>
+        <path d="M 256 216 A 40 40 0 0 1 261 198" fill="none" stroke="${C.blue}" stroke-width="1.4"/>
+        <line x1="${(cx + 14 * Math.sin(ang)).toFixed(1)}" y1="${(cy - 14 * Math.cos(ang)).toFixed(1)}" x2="${(cx - 14 * Math.sin(ang)).toFixed(1)}" y2="${(cy + 14 * Math.cos(ang)).toFixed(1)}" stroke="${C.amber}" stroke-width="1.4"/>
+        <line x1="36" y1="84" x2="36" y2="216" stroke="${C.blue}" stroke-width="2"/>
         <text x="48" y="204" font-size="9.6" font-weight="700" fill="${C.blue}">h = 2.52 m · α = 30°</text>
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16" fill="rgba(217,119,6,0.22)" stroke="${C.amber}" stroke-width="2.2"/>
         <line x1="${(cx - 14 * Math.cos(ang)).toFixed(1)}" y1="${(cy - 14 * Math.sin(ang)).toFixed(1)}" x2="${(cx + 14 * Math.cos(ang)).toFixed(1)}" y2="${(cy + 14 * Math.sin(ang)).toFixed(1)}" stroke="${C.amber}" stroke-width="1.8"/>
-        <circle cx="${(cx - 7).toFixed(1)}" cy="${(cy + 14).toFixed(1)}" r="3.2" fill="${C.red}"/>
-        <text x="${(cx + 20).toFixed(1)}" y="${(cy - 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.fg}">G</text>`;
-      if (f > 0.05) svg += arrow(cx, cy, cx + 6 * vCur, cy + 3.1 * vCur, 'G', 2.2);
+        <line x1="${cpx.toFixed(1)}" y1="${cpy.toFixed(1)}" x2="${tpx.toFixed(1)}" y2="${tpy.toFixed(1)}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="2,2"/>
+        <circle cx="${cpx.toFixed(1)}" cy="${cpy.toFixed(1)}" r="3.2" fill="${C.red}"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.5" fill="${C.fg}"/>
+        <text x="${(cx - 22).toFixed(1)}" y="${(cy - 12).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.fg}">G</text>`;
+      if (f > 0.05) {
+        const sV = 4.2 * vCur;
+        svg += arrow(cx, cy, cx + ux * sV, cy + uy * sV, 'G', 2.1);
+        svg += arrow(tpx, tpy, tpx + ux * 2 * sV, tpy + uy * 2 * sV, 'V', 1.8);
+        svg += `<line x1="${cpx.toFixed(1)}" y1="${cpy.toFixed(1)}" x2="${(tpx + ux * 2 * sV).toFixed(1)}" y2="${(tpy + uy * 2 * sV).toFixed(1)}" stroke="${C.violet}" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+      }
       svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="328" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Cơ Cấu Động Năng Lăn</text>
         <rect x="328" y="72" width="100" height="14" rx="3" fill="${C.blue}"/>
@@ -1612,17 +1762,18 @@
         svg += arrow(cx, 198, cx - 28, 198, 'R', 2.2);
         svg += `<text x="${(cx - 46).toFixed(1)}" y="192" font-size="9.2" font-weight="700" fill="${C.red}">fₘₛₜ</text>`;
       }
-      svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
-        <text x="328" y="60" font-size="10" font-weight="700" fill="${C.fg}">Hội Tụ v(t) &amp; R·ω(t)</text>
-        <line x1="334" y1="138" x2="486" y2="138" stroke="${C.muted}" stroke-width="1.2"/>
-        <line x1="334" y1="74" x2="334" y2="138" stroke="${C.muted}" stroke-width="1.2"/>
-        <line x1="334" y1="80" x2="466" y2="100" stroke="${C.blue}" stroke-width="2"/>
-        <line x1="334" y1="138" x2="466" y2="100" stroke="${C.amber}" stroke-width="2"/>
-        <circle cx="${(334 + 132 * f).toFixed(1)}" cy="${(80 + 20 * f).toFixed(1)}" r="4" fill="${C.blue}"/>
-        <circle cx="${(334 + 132 * f).toFixed(1)}" cy="${(138 - 38 * f).toFixed(1)}" r="4" fill="${C.amber}"/>`;
-      if (st > 0) svg += `<text x="328" y="156" font-size="9.3" font-weight="700" fill="${C.violet}">① τ(A)(fₘₛₜ) = 0 ⇒ L(A) bảo toàn!</text>`;
-      if (st > 1) svg += `<text x="328" y="173" font-size="9.3" font-weight="700" fill="${C.blue}">② Mv₀R = MvR + (½MR²)(v/R)</text>`;
-      if (st === 4) svg += ansBadge(328, 190, 164, 'v = (2/3)v₀ = 6 m/s');
+      svg += `<rect x="316" y="40" width="188" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="328" y="58" font-size="10" font-weight="700" fill="${C.fg}">Hội Tụ v(t) &amp; R·ω(t)</text>
+        <line x1="334" y1="134" x2="486" y2="134" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="334" y1="72" x2="334" y2="134" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="334" y1="78" x2="466" y2="98" stroke="${C.blue}" stroke-width="2"/>
+        <line x1="334" y1="134" x2="466" y2="98" stroke="${C.amber}" stroke-width="2"/>
+        <circle cx="${(334 + 132 * f).toFixed(1)}" cy="${(78 + 20 * f).toFixed(1)}" r="4" fill="${C.blue}"/>
+        <circle cx="${(334 + 132 * f).toFixed(1)}" cy="${(134 - 36 * f).toFixed(1)}" r="4" fill="${C.amber}"/>`;
+      if (st > 0) svg += `<text x="328" y="151" font-size="9.3" font-weight="700" fill="${C.violet}">① τ(A)(fₘₛₜ) = 0 ⇒ L(A) bảo toàn!</text>`;
+      if (st > 1) svg += `<text x="328" y="166" font-size="9.3" font-weight="700" fill="${C.blue}">② L(A) = M·v·R + I·ω = const</text>`;
+      if (st > 2) svg += `<text x="328" y="181" font-size="9.3" font-weight="700" fill="${C.amber}">③ Rω = v ⇒ Mv₀R = (3/2)MvR</text>`;
+      if (st === 4) svg += ansBadge(328, 195, 164, 'v = (2/3)v₀ = 6 m/s');
       const banners = [
         'Kéo thanh trượt để quan sát đường v(t) xanh giảm xuống gặp đường Rω(t) cam tăng lên tại điểm lăn thuần túy!',
         'Lực ma sát trượt nằm ngay trên mặt sàn đi qua điểm A nên cánh tay đòn đối với A bằng 0!',
@@ -1650,25 +1801,32 @@
     fmtVal: (deg) => `${deg}°`,
     render: (st, deg) => {
       const rad = (deg * Math.PI) / 180;
-      const fx = 92;
+      const fx = 76;
       const fy = 136;
-      const r0 = 24;
+      const r0 = 21;
       const aPx = 4.5 * r0;
       const cPx = 3.5 * r0;
       const bPx = Math.pow(aPx * aPx - cPx * cPx, 0.5);
       const ex = fx + cPx;
       const sx = ex - aPx * Math.cos(rad);
       const sy = fy - bPx * Math.sin(rad);
+      const radPrev = Math.max(0, rad - 0.35);
+      const sx0 = ex - aPx * Math.cos(radPrev);
+      const sy0 = fy - bPx * Math.sin(radPrev);
       const rRatio = Math.hypot(sx - fx, sy - fy) / r0;
       const vNow = 6.0 * Math.pow(Math.max(0.05, 2 / rRatio - 1 / 4.5), 0.5);
       let svg = `<circle cx="${fx}" cy="${fy}" r="${r0}" fill="none" stroke="${C.blue}" stroke-width="1.6" stroke-dasharray="3,2"/>
         <ellipse cx="${ex.toFixed(1)}" cy="${fy}" rx="${aPx.toFixed(1)}" ry="${bPx.toFixed(1)}" fill="rgba(124,58,237,0.08)" stroke="${C.violet}" stroke-width="2.2"/>
-        <circle cx="${fx}" cy="${fy}" r="10" fill="${C.blue}" stroke="${C.fg}"/>
+        <path d="M ${fx} ${fy} L ${sx0.toFixed(1)} ${sy0.toFixed(1)} L ${sx.toFixed(1)} ${sy.toFixed(1)} Z" fill="rgba(217,119,6,0.22)" stroke="${C.amber}" stroke-width="1"/>
+        <line x1="${fx - r0}" y1="${fy}" x2="${(fx + 8 * r0).toFixed(1)}" y2="${fy}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="3,3"/>
+        <line x1="${ex.toFixed(1)}" y1="${(fy - bPx).toFixed(1)}" x2="${ex.toFixed(1)}" y2="${(fy + bPx).toFixed(1)}" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="2,3"/>
+        <circle cx="${(ex + cPx).toFixed(1)}" cy="${fy}" r="2.6" fill="none" stroke="${C.muted}"/>
+        <circle cx="${fx}" cy="${fy}" r="9.5" fill="${C.blue}" stroke="${C.fg}"/>
         <circle cx="${fx - r0}" cy="${fy}" r="4.5" fill="${C.red}"/>
-        <text x="${fx - r0 - 16}" y="${fy + 4}" font-size="9.6" font-weight="800" fill="${C.red}">P</text>
+        <text x="${fx - r0 - 14}" y="${fy + 4}" font-size="9.6" font-weight="800" fill="${C.red}">P</text>
         <circle cx="${(fx + 8 * r0).toFixed(1)}" cy="${fy}" r="4.5" fill="${C.green}"/>
-        <text x="${(fx + 8 * r0 + 7).toFixed(1)}" y="${fy + 4}" font-size="9.6" font-weight="800" fill="${C.green}">A(8R₀)</text>
-        <line x1="${fx}" y1="${fy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${C.amber}" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <text x="${(fx + 8 * r0 + 6).toFixed(1)}" y="${fy + 4}" font-size="9.5" font-weight="800" fill="${C.green}">A(8R₀)</text>
+        <line x1="${fx}" y1="${fy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${C.amber}" stroke-width="1.5" stroke-dasharray="3,2"/>
         <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5.5" fill="${C.amber}" stroke="${C.fg}"/>
         <text x="24" y="54" font-size="9.6" font-weight="700" fill="${C.fg}">Tròn gốc: R₀, v₀ = 6.0 km/s</text>`;
       svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
@@ -1710,12 +1868,18 @@
       const yG = yO + 0.5 * lenPx;
       const jORatio = 1.5 * (x / 1.2) - 1.0;
       let svg = `<rect x="116" y="42" width="60" height="10" fill="url(#hatchGnd)"/>
+        <line x1="116" y1="52" x2="176" y2="52" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="146" y1="52" x2="146" y2="222" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="3,3"/>
         <rect x="141" y="${yO}" width="10" height="${lenPx}" rx="4" fill="rgba(2,132,199,0.24)" stroke="${C.blue}" stroke-width="2.2"/>
+        <path d="M 134 214 A 95 95 0 0 0 178 206" fill="none" stroke="${C.violet}" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrV)"/>
         <circle cx="146" cy="${yO}" r="5.5" fill="${C.fg}"/>
+        <circle cx="146" cy="${(yO + (2 / 3) * lenPx).toFixed(1)}" r="3.2" fill="${C.green}"/>
+        <line x1="138" y1="${(yO + (2 / 3) * lenPx).toFixed(1)}" x2="154" y2="${(yO + (2 / 3) * lenPx).toFixed(1)}" stroke="${C.green}" stroke-width="1.4"/>
         <text x="160" y="${yO + 6}" font-size="10" font-weight="800" fill="${C.fg}">Trục O</text>
         <circle cx="146" cy="${yG}" r="4" fill="${C.amber}"/>
         <text x="160" y="${yG + 4}" font-size="9.4" font-weight="700" fill="${C.amber}">G (0.60 m)</text>
         ${arrow(76, yP, 138, yP, 'G', 2.6)}
+        <circle cx="146" cy="${yP.toFixed(1)}" r="3.2" fill="${C.green}"/>
         <text x="30" y="${(yP + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.green}">Xung J</text>`;
       if (Math.abs(jORatio) > 0.02) {
         svg += arrow(146, yO, 146 + 58 * jORatio, yO, 'R', 2.4);
@@ -1767,14 +1931,18 @@
       let svg = `${arrow(52, 214, 52, 46, 'B', 1.6)}${arrow(52, 214, 286, 214, 'B', 1.6)}
         <text x="38" y="54" font-size="10" font-weight="700" fill="${C.fg}">p</text>
         <text x="276" y="230" font-size="10" font-weight="700" fill="${C.fg}">V</text>
-        <path d="M 84 68 Q 140 94 192 104 L 258 176 Q 192 166 138 140 Z" fill="rgba(5,150,105,0.16)" stroke="${C.green}" stroke-width="1.2"/>
-        <path d="M 84 68 Q 140 94 192 104" fill="none" stroke="${C.red}" stroke-width="2.6"/>
-        <path d="M 192 104 L 258 176" fill="none" stroke="${C.violet}" stroke-width="2.2" stroke-dasharray="4,2"/>
-        <path d="M 258 176 Q 192 166 138 140" fill="none" stroke="${C.blue}" stroke-width="2.6"/>
-        <path d="M 138 140 L 84 68" fill="none" stroke="${C.violet}" stroke-width="2.2" stroke-dasharray="4,2"/>
+        <path d="M 84 68 C 118 92 154 101 192 106 C 216 136 238 158 260 178 C 218 173 176 162 136 140 C 114 118 98 95 84 68 Z" fill="rgba(5,150,105,0.16)" stroke="${C.green}" stroke-width="1"/>
+        <path d="M 84 68 C 118 92 154 101 192 106" fill="none" stroke="${C.red}" stroke-width="2.6"/>
+        <path d="M 192 106 C 216 136 238 158 260 178" fill="none" stroke="${C.violet}" stroke-width="2.2" stroke-dasharray="4,2"/>
+        <path d="M 260 178 C 218 173 176 162 136 140" fill="none" stroke="${C.blue}" stroke-width="2.6"/>
+        <path d="M 136 140 C 114 118 98 95 84 68" fill="none" stroke="${C.violet}" stroke-width="2.2" stroke-dasharray="4,2"/>
+        <circle cx="84" cy="68" r="3.6" fill="${C.red}"/>
+        <circle cx="192" cy="106" r="3.6" fill="${C.red}"/>
+        <circle cx="260" cy="178" r="3.6" fill="${C.blue}"/>
+        <circle cx="136" cy="140" r="3.6" fill="${C.blue}"/>
         <text x="142" y="82" font-size="9.4" font-weight="700" fill="${C.red}">T₁ = 500 K (Q₁=1500J)</text>
         <text x="148" y="192" font-size="9.4" font-weight="700" fill="${C.blue}">T₂ = ${T2} K</text>
-        <text x="166" y="138" font-size="9.8" font-weight="800" fill="${C.green}" text-anchor="middle">A</text>`;
+        <text x="168" y="138" font-size="9.8" font-weight="800" fill="${C.green}" text-anchor="middle">A</text>`;
       svg += `<rect x="308" y="42" width="196" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="320" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Dòng Năng Lượng Carnot</text>
         <text x="320" y="80" font-size="9.4" fill="${C.fg}">Đổi thang Kelvin: T₂ = ${tc}+273 = ${T2}K</text>`;
@@ -1826,6 +1994,12 @@
         <path d="${isoPath}" fill="none" stroke="${C.muted}" stroke-width="1.6" stroke-dasharray="4,3"/>
         <text x="148" y="196" font-size="9.2" fill="${C.muted}">Đẳng nhiệt 300 K</text>
         <path d="${adPath}" fill="none" stroke="${C.red}" stroke-width="2.5"/>
+        <line x1="${sx(1)}" y1="211" x2="${sx(1)}" y2="217" stroke="${C.fg}" stroke-width="1.4"/>
+        <line x1="${sx(4)}" y1="211" x2="${sx(4)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(8)}" y1="211" x2="${sx(8)}" y2="217" stroke="${C.fg}" stroke-width="1.4"/>
+        <line x1="${sx(1)}" y1="${sy(32).toFixed(1)}" x2="${sx(1)}" y2="214" stroke="${C.red}" stroke-width="1.1" stroke-dasharray="2,3"/>
+        <circle cx="${sx(8)}" cy="${sy(1).toFixed(1)}" r="3.6" fill="${C.blue}"/>
+        <circle cx="${sx(1)}" cy="${sy(32).toFixed(1)}" r="3.6" fill="${C.red}"/>
         <circle cx="${sx(V).toFixed(1)}" cy="${sy(pCur).toFixed(1)}" r="5.5" fill="${C.amber}" stroke="${C.fg}"/>
         <text x="116" y="74" font-size="9.5" font-weight="700" fill="${C.red}">Poisson pV⁵ᐟ³ = const</text>`;
       svg += `<rect x="314" y="42" width="190" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
@@ -1864,6 +2038,9 @@
       const xPx = 22 * Math.cos((deg * Math.PI) / 180);
       const px = 216 + xPx;
       let svg = `<rect x="28" y="64" width="128" height="142" rx="18" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="2.2"/>
+        <circle cx="54" cy="88" r="2.8" fill="${C.blue}"/><circle cx="96" cy="82" r="2.8" fill="${C.blue}"/><circle cx="132" cy="94" r="2.8" fill="${C.blue}"/>
+        <circle cx="52" cy="176" r="2.8" fill="${C.blue}"/><circle cx="92" cy="184" r="2.8" fill="${C.blue}"/><circle cx="134" cy="174" r="2.8" fill="${C.blue}"/>
+        <path d="M 176 74 Q 196 58 216 74 T 256 74" fill="none" stroke="${C.amber}" stroke-width="1.6"/>
         <line x1="156" y1="118" x2="290" y2="118" stroke="${C.fg}" stroke-width="2.2"/>
         <line x1="156" y1="152" x2="290" y2="152" stroke="${C.fg}" stroke-width="2.2"/>
         <rect x="152" y="120" width="10" height="30" fill="rgba(2,132,199,0.16)"/>
@@ -1920,11 +2097,18 @@
       }
       let svg = `<rect x="38" y="54" width="96" height="160" rx="4" fill="none" stroke="${C.fg}" stroke-width="2.2"/>
         <rect x="40" y="${py.toFixed(1)}" width="92" height="${hGas.toFixed(1)}" fill="rgba(220,38,38,0.18)"/>
+        <circle cx="58" cy="${(py + hGas * 0.35).toFixed(1)}" r="2.6" fill="${C.red}"/>
+        <circle cx="88" cy="${(py + hGas * 0.28).toFixed(1)}" r="2.6" fill="${C.red}"/>
+        <circle cx="114" cy="${(py + hGas * 0.42).toFixed(1)}" r="2.6" fill="${C.red}"/>
+        <circle cx="68" cy="${(py + hGas * 0.62).toFixed(1)}" r="2.6" fill="${C.red}"/>
+        <circle cx="106" cy="${(py + hGas * 0.66).toFixed(1)}" r="2.6" fill="${C.red}"/>
         <rect x="40" y="${(py - 8).toFixed(1)}" width="92" height="8" fill="${C.blue}" stroke="${C.fg}"/>
         <rect x="54" y="${(py - 26).toFixed(1)}" width="64" height="18" rx="3" fill="${C.amber}" stroke="${C.fg}"/>
         <text x="86" y="${(py - 13).toFixed(1)}" font-size="9.2" font-weight="800" fill="#111827" text-anchor="middle">+2m₀</text>
         <text x="86" y="202" font-size="9.3" font-weight="700" fill="${C.red}" text-anchor="middle">i=3, T₁=300K</text>
         <rect x="168" y="64" width="134" height="148" rx="6" fill="${C.alt}" stroke="${C.border}"/>
+        <line x1="176" y1="90" x2="176" y2="202" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="176" y1="202" x2="294" y2="202" stroke="${C.muted}" stroke-width="1.2"/>
         <text x="176" y="80" font-size="9.3" font-weight="700" fill="${C.fg}">Dao động tắt dần V(t)</text>
         <line x1="176" y1="${200 - 0.6 * 110}" x2="294" y2="${200 - 0.6 * 110}" stroke="${C.green}" stroke-dasharray="3,2"/>
         <path d="${damp}" fill="none" stroke="${C.violet}" stroke-width="2"/>
@@ -1978,6 +2162,12 @@
       const ry = 94 + 44 * (tt / 4.5);
       let svg = `<line x1="34" y1="82" x2="168" y2="160" stroke="${C.fg}" stroke-width="2.4"/>
         <line x1="50" y1="66" x2="184" y2="144" stroke="${C.fg}" stroke-width="2.4"/>
+        <circle cx="136" cy="74" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="132" y1="70" x2="140" y2="78" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="140" y1="70" x2="132" y2="78" stroke="${C.violet}" stroke-width="1.3"/>
+        <circle cx="66" cy="152" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="62" y1="148" x2="70" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="70" y1="148" x2="62" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
         <rect x="28" y="64" width="24" height="14" rx="2" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.6"/>
         <text x="26" y="57" font-size="9.3" font-weight="700" fill="${C.amber}">R = 2 Ω</text>
         <line x1="${rx.toFixed(1)}" y1="${(ry + 12).toFixed(1)}" x2="${(rx + 18).toFixed(1)}" y2="${(ry - 14).toFixed(1)}" stroke="${C.blue}" stroke-width="4.5"/>
@@ -2027,6 +2217,12 @@
       const vNow = 3.0 * t;
       let svg = `<line x1="56" y1="86" x2="292" y2="86" stroke="${C.fg}" stroke-width="2.4"/>
         <line x1="56" y1="176" x2="292" y2="176" stroke="${C.fg}" stroke-width="2.4"/>
+        <circle cx="88" cy="112" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="84" y1="108" x2="92" y2="116" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="92" y1="108" x2="84" y2="116" stroke="${C.violet}" stroke-width="1.3"/>
+        <circle cx="88" cy="152" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="84" y1="148" x2="92" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="92" y1="148" x2="84" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
         <line x1="56" y1="86" x2="56" y2="124" stroke="${C.fg}" stroke-width="2.2"/>
         <line x1="42" y1="124" x2="70" y2="124" stroke="${C.blue}" stroke-width="3"/>
         <line x1="42" y1="136" x2="70" y2="136" stroke="${C.blue}" stroke-width="3"/>
@@ -2083,10 +2279,16 @@
       let svg = `${arrow(54, 212, 54, 44, 'B', 1.6)}${arrow(54, 212, 286, 212, 'B', 1.6)}
         <text x="24" y="54" font-size="9.5" font-weight="700" fill="${C.fg}">U(C)(V)</text>
         <text x="262" y="229" font-size="9.5" font-weight="700" fill="${C.fg}">Z(C)(Ω)</text>
+        <polygon points="72,82 104,58 104,98" fill="rgba(124,58,237,0.10)" stroke="${C.violet}" stroke-width="1.3"/>
+        ${arrow(72, 82, 104, 58, 'V', 1.5)}
+        ${arrow(104, 58, 104, 98, 'B', 1.5)}
+        ${arrow(72, 82, 104, 98, 'G', 1.5)}
         <line x1="${sx(80).toFixed(1)}" y1="212" x2="${sx(80).toFixed(1)}" y2="${sy(160).toFixed(1)}" stroke="${C.amber}" stroke-dasharray="3,3"/>
         <text x="${(sx(80) - 24).toFixed(1)}" y="227" font-size="9.2" fill="${C.amber}">CH(80)</text>
         ${st > 2 ? `<line x1="${sx(125).toFixed(1)}" y1="212" x2="${sx(125).toFixed(1)}" y2="${sy(200).toFixed(1)}" stroke="${C.green}" stroke-dasharray="4,2"/>` : ''}
         <path d="${curve}" fill="none" stroke="${C.blue}" stroke-width="2.4"/>
+        <circle cx="${sx(80).toFixed(1)}" cy="${sy(160).toFixed(1)}" r="3.4" fill="${C.amber}"/>
+        <circle cx="${sx(125).toFixed(1)}" cy="${sy(200).toFixed(1)}" r="3.4" fill="${C.green}"/>
         <circle cx="${sx(zc).toFixed(1)}" cy="${sy(uc).toFixed(1)}" r="5.5" fill="${zc === 125 ? C.green : C.amber}" stroke="${C.fg}"/>`;
       svg += `<rect x="308" y="42" width="196" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="320" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Giản Đồ Vectơ Fresnel</text>
@@ -2138,6 +2340,12 @@
       const x2 = 122 + (u / 100) * 26;
       let svg = `<line x1="26" y1="74" x2="170" y2="74" stroke="${C.fg}" stroke-width="2.2"/>
         <line x1="26" y1="158" x2="170" y2="158" stroke="${C.fg}" stroke-width="2.2"/>
+        <circle cx="42" cy="92" r="5" fill="none" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="38.5" y1="88.5" x2="45.5" y2="95.5" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="45.5" y1="88.5" x2="38.5" y2="95.5" stroke="${C.violet}" stroke-width="1.2"/>
+        <circle cx="108" cy="142" r="5" fill="none" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="104.5" y1="138.5" x2="111.5" y2="145.5" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="111.5" y1="138.5" x2="104.5" y2="145.5" stroke="${C.violet}" stroke-width="1.2"/>
         <rect x="${x1.toFixed(1)}" y="68" width="7" height="96" rx="2" fill="${C.blue}"/>
         <rect x="${x2.toFixed(1)}" y="68" width="7" height="96" rx="2" fill="${C.green}"/>
         ${arrow(x1 + 7, 102, x1 + 7 + v1 * 2.5, 102, 'B', 2)}
@@ -2189,18 +2397,21 @@
       const dp = (d * fTrue) / (d - fTrue);
       const sharp = Math.abs(d - 30) < 1 || Math.abs(d - 60) < 1;
       const xObj = 38;
-      const xScr = 290;
+      const xScr = 282;
       const sc = (xScr - xObj) / 90;
       const xLens = xObj + d * sc;
-      const xImg = Math.min(302, xLens + dp * sc);
+      const xImg = Math.min(296, xLens + dp * sc);
       const hObj = 30;
       const hImg = Math.min(62, hObj * (dp / d));
-      let svg = `<line x1="24" y1="136" x2="304" y2="136" stroke="${C.muted}" stroke-width="1.4"/>
-        <line x1="${xScr}" y1="54" x2="${xScr}" y2="218" stroke="${C.fg}" stroke-width="3"/>
-        <text x="${xScr - 24}" y="52" font-size="9.4" font-weight="700" fill="${C.fg}">Màn (90cm)</text>
+      let svg = `<line x1="24" y1="136" x2="300" y2="136" stroke="${C.muted}" stroke-width="1.4"/>
+        <line x1="${xScr}" y1="56" x2="${xScr}" y2="218" stroke="${C.fg}" stroke-width="3"/>
+        <text x="${xScr + 4}" y="51" font-size="9.4" font-weight="700" fill="${C.fg}" text-anchor="end">Màn (90cm)</text>
         ${arrow(xObj, 136, xObj, 136 - hObj, 'G', 2.4)}
         <text x="26" y="152" font-size="9.4" font-weight="700" fill="${C.green}">Vật</text>
         <ellipse cx="${xLens.toFixed(1)}" cy="136" rx="4.5" ry="56" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <circle cx="${xLens.toFixed(1)}" cy="136" r="2.5" fill="${C.blue}"/>
+        <circle cx="${(xLens - 20 * sc).toFixed(1)}" cy="136" r="2.6" fill="${C.muted}"/>
+        <circle cx="${(xLens + 20 * sc).toFixed(1)}" cy="136" r="2.6" fill="${C.muted}"/>
         <line x1="${xObj}" y1="${136 - hObj}" x2="${xLens.toFixed(1)}" y2="${136 - hObj}" stroke="${C.amber}" stroke-width="1.6"/>
         <line x1="${xLens.toFixed(1)}" y1="${136 - hObj}" x2="${xImg.toFixed(1)}" y2="${(136 + hImg).toFixed(1)}" stroke="${C.amber}" stroke-width="1.6"/>
         <line x1="${xObj}" y1="${136 - hObj}" x2="${xImg.toFixed(1)}" y2="${(136 + hImg).toFixed(1)}" stroke="${C.violet}" stroke-width="1.6"/>
@@ -2250,6 +2461,9 @@
         ${arrow(41, 132, 41, 100, 'V', 2.4)}
         <text x="26" y="150" font-size="9.4" font-weight="700" fill="${C.violet}">Vật h=?</text>
         <ellipse cx="${xLens}" cy="132" rx="5" ry="58" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <circle cx="${xLens}" cy="132" r="2.5" fill="${C.blue}"/>
+        <circle cx="${xLens - 45}" cy="132" r="2.6" fill="${C.muted}"/>
+        <circle cx="${xLens + 45}" cy="132" r="2.6" fill="${C.muted}"/>
         <text x="${xLens}" y="66" font-size="9.4" font-weight="700" fill="${C.blue}" text-anchor="middle">${pos2 ? 'Kính ở Vị trí 2' : 'Kính ở Vị trí 1'}</text>
         <line x1="286" y1="54" x2="286" y2="216" stroke="${C.fg}" stroke-width="3"/>
         <line x1="41" y1="100" x2="${xLens}" y2="100" stroke="${C.amber}" stroke-width="1.5"/>
@@ -2410,6 +2624,11 @@
         <text x="28" y="54" font-size="9.5" font-weight="700" fill="${C.fg}">Uₕ(V)</text>
         <text x="256" y="224" font-size="9.3" font-weight="700" fill="${C.fg}">1/λ (μm⁻¹)</text>
         <line x1="${sx(1000 / 620).toFixed(1)}" y1="204" x2="${sx(3.6).toFixed(1)}" y2="${sy(1.24 * 3.6 - 2.0).toFixed(1)}" stroke="${C.blue}" stroke-width="2.3"/>
+        <line x1="63" y1="${sy(0.5).toFixed(1)}" x2="69" y2="${sy(0.5).toFixed(1)}" stroke="${C.muted}" stroke-width="1.3"/>
+        <line x1="63" y1="${sy(1.0).toFixed(1)}" x2="69" y2="${sy(1.0).toFixed(1)}" stroke="${C.muted}" stroke-width="1.3"/>
+        <line x1="63" y1="${sy(2.0).toFixed(1)}" x2="69" y2="${sy(2.0).toFixed(1)}" stroke="${C.muted}" stroke-width="1.3"/>
+        <line x1="${sx(1000 / 496).toFixed(1)}" y1="201" x2="${sx(1000 / 496).toFixed(1)}" y2="207" stroke="${C.green}" stroke-width="1.4"/>
+        <line x1="${sx(1000 / 310).toFixed(1)}" y1="201" x2="${sx(1000 / 310).toFixed(1)}" y2="207" stroke="${C.violet}" stroke-width="1.4"/>
         <circle cx="${sx(1000 / 496).toFixed(1)}" cy="${sy(0.5).toFixed(1)}" r="4.8" fill="${C.green}"/>
         <text x="${(sx(1000 / 496) + 7).toFixed(1)}" y="${(sy(0.5) + 4).toFixed(1)}" font-size="9.2" font-weight="700" fill="${C.green}">(496nm; 0.5V)</text>
         <circle cx="${sx(1000 / 310).toFixed(1)}" cy="${sy(2.0).toFixed(1)}" r="4.8" fill="${C.violet}"/>
@@ -2457,6 +2676,7 @@
       let svg = '';
       [1, 2, 3, 4].forEach((n) => {
         svg += `<line x1="68" y1="${yLv[n]}" x2="278" y2="${yLv[n]}" stroke="${C.fg}" stroke-width="2"/>
+          <circle cx="86" cy="${yLv[n]}" r="2.6" fill="${C.blue}"/>
           <text x="22" y="${yLv[n] + 4}" font-size="9.2" font-weight="700" fill="${C.blue}">${eLv[n].split(' ')[0]}</text>`;
       });
       svg += arrow(86, yLv[1], 86, yLv[4] + 3, 'A', 2.4);
@@ -2495,7 +2715,7 @@
     '📐 <b>Bước 3/4:</b> Thay <code>p² = 2mK</code>: <code>17K<sub>O</sub> = 4K<sub>α</sub> + K<sub>p</sub> ⇒ 17(4.80 − K<sub>p</sub>) = 24.0 + K<sub>p</sub></code>.',
     '🎯 <b>Bước 4/4:</b> Từ <code>18K<sub>p</sub> = 57.6</code> suy ra động năng hạt prôtôn là <b>K<sub>p</sub> = 3.2 MeV</b>!'
   ], {
-    header: 'CĐ 405 · Bài 3 — Phản Ứng Hạt Nhân Thu Năng Lượng α + ¹⁴N → p + ¹⁷O (p⃗ₚ ⊥ p⃗(α))',
+    header: 'CĐ 405 · Bài 3 — Phản Ứng Hạt Nhân Thu Năng Lượng α + ¹⁴N → p + ¹⁷O (pₚ ⊥ p(α))',
     sliderLabel: 'Góc bay prôtôn θₚ',
     min: 60, max: 120, step: 5, init: 75, stage4Val: 90,
     fmtVal: (deg) => `${deg}°`,
@@ -2506,6 +2726,11 @@
       let svg = `${arrow(36, cy, cx - 12, cy, 'A', 2.8)}
         <text x="40" y="${cy - 10}" font-size="9.5" font-weight="700" fill="${C.amber}">α (6.00 MeV)</text>
         <circle cx="${cx}" cy="${cy}" r="12" fill="rgba(2,132,199,0.25)" stroke="${C.blue}" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="${C.blue}" stroke-width="1" stroke-dasharray="2,2"/>
+        <line x1="28" y1="${cy}" x2="262" y2="${cy}" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="3,3"/>
+        <circle cx="334" cy="122" r="2.5" fill="${C.amber}"/>
+        <circle cx="414" cy="122" r="2.5" fill="${C.green}"/>
+        <circle cx="414" cy="82" r="2.5" fill="${C.violet}"/>
         <text x="${cx}" y="${cy + 4}" font-size="9.3" font-weight="800" fill="${C.blue}" text-anchor="middle">¹⁴N</text>
         ${arrow(cx, cy, cx + 68 * Math.cos(rad), cy - 68 * Math.sin(rad), 'G', 2.5)}
         <text x="${(cx + 68 * Math.cos(rad) + 6).toFixed(1)}" y="${(cy - 68 * Math.sin(rad)).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.green}">p (1u)</text>
@@ -2514,19 +2739,20 @@
       if (deg === 90) {
         svg += `<rect x="${cx}" y="${cy - 12}" width="12" height="12" fill="none" stroke="${C.green}" stroke-width="1.4"/>`;
       }
-      svg += `<rect x="308" y="42" width="196" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
-        <text x="320" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Tam Giác Vectơ Động Lượng</text>
-        <polygon points="334,126 414,126 414,84" fill="rgba(124,58,237,0.12)" stroke="${C.violet}" stroke-width="1.8"/>
-        <text x="374" y="139" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">p(α)</text>
-        <text x="422" y="108" font-size="9.2" font-weight="700" fill="${C.green}">pₚ</text>
-        <text x="364" y="100" font-size="9.2" font-weight="700" fill="${C.violet}">p(O) (huyền!)</text>`;
-      if (st > 0) svg += `<text x="320" y="156" font-size="9.3" font-weight="700" fill="${C.red}">① Kₚ + K(O) = 6.0 − 1.2 = 4.8 MeV</text>`;
-      if (st > 1) svg += `<text x="320" y="173" font-size="9.3" font-weight="700" fill="${C.blue}">② 17·K(O) = 4·K(α) + 1·Kₚ</text>`;
-      if (st === 4) svg += ansBadge(320, 190, 172, 'Kₚ = 3.2 MeV (K(O) = 1.6)');
+      svg += `<rect x="308" y="40" width="196" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="320" y="58" font-size="10.2" font-weight="700" fill="${C.fg}">Tam Giác Vectơ Động Lượng</text>
+        <polygon points="334,122 414,122 414,82" fill="rgba(124,58,237,0.12)" stroke="${C.violet}" stroke-width="1.8"/>
+        <text x="374" y="135" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">p(α)</text>
+        <text x="422" y="105" font-size="9.2" font-weight="700" fill="${C.green}">pₚ</text>
+        <text x="364" y="97" font-size="9.2" font-weight="700" fill="${C.violet}">p(O) (huyền!)</text>`;
+      if (st > 0) svg += `<text x="320" y="151" font-size="9.3" font-weight="700" fill="${C.red}">① Kₚ + K(O) = 6.0 − 1.2 = 4.8 MeV</text>`;
+      if (st > 1) svg += `<text x="320" y="166" font-size="9.3" font-weight="700" fill="${C.blue}">② 17·K(O) = 4·K(α) + 1·Kₚ</text>`;
+      if (st > 2) svg += `<text x="320" y="181" font-size="9.3" font-weight="700" fill="${C.violet}">③ 17(4.8 − Kₚ) = 24 + Kₚ ⇒ 18Kₚ=57.6</text>`;
+      if (st === 4) svg += ansBadge(320, 195, 172, 'Kₚ = 3.2 MeV (K(O) = 1.6)');
       const banners = [
         'Đưa góc bay của hạt prôtôn về đúng 90° vuông góc với chùm hạt α tới để khóa tam giác vuông động lượng!',
         'Phản ứng thu năng lượng ΔE = 1.20 MeV nên tổng động năng sau phản ứng giảm còn 4.80 MeV.',
-        'Cạnh huyền của tam giác vuông p⃗(α) = p⃗ₚ + p⃗(O) là p(O) (không phải p(α)!): p(O)² = p(α)² + pₚ².',
+        'Cạnh huyền tam giác vuông vectơ p(α) = pₚ + p(O) là p(O) (không phải p(α)!): p(O)² = p(α)² + pₚ².',
         'Chuyển qua p² = 2mK: 17(4.80 − Kₚ) = 24.0 + Kₚ ⇒ 18·Kₚ = 57.6.',
         'Chốt động năng hạt prôtôn bay ra: Kₚ = 3.2 MeV!'
       ];
@@ -2564,13 +2790,18 @@
       const cy = 136;
       let svg = `${arrow(24, cy, cx - 10, cy, 'A', 2.5)}
         <text x="26" y="${cy - 10}" font-size="9.3" font-weight="700" fill="${C.amber}">γ₀(510keV)</text>
-        <circle cx="${cx}" cy="${cy}" r="8" fill="${C.blue}" stroke="${C.fg}"/>
-        <text x="${cx - 4}" y="${cy + 3}" font-size="9.2" font-weight="800" fill="#ffffff">e</text>
+        <circle cx="${cx}" cy="${cy}" r="7.5" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="1.8"/>
+        <text x="${cx}" y="${cy - 11}" font-size="9.3" font-weight="800" fill="${C.blue}" text-anchor="middle">e⁻</text>
         ${arrow(cx, cy, cx + 62 * Math.cos(rad), cy - 62 * Math.sin(rad), 'V', 2.3)}
         <text x="30" y="76" font-size="9.3" font-weight="700" fill="${C.violet}">γ' tán xạ (θ=${deg}°)</text>
         ${arrow(cx, cy, cx + 66, cy + 28 * Math.sin(rad), 'G', 2.4)}
         <text x="116" y="186" font-size="9.3" font-weight="700" fill="${C.green}">e⁻ giật lùi</text>
         <rect x="184" y="72" width="126" height="142" rx="6" fill="${C.alt}" stroke="${C.border}"/>
+        <line x1="192" y1="204" x2="304" y2="204" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="192" y1="92" x2="192" y2="204" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="303.6" y1="95" x2="303.6" y2="204" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="2,2"/>
+        <line x1="192" y1="95.2" x2="303.6" y2="95.2" stroke="${C.green}" stroke-width="1.0" stroke-dasharray="2,2"/>
+        <circle cx="${cx}" cy="${cy}" r="2.2" fill="${C.blue}"/>
         <text x="192" y="88" font-size="9.2" font-weight="700" fill="${C.fg}">Đường Kₑ(θ) tới 180°</text>
         <path d="${specCurve}" fill="none" stroke="${C.green}" stroke-width="2"/>
         <circle cx="${(192 + deg * 0.62).toFixed(1)}" cy="${(204 - ke * 0.32).toFixed(1)}" r="4.5" fill="${C.red}"/>`;
@@ -2612,10 +2843,19 @@
     render: (st, t) => {
       const rNow = 10 * 3 * Math.pow(t, 0.4);
       const rPx = Math.min(108, rNow * 0.85);
+      const rMid = rPx * 0.58;
       let svg = `<rect x="24" y="210" width="272" height="10" fill="url(#hatchGnd)"/>
         <line x1="24" y1="210" x2="296" y2="210" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="66" y1="207" x2="66" y2="214" stroke="${C.muted}" stroke-width="1.4"/>
+        <line x1="116" y1="207" x2="116" y2="214" stroke="${C.muted}" stroke-width="1.4"/>
+        <line x1="216" y1="207" x2="216" y2="214" stroke="${C.muted}" stroke-width="1.4"/>
+        <line x1="266" y1="207" x2="266" y2="214" stroke="${C.muted}" stroke-width="1.4"/>
         <path d="M 150 210 A 16 16 0 0 1 182 210" fill="rgba(2,132,199,0.28)" stroke="${C.blue}" stroke-width="1.8"/>
+        <path d="M ${(166 - rMid).toFixed(1)} 210 A ${rMid.toFixed(1)} ${rMid.toFixed(1)} 0 0 1 ${(166 + rMid).toFixed(1)} 210" fill="none" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="3,2"/>
         <path d="M ${(166 - rPx).toFixed(1)} 210 A ${rPx.toFixed(1)} ${rPx.toFixed(1)} 0 0 1 ${(166 + rPx).toFixed(1)} 210" fill="rgba(217,119,6,0.20)" stroke="${C.amber}" stroke-width="2.4"/>
+        ${arrow(166, 210 - rPx, 166, Math.max(82, 210 - rPx - 14), 'A', 1.8)}
+        ${arrow(166 - rPx * 0.707, 210 - rPx * 0.707, 166 - (rPx + 13) * 0.707, 210 - (rPx + 13) * 0.707, 'A', 1.8)}
+        ${arrow(166 + rPx * 0.707, 210 - rPx * 0.707, 166 + (rPx + 13) * 0.707, 210 - (rPx + 13) * 0.707, 'A', 1.8)}
         <circle cx="166" cy="210" r="3.5" fill="${C.red}"/>
         <text x="166" y="72" font-size="9.6" font-weight="700" fill="${C.fg}" text-anchor="middle">Mặt sóng cầu Sedov – Taylor (E₂ = 243·E₁)</text>
         <text x="34" y="198" font-size="9.2" fill="${C.blue}">R₁=10cm (1ms)</text>`;
@@ -2660,10 +2900,21 @@
         const gy = 136 - 24 * Math.sin(u * Math.PI * 2 * (1.2 + f * 0.55));
         wave += (i === 0 ? 'M ' : ' L ') + `${gx.toFixed(1)} ${gy.toFixed(1)}`;
       }
+      const lamPx = 264 / (1.2 + f * 0.55);
       let svg = `<rect x="28" y="136" width="264" height="78" rx="4" fill="rgba(2,132,199,0.16)"/>
+        <line x1="28" y1="214" x2="292" y2="214" stroke="${C.blue}" stroke-width="1.6"/>
+        <path d="M 36 168 Q 92 160 148 168 T 282 168" fill="none" stroke="${C.blue}" stroke-width="1.1" stroke-dasharray="3,3"/>
+        <path d="M 36 184 Q 92 178 148 184 T 282 184" fill="none" stroke="${C.blue}" stroke-width="1.1" stroke-dasharray="3,3"/>
         <path d="${wave}" fill="none" stroke="${C.blue}" stroke-width="2.4"/>
-        ${arrow(120, 92, 120 + 28 * vpGain, 92, 'G', 2.4)}
-        <text x="120" y="82" font-size="9.5" font-weight="700" fill="${C.green}">Tốc độ pha vₚ = ω / k</text>
+        <line x1="48" y1="62" x2="${(48 + lamPx).toFixed(1)}" y2="62" stroke="${C.violet}" stroke-width="1.8" marker-start="url(#arrV)" marker-end="url(#arrV)"/>
+        <line x1="48" y1="56" x2="48" y2="72" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="${(48 + lamPx).toFixed(1)}" y1="56" x2="${(48 + lamPx).toFixed(1)}" y2="72" stroke="${C.violet}" stroke-width="1.2"/>
+        <text x="${(48 + lamPx + 6).toFixed(1)}" y="66" font-size="9.3" font-weight="700" fill="${C.violet}">λ</text>
+        <circle cx="88" cy="112" r="2.8" fill="${C.amber}"/>
+        ${arrow(88, 112, 70, 124, 'A', 1.6)}
+        ${arrow(88, 112, 106, 124, 'A', 1.6)}
+        ${arrow(136, 92, 136 + 28 * vpGain, 92, 'G', 2.4)}
+        <text x="136" y="82" font-size="9.5" font-weight="700" fill="${C.green}">Tốc độ pha vₚ = ω / k</text>
         <text x="34" y="202" font-size="9.3" font-weight="700" fill="${C.blue}">Chất lỏng: suất căng σ (N/m), mật độ ρ (kg/m³)</text>`;
       svg += `<rect x="308" y="42" width="196" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="320" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Phân Tích Thứ Nguyên Sóng</text>
@@ -2705,6 +2956,12 @@
         <text x="32" y="54" font-size="9.4" font-weight="700" fill="${C.fg}">Y=ln(P)</text>
         <text x="252" y="193" font-size="9.4" font-weight="700" fill="${C.fg}">X=ln(R)</text>
         <line x1="${sx(1.35).toFixed(1)}" y1="${sy(-1.88).toFixed(1)}" x2="${sx(3.6).toFixed(1)}" y2="${sy(5.32).toFixed(1)}" stroke="${C.blue}" stroke-width="2.3"/>
+        <line x1="${sx(2.0).toFixed(1)}" y1="173" x2="${sx(2.0).toFixed(1)}" y2="179" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(2.5).toFixed(1)}" y1="173" x2="${sx(2.5).toFixed(1)}" y2="179" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(3.0).toFixed(1)}" y1="173" x2="${sx(3.0).toFixed(1)}" y2="179" stroke="${C.muted}" stroke-width="1.2"/>
+        <circle cx="${sx(2.0).toFixed(1)}" cy="${sy(0.25).toFixed(1)}" r="2.8" fill="${C.blue}"/>
+        <circle cx="${sx(2.5).toFixed(1)}" cy="${sy(1.75).toFixed(1)}" r="2.8" fill="${C.blue}"/>
+        <circle cx="${sx(3.0).toFixed(1)}" cy="${sy(3.45).toFixed(1)}" r="2.8" fill="${C.blue}"/>
         <circle cx="${sx(1.5).toFixed(1)}" cy="${sy(-1.4).toFixed(1)}" r="4.5" fill="${C.violet}"/>
         <text x="${(sx(1.5) + 8).toFixed(1)}" y="${(sy(-1.4) + 5).toFixed(1)}" font-size="9.2" font-weight="700" fill="${C.violet}">M₁(1.5; −1.4)</text>
         <circle cx="${sx(3.5).toFixed(1)}" cy="${sy(5.0).toFixed(1)}" r="4.5" fill="${C.green}"/>
@@ -2754,6 +3011,12 @@
         <text x="26" y="54" font-size="9.4" font-weight="700" fill="${C.fg}">Y=ln(U)</text>
         <text x="274" y="224" font-size="9.4" font-weight="700" fill="${C.fg}">t (s)</text>
         <line x1="${sx(0)}" y1="${sy(2.3).toFixed(1)}" x2="${sx(76).toFixed(1)}" y2="${sy(0.78).toFixed(1)}" stroke="${C.blue}" stroke-width="2.3"/>
+        <line x1="${sx(25)}" y1="203" x2="${sx(25)}" y2="209" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(40)}" y1="203" x2="${sx(40)}" y2="209" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="${sx(75)}" y1="203" x2="${sx(75)}" y2="209" stroke="${C.muted}" stroke-width="1.2"/>
+        <circle cx="${sx(25)}" cy="${sy(1.82).toFixed(1)}" r="2.8" fill="${C.blue}"/>
+        <circle cx="${sx(40)}" cy="${sy(1.48).toFixed(1)}" r="2.8" fill="${C.blue}"/>
+        <circle cx="${sx(75)}" cy="${sy(0.81).toFixed(1)}" r="2.8" fill="${C.blue}"/>
         <circle cx="${sx(10)}" cy="${sy(2.1).toFixed(1)}" r="4.5" fill="${C.green}"/>
         <text x="${sx(10) + 6}" y="${(sy(2.1) - 5).toFixed(1)}" font-size="9.2" font-weight="700" fill="${C.green}">A(10s; 2.10)</text>
         <circle cx="${sx(60)}" cy="${sy(1.1).toFixed(1)}" r="4.5" fill="${C.violet}"/>
@@ -2777,6 +3040,1141 @@
       const ro = st === 4
         ? `<b>Kết luận Bước 4:</b> Từ <code>τ = 50 s</code> và <code>R<sub>V</sub> = 250 kΩ</code>, điện dung hộp đen là <code>C = 200 μF</code>.`
         : `<b>Tại t = ${t} s:</b> Số chỉ vôn kế thực là <code>U = ${uVolt.toFixed(2)} V</code>, tương ứng tung độ bán lôgarit <code>Y = ln(U) = ${yVal.toFixed(2)}</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 307: CHUYỂN ĐỘNG TRÒN, NÉM XIÊN CỰC TRỊ & HQC PHI QUÁN TÍNH (4 LABS)
+     ======================================================================== */
+  registerPrimary('phys_307_circproj', [
+    '🖼️ <b>Bước 0/4:</b> Ô tô vào khúc cua phẳng ngang bán kính <code>R = 90 m</code> có mặt đường nghiêng góc <code>θ</code> (<code>tan θ = 0.50</code>) về tâm cua, hệ số ma sát nghỉ <code>μ = 1/3</code>.',
+    '👣 <b>Bước 1/4:</b> Ở vùng tốc độ cao sắp trượt văng ra mép ngoài, lực ma sát nghỉ <code>f<sub>ms</sub></code> đổi chiều hướng <b>xuống dọc mặt dốc</b> để giữ xe!',
+    '🔎 <b>Bước 2/4:</b> Gia tốc hướng tâm nằm ngang (hướng về tâm cua <code>O</code>) nên chiếu lên hệ trục ngang – đứng: <code>N·sin θ + f<sub>ms</sub>·cos θ = m·v² / R</code> và <code>N·cos θ − f<sub>ms</sub>·sin θ = m·g</code>.',
+    '📐 <b>Bước 3/4:</b> Tại giới hạn trượt <code>f<sub>ms</sub> = μ·N</code>, lập tỉ số hai phương trình cho <code>v<sub>max</sub>² / (R·g) = (tan θ + μ) / (1 − μ·tan θ) = (5/6) / (5/6) = 1</code>.',
+    '🎯 <b>Bước 4/4:</b> Từ <code>v<sub>max</sub>² = R·g = 90 × 10 = 900</code> xác định tốc độ qua cua tối đa an toàn <b>v<sub>max</sub> = 30 m/s</b>!'
+  ], {
+    header: 'CĐ 307 · Bài 1 — Mặt Cắt Khúc Cua Đường Cao Tốc Nghiêng (tan θ = 0.50, R = 90 m, μ = 1/3)',
+    sliderLabel: 'Tốc độ vào cua v',
+    min: 15, max: 34, step: 1, init: 24, stage4Val: 30,
+    fmtVal: (v) => `${v} m/s`,
+    render: (st, v) => {
+      const aCent = (v * v) / 90;
+      const vIdeal = Math.pow(450, 0.5);
+      const skid = v > 30;
+      const downSlope = v > vIdeal;
+      const gx = 190;
+      const gy = 131;
+      const fScale = Math.min(38, Math.abs(v * v - 450) * 0.08);
+      let svg = `<rect x="22" y="210" width="276" height="10" fill="url(#hatchGnd)"/>
+        <line x1="22" y1="210" x2="298" y2="210" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="32" y1="64" x2="32" y2="210" stroke="${C.violet}" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="32" cy="131" r="3.5" fill="${C.violet}"/>
+        <text x="24" y="54" font-size="9.5" font-weight="700" fill="${C.fg}">Tâm cua O · R = 90 m, g = 10 m/s²</text>
+        <polygon points="72,210 292,210 292,100" fill="rgba(2,132,199,0.14)" stroke="${C.blue}" stroke-width="2"/>
+        <line x1="72" y1="210" x2="292" y2="100" stroke="${C.blue}" stroke-width="2.6"/>
+        <path d="M 112 210 A 40 40 0 0 0 108 192" fill="none" stroke="${C.blue}" stroke-width="1.6"/>
+        <text x="118" y="203" font-size="9.4" font-weight="700" fill="${C.blue}">tan θ = 0.50</text>
+        <g transform="translate(196, 145) rotate(-26.57)">
+          <rect x="-21" y="-6" width="8" height="6" rx="1.5" fill="${C.fg}"/>
+          <rect x="13" y="-6" width="8" height="6" rx="1.5" fill="${C.fg}"/>
+          <rect x="-23" y="-18" width="46" height="12" rx="3" fill="${skid ? 'rgba(220,38,38,0.28)' : 'rgba(217,119,6,0.26)'}" stroke="${skid ? C.red : C.amber}" stroke-width="1.8"/>
+          <polygon points="-15,-18 -10,-27 10,-27 15,-18" fill="rgba(2,132,199,0.22)" stroke="${C.fg}" stroke-width="1.3"/>
+          <circle cx="-15" cy="-12" r="2" fill="${C.red}"/>
+          <circle cx="15" cy="-12" r="2" fill="${C.red}"/>
+        </g>
+        <circle cx="${gx}" cy="${gy}" r="3.4" fill="${C.fg}"/>
+        ${arrow(gx, gy, gx, gy + 48, 'A', 2.2)}
+        <text x="${gx + 6}" y="${gy + 46}" font-size="9.4" font-weight="700" fill="${C.amber}">mg</text>
+        ${arrow(gx, gy, gx - 24, gy - 48, 'B', 2.2)}
+        <text x="${gx - 38}" y="${gy - 46}" font-size="9.5" font-weight="700" fill="${C.blue}">N</text>`;
+      if (fScale > 2) {
+        if (downSlope) {
+          svg += arrow(194, 146, 194 - 0.894 * fScale, 146 + 0.447 * fScale, 'R', 2.2);
+          svg += `<text x="134" y="164" font-size="9.4" font-weight="700" fill="${C.red}">fₘₛ</text>`;
+        } else {
+          svg += arrow(194, 146, 194 + 0.894 * (fScale + 12), 146 - 0.447 * (fScale + 12), 'R', 2.0);
+          svg += `<text x="228" y="140" font-size="9.4" font-weight="700" fill="${C.red}">fₘₛ</text>`;
+        }
+      }
+      if (st > 0) {
+        svg += `<line x1="32" y1="${gy}" x2="${gx}" y2="${gy}" stroke="${C.green}" stroke-width="1.2" stroke-dasharray="3,3"/>`;
+        svg += arrow(gx, gy, gx - Math.min(68, aCent * 5.2), gy, 'G', 2.3);
+        svg += `<text x="74" y="123" font-size="9.4" font-weight="700" fill="${C.green}">F(ht)=mv²/R</text>`;
+      }
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Cân Bằng Lực Mặt Cua Nghiêng</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.blue}">a(ht) = v²/R = ${aCent.toFixed(2)} m/s²</text>
+        <text x="324" y="94" font-size="9.3" font-weight="700" fill="${skid ? C.red : C.green}">${skid ? '⚠️ Vượt ma sát nghỉ ⇒ Văng!' : (downSlope ? '✓ fₘₛ hướng xuống giữ xe' : '✓ fₘₛ hướng lên giữ xe')}</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.green}">① Ox: N·sinθ + fₘₛ·cosθ = mv²/R</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.amber}">② Oy: N·cosθ − fₘₛ·sinθ = mg</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.violet}">③ (tanθ+μ)/(1−μ·tanθ) = 1.00</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'v(max) = √(Rg) = 30 m/s');
+      const banners = [
+        'Tăng tốc độ vào cua v để quan sát fₘₛ đảo chiều hướng xuống mặt nghiêng chống trượt văng ra ngoài!',
+        'Quỹ đạo cua nằm trong mặt phẳng ngang nên hợp lực N + P + fₘₛ phải hướng ngang về tâm cua O.',
+        'Chiếu lên trục ngang Ox và trục đứng Oy với fₘₛ = μ·N tại ngưỡng bắt đầu trượt.',
+        'Thay tan θ = 1/2 và μ = 1/3: (1/2 + 1/3) / (1 − 1/6) = (5/6) / (5/6) = 1.',
+        'Từ v(max)² = R·g = 90 × 10 = 900 chốt tốc độ tối đa an toàn v(max) = 30 m/s!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Nhờ <code>tan θ = 0.50</code> kết hợp <code>μ = 1/3</code>, tốc độ giới hạn qua cua đạt <code>v<sub>max</sub> = √(Rg) = 30 m/s</code>.`
+        : `<b>Đang thử v = ${v} m/s:</b> Gia tốc hướng tâm yêu cầu <code>v²/R = ${aCent.toFixed(2)} m/s²</code> (${skid ? 'vượt ngưỡng bám của mặt đường!' : 'xe vẫn bám đường an toàn'}).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('307-2', 'Mô Hình Quỹ Đạo Ném Xiên Lên Sườn Đồi Nghiêng β = 30° & Parabol An Toàn', [
+    '🖼️ <b>Bước 0/4:</b> Từ chân sườn đồi nghiêng <code>β = 30°</code>, ném vật với tốc độ đầu <code>v₀ = 30 m/s</code> dưới góc ném <code>α</code> so với phương ngang (<code>g = 10 m/s²</code>).',
+    '👣 <b>Bước 1/4:</b> Giao điểm của parabol quỹ đạo với mặt đồi <code>y = x·tan β</code> xác định tầm xa dọc sườn đồi <code>L(α) = 2v₀²·cos α·sin(α − β) / (g·cos² β)</code>.',
+    '🔎 <b>Bước 2/4:</b> Biến đổi tích thành hiệu: <code>2·cos α·sin(α − β) = sin(2α − β) − sin β</code>, đồng thời mọi quỹ đạo đều nằm dưới <b>parabol bao an toàn</b>!',
+    '📐 <b>Bước 3/4:</b> Tầm xa đạt đỉnh khi <code>sin(2α − 30°) = 1 ⇔ 2α − 30° = 90° ⇒ α<sub>opt</sub> = 60°</code> (tia phân giác giữa mặt đồi và phương thẳng đứng!).',
+    '🎯 <b>Bước 4/4:</b> Thay <code>α = 60°</code> (hoặc giao điểm parabol an toàn) thu được tầm xa cực đại dọc sườn đồi <b>L<sub>max</sub> = 60 m</b>!'
+  ], {
+    header: 'CĐ 307 · Bài 2 — Tối Ưu Góc Ném Xiên Lên Đồi Nghiêng β = 30° (v₀ = 30 m/s, g = 10 m/s²)',
+    sliderLabel: 'Góc ném α (với ngang)',
+    min: 36, max: 80, step: 2, init: 46, stage4Val: 60,
+    fmtVal: (deg) => `${deg}°`,
+    render: (st, deg) => {
+      const a = (deg * Math.PI) / 180;
+      const b = Math.PI / 6;
+      const Lcur = 120 * (Math.sin(2 * a - b) - 0.5);
+      const xHit = Lcur * Math.cos(b);
+      const yHit = Lcur * Math.sin(b);
+      const x0 = 36;
+      const y0 = 208;
+      const sc = 3.25;
+      let traj = '';
+      for (let i = 0; i <= 40; i++) {
+        const xm = (xHit * i) / 40;
+        const ym = xm * Math.tan(a) - (10 * xm * xm) / (2 * 900 * Math.pow(Math.cos(a), 2));
+        const px = x0 + xm * sc;
+        const py = Math.max(40, y0 - ym * sc);
+        traj += (i === 0 ? 'M ' : ' L ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      let env = '';
+      for (let xm = 0; xm <= 74; xm += 2) {
+        const ye = 45 - (xm * xm) / 180;
+        if (ye >= 0) {
+          env += (env ? ' L ' : 'M ') + `${(x0 + xm * sc).toFixed(1)} ${(y0 - ye * sc).toFixed(1)}`;
+        }
+      }
+      const xEnd = 74;
+      const yEnd = xEnd * Math.tan(b);
+      let svg = `<rect x="24" y="${y0}" width="272" height="10" fill="url(#hatchGnd)"/>
+        <line x1="24" y1="${y0}" x2="296" y2="${y0}" stroke="${C.fg}" stroke-width="1.6"/>
+        <line x1="90" y1="${y0}" x2="82" y2="${y0 + 9}" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="160" y1="${y0}" x2="152" y2="${y0 + 9}" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="230" y1="${y0}" x2="222" y2="${y0 + 9}" stroke="${C.muted}" stroke-width="1.2"/>
+        <circle cx="${x0}" cy="${y0}" r="3.4" fill="${C.amber}"/>
+        <polygon points="${x0},${y0} ${(x0 + xEnd * sc).toFixed(1)},${y0} ${(x0 + xEnd * sc).toFixed(1)},${(y0 - yEnd * sc).toFixed(1)}" fill="rgba(5,150,105,0.12)" stroke="${C.green}" stroke-width="1.8"/>
+        <line x1="${x0}" y1="${y0}" x2="${(x0 + xEnd * sc).toFixed(1)}" y2="${(y0 - yEnd * sc).toFixed(1)}" stroke="${C.green}" stroke-width="2.4"/>
+        <path d="M ${x0 + 34} ${y0} A 34 34 0 0 0 ${(x0 + 34 * Math.cos(b)).toFixed(1)} ${(y0 - 34 * Math.sin(b)).toFixed(1)}" fill="none" stroke="${C.green}" stroke-width="1.5"/>
+        <text x="${x0 + 40}" y="${y0 - 6}" font-size="9.3" font-weight="700" fill="${C.green}">β = 30°</text>
+        <path d="${env}" fill="none" stroke="${st > 1 ? C.violet : C.muted}" stroke-width="${st > 1 ? 1.8 : 1.3}" stroke-dasharray="4,3"/>
+        <text x="136" y="54" font-size="9.3" font-weight="700" fill="${st > 1 ? C.violet : C.muted}">Vòm bao an toàn</text>
+        <path d="${traj}" fill="none" stroke="${C.blue}" stroke-width="2.5"/>
+        ${arrow(x0, y0, x0 + 42 * Math.cos(a), y0 - 42 * Math.sin(a), 'A', 2.3)}
+        <text x="${(x0 + 44 * Math.cos(a) + 3).toFixed(1)}" y="${(y0 - 44 * Math.sin(a) + 4).toFixed(1)}" font-size="9.4" font-weight="700" fill="${C.amber}">v₀</text>
+        <circle cx="${(x0 + xHit * sc).toFixed(1)}" cy="${(y0 - yHit * sc).toFixed(1)}" r="5" fill="${deg === 60 ? C.green : C.red}" stroke="${C.fg}" stroke-width="1.2"/>`;
+      if (st > 0) {
+        svg += `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="124" stroke="${C.muted}" stroke-width="1.3" stroke-dasharray="3,2"/>`;
+      }
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Cực Trị Tầm Xa Trên Sườn Đồi</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.amber}">Góc ném thử: α = ${deg}°</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.blue}">Tầm xa dọc dốc: L = ${Lcur.toFixed(1)} m</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.green}">① L = 2v₀²cosα·sin(α−β)/(gcos²β)</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.violet}">② L = [v₀²/(gcos²β)]·[sin(2α−β)−sinβ]</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.amber}">③ Đỉnh: 2α − 30° = 90° ⇒ α = 60°</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'L(max) = 60 m (α = 60°)');
+      const banners = [
+        'Thay đổi góc ném α từ 36° đến 80° để tìm điểm chạm đồi vươn xa nhất chạm đúng vòm bao an toàn!',
+        'Bẫy kinh điển là chọn α = 45° + 30° = 75° (sai!) thay vì tia phân giác giữa mặt dốc và trục thẳng đứng.',
+        'Hạ bậc tích lượng giác đưa hàm tầm xa về L(α) = 120·[sin(2α − 30°) − 0.5] (m).',
+        'Giá trị lớn nhất đạt được khi 2α − 30° = 90° ⇔ α = 45° + β/2 = 60°.',
+        'Tại góc tối ưu α = 60°: L(max) = v₀² / [g(1 + sin 30°)] = 900 / 15 = 60 m!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Ở góc phân giác tối ưu <code>α = 60°</code>, quỹ đạo tiếp xúc vòm an toàn ngay trên mặt đồi tại <code>L<sub>max</sub> = 60 m</code>.`
+        : `<b>Thử góc ném α = ${deg}°:</b> Điểm rơi dọc mặt sườn đồi đạt <code>L = ${Lcur.toFixed(1)} m</code> (góc nghiêng đối với mặt đồi là <code>α − β = ${deg - 30}°</code>).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('307-3', 'Mô Hình Vòng Quay Dây Thẳng Đứng & Hiệu Lực Căng Bất Biến T(đáy) − T(đỉnh) = 6mg', [
+    '🖼️ <b>Bước 0/4:</b> Quả cầu <code>m = 0.50 kg</code> buộc đầu sợi dây mảnh không dãn <code>ℓ = 0.80 m</code> quay tròn trong mặt phẳng thẳng đứng quanh tâm <code>O</code> (<code>g = 10 m/s²</code>).',
+    '👣 <b>Bước 1/4:</b> Sợi dây dễ bị chùng nhất tại đỉnh cao nhất <code>B</code>; điều kiện dây căng khắp vòng tròn là <code>T<sub>đỉnh</sub> = m·v<sub>B</sub>²/ℓ − mg ≥ 0</code>!',
+    '🔎 <b>Bước 2/4:</b> Bảo toàn cơ năng giữa đáy <code>A</code> và đỉnh <code>B</code> (chênh độ cao <code>2ℓ</code>) cho <code>v<sub>A</sub>² = v<sub>B</sub>² + 4gℓ</code>.',
+    '📐 <b>Bước 3/4:</b> Trừ hai phương trình hướng tâm cho bất biến hình học: <code>T<sub>đáy</sub> − T<sub>đỉnh</sub> = 2mg + m(4gℓ)/ℓ = 6mg</code> (độc lập với <code>ℓ</code>!).',
+    '🎯 <b>Bước 4/4:</b> Ứng với ngưỡng tới hạn <code>T<sub>đỉnh,min</sub> = 0</code>, lực căng tối thiểu ở đáy là <b>T<sub>đáy,min</sub> = 6 × 0.50 × 10 = 30 N</b>!'
+  ], {
+    header: 'CĐ 307 · Bài 3 — Điều Kiện Căng Dây Vòng Tròn Đứng (m = 0.50 kg, ℓ = 0.80 m, g = 10 m/s²)',
+    sliderLabel: 'Hệ số tốc độ đáy v²/(gℓ)',
+    min: 3.5, max: 7.5, step: 0.5, init: 6.5, stage4Val: 5.0,
+    fmtVal: (k) => `${k.toFixed(1)} gℓ`,
+    render: (st, k) => {
+      const mg = 5.0;
+      const tBot = (k + 1) * mg;
+      const tTop = (k - 5) * mg;
+      const slack = k < 5.0;
+      const ox = 176;
+      const oy = 134;
+      const R = 58;
+      const hK = Math.round((k / 7.5) * 116);
+      let svg = `<rect x="28" y="76" width="18" height="116" rx="4" fill="${C.alt}" stroke="${C.border}"/>
+        <rect x="28" y="${192 - hK}" width="18" height="${hK}" rx="4" fill="rgba(2,132,199,0.30)" stroke="${C.blue}"/>
+        <line x1="25" y1="${192 - Math.round((5 / 7.5) * 116)}" x2="49" y2="${192 - Math.round((5 / 7.5) * 116)}" stroke="${C.green}" stroke-width="1.8"/>
+        <text x="37" y="68" font-size="9.2" font-weight="700" fill="${C.blue}" text-anchor="middle">K(A)</text>
+        <text x="37" y="208" font-size="9.2" font-weight="700" fill="${C.green}" text-anchor="middle">Mốc 5gℓ</text>
+        <circle cx="${ox}" cy="${oy}" r="${R}" fill="none" stroke="${slack ? C.red : C.blue}" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <line x1="${ox}" y1="${oy - R}" x2="${ox}" y2="${oy + R}" stroke="${C.fg}" stroke-width="1.8" stroke-dasharray="${slack ? '3,3' : 'none'}"/>
+        <circle cx="${ox}" cy="${oy}" r="3.8" fill="${C.fg}"/>
+        <text x="${ox + 8}" y="${oy + 4}" font-size="9.5" font-weight="700" fill="${C.fg}">O (ℓ = 0.80 m)</text>
+        <circle cx="${ox}" cy="${oy - R}" r="8" fill="${slack ? 'rgba(220,38,38,0.28)' : 'rgba(124,58,237,0.24)'}" stroke="${slack ? C.red : C.violet}" stroke-width="1.8"/>
+        <text x="${ox - 54}" y="${oy - R + 4}" font-size="9.4" font-weight="700" fill="${C.violet}">Đỉnh B</text>
+        ${arrow(ox, oy - R + 8, ox, oy - R + 28, 'A', 2.0)}
+        ${!slack && tTop > 0.2 ? arrow(ox + 5, oy - R + 8, ox + 5, oy - R + 12 + tTop * 1.4, 'V', 2.0) : ''}
+        ${arrow(ox - 8, oy - R, ox - 36, oy - R, 'B', 1.8)}
+        <circle cx="${ox}" cy="${oy + R}" r="8.5" fill="rgba(5,150,105,0.26)" stroke="${C.green}" stroke-width="1.8"/>
+        <text x="${ox - 54}" y="${oy + R + 4}" font-size="9.4" font-weight="700" fill="${C.green}">Đáy A</text>
+        ${arrow(ox, oy + R - 8, ox, oy + R - 16 - Math.min(36, tBot * 0.8), 'G', 2.5)}
+        <text x="${ox + 8}" y="${oy + R - 20}" font-size="9.4" font-weight="700" fill="${C.green}">T(đáy)</text>
+        ${arrow(ox, oy + R + 8, ox, oy + R + 27, 'A', 2.0)}
+        <text x="${ox + 8}" y="${oy + R + 25}" font-size="9.3" font-weight="700" fill="${C.amber}">mg</text>
+        ${arrow(ox + 9, oy + R, ox + 46, oy + R, 'B', 2.1)}`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Đối Chiếu Đáy A &amp; Đỉnh B</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.green}">Lực căng đáy: T(A) = ${tBot.toFixed(1)} N</text>
+        <text x="324" y="94" font-size="9.4" font-weight="700" fill="${slack ? C.red : C.violet}">${slack ? '⚠️ Dây bị chùng trước đỉnh B!' : `Lực căng đỉnh: T(B) = ${tTop.toFixed(1)} N`}</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.violet}">① T(B) = mv(B)²/ℓ − mg ≥ 0</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② Cơ năng: v(A)² = v(B)² + 4gℓ</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.amber}">③ Bất biến: T(A) − T(B) = 6mg</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'T(đáy,min) = 6mg = 30 N');
+      const banners = [
+        'Hạ dần hệ số v²/(gℓ) ở đáy A để quan sát ngưỡng tới hạn khi sợi dây vừa chớm chùng tại đỉnh B!',
+        'Sợi dây chỉ chịu kéo (không chịu nén như thanh cứng) nên tại đỉnh B bắt buộc v(B)² ≥ g·ℓ.',
+        'Hạ độ cao Δh = 2ℓ từ đỉnh xuống đáy giúp bình phương vận tốc tăng thêm 4gℓ.',
+        'Ở đáy A: T(A) = mg + m(v(B)² + 4gℓ)/ℓ = T(B) + 6mg (chiều dài dây ℓ = 0.80 m tự triệt tiêu!).',
+        'Đặt T(B)ₘᵢₙ = 0 chốt lực căng dây tối thiểu tại đáy: T(đáy,min) = 6 × 5.0 N = 30 N!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Tại ngưỡng tới hạn <code>v<sub>A</sub>² = 5gℓ</code> (<code>T<sub>đỉnh</sub> = 0</code>), lực căng tại vị trí thấp nhất là <code>T<sub>đáy,min</sub> = 6mg = 30 N</code>.`
+        : `<b>Thử v<sub>A</sub>² = ${k.toFixed(1)}gℓ:</b> <code>T<sub>đáy</sub> = ${tBot.toFixed(1)} N</code>, ${slack ? 'không đủ cơ năng vượt qua đỉnh B mà vẫn căng dây!' : `dây vẫn căng ở đỉnh với <code>T<sub>đỉnh</sub> = ${tTop.toFixed(1)} N</code>.`}`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('307-4', 'Mô Hình Quả Bóng Heli Nghiêng Tiến Về Trước Trong Toa Tàu Tăng Tốc', [
+    '🖼️ <b>Bước 0/4:</b> Toa tàu kín tăng tốc ngang <code>a = 7.5 m/s²</code> (<code>g = 10 m/s²</code>); bóng heli <code>V = 8.0 L, m = 4.0 g</code> buộc dây xuống sàn trong không khí <code>ρ₀ = 1.25 kg/m³</code>.',
+    '👣 <b>Bước 1/4:</b> Trong hệ quy chiếu toa xe, trường trọng lực hiệu dụng <code>g⃗<sub>hd</sub> = g⃗ − a⃗</code> hướng <b>xuống và lùi về sau</b> nên lực đẩy Ác-si-mét hướng <b>lên và tiến về trước</b>!',
+    '🔎 <b>Bước 2/4:</b> Độ lớn gia tốc trọng trường biểu kiến tạo bộ ba Pythagore: <code>g<sub>hd</sub> = √(g² + a²) = √(10² + 7.5²) = 12.5 m/s²</code>.',
+    '📐 <b>Bước 3/4:</b> Khối lượng không khí bị chiếm chỗ là <code>ρ₀V = 10.0 g &gt; m = 4.0 g</code>; cân bằng dọc sợi dây cho <code>T = (ρ₀V − m)·g<sub>hd</sub></code>.',
+    '🎯 <b>Bước 4/4:</b> Thay <code>ρ₀V − m = 6.0 g = 0.0060 kg</code> nhân <code>12.5 m/s²</code> thu được lực căng dây <b>T = 0.075 N = 75 mN</b>!'
+  ], {
+    header: 'CĐ 307 · Bài 4 — Trọng Trường Biểu Kiến g(hd) = 12.5 m/s² Đẩy Bóng Heli Nghiêng Về Trước',
+    sliderLabel: 'Gia tốc toa tàu a',
+    min: 1.5, max: 10.0, step: 0.5, init: 4.5, stage4Val: 7.5,
+    fmtVal: (a) => `${a.toFixed(1)} m/s²`,
+    render: (st, a) => {
+      const geff = Math.hypot(10, a);
+      const phi = Math.atan2(a, 10);
+      const tMn = 6.0 * geff;
+      const ax = 152;
+      const ay = 198;
+      const L = 62;
+      const bx = ax + L * Math.sin(phi);
+      const by = ay - L * Math.cos(phi);
+      const ux = Math.sin(phi);
+      const uy = -Math.cos(phi);
+      let svg = `<rect x="20" y="212" width="282" height="10" fill="url(#hatchGnd)"/>
+        <line x1="20" y1="212" x2="302" y2="212" stroke="${C.fg}" stroke-width="1.8"/>
+        <rect x="30" y="64" width="262" height="134" rx="8" fill="rgba(2,132,199,0.08)" stroke="${C.blue}" stroke-width="2"/>
+        <circle cx="76" cy="205" r="6.5" fill="${C.alt}" stroke="${C.fg}" stroke-width="1.8"/>
+        <circle cx="246" cy="205" r="6.5" fill="${C.alt}" stroke="${C.fg}" stroke-width="1.8"/>
+        ${arrow(196, 50, 266, 50, 'G', 2.3)}
+        <text x="32" y="54" font-size="9.5" font-weight="700" fill="${C.fg}">Toa tàu tăng tốc: a = ${a.toFixed(1)} m/s²</text>
+        <line x1="${ax}" y1="76" x2="${ax}" y2="${ay}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <path d="M ${ax} ${ay - 28} A 28 28 0 0 1 ${(ax + 28 * Math.sin(phi)).toFixed(1)} ${(ay - 28 * Math.cos(phi)).toFixed(1)}" fill="none" stroke="${C.violet}" stroke-width="1.5"/>
+        <line x1="${ax}" y1="${ay}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${C.fg}" stroke-width="2"/>
+        <circle cx="${ax}" cy="${ay}" r="3.2" fill="${C.fg}"/>
+        <ellipse cx="${(bx + 15 * ux).toFixed(1)}" cy="${(by + 15 * uy).toFixed(1)}" rx="15" ry="18" fill="rgba(217,119,6,0.26)" stroke="${C.amber}" stroke-width="2"/>
+        <text x="${(bx + 15 * ux).toFixed(1)}" y="${(by + 15 * uy + 4).toFixed(1)}" font-size="9.3" font-weight="800" fill="${C.amber}" text-anchor="middle">He</text>
+        ${arrow(bx + 30 * ux, by + 30 * uy, bx + 54 * ux, by + 54 * uy, 'B', 2.2)}
+        <text x="${(bx + 52 * ux + 6).toFixed(1)}" y="${(by + 52 * uy + 4).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.blue}">F(A)</text>
+        ${arrow(bx, by, bx - 24 * ux, by - 24 * uy, 'R', 2.1)}
+        <text x="${(bx - 16 * ux + 8).toFixed(1)}" y="${(by - 16 * uy + 6).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.red}">T</text>`;
+      if (st > 0) {
+        const vx0 = 88;
+        const vy0 = 92;
+        const dxA = a * 3.6;
+        svg += `${arrow(vx0, vy0, vx0, vy0 + 36, 'A', 1.8)}
+          ${arrow(vx0, vy0 + 36, vx0 - dxA, vy0 + 36, 'R', 1.8)}
+          ${arrow(vx0, vy0, vx0 - dxA, vy0 + 36, 'V', 2.1)}
+          <text x="42" y="146" font-size="9.2" font-weight="700" fill="${C.violet}">g(hd) = g − a</text>`;
+      }
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">HQC Phi Quán Tính Toa Xe</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.violet}">g(hd) = √(g²+a²) = ${geff.toFixed(2)} m/s²</text>
+        <text x="324" y="94" font-size="9.3" fill="${C.blue}">Góc nghiêng tiến: tan φ = ${(a / 10).toFixed(2)}</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.violet}">① Khí đặc dồn sau ⇒ Bóng tiến!</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② g(hd) = √(10² + 7.5²) = 12.5</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.amber}">③ ρ₀V − m = 10.0 − 4.0 = 6.0 g</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'T = 6g × 12.5 = 75 mN');
+      const banners = [
+        'Tăng gia tốc toa tàu a: khác với con lắc nặng nghiêng lùi, quả bóng heli nhẹ hơn khí nên nghiêng về TRƯỚC!',
+        'Trường trọng lực biểu kiến g(hd) = g − a tạo áp suất khí tăng dần về cuối toa, đẩy bóng hướng lên-tiến.',
+        'Với g = 10 m/s² và a = 7.5 m/s², tam giác vuông 3–4–5 cho g(hd) = 12.5 m/s².',
+        'Hợp lực nổi hiệu dụng dọc phương dây bằng (ρ₀V − m)·g(hd) = (0.010 − 0.004)·g(hd).',
+        'Chốt lực căng sợi dây: T = 0.0060 kg × 12.5 m/s² = 0.075 N = 75 mN!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Với <code>g<sub>hd</sub> = 12.5 m/s²</code> và <code>ρ₀V − m = 6.0 g</code>, bóng nghiêng tiến góc <code>36.9°</code> với lực căng <code>T = 75 mN</code>.`
+        : `<b>Thử gia tốc a = ${a.toFixed(1)} m/s²:</b> Trọng trường hiệu dụng đạt <code>${geff.toFixed(2)} m/s²</code>, bóng nghiêng về phía đầu tàu góc <code>${((phi * 180) / Math.PI).toFixed(1)}°</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 308: HẠT MANG ĐIỆN TRONG TRƯỜNG ĐIỆN TỪ — WIEN, CYCLOTRON & HALL
+     ======================================================================== */
+  registerPrimary('phys_308_lorentz', [
+    '🖼️ <b>Bước 0/4:</b> Chùm đồng vị <code>²⁰Ne⁺</code> và <code>²²Ne⁺</code> (<code>Δm = 2.00 u</code>) bay qua bộ lọc vận tốc Wien (<code>E = 3.20×10⁴ V/m ⊥ B₁ = 0.20 T</code>) vào buồng từ <code>B₂ = 0.40 T</code>.',
+    '👣 <b>Bước 1/4:</b> Bộ lọc Wien chỉ cho các hạt có lực điện cân bằng lực Lorentz đi thẳng qua khe: <code>qE = qvB₁ ⇒ v = E / B₁ = 1.60 × 10⁵ m/s</code>!',
+    '🔎 <b>Bước 2/4:</b> Trong buồng từ đều <code>B₂</code>, lực Lorentz đóng vai trò hướng tâm tạo bán nguyệt bán kính <code>R = m·v / (e·B₂)</code> tỉ lệ bậc nhất với khối lượng.',
+    '📐 <b>Bước 3/4:</b> Sau nửa vòng tròn, hai chùm đập lên kính ảnh tại khoảng cách <code>d = 2R</code> ⇒ Độ tách hai vạch đồng vị là <code>Δd = 2·Δm·v / (e·B₂)</code>.',
+    '🎯 <b>Bước 4/4:</b> Thay <code>Δm = 3.32×10⁻²⁷ kg, v = 1.60×10⁵ m/s, B₂ = 0.40 T</code> chốt khoảng tách <b>Δd = 16.6 mm</b>!'
+  ], {
+    header: 'CĐ 308 · Bài 1 — Bộ Lọc Wien & Khối Phổ Kế Bainbridge Tách Đồng Vị ²⁰Ne⁺ – ²²Ne⁺',
+    sliderLabel: 'Từ trường buồng tách B₂',
+    min: 0.30, max: 0.60, step: 0.05, init: 0.50, stage4Val: 0.40,
+    fmtVal: (b2) => `${b2.toFixed(2)} T`,
+    render: (st, b2) => {
+      const ddMm = (16.6 * 0.4) / b2;
+      const r20 = 37 * (0.4 / b2);
+      const r22 = 46 * (0.4 / b2);
+      const ySlit = 84;
+      const y20 = ySlit + 2 * r20;
+      const y22 = ySlit + 2 * r22;
+      let svg = `<rect x="126" y="48" width="172" height="178" rx="6" fill="rgba(2,132,199,0.07)" stroke="${C.border}"/>
+        <line x1="26" y1="68" x2="114" y2="68" stroke="${C.red}" stroke-width="2.8"/>
+        <line x1="26" y1="100" x2="114" y2="100" stroke="${C.blue}" stroke-width="2.8"/>
+        ${arrow(48, 70, 48, 97, 'R', 1.5)}
+        ${arrow(88, 70, 88, 97, 'R', 1.5)}
+        <circle cx="68" cy="78" r="2.2" fill="${C.violet}"/>
+        <circle cx="68" cy="90" r="2.2" fill="${C.violet}"/>
+        <text x="26" y="57" font-size="9.4" font-weight="700" fill="${C.fg}">Lọc Wien (E ⊥ B₁)</text>
+        ${arrow(20, ySlit, 124, ySlit, 'G', 2.2)}
+        <line x1="126" y1="48" x2="126" y2="${ySlit - 5}" stroke="${C.fg}" stroke-width="3"/>
+        <line x1="126" y1="${ySlit + 5}" x2="126" y2="226" stroke="${C.fg}" stroke-width="3"/>
+        <rect x="119" y="138" width="7" height="84" rx="1.5" fill="rgba(217,119,6,0.32)" stroke="${C.amber}" stroke-width="1.3"/>
+        <circle cx="236" cy="96" r="6" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="232" y1="92" x2="240" y2="100" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="240" y1="92" x2="232" y2="100" stroke="${C.violet}" stroke-width="1.3"/>
+        <circle cx="264" cy="148" r="6" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="260" y1="144" x2="268" y2="152" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="268" y1="144" x2="260" y2="152" stroke="${C.violet}" stroke-width="1.3"/>
+        <text x="208" y="65" font-size="9.4" font-weight="700" fill="${C.violet}">Buồng B₂=${b2.toFixed(2)}T</text>
+        <path d="M 126 ${ySlit} A ${r20.toFixed(1)} ${r20.toFixed(1)} 0 0 1 126 ${y20.toFixed(1)}" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
+        <path d="M 126 ${ySlit} A ${r22.toFixed(1)} ${r22.toFixed(1)} 0 0 1 126 ${y22.toFixed(1)}" fill="none" stroke="${C.red}" stroke-width="2.3"/>
+        <circle cx="126" cy="${y20.toFixed(1)}" r="3.6" fill="${C.blue}"/>
+        <circle cx="126" cy="${y22.toFixed(1)}" r="3.6" fill="${C.red}"/>
+        <text x="64" y="${(y20 - 3).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.blue}">²⁰Ne⁺</text>
+        <text x="64" y="${(y22 + 9).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.red}">²²Ne⁺</text>`;
+      if (st > 1) {
+        svg += `<line x1="136" y1="${y20.toFixed(1)}" x2="136" y2="${y22.toFixed(1)}" stroke="${C.green}" stroke-width="2"/>
+          <text x="142" y="${((y20 + y22) / 2 + 4).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.green}">Δd</text>`;
+      }
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Phân Tách Khối Phổ Đồng Vị</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.violet}">Đang đặt B₂ = ${b2.toFixed(2)} T</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.amber}">Độ tách kính ảnh: ${ddMm.toFixed(1)} mm</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.green}">① Wien: v = E/B₁ = 1.60×10⁵ m/s</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② Đường kính: d = 2R = 2mv/(eB₂)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.red}">③ Δm = 2u = 3.32×10⁻²⁷ kg</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'Δd = 16.6 mm (B₂ = 0.40 T)');
+      const banners = [
+        'Điều chỉnh cảm ứng từ B₂ của buồng tách để quan sát hai bán nguyệt ²⁰Ne⁺ và ²²Ne⁺ tách rộng trên kính ảnh!',
+        'Bộ lọc Wien lọc đồng nhất vận tốc v = 3.20×10⁴ / 0.20 = 1.60×10⁵ m/s cho cả hai đồng vị.',
+        'Nhớ nhân đôi bán kính quỹ đạo vì hạt chạm kính ảnh sau nửa vòng tròn: Δd = 2(R₂₂ − R₂₀).',
+        'Thay số SI: Δd = (2 × 3.32×10⁻²⁷ × 1.60×10⁵) / (1.60×10⁻¹⁹ × 0.40) = 16.6×10⁻³ m.',
+        'Chốt khoảng cách hai vệt đồng vị Neon trên kính ảnh: Δd = 16.6 mm!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Với <code>v = 1.60×10⁵ m/s</code> và <code>B₂ = 0.40 T</code>, hai vạch <code>²⁰Ne⁺</code> và <code>²²Ne⁺</code> cách nhau <code>Δd = 16.6 mm</code>.`
+        : `<b>Thử B₂ = ${b2.toFixed(2)} T:</b> Khoảng tách giữa hai vệt đồng vị trên kính ảnh đang bằng <code>${ddMm.toFixed(2)} mm</code> (tỉ lệ nghịch với <code>B₂</code>).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('308-2', 'Mô Hình Máy Gia Tốc Cyclotron Hai Hộp Chữ D & Bậc Thang Động Năng', [
+    '🖼️ <b>Bước 0/4:</b> Proton (<code>q = +e</code>) xuất phát từ tâm máy Cyclotron, mỗi lần qua khe giữa hai cực chữ D gặp đúng đỉnh điện áp xoay chiều <code>U₀ = 25.0 kV</code>.',
+    '👣 <b>Bước 1/4:</b> Từ trường trong hai hộp D chỉ uốn cong quỹ đạo (không sinh công); proton chỉ tăng tốc mỗi khi bay vượt qua khe điện trường!',
+    '🔎 <b>Bước 2/4:</b> Trong <b>1 vòng quay hoàn chỉnh</b> (2 nửa vòng tròn), proton bay qua khe gia tốc đúng <b>2 lần</b> nên nhận <code>ΔK₁ = 2·e·U₀ = 50.0 keV</code>!',
+    '📐 <b>Bước 3/4:</b> Đổi động năng mục tiêu sang cùng đơn vị: <code>K<sub>max</sub> = 4.00 MeV = 4000 keV</code>; bán kính xoắn ốc mở rộng theo <code>R ∝ √n</code>.',
+    '🎯 <b>Bước 4/4:</b> Tổng số vòng quay hoàn chỉnh cần thiết là <b>N = 4000 / 50.0 = 80 vòng</b>!'
+  ], {
+    header: 'CĐ 308 · Bài 2 — Quỹ Đạo Xoắn Ốc Cyclotron Lawrence (U₀ = 25.0 kV, Kₘₐₓ = 4.00 MeV)',
+    sliderLabel: 'Số vòng gia tốc n',
+    min: 10, max: 80, step: 5, init: 35, stage4Val: 80,
+    fmtVal: (n) => `${n} vòng`,
+    render: (st, n) => {
+      const kMev = 0.05 * n;
+      const cx = 96;
+      const cy = 122;
+      let spiral = `M ${cx} ${cy}`;
+      const halfSteps = Math.max(4, Math.round((n / 80) * 14));
+      for (let s = 1; s <= halfSteps; s++) {
+        const r = 9 + 44 * Math.pow(s / 14, 0.62);
+        for (let j = 1; j <= 10; j++) {
+          const ang = (s - 1) * Math.PI + (j / 10) * Math.PI;
+          const px = cx + (s % 2 === 1 ? 2 : -2) + r * Math.sin(ang);
+          const py = cy - r * Math.cos(ang);
+          spiral += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+      }
+      let stairs = 'M 190 196';
+      const stCount = Math.max(2, Math.round((n / 80) * 10));
+      for (let i = 1; i <= stCount; i++) {
+        const xA = 190 + ((i - 1) / 10) * 100;
+        const xB = 190 + (i / 10) * 100;
+        const yB = 196 - (i / 10) * 118;
+        stairs += ` L ${xA.toFixed(1)} ${yB.toFixed(1)} L ${xB.toFixed(1)} ${yB.toFixed(1)}`;
+      }
+      const xCur = 190 + (n / 80) * 100;
+      const yCur = 196 - (kMev / 4.0) * 118;
+      let svg = `<path d="M 92 60 A 62 62 0 0 0 92 184 Z" fill="rgba(2,132,199,0.13)" stroke="${C.blue}" stroke-width="2"/>
+        <path d="M 100 60 A 62 62 0 0 1 100 184 Z" fill="rgba(124,58,237,0.13)" stroke="${C.violet}" stroke-width="2"/>
+        <path d="${spiral}" fill="none" stroke="${C.amber}" stroke-width="1.9"/>
+        <circle cx="${cx}" cy="${cy}" r="3.2" fill="${C.red}"/>
+        <text x="52" y="126" font-size="9.5" font-weight="800" fill="${C.blue}">D₁</text>
+        <text x="130" y="126" font-size="9.5" font-weight="800" fill="${C.violet}">D₂</text>
+        <line x1="92" y1="184" x2="92" y2="206" stroke="${C.fg}" stroke-width="1.6"/>
+        <line x1="100" y1="184" x2="100" y2="206" stroke="${C.fg}" stroke-width="1.6"/>
+        <circle cx="96" cy="214" r="9" fill="${C.card}" stroke="${C.red}" stroke-width="1.6"/>
+        <path d="M 90 214 Q 93 209 96 214 T 102 214" fill="none" stroke="${C.red}" stroke-width="1.4"/>
+        <text x="110" y="218" font-size="9.2" font-weight="700" fill="${C.red}">~25 kV</text>
+        ${arrow(190, 198, 190, 56, 'B', 1.5)}
+        ${arrow(190, 196, 298, 196, 'B', 1.5)}
+        <text x="180" y="53" font-size="9.2" font-weight="700" fill="${C.fg}">K(MeV)</text>
+        <text x="276" y="212" font-size="9.2" font-weight="700" fill="${C.fg}">Vòng</text>
+        <line x1="190" y1="78" x2="292" y2="78" stroke="${C.green}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <text x="236" y="72" font-size="9.2" font-weight="700" fill="${C.green}">4.00 MeV</text>
+        <path d="${stairs}" fill="none" stroke="${C.amber}" stroke-width="2.1"/>
+        <circle cx="${xCur.toFixed(1)}" cy="${yCur.toFixed(1)}" r="4.5" fill="${n === 80 ? C.green : C.amber}" stroke="${C.fg}"/>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Tích Lũy Động Năng Proton</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.amber}">Sau n = ${n} vòng (${2 * n} lần qua khe)</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.blue}">Động năng K = ${kMev.toFixed(2)} MeV</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.red}">① 1 lần qua khe: +eU₀ = 25 keV</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.violet}">② 1 vòng = 2 lần qua: +50 keV</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ N = 4000 keV / 50 keV</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'N = 80 vòng (160 lần khe)');
+      const banners = [
+        'Kéo số vòng gia tốc n để quan sát quỹ đạo proton mở rộng dần trong hai hộp D và bậc thang K(n) đi lên!',
+        'Chu kỳ quay T = 2πm/(qB) không phụ thuộc tốc độ nên hạt luôn đồng bộ pha với nguồn xoay chiều.',
+        'Tránh bẫy quên hệ số 2: mỗi vòng tròn khép kín cắt qua khe giữa D₁ và D₂ đúng 2 lần!',
+        'Mỗi vòng proton thu thêm ΔK = 2 × 25.0 keV = 50.0 keV = 0.050 MeV.',
+        'Để đạt động năng đầu ra 4.00 MeV, proton thực hiện chính xác N = 4.00 / 0.050 = 80 vòng!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Mỗi vòng cộng thêm <code>50.0 keV</code> (2 lần vượt khe), nên proton đạt <code>4.00 MeV</code> sau đúng <code>N = 80 vòng</code>.`
+        : `<b>Đang theo dõi vòng thứ ${n}:</b> Proton đã vượt khe <code>${2 * n}</code> lần, tích lũy động năng <code>K = ${kMev.toFixed(2)} MeV</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('308-3', 'Mô Hình Phối Cảnh 3D Quỹ Đạo Đinh Ốc (Helix) Của Electron Trong Từ Trường', [
+    '🖼️ <b>Bước 0/4:</b> Electron (<code>e/m = 1.76×10¹¹ C/kg</code>) bay vào từ trường đều <code>B = 2.50×10⁻³ T</code> với <code>v = 3.52×10⁷ m/s</code> hợp góc <code>α = 30°</code> với <code>B⃗</code>.',
+    '👣 <b>Bước 1/4:</b> Phân tích vận tốc thành <code>v<sub>∥</sub> = v·cos α</code> dọc theo <code>B⃗</code> (trôi thẳng đều) và <code>v<sub>⊥</sub> = v·sin α</code> vuông góc với <code>B⃗</code> (quay tròn đều)!',
+    '🔎 <b>Bước 2/4:</b> Chỉ thành phần vuông góc <code>v<sub>⊥</sub></code> sinh lực Lorentz hướng tâm: <code>e·v<sub>⊥</sub>·B = m·v<sub>⊥</sub>² / R</code>.',
+    '📐 <b>Bước 3/4:</b> Bán kính mặt trụ đinh ốc là <code>R = (v·sin α) / [(e/m)·B]</code> với <code>v / [(e/m)·B] = 0.080 m = 8.0 cm</code>.',
+    '🎯 <b>Bước 4/4:</b> Với góc bắn <code>α = 30°</code> (<code>sin 30° = 0.50</code>), bán kính hình trụ xoắn ốc là <b>R = 8.0 × 0.50 = 4.0 cm</b>!'
+  ], {
+    header: 'CĐ 308 · Bài 3 — Hình Trụ Quỹ Đạo Xoắn Ốc Helical 3D (B = 2.50 mT, v = 3.52×10⁷ m/s)',
+    sliderLabel: 'Góc bắn vào từ trường α',
+    min: 15, max: 75, step: 5, init: 50, stage4Val: 30,
+    fmtVal: (deg) => `${deg}°`,
+    render: (st, deg) => {
+      const rad = (deg * Math.PI) / 180;
+      const rCm = 8.0 * Math.sin(rad);
+      const hCm = 2 * Math.PI * 8.0 * Math.cos(rad);
+      const rPx = 16 + 38 * Math.sin(rad);
+      const cy = 140;
+      let helix = '';
+      for (let i = 0; i <= 120; i++) {
+        const u = i / 120;
+        const phi = u * 3.5 * 2 * Math.PI;
+        const px = 56 + u * 204 - 9 * Math.sin(phi);
+        const py = cy - rPx * Math.cos(phi);
+        helix += (i === 0 ? 'M ' : ' L ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      const p1x = 56 + (1 / 3.5) * 204;
+      const p2x = 56 + (2 / 3.5) * 204;
+      let svg = `<ellipse cx="56" cy="${cy}" rx="10" ry="${rPx.toFixed(1)}" fill="rgba(2,132,199,0.08)" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <ellipse cx="260" cy="${cy}" rx="10" ry="${rPx.toFixed(1)}" fill="rgba(2,132,199,0.08)" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="56" y1="${(cy - rPx).toFixed(1)}" x2="260" y2="${(cy - rPx).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <line x1="56" y1="${(cy + rPx).toFixed(1)}" x2="260" y2="${(cy + rPx).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="4,3"/>
+        ${arrow(30, cy, 294, cy, 'B', 1.8)}
+        <text x="240" y="${cy + 16}" font-size="9.3" font-weight="700" fill="${C.blue}">B = 2.5 mT</text>
+        <path d="${helix}" fill="none" stroke="${C.violet}" stroke-width="2.3"/>
+        <circle cx="56" cy="${(cy - rPx).toFixed(1)}" r="4.2" fill="${C.amber}" stroke="${C.fg}"/>
+        ${arrow(56, cy - rPx, 56 + 32 * Math.cos(rad), cy - rPx - 22 * Math.sin(rad), 'A', 2.0)}
+        <text x="30" y="60" font-size="9.4" font-weight="700" fill="${C.amber}">v (α = ${deg}°)</text>
+        ${arrow(p1x, cy, p1x, cy - rPx, 'R', 2.0)}
+        <text x="${(p1x + 5).toFixed(1)}" y="${(cy - rPx * 0.45).toFixed(1)}" font-size="9.5" font-weight="800" fill="${C.red}">R</text>
+        <line x1="${p1x.toFixed(1)}" y1="62" x2="${p2x.toFixed(1)}" y2="62" stroke="${C.green}" stroke-width="1.7" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+        <text x="${((p1x + p2x) / 2).toFixed(1)}" y="54" font-size="9.3" font-weight="700" fill="${C.green}" text-anchor="middle">Bước ốc h</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Phân Tích Chuyển Động 3D</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.red}">Bán kính trụ thử: R = ${rCm.toFixed(2)} cm</text>
+        <text x="324" y="94" font-size="9.3" fill="${C.green}">Bước xoắn ốc: h = ${hCm.toFixed(1)} cm</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.blue}">① v(//) = v·cosα · v(⊥) = v·sinα</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.violet}">② R = m·v(⊥)/(eB) (dùng sinα!)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.amber}">③ v/[(e/m)B] = 8.0 cm; sin30°=0.5</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'R = 4.0 cm (α = 30°)');
+      const banners = [
+        'Thay đổi góc bắn α từ 15° đến 75° để thấy hình trụ đinh ốc phình rộng theo sin α và nén ngắn theo cos α!',
+        'Thành phần v(//) = v·cos α song song với B nên không chịu lực từ, kéo vòng tròn trượt đều thành đường đinh ốc.',
+        'Tránh bẫy nhầm cos 30° thay cho sin 30°: bán kính quay tròn chỉ do thành phần vuông góc v(⊥) = v·sin α quyết định!',
+        'Tính cụm chuẩn: v / [(e/m)·B] = 3.52×10⁷ / (1.76×10¹¹ × 2.50×10⁻³) = 0.080 m = 8.0 cm.',
+        'Nhân sin 30° = 0.50 chốt bán kính mặt trụ chứa quỹ đạo: R = 4.0 cm!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Ở góc bắn <code>α = 30°</code>, bán kính hình trụ quỹ đạo đinh ốc của electron là <code>R = 8.0 × sin 30° = 4.0 cm</code>.`
+        : `<b>Thử góc bắn α = ${deg}°:</b> Mặt trụ bao quanh quỹ đạo có bán kính <code>R = ${rCm.toFixed(2)} cm</code> và bước xoắn <code>h = ${hCm.toFixed(1)} cm</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('308-4', 'Mô Hình 3D Bản Bán Dẫn Cảm Biến Hall & Cân Bằng Điện Trường Ngang E(H)', [
+    '🖼️ <b>Bước 0/4:</b> Bản bán dẫn Hall bề dày <code>d = 0.50 mm</code> đặt vuông góc từ trường <code>B = 0.80 T</code>, dòng điện <code>I = 40 mA</code>, mật độ hạt tải <code>n = 2.50×10²¹ m⁻³</code>.',
+    '👣 <b>Bước 1/4:</b> Lực từ Lorentz đẩy các hạt tải điện dạt sang mép bên của bản, tích tụ điện tích tạo điện trường ngang Hall <code>E⃗<sub>H</sub></code>!',
+    '🔎 <b>Bước 2/4:</b> Khi ổn định, lực điện ngang cân bằng lực từ: <code>e·E<sub>H</sub> = e·v<sub>d</sub>·B ⇒ U<sub>H</sub> = E<sub>H</sub>·w = v<sub>d</sub>·B·w</code>.',
+    '📐 <b>Bước 3/4:</b> Thay tốc độ trôi <code>v<sub>d</sub> = I / (n·e·w·d)</code> thì bề rộng <code>w</code> tự giản ước sạch: <code>U<sub>H</sub> = (I·B) / (n·e·d)</code>!',
+    '🎯 <b>Bước 4/4:</b> Thay số SI <code>(0.040 × 0.80) / (2.50×10²¹ × 1.60×10⁻¹⁹ × 0.50×10⁻³)</code> chốt <b>U<sub>H</sub> = 0.160 V = 160 mV</b>!'
+  ], {
+    header: 'CĐ 308 · Bài 4 — Cảm Biến Hall Bán Dẫn 3D (d = 0.50 mm, B = 0.80 T, n = 2.50×10²¹ m⁻³)',
+    sliderLabel: 'Cường độ dòng nuôi I',
+    min: 15, max: 60, step: 5, init: 25, stage4Val: 40,
+    fmtVal: (i) => `${i} mA`,
+    render: (st, i) => {
+      const uhMv = 4.0 * i;
+      const needleAng = -0.6 + (i / 60) * 1.2;
+      let svg = `<polygon points="58,124 212,124 248,92 94,92" fill="rgba(2,132,199,0.20)" stroke="${C.blue}" stroke-width="2"/>
+        <polygon points="58,124 212,124 212,144 58,144" fill="rgba(2,132,199,0.32)" stroke="${C.blue}" stroke-width="2"/>
+        <polygon points="212,124 248,92 248,112 212,144" fill="rgba(124,58,237,0.22)" stroke="${C.blue}" stroke-width="1.8"/>
+        ${arrow(108, 52, 108, 86, 'V', 1.8)}
+        ${arrow(156, 52, 156, 86, 'V', 1.8)}
+        ${arrow(204, 52, 204, 86, 'V', 1.8)}
+        <text x="114" y="50" font-size="9.4" font-weight="700" fill="${C.violet}">B = 0.80 T ⊥ bản</text>
+        ${arrow(22, 120, 68, 120, 'G', 2.4)}
+        <text x="22" y="110" font-size="9.4" font-weight="700" fill="${C.green}">I=${i}mA</text>
+        ${arrow(238, 108, 282, 108, 'G', 2.2)}
+        <path d="M 82 108 Q 124 109 148 122" fill="none" stroke="${C.amber}" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arrA)"/>
+        <text x="74" y="138" font-size="9.3" font-weight="800" fill="${C.red}">+   +   +   +</text>
+        <text x="114" y="102" font-size="9.3" font-weight="800" fill="${C.blue}">−   −   −   −</text>
+        ${arrow(168, 121, 192, 97, 'R', 1.9)}
+        <text x="196" y="108" font-size="9.2" font-weight="700" fill="${C.red}">E(H)</text>
+        <text x="22" y="158" font-size="9.2" font-weight="700" fill="${C.fg}">d = 0.50 mm</text>
+        <polyline points="136,144 136,198 142,198" fill="none" stroke="${C.red}" stroke-width="1.6"/>
+        <polyline points="172,92 172,76 266,76 266,198 178,198" fill="none" stroke="${C.blue}" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <circle cx="160" cy="198" r="18" fill="${C.card}" stroke="${C.amber}" stroke-width="2"/>
+        <line x1="160" y1="204" x2="${(160 + 13 * Math.sin(needleAng)).toFixed(1)}" y2="${(204 - 13 * Math.cos(needleAng)).toFixed(1)}" stroke="${C.red}" stroke-width="2"/>
+        <circle cx="160" cy="204" r="2.2" fill="${C.fg}"/>
+        <text x="184" y="216" font-size="9.4" font-weight="700" fill="${C.amber}">mV kế U(H)</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Hiệu Ứng Hall Bán Dẫn</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.green}">Dòng điện thử: I = ${i} mA</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.amber}">Số chỉ milivôn kế: ${uhMv.toFixed(0)} mV</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.red}">① Dừng dạt ngang: E(H) = v·B</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② I = n·e·(w·d)·v (giản ước w!)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.violet}">③ U(H) = I·B / (n·e·d)</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'U(H) = 160 mV (I = 40 mA)');
+      const banners = [
+        'Tăng dòng nuôi I từ 15 mA lên 60 mA để quan sát kim milivôn kế Hall lệch tuyến tính theo tích I·B!',
+        'Lực Lorentz làm lệch hạt tải sang mép trước cho tới khi lực điện E(H) cản ngang cân bằng hoàn toàn.',
+        'Nhân E(H) với bề rộng w để tính U(H) = v·B·w làm triệt tiêu bề rộng w trong công thức I = n·e·w·d·v!',
+        'Bán dẫn có mật độ hạt tải n nhỏ hơn kim loại hàng triệu lần nên cho tín hiệu U(H) lớn gấp hàng triệu lần.',
+        'Tại I = 40 mA, d = 0.50 mm: U(H) = 0.032 / 0.200 = 0.160 V = 160 mV!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Với <code>I = 40 mA, B = 0.80 T, d = 0.50 mm</code>, hiệu điện thế Hall ổn định đạt <code>U<sub>H</sub> = 160 mV</code>.`
+        : `<b>Thử dòng điện I = ${i} mA:</b> Thế cân bằng ngang giữa hai mép bên đạt <code>U<sub>H</sub> = ${uhMv.toFixed(0)} mV</code> (chỉ phụ thuộc bề dày <code>d</code> dọc theo <code>B⃗</code>).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 407: PHƯƠNG PHÁP ẢNH ĐIỆN, LƯỚI VÔ HẠN & QUÁ ĐỘ RC (4 LABS)
+     ======================================================================== */
+  registerPrimary('phys_407_imginf', [
+    '🖼️ <b>Bước 0/4:</b> Điện tích điểm <code>q = +4.0 μC</code> đặt cách mặt phẳng kim loại rộng vô hạn nối đất (<code>V = 0</code>) khoảng <code>h = 30 cm = 0.30 m</code>.',
+    '👣 <b>Bước 1/4:</b> Theo định lý duy nhất Poisson, điện trường ở nửa không gian trên hệt như trường gây bởi <code>+q</code> tại <code>+z</code> và <b>điện tích ảnh</b> <code>q\' = −q</code> tại <code>−z</code>!',
+    '🔎 <b>Bước 2/4:</b> Vì khoảng cách giữa điện tích thật và ảnh luôn là <code>2z</code>, lực hút tĩnh điện tại độ cao <code>z</code> là <code>F(z) = k·q² / (2z)² = k·q² / (4z²)</code>!',
+    '📐 <b>Bước 3/4:</b> Tích phân công kéo chậm ra xa vô cùng: <code>A<sub>∞</sub> = ∫<sub>h</sub><sup>∞</sup> [k·q²/(4z²)] dz = k·q² / (4h)</code> (chỉ bằng <b>một nửa</b> công tách hai điện tích thật cố định!).',
+    '🎯 <b>Bước 4/4:</b> Thay <code>k·q² = 0.144 N·m², 4h = 1.20 m</code> chốt công cơ học tối thiểu <b>A<sub>∞</sub> = 0.120 J = 120 mJ</b>!'
+  ], {
+    header: 'CĐ 407 · Bài 1 — Phương Pháp Ảnh Điện Mặt Phẳng Dẫn Nối Đất (q = +4.0 μC, h = 30 cm)',
+    sliderLabel: 'Độ cao điện tích z',
+    min: 30, max: 75, step: 5, init: 50, stage4Val: 30,
+    fmtVal: (z) => `${z} cm`,
+    render: (st, z) => {
+      const zm = z / 100;
+      const fMn = (0.144 / (4 * zm * zm)) * 1000;
+      const hPx = 28 + (z - 30) * 0.68;
+      const yp = 136;
+      const yReal = yp - hPx;
+      const yImg = yp + hPx;
+      let bell = `M 42 ${yp}`;
+      for (let x = 42; x <= 278; x += 6) {
+        const r = (x - 160) / (hPx * 1.15);
+        const sig = 20 * Math.pow(1 + r * r, -1.5);
+        bell += ` L ${x} ${(yp + sig).toFixed(1)}`;
+      }
+      bell += ` L 278 ${yp} Z`;
+      const lands = [76, 118, 160, 202, 244];
+      let flines = '';
+      lands.forEach((xl, idx) => {
+        const dx = (xl - 160) * 0.55;
+        flines += `<path d="M 160 ${yReal.toFixed(1)} C ${(160 + dx).toFixed(1)} ${(yReal + hPx * 0.35).toFixed(1)} ${xl} ${(yp - 22).toFixed(1)} ${xl} ${yp}" fill="none" stroke="${C.amber}" stroke-width="1.5"/>`;
+        if (st > 0 && idx !== 2) {
+          flines += `<path d="M ${xl} ${yp} C ${xl} ${(yp + 22).toFixed(1)} ${(160 + dx).toFixed(1)} ${(yImg - hPx * 0.35).toFixed(1)} 160 ${yImg.toFixed(1)}" fill="none" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="3,3"/>`;
+        }
+      });
+      let svg = `<rect x="34" y="${yp}" width="256" height="8" fill="url(#hatchGnd)"/>
+        <path d="${bell}" fill="rgba(2,132,199,0.20)" stroke="${C.blue}" stroke-width="1.4"/>
+        <line x1="34" y1="${yp}" x2="290" y2="${yp}" stroke="${C.fg}" stroke-width="2.6"/>
+        <line x1="280" y1="${yp}" x2="280" y2="${yp + 12}" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="272" y1="${yp + 12}" x2="288" y2="${yp + 12}" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="275" y1="${yp + 16}" x2="285" y2="${yp + 16}" stroke="${C.fg}" stroke-width="1.6"/>
+        <line x1="278" y1="${yp + 20}" x2="282" y2="${yp + 20}" stroke="${C.fg}" stroke-width="1.5"/>
+        <text x="36" y="${yp - 7}" font-size="9.3" font-weight="700" fill="${C.fg}">Mặt dẫn V = 0</text>
+        <text x="34" y="218" font-size="9.2" font-weight="700" fill="${C.blue}">Cảm ứng mặt σ(r) &lt; 0</text>
+        ${flines}
+        ${arrow(160, yReal - 9, 160, Math.max(44, yReal - 27), 'G', 2.2)}
+        <text x="168" y="${Math.max(54, yReal - 15).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.green}">F(kéo)</text>
+        <circle cx="160" cy="${yReal.toFixed(1)}" r="8" fill="rgba(220,38,38,0.25)" stroke="${C.red}" stroke-width="2"/>
+        <text x="173" y="${(yReal + 4).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.red}">+q (+${z}cm)</text>
+        <circle cx="160" cy="${yImg.toFixed(1)}" r="8" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="1.8" stroke-dasharray="3,2"/>
+        <text x="173" y="${(yImg + 5).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.blue}">q'=−q (−${z}cm)</text>`;
+      if (st > 1) {
+        svg += `<line x1="58" y1="${yReal.toFixed(1)}" x2="58" y2="${yImg.toFixed(1)}" stroke="${C.violet}" stroke-width="1.6" marker-start="url(#arrV)" marker-end="url(#arrV)"/>
+          <text x="64" y="${yp - 22}" font-size="9.2" font-weight="700" fill="${C.violet}">2z</text>`;
+      }
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Tích Phân Công Ảnh Điện</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.violet}">Khoảng cách tới ảnh: 2z = ${2 * z} cm</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.red}">Lực hút tĩnh điện: ${fMn.toFixed(0)} mN</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.blue}">① Đường sức ⊥ mặt dẫn V = 0</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.red}">② F(z) = k·q² / (2z)² = kq²/(4z²)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ A(∞) = kq²/(4h) (Bẫy chia 2h!)</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'A(∞) = 120 mJ (h = 30 cm)');
+      const banners = [
+        'Kéo điện tích +q lên cao dần: điện tích ảnh −q cũng lùi xa đối xứng xuống dưới và đường cong σ(r) dẹt dần!',
+        'Mọi đường sức điện trên mặt kim loại đều kết thúc vuông góc 90°, tương đương hệ lưỡng cực (+q, −q) cách nhau 2z.',
+        'Vì ảnh −q tự lùi theo khi kéo +q (nửa dưới z < 0 không có điện trường thật!), mẫu số công phải là 4h chứ không phải 2h!',
+        'Tính tử số: k·q² = 9.0×10⁹ × (4.0×10⁻⁶)² = 0.144 J·m; mẫu số 4h = 4 × 0.30 = 1.20 m.',
+        'Chốt công cơ học tối thiểu kéo điện tích ra vô cùng: A(∞) = 0.144 / 1.20 = 120 mJ!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Từ vị trí <code>h = 0.30 m</code>, công kéo điện tích khỏi mặt phẳng dẫn nối đất là <code>A<sub>∞</sub> = kq²/(4h) = 120 mJ</code>.`
+        : `<b>Tại độ cao z = ${z} cm:</b> Điện tích ảnh nằm ở <code>−${z} cm</code> (cách <code>${2 * z} cm</code>), lực hút hướng xuống bằng <code>${fMn.toFixed(1)} mN</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('407-2', 'Mô Hình Thang Điện Trở Bán Vô Hạn Mắt Xích Chữ Γ & Phép Cắt Tự Đồng Dạng', [
+    '🖼️ <b>Bước 0/4:</b> Mạng thang điện trở bán vô hạn kéo dài về bên phải gồm các mắt xích chữ <code>Γ</code> lặp lại: nhánh dọc <code>R₁ = 4.0 Ω</code>, nhánh ngang <code>R₂ = 3.0 Ω</code>.',
+    '👣 <b>Bước 1/4:</b> Nếu tách riêng mắt xích đầu tiên bên trái, toàn bộ phần đuôi vô hạn còn lại vẫn hoàn toàn đẳng cấu với mạng ban đầu nên có điện trở đúng bằng <code>R<sub>AB</sub></code>!',
+    '🔎 <b>Bước 2/4:</b> Thay phần đuôi trong khung nét đứt bằng một điện trở tương đương <code>R<sub>AB</sub></code> mắc song song với <code>R₂</code> rồi nối tiếp với <code>R₁</code>.',
+    '📐 <b>Bước 3/4:</b> Phương trình điểm bất động: <code>R<sub>AB</sub> = 4 + (3·R<sub>AB</sub>)/(3 + R<sub>AB</sub>) ⇔ R<sub>AB</sub>² − 4·R<sub>AB</sub> − 12 = 0</code>.',
+    '🎯 <b>Bước 4/4:</b> Chọn nghiệm vật lý dương duy nhất từ <code>(R<sub>AB</sub> − 6)(R<sub>AB</sub> + 2) = 0</code> chốt <b>R<sub>AB</sub> = 6.0 Ω</b>!'
+  ], {
+    header: 'CĐ 407 · Bài 2 — Mạng Thang Điện Trở Bán Vô Hạn Chữ Γ (R₁ = 4.0 Ω, R₂ = 3.0 Ω)',
+    sliderLabel: 'Số mắt xích hữu hạn N',
+    min: 1, max: 7, step: 1, init: 1, stage4Val: 7,
+    fmtVal: (n) => n === 7 ? 'N → ∞' : `${n} mắt`,
+    render: (st, n) => {
+      let rn = 7.0;
+      if (n === 7) {
+        rn = 6.0;
+      } else {
+        for (let k = 2; k <= n; k++) {
+          rn = 4.0 + (3.0 * rn) / (3.0 + rn);
+        }
+      }
+      let svg = `<circle cx="34" cy="78" r="4.2" fill="${C.blue}"/><text x="20" y="82" font-size="10" font-weight="800" fill="${C.blue}">A</text>
+        <circle cx="34" cy="172" r="4.2" fill="${C.fg}"/><text x="20" y="176" font-size="10" font-weight="800" fill="${C.fg}">B</text>
+        <line x1="34" y1="172" x2="268" y2="172" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="268" y1="172" x2="296" y2="172" stroke="${C.muted}" stroke-width="2" stroke-dasharray="4,3"/>`;
+      [0, 1, 2].forEach((idx) => {
+        const x0 = 38 + idx * 76;
+        svg += `<line x1="${x0}" y1="78" x2="${x0 + 14}" y2="78" stroke="${C.fg}" stroke-width="2"/>
+          <rect x="${x0 + 14}" y="70" width="40" height="16" rx="3" fill="${C.alt}" stroke="${C.blue}" stroke-width="1.8"/>
+          <text x="${x0 + 34}" y="82" font-size="9.2" font-weight="700" fill="${C.blue}" text-anchor="middle">4Ω</text>
+          <line x1="${x0 + 54}" y1="78" x2="${x0 + 76}" y2="78" stroke="${C.fg}" stroke-width="2"/>
+          <line x1="${x0 + 68}" y1="78" x2="${x0 + 68}" y2="106" stroke="${C.fg}" stroke-width="2"/>
+          <rect x="${x0 + 60}" y="106" width="16" height="38" rx="3" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.8"/>
+          <text x="${x0 + 68}" y="129" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">3</text>
+          <line x1="${x0 + 68}" y1="144" x2="${x0 + 68}" y2="172" stroke="${C.fg}" stroke-width="2"/>
+          <circle cx="${x0 + 68}" cy="78" r="2.8" fill="${C.fg}"/>
+          <circle cx="${x0 + 68}" cy="172" r="2.8" fill="${C.fg}"/>`;
+      });
+      svg += `<line x1="266" y1="78" x2="294" y2="78" stroke="${C.muted}" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="271" y="129" font-size="9.6" font-weight="800" fill="${C.violet}">… ∞</text>`;
+      if (st > 0) {
+        svg += `<rect x="112" y="50" width="189" height="134" rx="6" fill="rgba(124,58,237,0.06)" stroke="${C.violet}" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="206" y="63" font-size="9.3" font-weight="800" fill="${C.violet}" text-anchor="middle">Mạng con tự đồng dạng ≡ R(AB)</text>`;
+      }
+      const xBar = 52 + ((rn - 5.8) / 1.4) * 210;
+      svg += `<line x1="48" y1="210" x2="282" y2="210" stroke="${C.muted}" stroke-width="1.5"/>
+        <circle cx="${xBar.toFixed(1)}" cy="210" r="4.8" fill="${n === 7 ? C.green : C.amber}" stroke="${C.fg}"/>
+        <text x="48" y="225" font-size="9.2" fill="${C.muted}">Hội tụ nhanh khi N tăng →</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Phép Quy Nạp Tự Đồng Dạng</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.amber}">Số mắt xích: ${n === 7 ? 'Vô hạn (∞)' : n + ' mắt'}</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.blue}">Điện trở đo được: ${rn.toFixed(3)} Ω</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.violet}">① Cắt sau mắt 1: đuôi = R(AB)</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② x = R₁ + R₂·x / (R₂ + x)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ x² − 4x − 12 = 0 (x &gt; 0)</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'R(AB) = 6.0 Ω');
+      const banners = [
+        'Tăng số mắt xích N từ 1 lên 7: quan sát điện trở tương đương hội tụ cực nhanh từ 7.000 Ω về điểm bất động!',
+        'Bỏ đi 1 mắt xích đầu tiên của chuỗi vô hạn vẫn để lại chính chuỗi vô hạn ban đầu có điện trở R(AB).',
+        'Mạch rút gọn thành R₁ = 4 Ω mắc nối tiếp với cụm song song (R₂ = 3 Ω // R(AB)).',
+        'Quy đồng khử mẫu (3 + x) thu được phương trình bậc hai chuẩn Kalda: x² − 4x − 12 = 0.',
+        'Loại nghiệm âm −2 Ω, chốt điện trở tương đương toàn mạng: R(AB) = 6.0 Ω!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Nghiệm dương của phương trình tự đồng dạng <code>x² − 4x − 12 = 0</code> cho chính xác <code>R<sub>AB</sub> = 6.0 Ω</code>.`
+        : `<b>Thử thang hữu hạn N = ${n}:</b> Điện trở tương đương là <code>${rn.toFixed(4)} Ω</code> (chỉ sau vài mắt xích đã tiến sát giới hạn vô hạn!).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('407-3', 'Mô Hình Lưới Ô Vuông Điện Trở Vô Hạn 2 Chiều & Chồng Chất Dòng Đối Xứng C₄', [
+    '🖼️ <b>Bước 0/4:</b> Lưới ô vuông phẳng vô hạn hai chiều có mỗi cạnh giữa hai nút kề nhau là điện trở <code>R = 18.0 Ω</code>; xét hai nút kề sát <code>A</code> và <code>B</code>.',
+    '👣 <b>Bước 1/4:</b> Bài toán phụ 1 — Bơm dòng <code>I</code> vào nút <code>A</code> (thu ở <code>∞</code>): do đối xứng quay bậc 4, dòng chia đều <code>4</code> hướng nên cạnh <code>AB</code> nhận <code>I₁ = I / 4</code>!',
+    '🔎 <b>Bước 2/4:</b> Bài toán phụ 2 — Hút dòng <code>I</code> ra khỏi nút <code>B</code> (cấp từ <code>∞</code>): do đối xứng bậc 4 quanh <code>B</code>, mỗi cạnh đổ vào <code>B</code> dòng <code>I/4</code> nên <code>AB</code> nhận thêm <code>I₂ = I / 4</code>!',
+    '📐 <b>Bước 3/4:</b> Chồng chất hai trạng thái (dòng ở <code>∞</code> tự triệt tiêu!): dòng thực qua cạnh <code>AB</code> là <code>I<sub>AB</sub> = I/4 + I/4 = I/2</code> ⇒ <code>U<sub>AB</sub> = (I/2)·R</code>.',
+    '🎯 <b>Bước 4/4:</b> Điện trở tương đương giữa hai nút kề nhau là <b>R<sub>eq</sub> = U<sub>AB</sub> / I = R / 2 = 9.0 Ω</b>!'
+  ], {
+    header: 'CĐ 407 · Bài 3 — Nguyên Lý Chồng Chất Dòng Điện Trên Lưới Ô Vuông Vô Hạn (R = 18.0 Ω)',
+    sliderLabel: 'Chế độ chồng chất',
+    min: 1, max: 3, step: 1, init: 1, stage4Val: 3,
+    fmtVal: (m) => ['1·Bơm vào A', '2·Hút khỏi B', '3·Chồng chất A+B'][m - 1],
+    render: (st, m) => {
+      const xs = [58, 126, 194, 262];
+      const ys = [68, 130, 192];
+      let svg = '';
+      ys.forEach((y) => {
+        svg += `<line x1="26" y1="${y}" x2="58" y2="${y}" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <line x1="58" y1="${y}" x2="262" y2="${y}" stroke="${C.muted}" stroke-width="1.6"/>
+          <line x1="262" y1="${y}" x2="294" y2="${y}" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="3,2"/>`;
+      });
+      xs.forEach((x) => {
+        svg += `<line x1="${x}" y1="44" x2="${x}" y2="68" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <line x1="${x}" y1="68" x2="${x}" y2="192" stroke="${C.muted}" stroke-width="1.6"/>
+          <line x1="${x}" y1="192" x2="${x}" y2="216" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="3,2"/>`;
+      });
+      xs.forEach((x) => {
+        ys.forEach((y) => {
+          svg += `<circle cx="${x}" cy="${y}" r="3" fill="${C.muted}"/>`;
+        });
+      });
+      svg += `<line x1="126" y1="130" x2="194" y2="130" stroke="${m === 3 ? C.green : C.fg}" stroke-width="2.8"/>
+        <rect x="145" y="123" width="30" height="14" rx="2.5" fill="${C.card}" stroke="${m === 3 ? C.green : C.violet}" stroke-width="2"/>
+        <text x="160" y="133" font-size="9.2" font-weight="800" fill="${m === 3 ? C.green : C.violet}" text-anchor="middle">18Ω</text>
+        <circle cx="126" cy="130" r="5.5" fill="${C.blue}" stroke="${C.fg}"/>
+        <text x="112" y="122" font-size="9.8" font-weight="800" fill="${C.blue}">A</text>
+        <circle cx="194" cy="130" r="5.5" fill="${C.red}" stroke="${C.fg}"/>
+        <text x="201" y="122" font-size="9.8" font-weight="800" fill="${C.red}">B</text>`;
+      if (m === 1 || m === 3) {
+        svg += `${arrow(126, 122, 126, 86, 'B', 2.0)}
+          ${arrow(126, 138, 126, 174, 'B', 2.0)}
+          ${arrow(118, 130, 76, 130, 'B', 2.0)}
+          ${arrow(132, 118, 170, 118, 'B', 2.0)}`;
+      }
+      if (m === 2 || m === 3) {
+        svg += `${arrow(194, 86, 194, 122, 'A', 2.0)}
+          ${arrow(194, 174, 194, 138, 'A', 2.0)}
+          ${arrow(244, 130, 202, 130, 'A', 2.0)}
+          ${arrow(150, 143, 188, 143, 'A', 2.0)}`;
+      }
+      svg += `<text x="160" y="56" font-size="9.4" font-weight="700" fill="${m === 3 ? C.green : C.blue}" text-anchor="middle">${m === 3 ? 'Chồng chất trên cạnh AB: I/4 + I/4 = I/2' : 'Đối xứng quay 4 hướng: mỗi cạnh mang I/4'}</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Chồng Chất Tuyến Tính Lưới 2D</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.blue}">Điện trở cạnh đơn: R = 18.0 Ω</text>
+        <text x="324" y="94" font-size="9.4" fill="${m === 3 ? C.green : C.amber}">Dòng cạnh AB: ${m === 3 ? 'I / 2 (50%)' : 'I / 4 (25%)'}</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.blue}">① Bơm I vào A ⇒ I₁(AB) = I/4</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.amber}">② Hút I khỏi B ⇒ I₂(AB) = I/4</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ U(AB) = (I/2)·R ⇒ R(eq) = R/2</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'R(eq) = 18 / 2 = 9.0 Ω');
+      const banners = [
+        'Chuyển qua 3 chế độ (Bơm nút A → Hút nút B → Chồng chất A+B) để thấy nửa dòng điện đi qua các vòng lưới ngoài!',
+        'Khi chỉ bơm dòng I vào nút A rồi thu ở vô cùng, 4 cạnh quanh A bình đẳng tuyệt đối nên mỗi cạnh dẫn I/4.',
+        'Khi hút dòng I tại nút B từ vô cùng, 4 cạnh quanh B đều rót dòng I/4 hướng vào B.',
+        'Cộng hai nghiệm Kirchhoff hủy hoàn toàn dòng ở vô cùng, cho tổng dòng chảy thẳng qua điện trở AB bằng I/2.',
+        'Hiệu điện thế U(AB) = (I/2)·R suy ra ngay điện trở tương đương R(eq) = R/2 = 9.0 Ω!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Nhờ đối xứng <code>C₄</code> và chồng chất dòng <code>I/4 + I/4 = I/2</code>, điện trở tương đương hai nút kề nhau là <code>R<sub>eq</sub> = 9.0 Ω</code>.`
+        : `<b>Đang xem chế độ ${m}/3:</b> Dòng trực tiếp qua điện trở cạnh <code>AB</code> là <code>${m === 3 ? 'I/2' : 'I/4'}</code> (phần còn lại vòng qua vô số nhánh song song của lưới 2D).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('407-4', 'Mô Hình Quá Độ Nạp Tụ RC & Tỉ Lệ Phân Chia Năng Lượng 4 : 1 : 3 Tại I = I₀/2', [
+    '🖼️ <b>Bước 0/4:</b> Tụ <code>C = 80.0 μF</code> chưa tích điện nối tiếp <code>R = 500 Ω</code> và nguồn <code>ℰ = 100 V</code>; đóng khóa <code>K</code> lúc <code>t = 0</code> cho tới khi <code>I(t₁) = I₀ / 2</code>.',
+    '👣 <b>Bước 1/4:</b> Khi <code>I(t₁) = I₀ / 2</code> (tại <code>t₁ = R·C·ln 2</code>), sụt áp trên <code>R</code> còn <code>ℰ/2 = 50 V</code> nên điện áp trên tụ vừa đúng bằng <code>u<sub>C</sub>(t₁) = ℰ/2 = 50 V</code>!',
+    '🔎 <b>Bước 2/4:</b> Điện tích tụ đã nhận là <code>q₁ = C·ℰ/2</code> ⇒ Nguồn đã thực hiện công <code>A<sub>nguồn</sub> = ℰ·q₁ = ½Cℰ² = 400 mJ</code>.',
+    '📐 <b>Bước 3/4:</b> Năng lượng điện trường tích trong tụ lúc đó mới chỉ đạt <code>W<sub>C</sub> = ½C(ℰ/2)² = ⅛Cℰ² = 100 mJ</code> (tỉ lệ <code>A<sub>ng</sub> : W<sub>C</sub> : Q = 4 : 1 : 3</code>!).',
+    '🎯 <b>Bước 4/4:</b> Nhiệt lượng Joule–Lenz tỏa ra trên <code>R</code> từ <code>0</code> đến <code>t₁</code> là <b>Q = 400 − 100 = 300 mJ</b>!'
+  ], {
+    header: 'CĐ 407 · Bài 4 — Quá Độ Nạp Tụ RC (C = 80 μF, R = 500 Ω, ℰ = 100 V) Tới Lúc I(t₁) = I₀/2',
+    sliderLabel: 'Thời điểm chuẩn t/τ',
+    min: 0.15, max: 2.20, step: 0.05, init: 1.35, stage4Val: 0.70,
+    fmtVal: (tt, st) => (st === 4 || Math.abs(tt - 0.70) < 0.02) ? 'ln2 ≈ 0.69τ' : `${tt.toFixed(2)} τ`,
+    render: (st, tt) => {
+      const exactHalf = st === 4 || Math.abs(tt - 0.70) < 0.02;
+      const tUse = exactHalf ? Math.LN2 : tt;
+      const ef = exactHalf ? 0.5 : Math.exp(-tUse);
+      const uFrac = 1 - ef;
+      const aSrc = 800 * uFrac;
+      const wCap = 400 * uFrac * uFrac;
+      const qHeat = aSrc - wCap;
+      let cI = '';
+      let cU = '';
+      const gx = (z) => 162 + z * 58;
+      const gy = (fr) => 198 - fr * 132;
+      for (let z = 0; z <= 2.21; z += 0.1) {
+        const ez = Math.exp(-z);
+        cI += (z === 0 ? 'M ' : ' L ') + `${gx(z).toFixed(1)} ${gy(ez).toFixed(1)}`;
+        cU += (z === 0 ? 'M ' : ' L ') + `${gx(z).toFixed(1)} ${gy(1 - ez).toFixed(1)}`;
+      }
+      let svg = `<rect x="22" y="46" width="122" height="78" rx="6" fill="${C.card}" stroke="${C.border}"/>
+        <line x1="36" y1="64" x2="36" y2="112" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="29" y1="84" x2="43" y2="84" stroke="${C.red}" stroke-width="2.4"/>
+        <line x1="32" y1="90" x2="40" y2="90" stroke="${C.fg}" stroke-width="2.4"/>
+        <line x1="36" y1="64" x2="64" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
+        <rect x="64" y="58" width="36" height="12" rx="2" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.6"/>
+        <line x1="100" y1="64" x2="124" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="124" y1="64" x2="124" y2="84" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="115" y1="84" x2="133" y2="84" stroke="${C.blue}" stroke-width="2.4"/>
+        <line x1="115" y1="91" x2="133" y2="91" stroke="${C.blue}" stroke-width="2.4"/>
+        <line x1="124" y1="91" x2="124" y2="112" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="36" y1="112" x2="124" y2="112" stroke="${C.fg}" stroke-width="1.8"/>
+        <text x="46" y="104" font-size="9.2" font-weight="700" fill="${C.fg}">ℰ=100V, 80μF</text>
+        <rect x="22" y="132" width="122" height="96" rx="6" fill="${C.card}" stroke="${C.border}"/>
+        <text x="30" y="148" font-size="9.3" font-weight="700" fill="${C.fg}">Cán cân A : W(C) : Q</text>
+        <rect x="30" y="156" width="${Math.max(4, (aSrc / 800) * 102).toFixed(1)}" height="11" rx="2" fill="${C.violet}"/>
+        <rect x="30" y="176" width="${Math.max(3, (wCap / 800) * 102).toFixed(1)}" height="11" rx="2" fill="${C.blue}"/>
+        <rect x="30" y="196" width="${Math.max(3, (qHeat / 800) * 102).toFixed(1)}" height="11" rx="2" fill="${C.red}"/>
+        <text x="30" y="221" font-size="9.2" font-weight="700" fill="${C.red}">Tím:A · Xanh:W · Đỏ:Q</text>
+        ${arrow(162, 204, 162, 48, 'B', 1.5)}
+        ${arrow(162, 198, 298, 198, 'B', 1.5)}
+        <line x1="162" y1="${gy(0.5).toFixed(1)}" x2="294" y2="${gy(0.5).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="3,2"/>
+        ${st > 0 ? `<line x1="${gx(Math.LN2).toFixed(1)}" y1="62" x2="${gx(Math.LN2).toFixed(1)}" y2="198" stroke="${C.green}" stroke-width="1.4" stroke-dasharray="3,2"/>` : ''}
+        <path d="${cI}" fill="none" stroke="${C.red}" stroke-width="2.2"/>
+        <path d="${cU}" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
+        <circle cx="${gx(tUse).toFixed(1)}" cy="${gy(ef).toFixed(1)}" r="4.3" fill="${C.red}" stroke="${C.fg}"/>
+        <circle cx="${gx(tUse).toFixed(1)}" cy="${gy(uFrac).toFixed(1)}" r="4.3" fill="${C.blue}" stroke="${C.fg}"/>
+        <text x="234" y="62" font-size="9.2" font-weight="700" fill="${C.blue}">u(C)/ℰ</text>
+        <text x="234" y="188" font-size="9.2" font-weight="700" fill="${C.red}">I(t)/I₀</text>
+        <text x="272" y="214" font-size="9.2" font-weight="700" fill="${C.fg}">t/τ</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Phân Chia Năng Lượng Quá Độ</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.red}">Dòng tức thời: I/I₀ = ${ef.toFixed(2)}</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.blue}">Áp tụ tức thời: u(C) = ${(100 * uFrac).toFixed(1)} V</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.green}">① I = I₀/2 ⇔ u(C) = ℰ/2 = 50 V</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.violet}">② Công nguồn: ℰ·(Cℰ/2) = 400 mJ</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.blue}">③ W(C) = ½C(ℰ/2)² = 100 mJ (1/4!)</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'Q = 400 − 100 = 300 mJ');
+      const banners = [
+        'Kéo thời điểm t/τ về giao điểm hai đường cong mũ nơi I(t)/I₀ = u(C)(t)/ℰ = 0.50 (t₁ = RC·ln 2)!',
+        'Không cần giải tích phân phức tạp: khi dòng giảm còn một nửa thì u(R) = 50 V nên u(C) = 100 − 50 = 50 V!',
+        'Ở nửa đầu quá trình nạp (0 → 50 V), điện trở chịu dòng điện lớn nên chiếm tới 3/4 công của nguồn!',
+        'Nguồn xuất A = 400 mJ, tụ chỉ giữ W(C) = 100 mJ (còn nửa sau 50 → 100 V mới tỏa nốt 100 mJ cuối).',
+        'Chốt nhiệt lượng Joule–Lenz từ t = 0 đến t₁: Q = (3/8)Cℰ² = 300 mJ!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Tại <code>t₁ = τ·ln 2</code> (<code>I = I₀/2</code>), tỉ lệ <code>A<sub>nguồn</sub> : W<sub>C</sub> : Q = 400 : 100 : 300 mJ</code> ⇒ <code>Q = 300 mJ</code>.`
+        : `<b>Tại t = ${tUse.toFixed(2)}τ:</b> Dòng nạp còn <code>${(ef * 100).toFixed(0)}%</code> mức cực đại, điện áp trên tụ đạt <code>${(100 * uFrac).toFixed(1)} V</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  /* ========================================================================
+     CHUYÊN ĐỀ 408: TƯƠNG ĐỐI TÍNH HẸP EINSTEIN, COMPTON & TỨ XUNG LƯỢNG (4 LABS)
+     ======================================================================== */
+  registerPrimary('phys_408_relativ', [
+    '🖼️ <b>Bước 0/4:</b> Chùm hạt muon vũ trụ (<code>τ₀ = 2.20 μs</code> trong hệ quy chiếu riêng) lao thẳng xuống mặt đất với tốc độ <code>v = 0.800 c</code> (<code>c = 3.00×10⁸ m/s</code>).',
+    '👣 <b>Bước 1/4:</b> Nếu tính theo cơ học cổ điển Newton, quãng đường bay trung bình chỉ đạt <code>L₀ = v·τ₀ = 0.800 × 3×10⁸ × 2.20×10⁻⁶ = 528 m</code> (phân rã hết trên cao!).',
+    '🔎 <b>Bước 2/4:</b> Với <code>β = v/c = 0.800</code>, thừa số Lorentz là <code>γ = 1 / √(1 − 0.800²) = 1 / 0.600 = 5/3</code>!',
+    '📐 <b>Bước 3/4:</b> Trong HQC Trái Đất, đồng hồ hạt muon chạy chậm lại (<b>giãn thời gian</b> <code>τ = γ·τ₀</code>); tương đương trong HQC riêng hạt muon, khí quyển co ngắn <code>L\' = L / γ</code>!',
+    '🎯 <b>Bước 4/4:</b> Quãng đường bay trung bình trong HQC Trái Đất là <b>L = γ·v·τ₀ = (5/3) × 528 = 880 m</b>!'
+  ], {
+    header: 'CĐ 408 · Bài 1 — Giãn Thời Gian Lorentz Của Hạt Muon Tia Vũ Trụ (τ₀ = 2.20 μs, v = 0.800c)',
+    sliderLabel: 'Tốc độ hạt muon β = v/c',
+    min: 0.40, max: 0.92, step: 0.04, init: 0.60, stage4Val: 0.80,
+    fmtVal: (b) => `${b.toFixed(2)} c`,
+    render: (st, b) => {
+      const gam = 1 / Math.pow(1 - b * b, 0.5);
+      const lClass = b * 300 * 2.2;
+      const lRel = gam * lClass;
+      const yTop = 64;
+      const sc = 0.088;
+      const yEndC = Math.min(208, yTop + lClass * sc);
+      const yEndR = Math.min(210, yTop + lRel * sc);
+      const hProp = Math.max(24, (yEndR - yTop) / gam);
+      let svg = `<rect x="20" y="212" width="282" height="10" fill="url(#hatchGnd)"/>
+        <line x1="20" y1="212" x2="302" y2="212" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="24" y1="${yTop}" x2="296" y2="${yTop}" stroke="${C.blue}" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <line x1="60" y1="212" x2="52" y2="221" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="150" y1="212" x2="142" y2="221" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="248" y1="212" x2="240" y2="221" stroke="${C.muted}" stroke-width="1.2"/>
+        <text x="58" y="54" font-size="9.3" font-weight="700" fill="${C.amber}" text-anchor="middle">Cổ điển (γ=1)</text>
+        <text x="150" y="54" font-size="9.3" font-weight="700" fill="${C.green}" text-anchor="middle">HQC Đất (γτ₀)</text>
+        <text x="248" y="54" font-size="9.3" font-weight="700" fill="${C.violet}" text-anchor="middle">HQC μ⁻ (L/γ)</text>
+        <line x1="58" y1="${yTop}" x2="58" y2="${yEndC.toFixed(1)}" stroke="${C.amber}" stroke-width="2.2" stroke-dasharray="4,2"/>
+        <circle cx="58" cy="${yEndC.toFixed(1)}" r="4.5" fill="${C.amber}" stroke="${C.fg}"/>
+        <text x="58" y="${(yEndC + 14).toFixed(1)}" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">${lClass.toFixed(0)} m</text>
+        ${arrow(150, yTop, 150, yEndR, 'G', 2.6)}
+        <circle cx="150" cy="${yTop}" r="4.5" fill="${C.blue}"/>
+        <circle cx="150" cy="${yEndR.toFixed(1)}" r="5" fill="${C.green}" stroke="${C.fg}"/>
+        <text x="150" y="${Math.min(207, yEndR + 14).toFixed(1)}" font-size="9.3" font-weight="800" fill="${C.green}" text-anchor="middle">${lRel.toFixed(0)} m</text>
+        <rect x="224" y="${(136 - hProp / 2).toFixed(1)}" width="48" height="${hProp.toFixed(1)}" rx="5" fill="rgba(124,58,237,0.16)" stroke="${C.violet}" stroke-width="1.8"/>
+        ${arrow(280, 156, 280, 114, 'V', 1.9)}
+        <circle cx="248" cy="${(136 - hProp / 2).toFixed(1)}" r="4.2" fill="${C.violet}"/>
+        <text x="248" y="198" font-size="9.2" font-weight="700" fill="${C.violet}" text-anchor="middle">Co ngắn 1/γ</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Đối Ngẫu Giãn τ – Co Dài L</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.blue}">Hệ số Lorentz: γ = ${gam.toFixed(3)}</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.amber}">Quãng cổ điển vτ₀ = ${lClass.toFixed(0)} m</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.red}">① Bẫy v·τ₀ = 528 m (quên γ!)</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② v = 0.8c ⇒ γ = 1/0.6 = 5/3</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ L = v·(γτ₀) = (5/3) × 528 m</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'L = 880 m (γ = 5/3)');
+      const banners = [
+        'Tăng tốc độ β = v/c lên tiệm cận c để thấy cột bay xanh HQC Đất vượt xa mốc cổ điển cam nhờ thừa số γ!',
+        'Ở v = 0.800c, phép nhân cổ điển v·τ₀ chỉ cho 528 m — không giải thích được vì sao muon tới được mặt đất!',
+        'Thừa số Lorentz γ = 1 / √(1 − 0.64) = 5/3 kéo dài tuổi thọ đo trong HQC Trái Đất lên τ = 3.67 μs.',
+        'Trong HQC gắn với muon, hạt chỉ sống 2.20 μs nhưng lớp khí quyển 880 m tự co ngắn Lorentz còn 528 m!',
+        'Hai hệ quy chiếu thống nhất tuyệt đối quãng đường bay trung bình đối với Trái Đất: L = 880 m!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Với <code>v = 0.800c</code> (<code>γ = 5/3</code>), quãng đường bay trung bình trong HQC Trái Đất đạt <code>L = 880 m</code> (gấp <code>5/3</code> lần mức cổ điển <code>528 m</code>).`
+        : `<b>Thử tốc độ v = ${b.toFixed(2)}c:</b> Hệ số Lorentz <code>γ = ${gam.toFixed(3)}</code> mở rộng tầm bay từ <code>${lClass.toFixed(0)} m</code> lên <code>${lRel.toFixed(0)} m</code>.`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('408-2', 'Mô Hình Hai Chùm Proton Ngược Chiều & Bão Hòa Cộng Vận Tốc Einstein', [
+    '🖼️ <b>Bước 0/4:</b> Trong ống va chạm thẳng, hai chùm proton bay ngược chiều nhau với tốc độ đối với phòng thí nghiệm cùng bằng <code>u = 0.750 c</code>.',
+    '👣 <b>Bước 1/4:</b> Giá trị <code>2u = 1.50 c</code> chỉ là tốc độ khép khoảng cách trong HQC phòng thí nghiệm, <b>không phải</b> tốc độ trong HQC gắn với một chùm hạt!',
+    '🔎 <b>Bước 2/4:</b> Công thức biến đổi vận tốc Lorentz giữa hai HQC quán tính: <code>v<sub>rel</sub> = (u + u) / (1 + u·u / c²) = 2u / (1 + u²/c²)</code>.',
+    '📐 <b>Bước 3/4:</b> Thay phân số tối giản <code>u / c = 3/4</code>: tử số bằng <code>3/2</code>, mẫu số bằng <code>1 + 9/16 = 25/16</code> (luôn bảo đảm <code>v<sub>rel</sub> &lt; c</code>!).',
+    '🎯 <b>Bước 4/4:</b> Tốc độ tương đối giữa hai chùm proton là <b>v<sub>rel</sub> = (3/2) / (25/16) c = (24/25) c = 0.96 c</b>!'
+  ], {
+    header: 'CĐ 408 · Bài 2 — Bão Hòa Tiệm Cận c Của Cộng Vận Tốc Tương Đối Tính (u₁ = u₂ = 0.750c)',
+    sliderLabel: 'Tốc độ mỗi chùm u/c',
+    min: 0.25, max: 0.95, step: 0.05, init: 0.50, stage4Val: 0.75,
+    fmtVal: (u) => `${u.toFixed(2)} c`,
+    render: (st, u) => {
+      const vRel = (2 * u) / (1 + u * u);
+      const vGal = 2 * u;
+      const sx = (x) => 56 + x * 232;
+      const sy = (v) => 214 - v * 58;
+      let einCurve = '';
+      let galLine = '';
+      for (let x = 0; x <= 1.01; x += 0.05) {
+        const ve = (2 * x) / (1 + x * x);
+        einCurve += (x === 0 ? 'M ' : ' L ') + `${sx(x).toFixed(1)} ${sy(ve).toFixed(1)}`;
+        if (2 * x <= 1.85) {
+          galLine += (x === 0 ? 'M ' : ' L ') + `${sx(x).toFixed(1)} ${sy(2 * x).toFixed(1)}`;
+        }
+      }
+      let svg = `<rect x="30" y="48" width="264" height="28" rx="14" fill="rgba(2,132,199,0.12)" stroke="${C.blue}" stroke-width="1.8"/>
+        <rect x="52" y="45" width="12" height="34" rx="2" fill="${C.alt}" stroke="${C.border}"/>
+        <rect x="260" y="45" width="12" height="34" rx="2" fill="${C.alt}" stroke="${C.border}"/>
+        <circle cx="84" cy="62" r="5.5" fill="${C.blue}"/>
+        ${arrow(90, 62, 146, 62, 'B', 2.2)}
+        <text x="86" y="90" font-size="9.2" font-weight="700" fill="${C.blue}">p⁺ (+${u.toFixed(2)}c)</text>
+        <circle cx="240" cy="62" r="5.5" fill="${C.amber}"/>
+        ${arrow(234, 62, 178, 62, 'A', 2.2)}
+        <text x="192" y="90" font-size="9.2" font-weight="700" fill="${C.amber}">p⁺ (−${u.toFixed(2)}c)</text>
+        ${arrow(56, 214, 56, 102, 'B', 1.5)}
+        ${arrow(56, 214, 298, 214, 'B', 1.5)}
+        <line x1="56" y1="${sy(1.0).toFixed(1)}" x2="292" y2="${sy(1.0).toFixed(1)}" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="24" y="${(sy(1.0) + 4).toFixed(1)}" font-size="9.2" font-weight="700" fill="${C.red}">1.0c</text>
+        <path d="${galLine}" fill="none" stroke="${C.muted}" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <path d="${einCurve}" fill="none" stroke="${C.green}" stroke-width="2.4"/>
+        <circle cx="${sx(u).toFixed(1)}" cy="${sy(vRel).toFixed(1)}" r="5" fill="${C.green}" stroke="${C.fg}"/>
+        ${vGal <= 1.85 ? `<circle cx="${sx(u).toFixed(1)}" cy="${sy(vGal).toFixed(1)}" r="3.8" fill="${C.red}"/>` : ''}
+        <text x="218" y="176" font-size="9.2" font-weight="700" fill="${C.green}">Einstein &lt; c</text>
+        <text x="272" y="229" font-size="9.2" font-weight="700" fill="${C.fg}">u/c</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Biến Đổi Vận Tốc Lorentz</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.red}">Cộng cổ điển 2u: ${vGal.toFixed(2)} c ${vGal > 1 ? '(&gt; c!)' : ''}</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.green}">Tương đối tính: ${vRel.toFixed(3)} c</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.red}">① Bẫy Galileo: 1.50c vi phạm tiên đề!</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.blue}">② v(rel) = (u₁ + u₂)/(1 + u₁u₂/c²)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.violet}">③ (3/2) / (1 + 9/16) = 24 / 25</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'v(rel) = 0.96 c (24/25 c)');
+      const banners = [
+        'Kéo u/c vượt quá 0.50c để thấy đường Galileo xám vọt vượt rào chắn đỏ 1.0c trong khi đường Einstein xanh uốn tiệm cận dưới c!',
+        'Khi chuyển sang hệ quy chiếu gắn với chùm hạt 2, cả không gian lẫn thời gian đều biến đổi Lorentz làm xuất hiện mẫu số 1 + u²/c².',
+        'Bất đẳng thức (1 − u/c)² > 0 bảo đảm 2u / (1 + u²/c²) luôn nhỏ hơn c với mọi u < c.',
+        'Thay u = 0.750c = (3/4)c: v(rel)/c = 1.50 / 1.5625 = (3/2) × (16/25).',
+        'Chốt tốc độ tương đối giữa hai chùm proton: v(rel) = (24/25)c = 0.96 c!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Với <code>u = 0.750c</code> cho mỗi chùm ngược chiều, tốc độ tương đối Einstein là <code>v<sub>rel</sub> = 0.96 c</code>.`
+        : `<b>Đang thử u = ${u.toFixed(2)}c:</b> Công thức Einstein cho <code>v<sub>rel</sub> = ${vRel.toFixed(3)}c &lt; c</code> (so với công thức cổ điển <code>2u = ${vGal.toFixed(2)}c</code>).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('408-3', 'Mô Hình Tán Xạ Ngược Compton Tia X (θ = 180°) & Độ Giãn Bước Sóng 2λ(C)', [
+    '🖼️ <b>Bước 0/4:</b> Chùm photon tia X bước sóng <code>λ₀ = 10.00 pm</code> va chạm đàn hồi với electron tự do đứng yên; xét photon tán xạ ngược <code>θ = 180°</code> (<code>λ<sub>C</sub> = 2.43 pm</code>).',
+    '👣 <b>Bước 1/4:</b> Photon truyền một phần năng lượng và động lượng làm electron giật lùi, nên photon tán xạ giảm tần số và <b>tăng bước sóng</b> (<code>λ\' &gt; λ₀</code>)!',
+    '🔎 <b>Bước 2/4:</b> Bảo toàn năng lượng và động lượng tương đối tính dẫn tới công thức Arthur Compton: <code>Δλ = λ\' − λ₀ = λ<sub>C</sub>·(1 − cos θ)</code>.',
+    '📐 <b>Bước 3/4:</b> Ở va chạm trực diện bật ngược <code>θ = 180°</code>, thừa số góc đạt đỉnh <code>1 − cos 180° = 1 − (−1) = 2</code> ⇒ <code>Δλ<sub>max</sub> = 2·λ<sub>C</sub> = 4.86 pm</code>!',
+    '🎯 <b>Bước 4/4:</b> Bước sóng tia X sau tán xạ ngược là <b>λ\' = 10.00 + 4.86 = 14.86 pm</b>!'
+  ], {
+    header: 'CĐ 408 · Bài 3 — Giãn Bước Sóng Bó Sóng Tia X Tán Xạ Ngược Compton (λ₀ = 10.00 pm, λ(C) = 2.43 pm)',
+    sliderLabel: 'Góc tán xạ tia X θ',
+    min: 30, max: 180, step: 15, init: 90, stage4Val: 180,
+    fmtVal: (deg) => `${deg}°`,
+    render: (st, deg) => {
+      const rad = (deg * Math.PI) / 180;
+      const dLam = 2.43 * (1 - Math.cos(rad));
+      const lamP = 10.0 + dLam;
+      let wpIn = '';
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60;
+        const env = Math.sin(Math.PI * u);
+        const px = 30 + u * 112;
+        const py = 92 - 12 * env * Math.sin(u * 2 * Math.PI * 7.5);
+        wpIn += (i === 0 ? 'M ' : ' L ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      const freqOut = 7.5 * (10.0 / lamP);
+      let wpOut = '';
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60;
+        const env = Math.sin(Math.PI * u);
+        const px = 154 - u * 118;
+        const py = 144 - 12 * env * Math.sin(u * 2 * Math.PI * freqOut);
+        wpOut += (i === 0 ? 'M ' : ' L ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      const cx = 172;
+      const cy = 92;
+      let svg = `<path d="${wpIn}" fill="none" stroke="${C.violet}" stroke-width="2"/>
+        <line x1="26" y1="92" x2="286" y2="92" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="3,3"/>
+        <line x1="26" y1="144" x2="164" y2="144" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="3,3"/>
+        <line x1="30" y1="178" x2="30" y2="214" stroke="${C.muted}" stroke-width="1.3"/>
+        <line x1="170" y1="178" x2="170" y2="195" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="2,2"/>
+        <circle cx="${cx}" cy="${cy}" r="2.4" fill="${C.blue}"/>
+        ${arrow(144, 92, 162, 92, 'V', 2.0)}
+        <text x="30" y="68" font-size="9.3" font-weight="700" fill="${C.violet}">Tia X tới: λ₀ = 10.00 pm</text>
+        <circle cx="${cx}" cy="${cy}" r="7.5" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <text x="${cx}" y="${cy - 12}" font-size="9.3" font-weight="800" fill="${C.blue}" text-anchor="middle">e⁻</text>
+        ${arrow(cx + 8, cy, cx + 68, cy + 20 * Math.sin(rad * 0.5), 'G', 2.3)}
+        <text x="206" y="${(cy + 28).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.green}">e⁻ giật lùi</text>
+        ${deg < 165 ? arrow(cx, cy, cx + 52 * Math.cos(rad), cy - 42 * Math.sin(rad), 'A', 2.0) : ''}
+        <path d="${wpOut}" fill="none" stroke="${C.amber}" stroke-width="2.1"/>
+        ${arrow(44, 144, 24, 144, 'A', 2.0)}
+        <text x="30" y="168" font-size="9.3" font-weight="700" fill="${C.amber}">Bó sóng tán xạ (θ = ${deg}°, sóng giãn thưa)</text>
+        <rect x="30" y="182" width="140" height="10" rx="2" fill="rgba(124,58,237,0.28)" stroke="${C.violet}"/>
+        <rect x="30" y="200" width="${(140 * (lamP / 10)).toFixed(1)}" height="10" rx="2" fill="rgba(217,119,6,0.28)" stroke="${C.amber}"/>
+        <text x="176" y="191" font-size="9.2" font-weight="700" fill="${C.violet}">λ₀ = 10.00</text>
+        <text x="${(36 + 140 * (lamP / 10)).toFixed(1)}" y="209" font-size="9.2" font-weight="700" fill="${C.amber}">+Δλ</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Định Luật Dịch Chuyển Compton</text>
+        <text x="324" y="77" font-size="9.4" fill="${C.amber}">Thừa số (1 − cos ${deg}°) = ${(1 - Math.cos(rad)).toFixed(2)}</text>
+        <text x="324" y="94" font-size="9.4" fill="${C.blue}">Độ tăng bước sóng: +${dLam.toFixed(2)} pm</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.violet}">① Δλ = λ(C)·(1 − cos θ)</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.red}">② θ = 180° ⇒ 1 − (−1) = 2 (≠ 1!)</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ Δλ(max) = 2 × 2.43 = 4.86 pm</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, "λ' = 14.86 pm (θ = 180°)");
+      const banners = [
+        'Tăng góc tán xạ θ từ 30° tới va chạm bật ngược 180° để thấy các gợn sóng tia X tán xạ giãn rộng rõ rệt!',
+        'Khác với tán xạ sóng cổ điển Thomson (λ\' = λ₀), tính hạt photon bắt buộc bước sóng tăng thêm Δλ.',
+        'Độ tăng bước sóng Δλ chỉ phụ thuộc góc tán xạ θ và hằng số λ(C) = 2.43 pm, không phụ thuộc λ₀!',
+        'Tại θ = 180°, cos 180° = −1 nên Δλ đạt cực đại 2·λ(C) = 4.86 pm (tránh bẫy quên hệ số 2!).',
+        'Cộng vào bước sóng tới 10.00 pm chốt kết quả: λ\' = 14.86 pm!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Ở góc tán xạ ngược <code>θ = 180°</code>, bước sóng tia X tăng thêm <code>2λ<sub>C</sub> = 4.86 pm</code> lên <code>λ' = 14.86 pm</code>.`
+        : `<b>Tại góc tán xạ θ = ${deg}°:</b> Bước sóng tia X tăng thêm <code>Δλ = ${dLam.toFixed(2)} pm</code> (tức <code>λ' = ${lamP.toFixed(2)} pm</code>).`;
+      return { svg, banner: banners[st], readout: ro };
+    }
+  });
+
+  registerVariant('408-4', 'Mô Hình Phân Rã Hạt Đứng Yên & Tam Giác Vuông Tứ Xung Lượng E₁² = (p₁c)² + (m₁c²)²', [
+    '🖼️ <b>Bước 0/4:</b> Hạt mẹ đứng yên có năng lượng nghỉ <code>m₀c² = 500 MeV</code> tự phân rã thành một phôtôn gamma (<code>m<sub>γ</sub> = 0</code>) và hạt con (<code>m₁c² = 300 MeV</code>).',
+    '👣 <b>Bước 1/4:</b> Hạt con bắt buộc phải giật lùi mang động năng <code>K₁ &gt; 0</code> để bảo toàn động lượng nên <code>E<sub>γ</sub></code> <b>nhỏ hơn</b> hiệu năng lượng nghỉ <code>200 MeV</code>!',
+    '🔎 <b>Bước 2/4:</b> Hai hạt bay ngược chiều với <code>p₁c = p<sub>γ</sub>c = E<sub>γ</sub></code>, đồng thời bảo toàn năng lượng toàn phần cho <code>E₁ = 500 − E<sub>γ</sub></code>.',
+    '📐 <b>Bước 3/4:</b> Hệ thức bất biến tam giác vuông Einstein cho hạt con: <code>E₁² = (p₁c)² + (m₁c²)² ⇔ (500 − E<sub>γ</sub>)² = E<sub>γ</sub>² + 300²</code> (khử sạch bậc hai <code>E<sub>γ</sub>²</code>!).',
+    '🎯 <b>Bước 4/4:</b> Giải <code>1000·E<sub>γ</sub> = 500² − 300² = 160 000</code> chốt năng lượng phôtôn <b>E<sub>γ</sub> = 160 MeV</b> (tam giác <code>160–300–340</code>)!'
+  ], {
+    header: 'CĐ 408 · Bài 4 — Bảo Toàn Tứ Xung Lượng Phân Rã Hạt 500 MeV → γ + Hạt Con 300 MeV',
+    sliderLabel: 'Thử năng lượng phôtôn E(γ)',
+    min: 100, max: 200, step: 5, init: 190, stage4Val: 160,
+    fmtVal: (eg) => `${eg} MeV`,
+    render: (st, eg) => {
+      const e1Budget = 500 - eg;
+      const e1Hypot = Math.hypot(300, eg);
+      const errMev = e1Hypot - e1Budget;
+      const matched = Math.abs(errMev) < 0.5;
+      let gammaWave = 'M 148 74';
+      for (let i = 1; i <= 36; i++) {
+        const u = i / 36;
+        const px = 148 - u * 96;
+        const py = 74 - 7 * Math.sin(u * 2 * Math.PI * 5);
+        gammaWave += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      const bx0 = 72;
+      const by0 = 198;
+      const wMass = 120;
+      const hMom = eg * 0.36;
+      let svg = `<circle cx="162" cy="74" r="11" fill="rgba(124,58,237,0.14)" stroke="${C.violet}" stroke-width="1.8" stroke-dasharray="3,2"/>
+        <circle cx="162" cy="74" r="3" fill="${C.violet}"/>
+        <circle cx="${bx0}" cy="${by0}" r="3" fill="${C.blue}"/>
+        <circle cx="${bx0 + wMass}" cy="${by0}" r="3" fill="${C.blue}"/>
+        <circle cx="${bx0 + wMass}" cy="${(by0 - hMom).toFixed(1)}" r="3.4" fill="${matched ? C.green : C.amber}"/>
+        <line x1="28" y1="74" x2="286" y2="74" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="2,3"/>
+        <text x="162" y="54" font-size="9.3" font-weight="700" fill="${C.violet}" text-anchor="middle">Hạt mẹ m₀c² = 500 MeV</text>
+        <path d="${gammaWave}" fill="none" stroke="${C.amber}" stroke-width="2"/>
+        ${arrow(52, 74, 30, 74, 'A', 2.2)}
+        <text x="32" y="96" font-size="9.3" font-weight="700" fill="${C.amber}">γ: p(γ)c = E(γ)</text>
+        ${arrow(176, 74, 276, 74, 'B', 2.4)}
+        <circle cx="228" cy="74" r="7.5" fill="rgba(2,132,199,0.26)" stroke="${C.blue}" stroke-width="1.8"/>
+        <text x="194" y="96" font-size="9.3" font-weight="700" fill="${C.blue}">Hạt con: p₁c = E(γ)</text>
+        <polygon points="${bx0},${by0} ${bx0 + wMass},${by0} ${bx0 + wMass},${(by0 - hMom).toFixed(1)}" fill="${matched ? 'rgba(5,150,105,0.15)' : 'rgba(2,132,199,0.10)'}" stroke="${matched ? C.green : C.blue}" stroke-width="2"/>
+        <rect x="${bx0 + wMass - 9}" y="${by0 - 9}" width="9" height="9" fill="none" stroke="${C.fg}" stroke-width="1.2"/>
+        <text x="${bx0 + wMass / 2}" y="${by0 + 15}" font-size="9.3" font-weight="700" fill="${C.blue}" text-anchor="middle">m₁c² = 300 MeV</text>
+        <text x="${bx0 + wMass + 8}" y="${(by0 - hMom / 2 + 3).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.amber}">p₁c=${eg}</text>
+        <text x="${bx0 + 44}" y="${(by0 - hMom * 0.58 - 6).toFixed(1)}" font-size="9.2" font-weight="700" fill="${matched ? C.green : C.violet}" text-anchor="middle">√(300²+p₁²c²)=${e1Hypot.toFixed(0)}</text>`;
+      svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Khớp Tam Giác Einstein</text>
+        <text x="324" y="77" font-size="9.3" fill="${C.blue}">Ngân sách: 500 − E(γ) = ${e1Budget} MeV</text>
+        <text x="324" y="94" font-size="9.3" font-weight="700" fill="${matched ? C.green : C.red}">${matched ? '★ KHỚP BẤT BIẾN (340 = 340)!' : `Lệch cạnh huyền: ${errMev > 0 ? '+' : ''}${errMev.toFixed(1)} MeV`}</text>`;
+      if (st > 0) svg += `<text x="324" y="116" font-size="9.3" font-weight="700" fill="${C.amber}">① Động lượng: p₁c = p(γ)c = E(γ)</text>`;
+      if (st > 1) svg += `<text x="324" y="135" font-size="9.3" font-weight="700" fill="${C.violet}">② (500 − E(γ))² = E(γ)² + 300²</text>`;
+      if (st > 2) svg += `<text x="324" y="154" font-size="9.3" font-weight="700" fill="${C.green}">③ E(γ) = (500² − 300²) / 1000</text>`;
+      if (st === 4) svg += ansBadge(324, 194, 168, 'E(γ) = 160 MeV (K₁ = 40)');
+      const banners = [
+        'Kéo thử E(γ) từ mức bẫy ngây thơ 200 MeV xuống dưới để tìm điểm làm cạnh huyền √(300² + E(γ)²) khớp khít 500 − E(γ)!',
+        'Tại E(γ) = 200 MeV thì E₁ chỉ còn 300 MeV trong khi √(300² + 200²) = 360.6 MeV ⇒ Vi phạm bảo toàn năng lượng!',
+        'Bình phương hai vế (m₀c² − E(γ))² = E(γ)² + (m₁c²)² giúp triệt tiêu E(γ)² chỉ trong một dòng đại số.',
+        'Công thức tổng quát đẹp như mơ: E(γ) = [(m₀c²)² − (m₁c²)²] / (2·m₀c²) = (250000 − 90000) / 1000.',
+        'Chốt đáp số: E(γ) = 160 MeV và hạt con mang E₁ = 340 MeV (động năng giật lùi K₁ = 40 MeV)!'
+      ];
+      const ro = st === 4
+        ? `<b>Kết luận Bước 4:</b> Tam giác vuông tương đối tính <code>160 – 300 – 340 MeV</code> khóa chặt <code>E<sub>γ</sub> = 160 MeV</code> (hạt con mang động năng giật lùi <code>40 MeV</code>).`
+        : `<b>Thử E<sub>γ</sub> = ${eg} MeV:</b> Năng lượng còn lại cho hạt con là <code>${e1Budget} MeV</code> trong khi hệ thức Einstein đòi hỏi <code>${e1Hypot.toFixed(1)} MeV</code>.`;
       return { svg, banner: banners[st], readout: ro };
     }
   });
