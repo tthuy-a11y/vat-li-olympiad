@@ -186,10 +186,16 @@
     fmtVal: (u) => `${u}%`,
     render: (st, u) => {
       const f = u / 100;
-      const wx = 104 + 66 * f;
-      const climb = f;
-      const bx = wx + 18 + 78 * climb;
-      const by = 202 - 66 * climb;
+      const wx = 104 + 64 * f;
+      const s = 0.12 + 0.68 * f;
+      const lenSlope = Math.hypot(124, 92);
+      const nx = -92 / lenSlope;
+      const ny = -124 / lenSlope;
+      const rBall = 9;
+      const cxContact = wx + 124 * s;
+      const cyContact = 210 - 92 * s;
+      const bx = cxContact + rBall * nx;
+      const by = cyContact + rBall * ny;
       const vBlock = (6 - 4 * f).toFixed(2);
       const vWedge = (2 * f).toFixed(2);
       let svg = `<rect x="20" y="210" width="295" height="12" fill="url(#hatchGnd)"/>
@@ -201,11 +207,11 @@
         <line x1="184" y1="210" x2="176" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
         <line x1="216" y1="210" x2="208" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
         <line x1="248" y1="210" x2="240" y2="220" stroke="${C.muted}" stroke-width="1.2"/>
-        <polygon points="${wx},210 ${wx + 124},210 ${wx + 124},118" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="2"/>
-        <text x="${(wx + 66).toFixed(1)}" y="196" font-size="10.2" font-weight="700" fill="${C.blue}">M = 2 kg</text>
-        <circle cx="${bx.toFixed(1)}" cy="${(by - 8).toFixed(1)}" r="9" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
-        <text x="${(bx - 18).toFixed(1)}" y="${(by - 22).toFixed(1)}" font-size="10" font-weight="700" fill="${C.amber}">m</text>
-        ${arrow(bx + 10, by - 8, bx + 10 + 7 * parseFloat(vBlock), by - 8, 'A', 2.2)}
+        <polygon points="${wx.toFixed(1)},210 ${(wx + 124).toFixed(1)},210 ${(wx + 124).toFixed(1)},118" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="2"/>
+        <text x="${(wx + 66).toFixed(1)}" y="198" font-size="10.2" font-weight="700" fill="${C.blue}">M = 2 kg</text>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${rBall}" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
+        <text x="${(bx - 16).toFixed(1)}" y="${(by - 13).toFixed(1)}" font-size="10" font-weight="700" fill="${C.amber}">m</text>
+        ${arrow(bx + 10, by, bx + 10 + 6.5 * parseFloat(vBlock), by, 'A', 2.2)}
         <text x="26" y="54" font-size="10" font-weight="700" fill="${C.fg}">v₀ = 6 m/s, g = 10 m/s²</text>`;
       if (f > 0.05) {
         svg += arrow(wx + 60, 228, wx + 60 + 18 * parseFloat(vWedge), 228, 'B', 2);
@@ -225,7 +231,7 @@
       if (st > 1) svg += `<text x="342" y="160" font-size="9.6" font-weight="700" fill="${C.blue}">② Tại đỉnh: V = 6 / 3 = 2.0 m/s</text>`;
       if (st > 2) svg += `<text x="342" y="178" font-size="9.6" font-weight="700" fill="${C.amber}">③ K(chung) = ½·3·2² = 6.0 J</text>`;
       if (st === 4) {
-        svg += `<line x1="${bx.toFixed(1)}" y1="${(by - 8).toFixed(1)}" x2="${bx.toFixed(1)}" y2="210" stroke="${C.green}" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+        svg += `<line x1="${cxContact.toFixed(1)}" y1="${cyContact.toFixed(1)}" x2="${cxContact.toFixed(1)}" y2="210" stroke="${C.green}" stroke-width="1.8" stroke-dasharray="4,3"/>`;
         svg += ansBadge(342, 194, 148, 'hₘₐₓ = 1.2 m');
       }
       const banners = [
@@ -256,8 +262,25 @@
     render: (st, u) => {
       const f = u / 100;
       const wx = 150 - 42 * f;
-      const bx = wx + 22 + 116 * f;
-      const by = 104 + 102 * Math.pow(f, 0.75);
+      const p0x = wx + 18;
+      const p0y = 96;
+      const p1x = wx + 38;
+      const p1y = 212;
+      const p2x = wx + 138;
+      const p2y = 212;
+      const om = 1 - f;
+      const qx = om * om * p0x + 2 * om * f * p1x + f * f * p2x;
+      const qy = om * om * p0y + 2 * om * f * p1y + f * f * p2y;
+      const txRaw = 2 * om * (p1x - p0x) + 2 * f * (p2x - p1x);
+      const tyRaw = 2 * om * (p1y - p0y) + 2 * f * (p2y - p1y);
+      const tLen = Math.hypot(txRaw, tyRaw) || 1;
+      const utx = txRaw / tLen;
+      const uty = tyRaw / tLen;
+      const nx = uty;
+      const ny = -utx;
+      const rBall = 8.5;
+      const bx = qx + rBall * nx;
+      const by = qy + rBall * ny;
       let svg = `<rect x="20" y="212" width="300" height="12" fill="url(#hatchGnd)"/>
         <line x1="20" y1="212" x2="320" y2="212" stroke="${C.fg}" stroke-width="1.8"/>
         <line x1="60" y1="212" x2="52" y2="222" stroke="${C.muted}" stroke-width="1.2"/>
@@ -266,15 +289,19 @@
         <line x1="240" y1="212" x2="232" y2="222" stroke="${C.muted}" stroke-width="1.2"/>
         <line x1="42" y1="96" x2="42" y2="212" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
         <line x1="38" y1="96" x2="46" y2="96" stroke="${C.muted}" stroke-width="1.3"/>
-        <circle cx="${(wx + 22).toFixed(1)}" cy="97" r="4" fill="none" stroke="${C.muted}" stroke-dasharray="2,2"/>
-        <path d="M ${wx} 96 L ${wx} 212 L ${wx + 138} 212 Q ${wx + 42} 210 ${wx + 18} 96 Z" fill="rgba(124,58,237,0.15)" stroke="${C.violet}" stroke-width="2"/>
-        <text x="${wx + 12}" y="198" font-size="10.2" font-weight="700" fill="${C.violet}">M = 3 kg</text>
-        <circle cx="${bx.toFixed(1)}" cy="${(by - 7).toFixed(1)}" r="8.5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.3"/>
-        <text x="${(bx + 12).toFixed(1)}" y="${(by - 10).toFixed(1)}" font-size="10" font-weight="700" fill="${C.amber}">m = 1 kg</text>
+        <text x="48" y="156" font-size="9.2" font-weight="700" fill="${C.muted}">H=2.4m</text>
+        <path d="M ${wx.toFixed(1)} 96 L ${wx.toFixed(1)} 212 L ${p2x.toFixed(1)} 212 Q ${p1x.toFixed(1)} 212 ${p0x.toFixed(1)} 96 Z" fill="rgba(124,58,237,0.15)" stroke="${C.violet}" stroke-width="2"/>
+        <circle cx="${qx.toFixed(1)}" cy="${qy.toFixed(1)}" r="2.2" fill="${C.violet}"/>
+        <text x="${(wx + 8).toFixed(1)}" y="198" font-size="9.8" font-weight="700" fill="${C.violet}">M=3kg</text>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${rBall}" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
+        <text x="${(f > 0.65 ? bx - 4 : bx + 12).toFixed(1)}" y="${(by - 12).toFixed(1)}" font-size="9.8" font-weight="700" fill="${C.amber}" text-anchor="${f > 0.65 ? 'middle' : 'start'}">m = 1 kg</text>
         <text x="24" y="54" font-size="10" font-weight="700" fill="${C.fg}">H = 2.4 m, g = 10 m/s², Pₓ(0) = 0</text>`;
       if (f > 0.08) {
-        svg += arrow(wx + 36, 230, wx + 36 - 34 * f, 230, 'V', 2.2);
-        svg += arrow(bx, by - 7, bx + 54 * f, by - 7, 'A', 2.2);
+        svg += arrow(wx + 44, 230, wx + 44 - 34 * f, 230, 'V', 2.2);
+        svg += `<text x="${(wx + 50).toFixed(1)}" y="233" font-size="9.2" font-weight="700" fill="${C.violet}">V</text>`;
+        const vxLab = utx * 48 * f - 10 * f * (1 - f);
+        const vyLab = uty * 36 * f;
+        svg += arrow(bx, by, bx + Math.max(12, vxLab), by + vyLab, 'A', 2.2);
       }
       svg += `<rect x="332" y="42" width="170" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="344" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Kiểm toán Năng lượng (24 J)</text>
@@ -379,12 +406,11 @@
       const arcPath = deg > 2 ? `<path d="M ${px.toFixed(1)} ${(py + arcR).toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${(px + arcR * Math.sin(rad)).toFixed(1)} ${(py + arcR * Math.cos(rad)).toFixed(1)}" fill="none" stroke="${C.violet}" stroke-width="1.5"/>` : '';
       let svg = `<rect x="18" y="206" width="302" height="10" fill="url(#hatchGnd)"/>
         <line x1="18" y1="206" x2="320" y2="206" stroke="${C.fg}" stroke-width="1.8"/>
-        <rect x="${cx.toFixed(1)}" y="66" width="96" height="16" rx="4" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
-        <line x1="${(cx + 10).toFixed(1)}" y1="82" x2="${(cx + 10).toFixed(1)}" y2="196" stroke="${C.blue}" stroke-width="2"/>
-        <line x1="${(cx + 86).toFixed(1)}" y1="82" x2="${(cx + 86).toFixed(1)}" y2="196" stroke="${C.blue}" stroke-width="2"/>
+        <rect x="${cx.toFixed(1)}" y="66" width="84" height="16" rx="4" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <rect x="${(cx + 8).toFixed(1)}" y="82" width="8" height="108" fill="rgba(2,132,199,0.18)" stroke="${C.blue}" stroke-width="1.8"/>
         <rect x="${cx.toFixed(1)}" y="190" width="96" height="10" rx="3" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="1.6"/>
         <circle cx="${(cx + 22).toFixed(1)}" cy="203" r="4" fill="${C.fg}"/><circle cx="${(cx + 74).toFixed(1)}" cy="203" r="4" fill="${C.fg}"/>
-        <text x="${(cx + 48).toFixed(1)}" y="78" font-size="9.6" font-weight="700" fill="${C.blue}" text-anchor="middle">M = 3 kg</text>
+        <text x="${(cx + 44).toFixed(1)}" y="78" font-size="9.6" font-weight="700" fill="${C.blue}" text-anchor="middle">M = 3 kg</text>
         <line x1="${px.toFixed(1)}" y1="${py}" x2="${px.toFixed(1)}" y2="${py + Lpx}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
         ${arcPath}
         <line x1="${px.toFixed(1)}" y1="${py}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${C.fg}" stroke-width="2"/>
@@ -392,7 +418,11 @@
         <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="10.5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.5"/>
         <text x="${(bx + 13).toFixed(1)}" y="${(by + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.amber}">m₀+m₁</text>
         <text x="22" y="52" font-size="9.8" font-weight="700" fill="${C.fg}">m₀=0.5kg (16 m/s) → m₁=1.5kg</text>`;
-      if (deg === 0) svg += arrow(42, py + Lpx, bx - 16, py + Lpx, 'R', 2.2);
+      if (deg <= 24) {
+        svg += `<circle cx="38" cy="${py + Lpx}" r="3.5" fill="${C.red}"/>`;
+        svg += arrow(44, py + Lpx, 82, py + Lpx, 'R', 2.0);
+        svg += `<text x="32" y="${py + Lpx - 8}" font-size="9.2" font-weight="700" fill="${C.red}">m₀, v₀</text>`;
+      }
       svg += `<rect x="332" y="42" width="170" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="344" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Tách 2 Nhịp Vật Lý</text>`;
       const dh = 0.96 * (1 - Math.cos(rad));
@@ -433,7 +463,7 @@
     render: (st, s) => {
       const seg = Math.min(3, Math.floor(s / 100));
       const t = (s - seg * 100) / 100;
-      const pts = [[135, 184], [135, 88], [245, 88], [245, 184]];
+      const pts = [[144, 184], [144, 88], [254, 88], [254, 184]];
       const pA = pts[seg];
       const pB = pts[(seg + 1) % 4];
       const dx = pA[0] + (pB[0] - pA[0]) * t;
@@ -441,7 +471,7 @@
       let isoMin = '';
       let isoMax = '';
       for (let v = 1.45; v <= 3.35; v += 0.1) {
-        const vx = 25 + 55 * v;
+        const vx = 34 + 55 * v;
         const p1 = 2.0 / v;
         const y1i = 280 - 96 * p1;
         if (y1i >= 54 && y1i <= 212) isoMin += (isoMin ? ' L ' : 'M ') + `${vx.toFixed(1)} ${y1i.toFixed(1)}`;
@@ -449,29 +479,29 @@
         const y3i = 280 - 96 * p3;
         if (y3i >= 54 && y3i <= 212) isoMax += (isoMax ? ' L ' : 'M ') + `${vx.toFixed(1)} ${y3i.toFixed(1)}`;
       }
-      let svg = `${arrow(58, 218, 58, 46, 'B', 1.8)}${arrow(58, 218, 302, 218, 'B', 1.8)}
-        <text x="44" y="54" font-size="10.5" font-weight="700" fill="${C.fg}">p</text>
-        <text x="294" y="233" font-size="10.5" font-weight="700" fill="${C.fg}">V</text>
+      let svg = `${arrow(54, 218, 54, 46, 'B', 1.8)}${arrow(54, 218, 304, 218, 'B', 1.8)}
+        <text x="40" y="54" font-size="10.5" font-weight="700" fill="${C.fg}">p</text>
+        <text x="296" y="233" font-size="10.5" font-weight="700" fill="${C.fg}">V</text>
         <path d="${isoMin}" fill="none" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,3"/>
         <path d="${isoMax}" fill="none" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="3,3"/>
-        <line x1="58" y1="88" x2="135" y2="88" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <line x1="58" y1="184" x2="135" y2="184" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <line x1="135" y1="184" x2="135" y2="218" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <line x1="245" y1="184" x2="245" y2="218" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <text x="32" y="92" font-size="9.6" font-weight="700" fill="${C.fg}">2p₀</text>
-        <text x="36" y="188" font-size="9.6" font-weight="700" fill="${C.fg}">p₀</text>
-        <text x="125" y="232" font-size="9.6" font-weight="700" fill="${C.fg}">2V₀</text>
-        <text x="235" y="232" font-size="9.6" font-weight="700" fill="${C.fg}">3V₀</text>
-        <rect x="135" y="88" width="110" height="96" fill="${st > 0 ? 'rgba(5,150,105,0.16)' : 'rgba(2,132,199,0.08)'}" stroke="${C.blue}" stroke-width="2.2"/>
-        ${arrow(135, 150, 135, 120, 'R', 2.2)}${arrow(175, 88, 208, 88, 'R', 2.2)}
-        ${arrow(245, 122, 245, 154, 'B', 2)}${arrow(205, 184, 172, 184, 'B', 2)}
-        <text x="118" y="196" font-size="10" font-weight="800" fill="${C.fg}">1</text>
-        <text x="118" y="84" font-size="10" font-weight="800" fill="${C.fg}">2</text>
-        <text x="253" y="84" font-size="10" font-weight="800" fill="${C.fg}">3</text>
-        <text x="253" y="196" font-size="10" font-weight="800" fill="${C.fg}">4</text>
+        <line x1="54" y1="88" x2="144" y2="88" stroke="${C.muted}" stroke-dasharray="3,3"/>
+        <line x1="54" y1="184" x2="144" y2="184" stroke="${C.muted}" stroke-dasharray="3,3"/>
+        <line x1="144" y1="184" x2="144" y2="218" stroke="${C.muted}" stroke-dasharray="3,3"/>
+        <line x1="254" y1="184" x2="254" y2="218" stroke="${C.muted}" stroke-dasharray="3,3"/>
+        <text x="28" y="92" font-size="9.6" font-weight="700" fill="${C.fg}">2p₀</text>
+        <text x="33" y="188" font-size="9.6" font-weight="700" fill="${C.fg}">p₀</text>
+        <text x="134" y="232" font-size="9.6" font-weight="700" fill="${C.fg}">2V₀</text>
+        <text x="244" y="232" font-size="9.6" font-weight="700" fill="${C.fg}">3V₀</text>
+        <rect x="144" y="88" width="110" height="96" fill="${st > 0 ? 'rgba(5,150,105,0.16)' : 'rgba(2,132,199,0.08)'}" stroke="${C.blue}" stroke-width="2.2"/>
+        ${arrow(144, 150, 144, 120, 'R', 2.2)}${arrow(184, 88, 217, 88, 'R', 2.2)}
+        ${arrow(254, 122, 254, 154, 'B', 2)}${arrow(214, 184, 181, 184, 'B', 2)}
+        <text x="131" y="196" font-size="10" font-weight="800" fill="${C.fg}">1</text>
+        <text x="131" y="83" font-size="10" font-weight="800" fill="${C.fg}">2</text>
+        <text x="261" y="83" font-size="10" font-weight="800" fill="${C.fg}">3</text>
+        <text x="261" y="196" font-size="10" font-weight="800" fill="${C.fg}">4</text>
         <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="6" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>`;
-      if (st > 0) svg += `<text x="190" y="140" font-size="10.5" font-weight="800" fill="${C.green}" text-anchor="middle">A = p₀V₀</text>`;
-      if (st > 1) svg += `<text x="190" y="72" font-size="9.6" font-weight="700" fill="${C.red}" text-anchor="middle">Q₂₃ = +5p₀V₀</text><text x="95" y="140" font-size="9.5" font-weight="700" fill="${C.red}" text-anchor="middle">Q₁₂=+3</text>`;
+      if (st > 0) svg += `<text x="199" y="140" font-size="10.5" font-weight="800" fill="${C.green}" text-anchor="middle">A = p₀V₀</text>`;
+      if (st > 1) svg += `<text x="199" y="74" font-size="9.5" font-weight="700" fill="${C.red}" text-anchor="middle">Q₂₃ = +5p₀V₀</text><text x="98" y="140" font-size="9.1" font-weight="700" fill="${C.red}" text-anchor="middle">Q₁₂ = +3p₀V₀</text>`;
       svg += `<rect x="322" y="42" width="182" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="334" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Bảng Cân Bằng Nhiệt Động</text>
         <text x="334" y="80" font-size="9.5" fill="${C.muted}">Khí đơn nguyên tử: U = 1.5·pV</text>`;
@@ -520,25 +550,30 @@
       const px = sx(x);
       const py = sy(y);
       const prod = x * y;
-      let svg = `${arrow(62, 214, 62, 44, 'B', 1.8)}${arrow(62, 214, 304, 214, 'B', 1.8)}
-        <text x="46" y="52" font-size="10.2" font-weight="700" fill="${C.fg}">p</text>
+      let svg = `${arrow(64, 214, 64, 44, 'B', 1.8)}${arrow(64, 214, 304, 214, 'B', 1.8)}
+        <text x="50" y="52" font-size="10.2" font-weight="700" fill="${C.fg}">p</text>
         <text x="294" y="230" font-size="10.2" font-weight="700" fill="${C.fg}">V</text>
         <path d="${iso3}" fill="none" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="4,3"/>
-        <text x="96" y="198" font-size="9.2" fill="${C.muted}">Đẳng nhiệt 900K</text>
+        <text x="168" y="200" font-size="9.2" fill="${C.muted}" text-anchor="middle">Đẳng nhiệt 900 K</text>
+        <line x1="168" y1="189" x2="170" y2="160" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="2,2"/>
         ${st > 1 ? `<path d="${iso4}" fill="none" stroke="${C.green}" stroke-width="1.6" stroke-dasharray="4,2"/>` : ''}
         <polygon points="${sx(1)},${sy(1)} ${sx(1)},${sy(3)} ${sx(3)},${sy(1)}" fill="rgba(2,132,199,0.09)" stroke="${C.blue}" stroke-width="2"/>
-        <line x1="62" y1="${sy(3)}" x2="${sx(1)}" y2="${sy(3)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
-        <line x1="62" y1="${sy(1)}" x2="${sx(1)}" y2="${sy(1)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <line x1="64" y1="${sy(3)}" x2="${sx(1)}" y2="${sy(3)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
+        <line x1="64" y1="${sy(1)}" x2="${sx(1)}" y2="${sy(1)}" stroke="${C.muted}" stroke-dasharray="2,2"/>
         <line x1="${sx(1)}" y1="${sy(1)}" x2="${sx(1)}" y2="214" stroke="${C.muted}" stroke-dasharray="2,2"/>
         <line x1="${sx(3)}" y1="${sy(1)}" x2="${sx(3)}" y2="214" stroke="${C.muted}" stroke-dasharray="2,2"/>
         <circle cx="${sx(1)}" cy="${sy(1)}" r="3.2" fill="${C.blue}"/>
-        <circle cx="${sx(1)}" cy="${sy(3)}" r="3.2" fill="${C.red}"/>
-        <circle cx="${sx(3)}" cy="${sy(1)}" r="3.2" fill="${C.red}"/>
+        <circle cx="${sx(1)}" cy="${sy(3)}" r="3.4" fill="${C.red}"/>
+        <circle cx="${sx(3)}" cy="${sy(1)}" r="3.4" fill="${C.red}"/>
         <line x1="${sx(1)}" y1="${sy(3)}" x2="${sx(3)}" y2="${sy(1)}" stroke="${C.red}" stroke-width="2.5"/>
         <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
-        <text x="${sx(1) - 16}" y="${sy(3) + 4}" font-size="9.6" font-weight="700" fill="${C.fg}">2(3p₀)</text>
-        <text x="${sx(3) - 6}" y="${sy(1) + 16}" font-size="9.6" font-weight="700" fill="${C.fg}">3(3V₀)</text>
-        <text x="${sx(1) - 14}" y="${sy(1) + 14}" font-size="9.6" font-weight="700" fill="${C.fg}">1</text>`;
+        <text x="58" y="${(sy(3) + 3).toFixed(1)}" font-size="9.4" font-weight="700" fill="${C.fg}" text-anchor="end">2(3p₀)</text>
+        <text x="58" y="${(sy(1) + 3).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.fg}" text-anchor="end">p₀</text>
+        <text x="${(sx(1) + 7).toFixed(1)}" y="${(sy(3) - 6).toFixed(1)}" font-size="9.5" font-weight="800" fill="${C.red}">2</text>
+        <text x="${(sx(3) + 6).toFixed(1)}" y="${(sy(1) - 5).toFixed(1)}" font-size="9.5" font-weight="800" fill="${C.red}">3</text>
+        <text x="${sx(3)}" y="228" font-size="9.3" font-weight="700" fill="${C.fg}" text-anchor="middle">3V₀</text>
+        <text x="${sx(1)}" y="228" font-size="9.3" font-weight="700" fill="${C.fg}" text-anchor="middle">V₀</text>
+        <text x="${sx(1) - 10}" y="${sy(1) + 13}" font-size="9.6" font-weight="700" fill="${C.fg}">1</text>`;
       svg += `<rect x="322" y="42" width="182" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="334" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Khảo sát Tích p·V</text>
         <text x="334" y="80" font-size="9.5" fill="${C.amber}">Tại x=${x.toFixed(2)}: p/p₀=${y.toFixed(2)}</text>
@@ -598,11 +633,11 @@
         <line x1="${sx(2.5)}" y1="${sy(1.5)}" x2="${sx(3)}" y2="${sy(1)}" stroke="${C.blue}" stroke-width="2.8"/>`;
       if (st > 1) {
         svg += `<circle cx="${sx(2.5)}" cy="${sy(1.5)}" r="5" fill="${C.violet}"/>
-          <text x="${sx(2.5) - 18}" y="${sy(1.5) - 10}" font-size="9.5" font-weight="700" fill="${C.violet}">M(2.5V₀; 1.5p₀)</text>`;
+          <text x="${(sx(2.5) + 8).toFixed(1)}" y="${(sy(1.5) - 7).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.violet}">M(2.5V₀; 1.5p₀)</text>`;
       }
       svg += `<circle cx="${sx(x).toFixed(1)}" cy="${sy(y).toFixed(1)}" r="6" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
-        <text x="${sx(1) + 6}" y="${sy(3) - 4}" font-size="9.6" font-weight="700" fill="${C.red}">A (δQ &gt; 0)</text>
-        <text x="${sx(3) - 24}" y="${sy(1) - 8}" font-size="9.5" font-weight="700" fill="${C.blue}">B (δQ &lt; 0)</text>`;
+        <text x="${(sx(1) + 6).toFixed(1)}" y="${(sy(3) - 6).toFixed(1)}" font-size="9.6" font-weight="700" fill="${C.red}">A (δQ &gt; 0)</text>
+        <text x="${(sx(3) - 2).toFixed(1)}" y="${(sy(1) + 18).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.blue}" text-anchor="middle">B (δQ &lt; 0)</text>`;
       svg += `<rect x="322" y="42" width="182" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="334" y="60" font-size="10.2" font-weight="700" fill="${C.fg}"> Mật độ dòng nhiệt δQ/dx</text>
         <text x="334" y="82" font-size="9.6" font-weight="700" fill="${!(dqRate < 0) ? C.red : C.blue}">10 − 4x = ${dqRate.toFixed(2)} (${!(dqRate < 0) ? 'Nhận' : 'Tỏa'})</text>`;
@@ -707,38 +742,43 @@
         <line x1="274" y1="66" x2="274" y2="206" stroke="${C.fg}" stroke-width="2.2"/>
         <circle cx="66" cy="136" r="5" fill="${C.blue}"/><text x="34" y="140" font-size="11" font-weight="800" fill="${C.blue}">A</text>
         <circle cx="274" cy="136" r="5" fill="${C.muted}"/><text x="284" y="140" font-size="11" font-weight="800" fill="${C.fg}">B(0V)</text>
-        <line x1="66" y1="66" x2="128" y2="66" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="128" y1="54" x2="128" y2="78" stroke="${C.red}" stroke-width="2.6"/>
-        <line x1="136" y1="60" x2="136" y2="72" stroke="${C.fg}" stroke-width="2.6"/>
-        <line x1="136" y1="66" x2="180" y2="66" stroke="${C.fg}" stroke-width="2"/>
-        <rect x="180" y="58" width="44" height="16" rx="3" fill="${C.alt}" stroke="${C.blue}" stroke-width="1.6"/>
-        <line x1="224" y1="66" x2="274" y2="66" stroke="${C.fg}" stroke-width="2"/>
-        <text x="112" y="48" font-size="9.5" font-weight="700" fill="${C.red}">E₁=15V</text>
-        <text x="185" y="48" font-size="9.5" font-weight="700" fill="${C.blue}">r₁=1Ω</text>
-        <line x1="66" y1="136" x2="128" y2="136" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="128" y1="124" x2="128" y2="148" stroke="${C.amber}" stroke-width="2.6"/>
-        <line x1="136" y1="130" x2="136" y2="142" stroke="${C.fg}" stroke-width="2.6"/>
-        <line x1="136" y1="136" x2="180" y2="136" stroke="${C.fg}" stroke-width="2"/>
-        <rect x="180" y="128" width="44" height="16" rx="3" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.6"/>
-        <line x1="224" y1="136" x2="274" y2="136" stroke="${C.fg}" stroke-width="2"/>
-        <text x="112" y="118" font-size="9.5" font-weight="700" fill="${C.amber}">E₂=6V</text>
-        <text x="185" y="118" font-size="9.5" font-weight="700" fill="${C.amber}">r₂=2Ω</text>
+        <line x1="66" y1="66" x2="126" y2="66" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="126" y1="52" x2="126" y2="80" stroke="${C.red}" stroke-width="2.3"/>
+        <line x1="138" y1="59" x2="138" y2="73" stroke="${C.fg}" stroke-width="3.6"/>
+        <text x="116" y="58" font-size="9.2" font-weight="800" fill="${C.red}">+</text>
+        <text x="142" y="58" font-size="9.2" font-weight="800" fill="${C.fg}">−</text>
+        <line x1="138" y1="66" x2="182" y2="66" stroke="${C.fg}" stroke-width="2"/>
+        <rect x="182" y="58" width="44" height="16" rx="3" fill="${C.card}" stroke="${C.blue}" stroke-width="1.8"/>
+        <line x1="226" y1="66" x2="274" y2="66" stroke="${C.fg}" stroke-width="2"/>
+        <text x="112" y="47" font-size="9.5" font-weight="700" fill="${C.red}">E₁=15V</text>
+        <text x="187" y="47" font-size="9.5" font-weight="700" fill="${C.blue}">r₁=1Ω</text>
+        <line x1="66" y1="136" x2="126" y2="136" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="126" y1="122" x2="126" y2="150" stroke="${C.amber}" stroke-width="2.3"/>
+        <line x1="138" y1="129" x2="138" y2="143" stroke="${C.fg}" stroke-width="3.6"/>
+        <text x="116" y="128" font-size="9.2" font-weight="800" fill="${C.amber}">+</text>
+        <text x="142" y="128" font-size="9.2" font-weight="800" fill="${C.fg}">−</text>
+        <line x1="138" y1="136" x2="182" y2="136" stroke="${C.fg}" stroke-width="2"/>
+        <rect x="182" y="128" width="44" height="16" rx="3" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/>
+        <line x1="226" y1="136" x2="274" y2="136" stroke="${C.fg}" stroke-width="2"/>
+        <text x="112" y="117" font-size="9.5" font-weight="700" fill="${C.amber}">E₂=6V</text>
+        <text x="187" y="117" font-size="9.5" font-weight="700" fill="${C.amber}">r₂=2Ω</text>
         <line x1="66" y1="206" x2="142" y2="206" stroke="${C.fg}" stroke-width="2"/>
-        <rect x="142" y="196" width="64" height="20" rx="3" fill="rgba(5,150,105,0.16)" stroke="${C.green}" stroke-width="2"/>
+        <rect x="142" y="196" width="64" height="20" rx="3" fill="${C.card}" stroke="${C.green}" stroke-width="2"/>
         <line x1="206" y1="206" x2="274" y2="206" stroke="${C.fg}" stroke-width="2"/>
         <text x="174" y="210" font-size="9.8" font-weight="700" fill="${C.green}" text-anchor="middle">R = 2 Ω</text>
         ${arrow(108, 66, 78, 66, 'R', 2)}
         ${!(i2 < 0) ? arrow(108, 136, 78, 136, 'A', 2) : arrow(78, 136, 108, 136, 'V', 2)}
-        ${arrow(88, 206, 126, 206, 'G', 2.2)}`;
+        ${arrow(84, 206, 124, 206, 'G', 2.2)}`;
       svg += `<rect x="318" y="42" width="186" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="330" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Kiểm tra Kirchhoff Nút A</text>
-        <text x="330" y="80" font-size="9.5" fill="${C.red}">I₁ = (15 − U)/1 = ${i1.toFixed(2)} A</text>
-        <text x="330" y="97" font-size="9.5" fill="${C.amber}">I₂ = (6 − U)/2 = ${i2.toFixed(2)} A</text>
-        <text x="330" y="114" font-size="9.5" fill="${C.green}">I(R) = U / 2 = ${ir.toFixed(2)} A</text>
-        <text x="330" y="133" font-size="9.5" font-weight="700" fill="${Math.abs(resKCL) < 0.05 ? C.green : C.violet}">Sai lệch ΔI = ${resKCL.toFixed(2)} A</text>`;
-      if (st > 1) svg += `<text x="330" y="154" font-size="9.5" font-weight="700" fill="${C.blue}">Millman: 18 = 2·U(AB) ⇒ 9 V</text>`;
-      if (st > 2) svg += `<text x="330" y="172" font-size="9.4" font-weight="700" fill="${C.violet}">E₂ bị sạc ngược 1.50 A!</text>`;
-      if (st === 4) svg += ansBadge(330, 190, 162, 'I = 4.5 A (U(AB) = 9 V)');
+        <text x="330" y="79" font-size="9.4" fill="${C.red}">I₁ = (15 − U)/1 = ${i1.toFixed(2)} A</text>
+        <text x="330" y="95" font-size="9.4" fill="${C.amber}">I₂ = (6 − U)/2 = ${i2.toFixed(2)} A</text>
+        <text x="330" y="111" font-size="9.4" fill="${C.green}">I(R) = U / 2 = ${ir.toFixed(2)} A</text>
+        <text x="330" y="128" font-size="9.4" font-weight="700" fill="${Math.abs(resKCL) < 0.05 ? C.green : C.violet}">Sai lệch ΔI = ${resKCL.toFixed(2)} A</text>`;
+      if (st > 0) svg += `<text x="330" y="147" font-size="9.3" font-weight="700" fill="${C.fg}">① KCL nút A: I₁ + I₂ = I(R)</text>`;
+      if (st > 1) svg += `<text x="330" y="163" font-size="9.4" font-weight="700" fill="${C.blue}">② Millman: 18 = 2·U(AB) ⇒ 9 V</text>`;
+      if (st > 2) svg += `<text x="330" y="179" font-size="9.3" font-weight="700" fill="${C.violet}">③ E₂ bị sạc ngược 1.50 A!</text>`;
+      if (st === 4) svg += ansBadge(330, 192, 162, 'I = 4.5 A (U(AB) = 9 V)');
       const banners = [
         'Kéo điện thế thử U(AB) để tìm điểm cân bằng Kirchhoff nơi tổng dòng vào nút A bằng dòng ra (ΔI = 0)!',
         'Tại nút A: I₁ + I₂ = I(R) ⇔ (15 − U(AB))/1 + (6 − U(AB))/2 = U(AB) / 2.',
@@ -768,24 +808,30 @@
       const vm = (7 + 7 / r5) / (1.5 + 2 / r5);
       const vn = 7 - vm;
       const i5 = (vm - vn) / r5;
-      let svg = `<line x1="36" y1="136" x2="74" y2="136" stroke="${C.fg}" stroke-width="2.2"/>
-        <line x1="254" y1="136" x2="294" y2="136" stroke="${C.fg}" stroke-width="2.2"/>
-        <line x1="74" y1="136" x2="164" y2="62" stroke="${C.blue}" stroke-width="2.2"/>
-        <line x1="164" y1="62" x2="254" y2="136" stroke="${C.amber}" stroke-width="2.2"/>
-        <line x1="74" y1="136" x2="164" y2="210" stroke="${C.amber}" stroke-width="2.2"/>
-        <line x1="164" y1="210" x2="254" y2="136" stroke="${C.blue}" stroke-width="2.2"/>
-        <line x1="164" y1="62" x2="164" y2="210" stroke="${C.red}" stroke-width="2.4"/>
-        <circle cx="74" cy="136" r="4.5" fill="${C.blue}"/><text x="52" y="126" font-size="10" font-weight="800" fill="${C.blue}">A(7V)</text>
-        <circle cx="254" cy="136" r="4.5" fill="${C.fg}"/><text x="258" y="126" font-size="10" font-weight="800" fill="${C.fg}">B(0V)</text>
-        <circle cx="164" cy="62" r="4.5" fill="${C.red}"/><text x="158" y="49" font-size="10.2" font-weight="800" fill="${C.red}">M</text>
-        <circle cx="164" cy="210" r="4.5" fill="${C.violet}"/><text x="158" y="228" font-size="10.2" font-weight="800" fill="${C.violet}">N</text>
-        <text x="96" y="88" font-size="9.6" font-weight="700" fill="${C.blue}">R₁=1Ω</text>
-        <text x="208" y="88" font-size="9.6" font-weight="700" fill="${C.amber}">R₃=2Ω</text>
-        <text x="94" y="192" font-size="9.6" font-weight="700" fill="${C.amber}">R₂=2Ω</text>
-        <text x="208" y="192" font-size="9.6" font-weight="700" fill="${C.blue}">R₄=1Ω</text>
-        <rect x="146" y="122" width="36" height="28" rx="4" fill="${C.card}" stroke="${C.red}" stroke-width="1.8"/>
-        <text x="164" y="140" font-size="9.5" font-weight="700" fill="${C.red}" text-anchor="middle">R₅</text>
-        ${arrow(164, 96, 164, 118, 'R', 2.2)}`;
+      let svg = `<polyline points="74,118 36,118 36,214 156,214" fill="none" stroke="${C.fg}" stroke-width="2"/>
+        <polyline points="168,214 292,214 292,118 254,118" fill="none" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="156" y1="202" x2="156" y2="226" stroke="${C.red}" stroke-width="2.4"/>
+        <line x1="168" y1="208" x2="168" y2="220" stroke="${C.fg}" stroke-width="3.6"/>
+        <text x="145" y="207" font-size="9.2" font-weight="800" fill="${C.red}">+</text>
+        <text x="174" y="207" font-size="9.2" font-weight="800" fill="${C.fg}">−</text>
+        <text x="186" y="226" font-size="9.4" font-weight="700" fill="${C.red}">U = 7 V</text>
+        <line x1="74" y1="118" x2="164" y2="54" stroke="${C.blue}" stroke-width="2.1"/>
+        <line x1="164" y1="54" x2="254" y2="118" stroke="${C.amber}" stroke-width="2.1"/>
+        <line x1="74" y1="118" x2="164" y2="182" stroke="${C.amber}" stroke-width="2.1"/>
+        <line x1="164" y1="182" x2="254" y2="118" stroke="${C.blue}" stroke-width="2.1"/>
+        <g transform="translate(119,86) rotate(-35.4)"><rect x="-18" y="-7" width="36" height="14" rx="2.5" fill="${C.card}" stroke="${C.blue}" stroke-width="1.8"/><text x="0" y="3.5" font-size="9.1" font-weight="700" fill="${C.blue}" text-anchor="middle">R₁=1Ω</text></g>
+        <g transform="translate(209,86) rotate(35.4)"><rect x="-18" y="-7" width="36" height="14" rx="2.5" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/><text x="0" y="3.5" font-size="9.1" font-weight="700" fill="${C.amber}" text-anchor="middle">R₃=2Ω</text></g>
+        <g transform="translate(119,150) rotate(35.4)"><rect x="-18" y="-7" width="36" height="14" rx="2.5" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/><text x="0" y="3.5" font-size="9.1" font-weight="700" fill="${C.amber}" text-anchor="middle">R₂=2Ω</text></g>
+        <g transform="translate(209,150) rotate(-35.4)"><rect x="-18" y="-7" width="36" height="14" rx="2.5" fill="${C.card}" stroke="${C.blue}" stroke-width="1.8"/><text x="0" y="3.5" font-size="9.1" font-weight="700" fill="${C.blue}" text-anchor="middle">R₄=1Ω</text></g>
+        <line x1="164" y1="54" x2="164" y2="104" stroke="${C.red}" stroke-width="2.2"/>
+        <line x1="164" y1="132" x2="164" y2="182" stroke="${C.red}" stroke-width="2.2"/>
+        <circle cx="74" cy="118" r="4.5" fill="${C.blue}"/><text x="72" y="106" font-size="9.8" font-weight="800" fill="${C.blue}" text-anchor="end">A(7V)</text>
+        <circle cx="254" cy="118" r="4.5" fill="${C.fg}"/><text x="257" y="106" font-size="9.8" font-weight="800" fill="${C.fg}">B(0V)</text>
+        <circle cx="164" cy="54" r="4.5" fill="${C.red}"/><text x="164" y="45" font-size="10" font-weight="800" fill="${C.red}" text-anchor="middle">M</text>
+        <circle cx="164" cy="182" r="4.5" fill="${C.violet}"/><text x="164" y="197" font-size="10" font-weight="800" fill="${C.violet}" text-anchor="middle">N</text>
+        <rect x="146" y="104" width="36" height="28" rx="4" fill="${C.card}" stroke="${C.red}" stroke-width="1.8"/>
+        <text x="164" y="122" font-size="9.5" font-weight="700" fill="${C.red}" text-anchor="middle">R₅</text>
+        ${arrow(164, 74, 164, 99, 'R', 2.2)}`;
       svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="328" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Đối xứng Thế Mạch Cầu</text>
         <text x="328" y="80" font-size="9.5" fill="${C.muted}">Đang thử R₅ = ${r5.toFixed(1)} Ω</text>
@@ -825,33 +871,37 @@
       const q1m = -2 * (24 - vm);
       const q2m = 4 * vm;
       const qm = q1m + q2m;
-      let svg = `<line x1="44" y1="74" x2="44" y2="196" stroke="${C.fg}" stroke-width="2.2"/>
-        <line x1="286" y1="74" x2="286" y2="196" stroke="${C.fg}" stroke-width="2.2"/>
-        <text x="24" y="138" font-size="10" font-weight="800" fill="${C.blue}">A(24V)</text>
-        <text x="291" y="138" font-size="9.6" font-weight="800" fill="${C.fg}">B(0V)</text>
-        <line x1="44" y1="74" x2="104" y2="74" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="104" y1="58" x2="104" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
-        <line x1="114" y1="58" x2="114" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
-        <line x1="114" y1="74" x2="212" y2="74" stroke="${C.violet}" stroke-width="2.4"/>
-        <line x1="212" y1="58" x2="212" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
-        <line x1="222" y1="58" x2="222" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
-        <line x1="222" y1="74" x2="286" y2="74" stroke="${C.fg}" stroke-width="2"/>
-        <text x="92" y="50" font-size="9.6" font-weight="700" fill="${C.blue}">C₁=2μF</text>
-        <text x="200" y="50" font-size="9.6" font-weight="700" fill="${C.blue}">C₂=4μF</text>
-        <rect x="111" y="53" width="105" height="42" rx="6" fill="none" stroke="${C.violet}" stroke-dasharray="4,3"/>
-        <circle cx="164" cy="74" r="4.5" fill="${C.violet}"/><text x="150" y="68" font-size="10" font-weight="800" fill="${C.violet}">M</text>
-        <line x1="44" y1="196" x2="84" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <rect x="84" y="187" width="52" height="18" rx="3" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.8"/>
-        <line x1="136" y1="196" x2="192" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <rect x="192" y="187" width="52" height="18" rx="3" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.8"/>
-        <line x1="244" y1="196" x2="286" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <text x="88" y="220" font-size="9.5" font-weight="700" fill="${C.amber}">R₁=10Ω</text>
-        <text x="196" y="220" font-size="9.5" font-weight="700" fill="${C.amber}">R₂=20Ω</text>
+      let svg = `<line x1="48" y1="74" x2="48" y2="196" stroke="${C.fg}" stroke-width="2.2"/>
+        <line x1="282" y1="74" x2="282" y2="196" stroke="${C.fg}" stroke-width="2.2"/>
+        <circle cx="48" cy="135" r="4" fill="${C.blue}"/>
+        <circle cx="282" cy="135" r="4" fill="${C.fg}"/>
+        <text x="16" y="138" font-size="9.5" font-weight="800" fill="${C.blue}">A(24V)</text>
+        <text x="288" y="138" font-size="9.4" font-weight="800" fill="${C.fg}">B(0V)</text>
+        <line x1="48" y1="74" x2="96" y2="74" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="96" y1="58" x2="96" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
+        <line x1="110" y1="58" x2="110" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
+        <line x1="110" y1="74" x2="210" y2="74" stroke="${C.violet}" stroke-width="2.3"/>
+        <line x1="210" y1="58" x2="210" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
+        <line x1="224" y1="58" x2="224" y2="90" stroke="${C.blue}" stroke-width="2.8"/>
+        <line x1="224" y1="74" x2="282" y2="74" stroke="${C.fg}" stroke-width="2"/>
+        <text x="86" y="49" font-size="9.5" font-weight="700" fill="${C.blue}">C₁=2μF</text>
+        <text x="200" y="49" font-size="9.5" font-weight="700" fill="${C.blue}">C₂=4μF</text>
+        <rect x="104" y="53" width="112" height="42" rx="6" fill="none" stroke="${C.violet}" stroke-dasharray="4,3"/>
+        <circle cx="164" cy="74" r="4.5" fill="${C.violet}"/><text x="150" y="67" font-size="10" font-weight="800" fill="${C.violet}">M</text>
+        <line x1="48" y1="196" x2="86" y2="196" stroke="${C.fg}" stroke-width="2"/>
+        <rect x="86" y="187" width="52" height="18" rx="3" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/>
+        <line x1="138" y1="196" x2="190" y2="196" stroke="${C.fg}" stroke-width="2"/>
+        <rect x="190" y="187" width="52" height="18" rx="3" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/>
+        <line x1="242" y1="196" x2="282" y2="196" stroke="${C.fg}" stroke-width="2"/>
+        <text x="112" y="219" font-size="9.4" font-weight="700" fill="${C.amber}" text-anchor="middle">R₁=10Ω</text>
+        <text x="216" y="219" font-size="9.4" font-weight="700" fill="${C.amber}" text-anchor="middle">R₂=20Ω</text>
         <circle cx="164" cy="196" r="4.5" fill="${C.amber}"/><text x="150" y="214" font-size="10" font-weight="800" fill="${C.amber}">N</text>
         <line x1="164" y1="74" x2="164" y2="118" stroke="${C.fg}" stroke-width="2"/>
         <line x1="164" y1="154" x2="164" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="164" y1="154" x2="${closed ? 164 : 182}" y2="120" stroke="${closed ? C.green : C.red}" stroke-width="2.6"/>
-        <text x="176" y="142" font-size="10" font-weight="800" fill="${closed ? C.green : C.red}">K</text>`;
+        <circle cx="164" cy="118" r="2.6" fill="${C.card}" stroke="${C.fg}" stroke-width="1.4"/>
+        <circle cx="164" cy="154" r="2.6" fill="${C.card}" stroke="${C.fg}" stroke-width="1.4"/>
+        <line x1="164" y1="152" x2="${closed ? 164 : 182}" y2="120" stroke="${closed ? C.green : C.red}" stroke-width="2.6"/>
+        <text x="178" y="142" font-size="10" font-weight="800" fill="${closed ? C.green : C.red}">K</text>`;
       if (closed && st > 1) svg += arrow(164, 178, 164, 96, 'G', 2.2);
       svg += `<rect x="322" y="42" width="182" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="334" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Kiểm toán Đảo điện tích M</text>
@@ -896,22 +946,41 @@
       }
       const cx = 192 + tt * 24;
       const cy = 136 - uc * 2.8;
-      let svg = `<rect x="22" y="48" width="144" height="176" rx="8" fill="${C.card}" stroke="${C.border}"/>
-        <text x="32" y="66" font-size="9.8" font-weight="700" fill="${C.fg}">Mạch Đảo Cực (1 → 2)</text>
-        <line x1="44" y1="92" x2="44" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="34" y1="138" x2="54" y2="138" stroke="${C.red}" stroke-width="2.6"/>
-        <line x1="38" y1="146" x2="50" y2="146" stroke="${C.fg}" stroke-width="2.6"/>
-        <text x="58" y="146" font-size="9.4" font-weight="700" fill="${C.red}">E=20V</text>
-        <line x1="44" y1="92" x2="86" y2="92" stroke="${C.fg}" stroke-width="2"/>
-        <rect x="86" y="84" width="42" height="16" rx="3" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.6"/>
-        <text x="90" y="78" font-size="9.2" font-weight="700" fill="${C.amber}">R=40Ω</text>
-        <line x1="128" y1="92" x2="144" y2="92" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="144" y1="92" x2="144" y2="136" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="132" y1="136" x2="156" y2="136" stroke="${C.blue}" stroke-width="2.8"/>
-        <line x1="132" y1="146" x2="156" y2="146" stroke="${C.blue}" stroke-width="2.8"/>
-        <line x1="144" y1="146" x2="144" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="44" y1="196" x2="144" y2="196" stroke="${C.fg}" stroke-width="2"/>
-        <text x="86" y="176" font-size="9.3" font-weight="700" fill="${C.blue}">C=15μF</text>`;
+      let svg = `<rect x="18" y="46" width="152" height="180" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="26" y="62" font-size="9.4" font-weight="700" fill="${C.fg}">Cầu Dao Đảo Cực K (1↔2)</text>
+        <polyline points="68,88 34,88 34,132" fill="none" stroke="${C.fg}" stroke-width="1.9"/>
+        <line x1="25" y1="132" x2="43" y2="132" stroke="${C.red}" stroke-width="2.3"/>
+        <line x1="29" y1="143" x2="39" y2="143" stroke="${C.fg}" stroke-width="3.6"/>
+        <text x="24" y="126" font-size="9.1" font-weight="800" fill="${C.red}">+</text>
+        <text x="24" y="154" font-size="9.1" font-weight="800" fill="${C.fg}">−</text>
+        <polyline points="34,143 34,196 68,196" fill="none" stroke="${C.fg}" stroke-width="1.9"/>
+        <polyline points="46,88 46,164 68,164" fill="none" stroke="${C.red}" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+        <polyline points="54,196 54,120 68,120" fill="none" stroke="${C.muted}" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+        <text x="24" y="216" font-size="9.2" font-weight="700" fill="${C.red}">E = 20 V</text>
+        <circle cx="68" cy="88" r="2.6" fill="${C.green}"/>
+        <circle cx="68" cy="120" r="2.4" fill="${C.muted}"/>
+        <circle cx="68" cy="164" r="2.4" fill="${C.muted}"/>
+        <circle cx="68" cy="196" r="2.6" fill="${C.green}"/>
+        <text x="72" y="83" font-size="9.0" font-weight="800" fill="${C.green}">(2)</text>
+        <text x="72" y="124" font-size="9.0" font-weight="700" fill="${C.muted}">(1)</text>
+        <text x="72" y="162" font-size="9.0" font-weight="700" fill="${C.muted}">(1')</text>
+        <text x="72" y="210" font-size="9.0" font-weight="800" fill="${C.green}">(2')</text>
+        <circle cx="94" cy="102" r="2.6" fill="${C.fg}"/>
+        <circle cx="94" cy="182" r="2.6" fill="${C.fg}"/>
+        <line x1="94" y1="102" x2="68" y2="120" stroke="${C.muted}" stroke-width="1.3" stroke-dasharray="2,2"/>
+        <line x1="94" y1="182" x2="68" y2="164" stroke="${C.muted}" stroke-width="1.3" stroke-dasharray="2,2"/>
+        <line x1="94" y1="102" x2="68" y2="88" stroke="${C.green}" stroke-width="2.4"/>
+        <line x1="94" y1="182" x2="68" y2="196" stroke="${C.green}" stroke-width="2.4"/>
+        <line x1="81" y1="95" x2="81" y2="189" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <text x="85" y="146" font-size="9.3" font-weight="800" fill="${C.violet}">K</text>
+        <line x1="94" y1="102" x2="106" y2="102" stroke="${C.fg}" stroke-width="1.9"/>
+        <rect x="106" y="95" width="32" height="14" rx="2.5" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/>
+        <text x="122" y="89" font-size="9.1" font-weight="700" fill="${C.amber}" text-anchor="middle">R=40Ω</text>
+        <polyline points="138,102 150,102 150,136" fill="none" stroke="${C.fg}" stroke-width="1.9"/>
+        <line x1="138" y1="136" x2="162" y2="136" stroke="${C.blue}" stroke-width="2.8"/>
+        <line x1="138" y1="148" x2="162" y2="148" stroke="${C.blue}" stroke-width="2.8"/>
+        <polyline points="150,148 150,182 94,182" fill="none" stroke="${C.fg}" stroke-width="1.9"/>
+        <text x="124" y="170" font-size="9.1" font-weight="700" fill="${C.blue}" text-anchor="middle">C=15μF</text>`;
       svg += `${arrow(192, 206, 192, 56, 'B', 1.5)}${arrow(192, 136, 320, 136, 'B', 1.5)}
         <text x="176" y="64" font-size="9.4" font-weight="700" fill="${C.fg}">u(C)</text>
         <text x="308" y="150" font-size="9.4" font-weight="700" fill="${C.fg}">t/τ</text>
@@ -972,23 +1041,78 @@
         curve += (curve ? ' L ' : 'M ') + `${gx.toFixed(1)} ${gy.toFixed(1)}`;
       }
       const slopeY = 148 + (r1 - r2) * 0.9;
-      let svg = `<polygon points="166,52 82,198 250,198" fill="rgba(2,132,199,0.16)" stroke="${C.blue}" stroke-width="2.2"/>
-        <line x1="94" y1="122" x2="142" y2="150" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="2,2"/>
-        <line x1="190" y1="${(slopeY + 14).toFixed(1)}" x2="238" y2="${(slopeY - 14).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="2,2"/>
-        <text x="166" y="78" font-size="10" font-weight="700" fill="${C.blue}" text-anchor="middle">A=60°</text>
-        <text x="166" y="190" font-size="10" font-weight="700" fill="${C.blue}" text-anchor="middle">n = √2</text>
-        <line x1="28" y1="${(168 + (i1 - 45) * 0.6).toFixed(1)}" x2="118" y2="136" stroke="${C.amber}" stroke-width="2.5"/>
-        <line x1="118" y1="136" x2="214" y2="${slopeY.toFixed(1)}" stroke="${C.red}" stroke-width="2.5"/>
-        <line x1="214" y1="${slopeY.toFixed(1)}" x2="296" y2="${(slopeY + 42 + (i2 - 45) * 0.7).toFixed(1)}" stroke="${C.violet}" stroke-width="1.3" stroke-dasharray="3,2"/>
-        ${arrow(214, slopeY, 298, slopeY + 34 + (i2 - 45) * 0.7, 'G', 2.5)}
-        <line x1="118" y1="136" x2="278" y2="${(136 - (i1 - 45) * 0.5).toFixed(1)}" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <text x="28" y="54" font-size="9.8" font-weight="700" fill="${C.fg}">i₁ = ${i1}° · r₁ = ${r1.toFixed(1)}° · r₂ = ${r2.toFixed(1)}°</text>`;
+      const ax = 166;
+      const ay = 60;
+      const lx = 86;
+      const ly = 198.6;
+      const rxP = 246;
+      const ryP = 198.6;
+      const tEntry = 0.47;
+      const x1 = lx + (ax - lx) * tEntry;
+      const y1 = ly + (ay - ly) * tEntry;
+      const thIn = ((i1 - 30) * Math.PI) / 180;
+      const thMid = ((r1 - 30) * Math.PI) / 180;
+      const uxM = Math.cos(thMid);
+      const uyM = -Math.sin(thMid);
+      const dxR = rxP - ax;
+      const dyR = ryP - ay;
+      const detP = -dyR * uxM + dxR * uyM;
+      const sRay = (-dyR * (ax - x1) + dxR * (ay - y1)) / detP;
+      const x2 = x1 + sRay * uxM;
+      const y2 = y1 + sRay * uyM;
+      const thOut = ((30 - i2) * Math.PI) / 180;
+      const lenIn = 82;
+      const xIn0 = x1 - lenIn * Math.cos(thIn);
+      const yIn0 = y1 + lenIn * Math.sin(thIn);
+      const maxExt = Math.sin(thIn) > 0.05 ? Math.min(118, (y1 - 46) / Math.sin(thIn)) : 118;
+      const xExt = x1 + maxExt * Math.cos(thIn);
+      const yExt = y1 - maxExt * Math.sin(thIn);
+      const lenOut = Math.min(82, (302 - x2) / Math.max(0.25, Math.cos(thOut)));
+      const xOut = x2 + lenOut * Math.cos(thOut);
+      const yOut = y2 - lenOut * Math.sin(thOut);
+      const c30 = 0.866;
+      const s30 = 0.5;
+      const detVD = -Math.cos(thIn) * Math.sin(thOut) + Math.sin(thIn) * Math.cos(thOut);
+      let devArc = '';
+      if (Math.abs(detVD) > 0.04) {
+        const sVD = (-(x2 - x1) * Math.sin(thOut) - (y2 - y1) * Math.cos(thOut)) / detVD;
+        if (sVD > 4 && sVD < maxExt - 6) {
+          const vxD = x1 + sVD * Math.cos(thIn);
+          const vyD = y1 - sVD * Math.sin(thIn);
+          const rArc = 18;
+          const ax1 = vxD + rArc * Math.cos(thIn);
+          const ay1 = vyD - rArc * Math.sin(thIn);
+          const ax2 = vxD + rArc * Math.cos(thOut);
+          const ay2 = vyD - rArc * Math.sin(thOut);
+          const thMidD = 0.5 * (thIn + thOut);
+          devArc = `<line x1="${vxD.toFixed(1)}" y1="${vyD.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C.green}" stroke-width="1.2" stroke-dasharray="2.5,2.5"/>
+            <path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${rArc} ${rArc} 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="${C.violet}" stroke-width="1.6"/>
+            <text x="${(vxD + (rArc + 8) * Math.cos(thMidD)).toFixed(1)}" y="${(vyD - (rArc + 8) * Math.sin(thMidD) + 3).toFixed(1)}" font-size="9.3" font-weight="800" fill="${C.violet}">D</text>`;
+        }
+      }
+      let svg = `<polygon points="${ax},${ay} ${lx},${ly} ${rxP},${ryP}" fill="rgba(2,132,199,0.15)" stroke="${C.blue}" stroke-width="2.2"/>
+        <path d="M ${(ax - 8).toFixed(1)} ${(ay + 13.9).toFixed(1)} A 16 16 0 0 0 ${(ax + 8).toFixed(1)} ${(ay + 13.9).toFixed(1)}" fill="none" stroke="${C.blue}" stroke-width="1.4"/>
+        <text x="${ax + 13}" y="${ay + 10}" font-size="9.5" font-weight="700" fill="${C.blue}">A = 60°</text>
+        <text x="${ax}" y="191" font-size="10" font-weight="700" fill="${C.blue}" text-anchor="middle">n = √2</text>
+        <line x1="${(x1 - 26 * c30).toFixed(1)}" y1="${(y1 - 26 * s30).toFixed(1)}" x2="${(x1 + 22 * c30).toFixed(1)}" y2="${(y1 + 22 * s30).toFixed(1)}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="${(x2 - 22 * c30).toFixed(1)}" y1="${(y2 + 22 * s30).toFixed(1)}" x2="${(x2 + 26 * c30).toFixed(1)}" y2="${(y2 - 26 * s30).toFixed(1)}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <text x="${(x1 - 29 * c30 - 6).toFixed(1)}" y="${(y1 - 29 * s30).toFixed(1)}" font-size="9.0" fill="${C.muted}">n₁</text>
+        <text x="${(x2 + 28 * c30 + 2).toFixed(1)}" y="${(y2 - 28 * s30).toFixed(1)}" font-size="9.0" fill="${C.muted}">n₂</text>
+        <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${xExt.toFixed(1)}" y2="${yExt.toFixed(1)}" stroke="${C.muted}" stroke-width="1.3" stroke-dasharray="3,3"/>
+        ${devArc}
+        <line x1="${xIn0.toFixed(1)}" y1="${yIn0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${C.amber}" stroke-width="2.5"/>
+        ${arrow(xIn0, yIn0, 0.45 * xIn0 + 0.55 * x1, 0.45 * yIn0 + 0.55 * y1, 'A', 2.2)}
+        <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C.red}" stroke-width="2.5"/>
+        ${s2 < 1 ? arrow(x2, y2, xOut, yOut, 'G', 2.5) : ''}
+        <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.6" fill="${C.amber}"/>
+        <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.6" fill="${C.green}"/>
+        <text x="22" y="47" font-size="9.4" font-weight="700" fill="${C.fg}">i₁=${i1}° · r₁=${r1.toFixed(1)}° · r₂=${r2.toFixed(1)}° · D=${D.toFixed(1)}°</text>`;
       svg += `<rect x="318" y="40" width="186" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="330" y="57" font-size="10" font-weight="700" fill="${C.fg}">Đường cong Góc lệch D(i₁)</text>
         <line x1="332" y1="176" x2="494" y2="176" stroke="${C.muted}" stroke-width="1.2"/>
         <line x1="332" y1="72" x2="332" y2="176" stroke="${C.muted}" stroke-width="1.2"/>
         <path d="${curve}" fill="none" stroke="${C.violet}" stroke-width="2"/>
-        <circle cx="${(332 + (i1 - 24) * 3.1).toFixed(1)}" cy="${(172 - (D - 25) * 3.2).toFixed(1)}" r="5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.2"/>`;
+        <circle cx="${(332 + (i1 - 24) * 3.1).toFixed(1)}" cy="${(178 - (D - 25) * 3.2).toFixed(1)}" r="5" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.2"/>`;
       if (st > 0) svg += `<text x="330" y="193" font-size="9.3" font-weight="700" fill="${C.violet}">① Đối xứng: r₁ = r₂ = A/2 = 30°</text>`;
       if (st > 1) svg += `<text x="330" y="208" font-size="9.3" font-weight="700" fill="${C.blue}">② Snell: sin i = √2·(1/2) ⇒ i=45°</text>`;
       if (st > 2) svg += `<text x="330" y="223" font-size="9.3" font-weight="700" fill="${C.amber}">③ Đáy cực tiểu: Dₘᵢₙ = 2i − A</text>`;
@@ -1031,14 +1155,19 @@
       }
       const ys3 = cy - 3 * iv * 13.5;
       const yt4 = cy + 3.5 * iv * 13.5;
-      let svg = `<line x1="56" y1="48" x2="56" y2="112" stroke="${C.fg}" stroke-width="3"/>
-        <line x1="56" y1="120" x2="56" y2="152" stroke="${C.fg}" stroke-width="3"/>
-        <line x1="56" y1="160" x2="56" y2="224" stroke="${C.fg}" stroke-width="3"/>
-        <text x="26" y="119" font-size="9.6" font-weight="700" fill="${C.blue}">S₁</text>
-        <text x="26" y="159" font-size="9.6" font-weight="700" fill="${C.blue}">S₂</text>
+      let svg = `<line x1="38" y1="98" x2="38" y2="174" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <line x1="46" y1="98" x2="46" y2="174" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <line x1="56" y1="48" x2="56" y2="110" stroke="${C.fg}" stroke-width="3.6"/>
+        <line x1="56" y1="122" x2="56" y2="150" stroke="${C.fg}" stroke-width="3.6"/>
+        <line x1="56" y1="162" x2="56" y2="224" stroke="${C.fg}" stroke-width="3.6"/>
+        <line x1="50" y1="116" x2="62" y2="116" stroke="${C.amber}" stroke-width="1.8"/>
+        <line x1="50" y1="156" x2="62" y2="156" stroke="${C.amber}" stroke-width="1.8"/>
+        <text x="20" y="119" font-size="9.6" font-weight="800" fill="${C.blue}">S₁</text>
+        <text x="20" y="159" font-size="9.6" font-weight="800" fill="${C.blue}">S₂</text>
         <line x1="236" y1="44" x2="236" y2="228" stroke="${C.fg}" stroke-width="2.2"/>
         <line x1="56" y1="136" x2="236" y2="136" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <text x="218" y="133" font-size="9.6" font-weight="800" fill="${C.fg}">O</text>
+        <circle cx="236" cy="136" r="3" fill="${C.fg}"/>
+        <text x="228" y="132" font-size="9.8" font-weight="800" fill="${C.fg}" text-anchor="end">O</text>
         <path d="${wave}" fill="none" stroke="${C.amber}" stroke-width="2"/>
         <line x1="56" y1="116" x2="236" y2="${ys3.toFixed(1)}" stroke="${C.green}" stroke-width="1.4" stroke-dasharray="3,2"/>
         <line x1="56" y1="156" x2="236" y2="${yt4.toFixed(1)}" stroke="${C.violet}" stroke-width="1.4" stroke-dasharray="3,2"/>
@@ -1081,24 +1210,25 @@
       const dyMm = 0.5 * e * 1.5;
       const oShiftPx = dyMm * 6.5;
       const oY = 148 - oShiftPx;
-      let svg = `<line x1="58" y1="48" x2="58" y2="108" stroke="${C.fg}" stroke-width="3"/>
-        <line x1="58" y1="118" x2="58" y2="178" stroke="${C.fg}" stroke-width="3"/>
-        <line x1="58" y1="188" x2="58" y2="230" stroke="${C.fg}" stroke-width="3"/>
-        <line x1="38" y1="98" x2="38" y2="198" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
-        <line x1="48" y1="98" x2="48" y2="198" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
-        <circle cx="58" cy="113" r="2.8" fill="${C.blue}"/>
-        <circle cx="58" cy="183" r="2.8" fill="${C.amber}"/>
-        <rect x="64" y="102" width="${6 + e * 0.7}" height="24" rx="2" fill="rgba(2,132,199,0.28)" stroke="${C.blue}" stroke-width="1.6"/>
-        <text x="26" y="116" font-size="9.6" font-weight="700" fill="${C.blue}">S₁</text>
-        <text x="26" y="186" font-size="9.6" font-weight="700" fill="${C.fg}">S₂</text>
-        <text x="74" y="96" font-size="9.3" font-weight="700" fill="${C.blue}">Bản mỏng e=${e}μm</text>
+      let svg = `<line x1="38" y1="98" x2="38" y2="198" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <line x1="47" y1="98" x2="47" y2="198" stroke="${C.amber}" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <line x1="58" y1="48" x2="58" y2="107" stroke="${C.fg}" stroke-width="3.6"/>
+        <line x1="58" y1="119" x2="58" y2="177" stroke="${C.fg}" stroke-width="3.6"/>
+        <line x1="58" y1="189" x2="58" y2="230" stroke="${C.fg}" stroke-width="3.6"/>
+        <line x1="51" y1="113" x2="64" y2="113" stroke="${C.blue}" stroke-width="1.8"/>
+        <line x1="51" y1="183" x2="64" y2="183" stroke="${C.amber}" stroke-width="1.8"/>
+        <rect x="64" y="101" width="${(6 + e * 0.7).toFixed(1)}" height="24" rx="2" fill="rgba(2,132,199,0.28)" stroke="${C.blue}" stroke-width="1.6"/>
+        <text x="20" y="116" font-size="9.6" font-weight="800" fill="${C.blue}">S₁</text>
+        <text x="20" y="186" font-size="9.6" font-weight="800" fill="${C.fg}">S₂</text>
+        <text x="74" y="95" font-size="9.3" font-weight="700" fill="${C.blue}">Bản mỏng e=${e}μm</text>
         <line x1="264" y1="44" x2="264" y2="230" stroke="${C.fg}" stroke-width="2.2"/>
         <line x1="58" y1="148" x2="264" y2="148" stroke="${C.muted}" stroke-dasharray="3,3"/>
-        <text x="242" y="162" font-size="9.3" fill="${C.muted}" text-anchor="end">O gốc</text>
-        <line x1="68" y1="113" x2="264" y2="${oY.toFixed(1)}" stroke="${C.blue}" stroke-width="1.8"/>
+        <circle cx="264" cy="148" r="3" fill="${C.muted}"/>
+        <text x="257" y="160" font-size="9.5" font-weight="800" fill="${C.fg}" text-anchor="end">O</text>
+        <line x1="${(64 + 6 + e * 0.7).toFixed(1)}" y1="113" x2="264" y2="${oY.toFixed(1)}" stroke="${C.blue}" stroke-width="1.8"/>
         <line x1="58" y1="183" x2="264" y2="${oY.toFixed(1)}" stroke="${C.amber}" stroke-width="1.8"/>
         <circle cx="264" cy="${oY.toFixed(1)}" r="5.5" fill="${C.green}"/>
-        <text x="272" y="${(oY + 4).toFixed(1)}" font-size="9.8" font-weight="800" fill="${C.green}">O' mới</text>`;
+        <text x="272" y="${(oY + 4).toFixed(1)}" font-size="9.8" font-weight="800" fill="${C.green}">${e === 0 ? "O' ≡ O" : "O' mới"}</text>`;
       if (e > 0) svg += arrow(250, 148, 250, oY + 3, 'G', 2.2);
       svg += `<rect x="318" y="42" width="186" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="330" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Bù Trừ Quang Lộ Fermat</text>
@@ -1210,8 +1340,6 @@
       let svg = `<rect x="44" y="38" width="96" height="8" fill="url(#hatchGnd)"/>
         <line x1="44" y1="46" x2="140" y2="46" stroke="${C.fg}" stroke-width="2"/>
         <circle cx="92" cy="46" r="2.8" fill="${C.fg}"/>
-        <circle cx="334" cy="140" r="2.5" fill="${C.muted}"/>
-        <circle cx="390" cy="140" r="2.5" fill="${C.blue}"/>
         <line x1="32" y1="${yNat}" x2="220" y2="${yNat}" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="4,3"/>
         <text x="150" y="${yNat - 4}" font-size="9.4" font-weight="700" fill="${C.red}">Tự nhiên (x=−10cm)</text>
         <line x1="32" y1="${yO}" x2="220" y2="${yO}" stroke="${C.blue}" stroke-width="1.5" stroke-dasharray="3,3"/>
@@ -1263,26 +1391,26 @@
       const detach = A > 10;
       const yTop = 148 - A * 4.5;
       const gap = detach ? (A - 10) * 2.5 : 0;
-      let svg = `<rect x="44" y="214" width="120" height="10" fill="url(#hatchGnd)"/>
-        <line x1="44" y1="214" x2="164" y2="214" stroke="${C.fg}" stroke-width="2"/>
-        <line x1="68" y1="214" x2="60" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
-        <line x1="104" y1="214" x2="96" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
-        <line x1="140" y1="214" x2="132" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
-        <line x1="34" y1="68" x2="34" y2="204" stroke="${C.muted}" stroke-width="1.4"/>
-        <line x1="30" y1="103" x2="38" y2="103" stroke="${C.red}" stroke-width="1.6"/>
-        <line x1="30" y1="148" x2="38" y2="148" stroke="${C.blue}" stroke-width="1.6"/>
-        <line x1="30" y1="193" x2="38" y2="193" stroke="${C.muted}" stroke-width="1.4"/>
-        <circle cx="34" cy="${yTop.toFixed(1)}" r="3.2" fill="${detach ? C.red : C.amber}"/>
-        <line x1="36" y1="103" x2="232" y2="103" stroke="${C.red}" stroke-dasharray="4,3"/>
-        <text x="152" y="98" font-size="9.3" font-weight="700" fill="${C.red}">Ngưỡng a = g</text>
-        <line x1="36" y1="148" x2="232" y2="148" stroke="${C.blue}" stroke-dasharray="3,3"/>
-        <text x="152" y="160" font-size="9.3" font-weight="700" fill="${C.blue}">VTCB chung</text>
-        <path d="${springPath(104, 214, 104, yTop + 10, 7, 13)}" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
-        <rect x="68" y="${yTop.toFixed(1)}" width="72" height="10" rx="3" fill="${C.blue}" stroke="${C.fg}"/>
-        <text x="104" y="${(yTop + 23).toFixed(1)}" font-size="9.4" font-weight="700" fill="${C.blue}" text-anchor="middle">M = 1.0 kg</text>
-        <rect x="82" y="${(yTop - 22 - gap).toFixed(1)}" width="44" height="22" rx="4" fill="${detach ? C.red : C.amber}" stroke="${C.fg}"/>
-        <text x="104" y="${(yTop - 8 - gap).toFixed(1)}" font-size="9.4" font-weight="800" fill="#111827" text-anchor="middle">m</text>`;
-      if (nMin > 0.05) svg += arrow(104, yTop - 2, 104, yTop - 16 - nMin * 4, 'G', 2.2);
+      let svg = `<rect x="66" y="214" width="120" height="10" fill="url(#hatchGnd)"/>
+        <line x1="66" y1="214" x2="186" y2="214" stroke="${C.fg}" stroke-width="2"/>
+        <line x1="90" y1="214" x2="82" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="126" y1="214" x2="118" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="162" y1="214" x2="154" y2="223" stroke="${C.muted}" stroke-width="1.2"/>
+        <line x1="30" y1="68" x2="30" y2="204" stroke="${C.muted}" stroke-width="1.4"/>
+        <line x1="26" y1="103" x2="34" y2="103" stroke="${C.red}" stroke-width="1.6"/>
+        <line x1="26" y1="148" x2="34" y2="148" stroke="${C.blue}" stroke-width="1.6"/>
+        <line x1="26" y1="193" x2="34" y2="193" stroke="${C.muted}" stroke-width="1.4"/>
+        <circle cx="30" cy="${yTop.toFixed(1)}" r="3.2" fill="${detach ? C.red : C.amber}"/>
+        <line x1="32" y1="103" x2="244" y2="103" stroke="${C.red}" stroke-dasharray="4,3"/>
+        <text x="168" y="98" font-size="9.3" font-weight="700" fill="${C.red}">Ngưỡng a = g</text>
+        <line x1="32" y1="148" x2="244" y2="148" stroke="${C.blue}" stroke-dasharray="3,3"/>
+        <text x="168" y="160" font-size="9.3" font-weight="700" fill="${C.blue}">VTCB chung</text>
+        <path d="${springPath(126, 214, 126, yTop + 10, 7, 12)}" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
+        <rect x="92" y="${yTop.toFixed(1)}" width="68" height="10" rx="3" fill="${C.blue}" stroke="${C.fg}"/>
+        <text x="87" y="${(yTop + 8).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.blue}" text-anchor="end">M = 1.0 kg</text>
+        <rect x="104" y="${(yTop - 22 - gap).toFixed(1)}" width="44" height="22" rx="4" fill="${detach ? C.red : C.amber}" stroke="${C.fg}"/>
+        <text x="126" y="${(yTop - 8 - gap).toFixed(1)}" font-size="9.4" font-weight="800" fill="#111827" text-anchor="middle">m</text>`;
+      if (nMin > 0.05) svg += arrow(126, yTop - 2, 126, yTop - 16 - nMin * 4, 'G', 2.2);
       svg += `<rect x="256" y="42" width="248" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="268" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Kiểm tra Phản lực N Ở Biên Trên</text>
         <text x="268" y="82" font-size="9.5" fill="${C.fg}">Gia tốc đỉnh aₘₐₓ = ω²A = ${aMax.toFixed(1)} m/s²</text>
@@ -1514,7 +1642,9 @@
         <line x1="${sx(0)}" y1="${sy(0.12)}" x2="${sx(0.48)}" y2="${sy(2.04)}" stroke="${C.blue}" stroke-width="2.4"/>
         <line x1="${sx(-0.03)}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(0.12)}" stroke="${C.red}" stroke-width="2.2" stroke-dasharray="3,2"/>
         <circle cx="${sx(0)}" cy="${sy(0.12)}" r="4.5" fill="${C.violet}"/>
-        <text x="120" y="${sy(0.12) + 3}" font-size="9.3" font-weight="700" fill="${C.violet}">b = 0.12 s²</text>
+        <line x1="104" y1="181" x2="110" y2="${(sy(0.12) - 1).toFixed(1)}" stroke="${C.violet}" stroke-width="1.1" stroke-dasharray="2,2"/>
+        <text x="102" y="182" font-size="9.3" font-weight="700" fill="${C.violet}" text-anchor="end">b = 0.12 s²</text>
+        <text x="${(sx(-0.03) - 2).toFixed(1)}" y="213" font-size="9.1" font-weight="700" fill="${C.red}" text-anchor="end">−r</text>
         <circle cx="${sx(L).toFixed(1)}" cy="${sy(t2).toFixed(1)}" r="5" fill="${C.amber}" stroke="${C.fg}"/>`;
       svg += `<rect x="314" y="40" width="190" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="326" y="58" font-size="10.2" font-weight="700" fill="${C.fg}">Cấu Tạo Đầu Treo &amp; Hồi Quy</text>
@@ -1677,22 +1807,20 @@
     fmtVal: (u) => `${u}%`,
     render: (st, u) => {
       const f = u / 100;
-      const x1 = 44;
-      const y1 = 84;
-      const x2 = 286;
-      const y2 = 212;
-      const cx = x1 + (x2 - x1) * f;
-      const cy = y1 + (y2 - y1) * f - 18;
+      const lenInc = Math.hypot(260, 132);
+      const ux = 260 / lenInc;
+      const uy = 132 / lenInc;
+      const nx = 132 / lenInc;
+      const ny = -260 / lenInc;
+      const sPos = 0.08 + 0.72 * f;
+      const cpx = 36 + 260 * sPos;
+      const cpy = 84 + 132 * sPos;
+      const cx = cpx + 16 * nx;
+      const cy = cpy + 16 * ny;
+      const tpx = cpx + 32 * nx;
+      const tpy = cpy + 32 * ny;
       const ang = f * 7.2;
       const vCur = 6.0 * Math.pow(f, 0.5);
-      const ux = 0.885;
-      const uy = 0.466;
-      const nx = 0.466;
-      const ny = -0.885;
-      const cpx = cx - 16 * nx;
-      const cpy = cy - 16 * ny;
-      const tpx = cx + 16 * nx;
-      const tpy = cy + 16 * ny;
       let svg = `<polygon points="36,84 36,216 296,216" fill="rgba(2,132,199,0.12)" stroke="${C.blue}" stroke-width="2"/>
         <line x1="36" y1="216" x2="296" y2="216" stroke="${C.fg}" stroke-width="1.8"/>
         <path d="M 256 216 A 40 40 0 0 1 261 198" fill="none" stroke="${C.blue}" stroke-width="1.4"/>
@@ -1706,7 +1834,7 @@
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.5" fill="${C.fg}"/>
         <text x="${(cx - 22).toFixed(1)}" y="${(cy - 12).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.fg}">G</text>`;
       if (f > 0.05) {
-        const sV = 4.2 * vCur;
+        const sV = 3.5 * vCur;
         svg += arrow(cx, cy, cx + ux * sV, cy + uy * sV, 'G', 2.1);
         svg += arrow(tpx, tpy, tpx + ux * 2 * sV, tpy + uy * 2 * sV, 'V', 1.8);
         svg += `<line x1="${cpx.toFixed(1)}" y1="${cpy.toFixed(1)}" x2="${(tpx + ux * 2 * sV).toFixed(1)}" y2="${(tpy + uy * 2 * sV).toFixed(1)}" stroke="${C.violet}" stroke-width="1.2" stroke-dasharray="3,2"/>`;
@@ -1977,7 +2105,7 @@
     fmtVal: (V) => `${V.toFixed(1)} L`,
     render: (st, V) => {
       const sx = (v) => 58 + v * 28;
-      const sy = (pRel) => 212 - Math.min(162, pRel * 4.8);
+      const sy = (pRel) => 202 - 144 * Math.pow(Math.max(0, pRel - 1) / 31, 0.68);
       let adPath = '';
       let isoPath = '';
       for (let v = 1.0; v < 8.05; v += 0.25) {
@@ -1990,18 +2118,22 @@
       const pCur = Math.pow(8 / V, 5 / 3);
       let svg = `${arrow(58, 214, 58, 44, 'B', 1.6)}${arrow(58, 214, 298, 214, 'B', 1.6)}
         <text x="42" y="54" font-size="9.8" font-weight="700" fill="${C.fg}">p</text>
-        <text x="288" y="230" font-size="9.8" font-weight="700" fill="${C.fg}">V(L)</text>
+        <text x="284" y="230" font-size="9.8" font-weight="700" fill="${C.fg}">V(L)</text>
         <path d="${isoPath}" fill="none" stroke="${C.muted}" stroke-width="1.6" stroke-dasharray="4,3"/>
-        <text x="148" y="196" font-size="9.2" fill="${C.muted}">Đẳng nhiệt 300 K</text>
+        <line x1="114" y1="191" x2="114" y2="175" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="2,2"/>
+        <text x="114" y="202" font-size="9.2" fill="${C.muted}" text-anchor="middle">Đẳng nhiệt 300 K</text>
         <path d="${adPath}" fill="none" stroke="${C.red}" stroke-width="2.5"/>
         <line x1="${sx(1)}" y1="211" x2="${sx(1)}" y2="217" stroke="${C.fg}" stroke-width="1.4"/>
         <line x1="${sx(4)}" y1="211" x2="${sx(4)}" y2="217" stroke="${C.muted}" stroke-width="1.2"/>
         <line x1="${sx(8)}" y1="211" x2="${sx(8)}" y2="217" stroke="${C.fg}" stroke-width="1.4"/>
+        <text x="${sx(1)}" y="228" font-size="9.1" fill="${C.muted}" text-anchor="middle">1</text>
+        <text x="${sx(4)}" y="228" font-size="9.1" fill="${C.muted}" text-anchor="middle">4</text>
+        <text x="${sx(8) - 6}" y="228" font-size="9.1" fill="${C.muted}" text-anchor="middle">8</text>
         <line x1="${sx(1)}" y1="${sy(32).toFixed(1)}" x2="${sx(1)}" y2="214" stroke="${C.red}" stroke-width="1.1" stroke-dasharray="2,3"/>
-        <circle cx="${sx(8)}" cy="${sy(1).toFixed(1)}" r="3.6" fill="${C.blue}"/>
-        <circle cx="${sx(1)}" cy="${sy(32).toFixed(1)}" r="3.6" fill="${C.red}"/>
+        <circle cx="${sx(8)}" cy="${sy(1).toFixed(1)}" r="3.8" fill="${C.blue}"/>
+        <circle cx="${sx(1)}" cy="${sy(32).toFixed(1)}" r="3.8" fill="${C.red}"/>
         <circle cx="${sx(V).toFixed(1)}" cy="${sy(pCur).toFixed(1)}" r="5.5" fill="${C.amber}" stroke="${C.fg}"/>
-        <text x="116" y="74" font-size="9.5" font-weight="700" fill="${C.red}">Poisson pV⁵ᐟ³ = const</text>`;
+        <text x="122" y="72" font-size="9.5" font-weight="700" fill="${C.red}">Poisson pV⁵ᐟ³ = const</text>`;
       svg += `<rect x="314" y="42" width="190" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="326" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Trạng Thái Nén Đoạn Nhiệt</text>
         <text x="326" y="80" font-size="9.4" fill="${C.amber}">Tại V = ${V.toFixed(1)} L: p/p₁ = ${pCur.toFixed(1)}</text>`;
@@ -2158,22 +2290,30 @@
         const gy = 198 - 82 * (1 - Math.exp(-z));
         curve += (curve ? ' L ' : 'M ') + `${gx.toFixed(1)} ${gy.toFixed(1)}`;
       }
-      const rx = 56 + 76 * (tt / 4.5);
-      const ry = 94 + 44 * (tt / 4.5);
+      const tFrac = tt / 4.5;
+      const rx = 68 + 54 * tFrac;
+      const ry = 101.8 + 31.4 * tFrac;
+      const bx = rx + 8;
+      const by = ry - 8;
+      const uxR = 0.864;
+      const uyR = 0.503;
       let svg = `<line x1="34" y1="82" x2="168" y2="160" stroke="${C.fg}" stroke-width="2.4"/>
         <line x1="50" y1="66" x2="184" y2="144" stroke="${C.fg}" stroke-width="2.4"/>
-        <circle cx="136" cy="74" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="132" y1="70" x2="140" y2="78" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="140" y1="70" x2="132" y2="78" stroke="${C.violet}" stroke-width="1.3"/>
-        <circle cx="66" cy="152" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="62" y1="148" x2="70" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="70" y1="148" x2="62" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
-        <rect x="28" y="64" width="24" height="14" rx="2" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.6"/>
-        <text x="26" y="57" font-size="9.3" font-weight="700" fill="${C.amber}">R = 2 Ω</text>
-        <line x1="${rx.toFixed(1)}" y1="${(ry + 12).toFixed(1)}" x2="${(rx + 18).toFixed(1)}" y2="${(ry - 14).toFixed(1)}" stroke="${C.blue}" stroke-width="4.5"/>
-        ${arrow(rx + 9, ry, rx + 36, ry + 16, 'G', 2.2)}
-        ${ft > 0.08 ? arrow(rx + 9, ry, rx - 24 * f, ry - 14 * f, 'R', 2.2) : ''}
-        <text x="30" y="198" font-size="9.4" font-weight="700" fill="${C.violet}">B = 1.0 T ⊥ mặt ray, α = 30°</text>
+        <line x1="34" y1="82" x2="50" y2="66" stroke="${C.fg}" stroke-width="2"/>
+        <g transform="translate(42,74) rotate(-45)"><rect x="-12" y="-6" width="24" height="12" rx="2" fill="${C.card}" stroke="${C.amber}" stroke-width="1.7"/></g>
+        <text x="24" y="55" font-size="9.3" font-weight="700" fill="${C.amber}">R = 2 Ω</text>
+        <circle cx="138" cy="74" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="134" y1="70" x2="142" y2="78" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="142" y1="70" x2="134" y2="78" stroke="${C.violet}" stroke-width="1.3"/>
+        <circle cx="60" cy="154" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="56" y1="150" x2="64" y2="158" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="64" y1="150" x2="56" y2="158" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(rx + 16).toFixed(1)}" y2="${(ry - 16).toFixed(1)}" stroke="${C.blue}" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.8" fill="${C.fg}"/>
+        ${arrow(bx, by, bx + 32 * uxR, by + 32 * uyR, 'G', 2.3)}
+        <text x="${(bx + 26 * uxR).toFixed(1)}" y="${(by + 32 * uyR + 13).toFixed(1)}" font-size="9.2" font-weight="800" fill="${C.green}" text-anchor="middle">mg·sinα</text>
+        ${ft > 0.03 ? `${arrow(bx, by, bx - (7 + 25 * f) * uxR, by - (7 + 25 * f) * uyR, 'R', 2.3)}<text x="${(bx - (9 + 25 * f) * uxR - 3).toFixed(1)}" y="${(by - (7 + 25 * f) * uyR - 5).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.red}" text-anchor="end">Fₜ</text>` : ''}
+        <text x="26" y="198" font-size="9.4" font-weight="700" fill="${C.violet}">B = 1.0 T ⊥ mặt ray, α = 30°</text>
         <rect x="184" y="88" width="126" height="126" rx="6" fill="${C.alt}" stroke="${C.border}"/>
         <text x="192" y="104" font-size="9.2" font-weight="700" fill="${C.fg}">Đường tiệm cận v(t)</text>
         <line x1="194" y1="116" x2="302" y2="116" stroke="${C.green}" stroke-dasharray="3,2"/>
@@ -2213,27 +2353,27 @@
     min: 0.2, max: 2.6, step: 0.2, init: 0.8, stage4Val: 2.0,
     fmtVal: (t) => `${t.toFixed(1)} s`,
     render: (st, t) => {
-      const rx = 92 + t * 62;
+      const rx = 102 + t * 50;
       const vNow = 3.0 * t;
-      let svg = `<line x1="56" y1="86" x2="292" y2="86" stroke="${C.fg}" stroke-width="2.4"/>
-        <line x1="56" y1="176" x2="292" y2="176" stroke="${C.fg}" stroke-width="2.4"/>
-        <circle cx="88" cy="112" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="84" y1="108" x2="92" y2="116" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="92" y1="108" x2="84" y2="116" stroke="${C.violet}" stroke-width="1.3"/>
-        <circle cx="88" cy="152" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="84" y1="148" x2="92" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="92" y1="148" x2="84" y2="156" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="56" y1="86" x2="56" y2="124" stroke="${C.fg}" stroke-width="2.2"/>
-        <line x1="42" y1="124" x2="70" y2="124" stroke="${C.blue}" stroke-width="3"/>
-        <line x1="42" y1="136" x2="70" y2="136" stroke="${C.blue}" stroke-width="3"/>
-        <line x1="56" y1="136" x2="56" y2="176" stroke="${C.fg}" stroke-width="2.2"/>
-        <text x="20" y="114" font-size="9.4" font-weight="700" fill="${C.blue}">C=0.25F</text>
+      let svg = `<line x1="72" y1="86" x2="296" y2="86" stroke="${C.fg}" stroke-width="2.4"/>
+        <line x1="72" y1="176" x2="296" y2="176" stroke="${C.fg}" stroke-width="2.4"/>
+        <circle cx="98" cy="110" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="94" y1="106" x2="102" y2="114" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="102" y1="106" x2="94" y2="114" stroke="${C.violet}" stroke-width="1.3"/>
+        <circle cx="98" cy="154" r="5.5" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="94" y1="150" x2="102" y2="158" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="102" y1="150" x2="94" y2="158" stroke="${C.violet}" stroke-width="1.3"/>
+        <line x1="72" y1="86" x2="72" y2="123" stroke="${C.fg}" stroke-width="2.2"/>
+        <line x1="58" y1="123" x2="86" y2="123" stroke="${C.blue}" stroke-width="3.2"/>
+        <line x1="58" y1="139" x2="86" y2="139" stroke="${C.blue}" stroke-width="3.2"/>
+        <line x1="72" y1="139" x2="72" y2="176" stroke="${C.fg}" stroke-width="2.2"/>
+        <text x="53" y="134" font-size="9.2" font-weight="700" fill="${C.blue}" text-anchor="end">C=0.25F</text>
         <rect x="${(rx - 4).toFixed(1)}" y="78" width="8" height="106" rx="3" fill="${C.amber}" stroke="${C.fg}" stroke-width="1.4"/>
-        ${arrow(rx + 6, 131, rx + 52, 131, 'G', 2.5)}
-        <text x="${(rx + 14).toFixed(1)}" y="122" font-size="9.5" font-weight="700" fill="${C.green}">F = 6 N</text>
-        ${st > 1 ? arrow(rx - 6, 131, rx - 32, 131, 'R', 2.2) : ''}
-        <text x="86" y="64" font-size="9.5" font-weight="700" fill="${C.violet}">⊗ B = 2.0 T · L = 1.0 m · m = 1.0 kg</text>
-        <text x="86" y="206" font-size="9.4" fill="${C.blue}">v(t) tăng tuyến tính — KHÔNG có vận tốc giới hạn!</text>`;
+        ${arrow(rx + 6, 131, rx + 48, 131, 'G', 2.5)}
+        <text x="${(rx + 12).toFixed(1)}" y="122" font-size="9.5" font-weight="700" fill="${C.green}">F = 6 N</text>
+        ${st > 1 ? `${arrow(rx - 6, 131, rx - 32, 131, 'R', 2.2)}<text x="${(rx - 19).toFixed(1)}" y="122" font-size="9.3" font-weight="700" fill="${C.red}" text-anchor="middle">Fₜ</text>` : ''}
+        <text x="72" y="64" font-size="9.5" font-weight="700" fill="${C.violet}">⊗ B = 2.0 T · L = 1.0 m · m = 1.0 kg</text>
+        <text x="72" y="206" font-size="9.4" fill="${C.blue}">v(t) tăng tuyến tính — KHÔNG có vận tốc giới hạn!</text>`;
       svg += `<rect x="314" y="42" width="190" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="326" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Hiệu Ứng Quán Tính Điện Từ</text>
         <text x="326" y="80" font-size="9.4" fill="${C.amber}">Điện áp tụ u(C) = BLv = ${(2 * vNow).toFixed(1)} V</text>`;
@@ -2259,7 +2399,7 @@
     '🖼️ <b>Bước 0/4:</b> Mạch <code>RLC</code> nối tiếp có <code>U = 120 V, R = 60 Ω, Z<sub>L</sub> = 80 Ω</code> và tụ <code>C</code> biến thiên (<code>Z<sub>C</sub></code> thay đổi).',
     '👣 <b>Bước 1/4:</b> Tại cộng hưởng <code>Z<sub>C</sub> = Z<sub>L</sub> = 80 Ω</code>, <code>I<sub>max</sub> = 2.0 A</code> mới chỉ cho <code>U<sub>C</sub> = 160 V</code> (vẫn đang trên sườn đi lên!).',
     '🔎 <b>Bước 2/4:</b> Tổng trở nhánh cuộn dây – điện trở cố định là <code>Z<sub>RL</sub> = √(60² + 80²) = 100 Ω</code>.',
-    '📐 <b>Bước 3/4:</b> Trên giản đồ Fresnel, <code>U<sub>C</sub></code> đạt đỉnh khi <code>U⃗<sub>RL</sub> ⊥ U⃗</code> tại <code>Z<sub>C</sub> = Z<sub>RL</sub>² / Z<sub>L</sub> = 125 Ω</code>.',
+    '📐 <b>Bước 3/4:</b> Trên giản đồ Fresnel, <code>U<sub>C</sub></code> đạt đỉnh khi <code>U<sub>RL</sub> ⊥ U</code> tại <code>Z<sub>C</sub> = Z<sub>RL</sub>² / Z<sub>L</sub> = 125 Ω</code>.',
     '🎯 <b>Bước 4/4:</b> Điện áp hiệu dụng cực đại trên tụ điện là <b>U<sub>C,max</sub> = 120 × 100 / 60 = 200 V</b>!'
   ], {
     header: 'CĐ 403 · Bài 3 — Đỉnh Điện Áp Tụ Điện U(C)(Z(C)) Vượt Trên Điểm Cộng Hưởng (U = 120 V)',
@@ -2269,34 +2409,58 @@
     render: (st, zc) => {
       const zTot = Math.hypot(60, 80 - zc);
       const uc = (120 * zc) / zTot;
-      const sx = (z) => 54 + (z - 30) * 1.48;
-      const sy = (u) => 210 - u * 0.76;
+      const sx = (z) => 42 + (z - 30) * 0.88;
+      const sy = (u) => 208 - u * 0.72;
       let curve = '';
       for (let z = 35; z < 185; z += 5) {
         const uz = (120 * z) / Math.hypot(60, 80 - z);
         curve += (curve ? ' L ' : 'M ') + `${sx(z).toFixed(1)} ${sy(uz).toFixed(1)}`;
       }
-      let svg = `${arrow(54, 212, 54, 44, 'B', 1.6)}${arrow(54, 212, 286, 212, 'B', 1.6)}
-        <text x="24" y="54" font-size="9.5" font-weight="700" fill="${C.fg}">U(C)(V)</text>
-        <text x="262" y="229" font-size="9.5" font-weight="700" fill="${C.fg}">Z(C)(Ω)</text>
-        <polygon points="72,82 104,58 104,98" fill="rgba(124,58,237,0.10)" stroke="${C.violet}" stroke-width="1.3"/>
-        ${arrow(72, 82, 104, 58, 'V', 1.5)}
-        ${arrow(104, 58, 104, 98, 'B', 1.5)}
-        ${arrow(72, 82, 104, 98, 'G', 1.5)}
-        <line x1="${sx(80).toFixed(1)}" y1="212" x2="${sx(80).toFixed(1)}" y2="${sy(160).toFixed(1)}" stroke="${C.amber}" stroke-dasharray="3,3"/>
-        <text x="${(sx(80) - 24).toFixed(1)}" y="227" font-size="9.2" fill="${C.amber}">CH(80)</text>
-        ${st > 2 ? `<line x1="${sx(125).toFixed(1)}" y1="212" x2="${sx(125).toFixed(1)}" y2="${sy(200).toFixed(1)}" stroke="${C.green}" stroke-dasharray="4,2"/>` : ''}
-        <path d="${curve}" fill="none" stroke="${C.blue}" stroke-width="2.4"/>
-        <circle cx="${sx(80).toFixed(1)}" cy="${sy(160).toFixed(1)}" r="3.4" fill="${C.amber}"/>
-        <circle cx="${sx(125).toFixed(1)}" cy="${sy(200).toFixed(1)}" r="3.4" fill="${C.green}"/>
-        <circle cx="${sx(zc).toFixed(1)}" cy="${sy(uc).toFixed(1)}" r="5.5" fill="${zc === 125 ? C.green : C.amber}" stroke="${C.fg}"/>`;
-      svg += `<rect x="308" y="42" width="196" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
-        <text x="320" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Giản Đồ Vectơ Fresnel</text>
-        <text x="320" y="80" font-size="9.4" fill="${C.blue}">Đang đặt Z(C) = ${zc} Ω ⇒ U(C) = ${uc.toFixed(1)} V</text>`;
-      if (st > 0) svg += `<text x="320" y="102" font-size="9.4" font-weight="700" fill="${C.amber}">① Cộng hưởng 80Ω chỉ cho 160 V!</text>`;
-      if (st > 1) svg += `<text x="320" y="122" font-size="9.4" font-weight="700" fill="${C.violet}">② Z(RL) = √(60² + 80²) = 100 Ω</text>`;
-      if (st > 2) svg += `<text x="320" y="142" font-size="9.4" font-weight="700" fill="${C.green}">③ U(RL) ⊥ U tại Z(C) = 100²/80 = 125Ω</text>`;
-      if (st === 4) svg += ansBadge(320, 188, 172, 'U(C,max) = 200 V');
+      const iNow = 120 / zTot;
+      const kPh = 0.35;
+      const oxP = 204;
+      const oyP = 128;
+      const xRP = oxP + iNow * 60 * kPh;
+      const yRLP = oyP - iNow * 80 * kPh;
+      const yTotP = yRLP + uc * kPh;
+      const isOpt = Math.abs(zc - 125) < 2;
+      let svg = `${arrow(42, 210, 42, 46, 'B', 1.6)}${arrow(42, 208, 182, 208, 'B', 1.6)}
+        <text x="18" y="54" font-size="9.2" font-weight="700" fill="${C.fg}">U(C)</text>
+        <text x="158" y="225" font-size="9.2" font-weight="700" fill="${C.fg}">Z(C)</text>
+        <line x1="42" y1="${sy(200).toFixed(1)}" x2="${sx(125).toFixed(1)}" y2="${sy(200).toFixed(1)}" stroke="${C.green}" stroke-width="1.1" stroke-dasharray="2.5,2.5"/>
+        <text x="38" y="${(sy(200) + 3).toFixed(1)}" font-size="9.0" font-weight="700" fill="${C.green}" text-anchor="end">200</text>
+        <line x1="${sx(80).toFixed(1)}" y1="208" x2="${sx(80).toFixed(1)}" y2="${sy(160).toFixed(1)}" stroke="${C.amber}" stroke-dasharray="3,3"/>
+        <text x="${sx(80).toFixed(1)}" y="223" font-size="9.0" fill="${C.amber}" text-anchor="middle">80</text>
+        <line x1="${sx(125).toFixed(1)}" y1="208" x2="${sx(125).toFixed(1)}" y2="${sy(200).toFixed(1)}" stroke="${C.green}" stroke-dasharray="4,2"/>
+        <text x="${sx(125).toFixed(1)}" y="223" font-size="9.0" font-weight="700" fill="${C.green}" text-anchor="middle">125</text>
+        <path d="${curve}" fill="none" stroke="${C.blue}" stroke-width="2.3"/>
+        <circle cx="${sx(80).toFixed(1)}" cy="${sy(160).toFixed(1)}" r="3.3" fill="${C.amber}"/>
+        <circle cx="${sx(125).toFixed(1)}" cy="${sy(200).toFixed(1)}" r="3.3" fill="${C.green}"/>
+        <circle cx="${sx(zc).toFixed(1)}" cy="${sy(uc).toFixed(1)}" r="5.2" fill="${isOpt ? C.green : C.amber}" stroke="${C.fg}"/>
+        <rect x="188" y="42" width="122" height="186" rx="7" fill="${C.alt}" stroke="${C.border}"/>
+        <text x="249" y="56" font-size="9.4" font-weight="700" fill="${C.fg}" text-anchor="middle">Giản Đồ Fresnel</text>
+        <polygon points="${oxP},${oyP} ${xRP.toFixed(1)},${yRLP.toFixed(1)} ${xRP.toFixed(1)},${yTotP.toFixed(1)}" fill="${isOpt ? 'rgba(5,150,105,0.14)' : 'rgba(124,58,237,0.09)'}"/>
+        <line x1="196" y1="${oyP}" x2="296" y2="${oyP}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+        <text x="302" y="${oyP - 4}" font-size="9.1" font-weight="700" fill="${C.blue}" text-anchor="end">I</text>
+        ${arrow(oxP, oyP, xRP, oyP, 'A', 2.0)}
+        <text x="${((oxP + xRP) / 2 + 4).toFixed(1)}" y="${oyP - 4}" font-size="9.0" font-weight="700" fill="${C.amber}" text-anchor="middle">U(R)</text>
+        <line x1="${xRP.toFixed(1)}" y1="${oyP}" x2="${xRP.toFixed(1)}" y2="${yRLP.toFixed(1)}" stroke="${C.blue}" stroke-width="1.4" stroke-dasharray="2.5,2" marker-end="url(#arrB)"/>
+        <text x="${(xRP - 5).toFixed(1)}" y="${((oyP + yRLP) / 2 + 4).toFixed(1)}" font-size="9.0" font-weight="700" fill="${C.blue}" text-anchor="end">U(L)</text>
+        ${arrow(oxP, oyP, xRP, yRLP, 'V', 2.1)}
+        <text x="${(xRP - 2).toFixed(1)}" y="${(yRLP - 5).toFixed(1)}" font-size="9.1" font-weight="800" fill="${C.violet}" text-anchor="end">U(RL)</text>
+        ${arrow(xRP + 2.5, yRLP, xRP + 2.5, yTotP, 'G', 2.2)}
+        <text x="${(xRP + 8).toFixed(1)}" y="${((yRLP + yTotP) / 2 + 3).toFixed(1)}" font-size="9.1" font-weight="800" fill="${C.green}">U(C)</text>
+        ${arrow(oxP, oyP, xRP, yTotP, 'R', 2.0)}
+        <text x="${((oxP + xRP) / 2 - 4).toFixed(1)}" y="${((oyP + yTotP) / 2 + 12).toFixed(1)}" font-size="9.1" font-weight="800" fill="${C.red}" text-anchor="end">U</text>
+        ${isOpt ? `<polyline points="208.2,122.4 213.8,126.6 209.6,132.2" fill="none" stroke="${C.green}" stroke-width="1.6"/>` : ''}
+        <text x="249" y="218" font-size="9.0" font-weight="700" fill="${isOpt ? C.green : C.muted}" text-anchor="middle">${isOpt ? '★ U(RL) ⊥ U (90°)' : 'Kéo tới Z(C) = 125 Ω'}</text>`;
+      svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
+        <text x="326" y="60" font-size="10.0" font-weight="700" fill="${C.fg}">Cực Đại Điện Áp Tụ Điện</text>
+        <text x="326" y="80" font-size="9.3" fill="${C.blue}">Z(C)=${zc} Ω ⇒ U(C)=${uc.toFixed(1)} V</text>`;
+      if (st > 0) svg += `<text x="326" y="102" font-size="9.3" font-weight="700" fill="${C.amber}">① CH 80Ω chỉ cho 160 V!</text>`;
+      if (st > 1) svg += `<text x="326" y="122" font-size="9.3" font-weight="700" fill="${C.violet}">② Z(RL) = √(60²+80²) = 100 Ω</text>`;
+      if (st > 2) svg += `<text x="326" y="142" font-size="9.3" font-weight="700" fill="${C.green}">③ U(RL)⊥U: Z(C)=100²/80=125Ω</text>`;
+      if (st === 4) svg += ansBadge(326, 188, 168, 'U(C,max) = 200 V');
       const banners = [
         'Kéo Z(C) tăng vượt qua điểm cộng hưởng 80 Ω để thấy U(C) vẫn tiếp tục leo lên đỉnh cao hơn hẳn 160 V!',
         'Tại Z(C) = 80 Ω dòng điện đạt đỉnh nhưng tích I·Z(C) chưa đạt cực đại.',
@@ -2313,7 +2477,7 @@
 
   registerVariant('403-4', 'Mô Hình Hai Thanh Dẫn Tự Do Trên Ray Từ & Xung Lượng – Điện Lượng', [
     '🖼️ <b>Bước 0/4:</b> Thanh 1 (<code>m₁ = 0.20 kg, v₀ = 10 m/s</code>) đuổi theo thanh 2 (<code>m₂ = 0.30 kg, đứng yên</code>) trên hai ray nhẵn (<code>L = 0.50 m, B = 2.0 T</code>).',
-    '👣 <b>Bước 1/4:</b> Cùng dòng cảm ứng <code>I</code> chạy ngược chiều qua hai thanh tạo cặp nội lực trực đối <code>F⃗<sub>t1</sub> = −F⃗<sub>t2</sub></code> ⇒ <b>Động lượng bảo toàn</b>!',
+    '👣 <b>Bước 1/4:</b> Cùng dòng cảm ứng <code>I</code> chạy ngược chiều qua hai thanh tạo cặp nội lực trực đối <code>F<sub>t1</sub> = −F<sub>t2</sub></code> ⇒ <b>Động lượng bảo toàn</b>!',
     '🔎 <b>Bước 2/4:</b> Khi dòng cảm ứng tắt, hai thanh chuyển động cùng vận tốc khối tâm <code>V<sub>∞</sub> = (0.20×10)/(0.50) = 4.0 m/s</code>.',
     '📐 <b>Bước 3/4:</b> Tích phân phương trình chuyển động thanh 2: <code>m₂·dv₂ = B·L·dq ⇒ m₂V<sub>∞</sub> = B·L·|Δq|</code> (độc lập với <code>R₁, R₂</code>!).',
     '🎯 <b>Bước 4/4:</b> Tổng điện lượng chạy qua mạch là <b>|Δq| = (0.30 × 4.0) / (2.0 × 0.50) = 1.2 C</b>!'
@@ -2408,7 +2572,9 @@
         <text x="${xScr + 4}" y="51" font-size="9.4" font-weight="700" fill="${C.fg}" text-anchor="end">Màn (90cm)</text>
         ${arrow(xObj, 136, xObj, 136 - hObj, 'G', 2.4)}
         <text x="26" y="152" font-size="9.4" font-weight="700" fill="${C.green}">Vật</text>
-        <ellipse cx="${xLens.toFixed(1)}" cy="136" rx="4.5" ry="56" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <ellipse cx="${xLens.toFixed(1)}" cy="136" rx="4.5" ry="54" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${(xLens - 5).toFixed(1)},88 ${xLens.toFixed(1)},80 ${(xLens + 5).toFixed(1)},88" fill="none" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${(xLens - 5).toFixed(1)},184 ${xLens.toFixed(1)},192 ${(xLens + 5).toFixed(1)},184" fill="none" stroke="${C.blue}" stroke-width="2"/>
         <circle cx="${xLens.toFixed(1)}" cy="136" r="2.5" fill="${C.blue}"/>
         <circle cx="${(xLens - 20 * sc).toFixed(1)}" cy="136" r="2.6" fill="${C.muted}"/>
         <circle cx="${(xLens + 20 * sc).toFixed(1)}" cy="136" r="2.6" fill="${C.muted}"/>
@@ -2417,7 +2583,16 @@
         <line x1="${xObj}" y1="${136 - hObj}" x2="${xImg.toFixed(1)}" y2="${(136 + hImg).toFixed(1)}" stroke="${C.violet}" stroke-width="1.6"/>
         ${arrow(xImg, 136, xImg, 136 + hImg, sharp ? 'G' : 'R', 2.2)}`;
       if (st > 1) {
-        svg += `<line x1="${(xObj + 30 * sc).toFixed(1)}" y1="206" x2="${(xObj + 60 * sc).toFixed(1)}" y2="206" stroke="${C.violet}" stroke-width="2"/>
+        const dConj = Math.abs(d - 60) < 8 ? 30 : 60;
+        const xConj = xObj + dConj * sc;
+        const xL1 = xObj + 30 * sc;
+        const xL2 = xObj + 60 * sc;
+        svg += `<ellipse cx="${xConj.toFixed(1)}" cy="136" rx="4" ry="52" fill="none" stroke="${C.violet}" stroke-width="1.6" stroke-dasharray="3,2.5"/>
+          <polyline points="${(xConj - 4.5).toFixed(1)},90 ${xConj.toFixed(1)},82 ${(xConj + 4.5).toFixed(1)},90" fill="none" stroke="${C.violet}" stroke-width="1.6"/>
+          <polyline points="${(xConj - 4.5).toFixed(1)},182 ${xConj.toFixed(1)},190 ${(xConj + 4.5).toFixed(1)},182" fill="none" stroke="${C.violet}" stroke-width="1.6"/>
+          <line x1="${xL1.toFixed(1)}" y1="190" x2="${xL1.toFixed(1)}" y2="210" stroke="${C.violet}" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <line x1="${xL2.toFixed(1)}" y1="190" x2="${xL2.toFixed(1)}" y2="210" stroke="${C.violet}" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <line x1="${xL1.toFixed(1)}" y1="206" x2="${xL2.toFixed(1)}" y2="206" stroke="${C.violet}" stroke-width="1.8" marker-start="url(#arrV)" marker-end="url(#arrV)"/>
           <text x="${(xObj + 45 * sc).toFixed(1)}" y="220" font-size="9.3" font-weight="700" fill="${C.violet}" text-anchor="middle">l = 30 cm</text>`;
       }
       svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
@@ -2454,23 +2629,30 @@
     fmtVal: (u) => u < 50 ? 'Vị trí 1 (h₁=16)' : 'Vị trí 2 (h₂=4)',
     render: (st, u) => {
       const pos2 = !(u < 50);
-      const xLens = pos2 ? 202 : 114;
+      const xLens = pos2 ? 188 : 114;
       const hImgPx = pos2 ? 16 : 64;
-      let svg = `<line x1="26" y1="132" x2="296" y2="132" stroke="${C.muted}" stroke-width="1.4"/>
-        <rect x="28" y="88" width="26" height="44" rx="4" fill="rgba(124,58,237,0.16)" stroke="${C.violet}" stroke-dasharray="3,2"/>
-        ${arrow(41, 132, 41, 100, 'V', 2.4)}
-        <text x="26" y="150" font-size="9.4" font-weight="700" fill="${C.violet}">Vật h=?</text>
-        <ellipse cx="${xLens}" cy="132" rx="5" ry="58" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+      const xScr = 262;
+      let svg = `<line x1="22" y1="132" x2="270" y2="132" stroke="${C.muted}" stroke-width="1.4"/>
+        <rect x="27" y="88" width="26" height="44" rx="4" fill="rgba(124,58,237,0.16)" stroke="${C.violet}" stroke-dasharray="3,2"/>
+        ${arrow(40, 132, 40, 100, 'V', 2.4)}
+        <text x="24" y="150" font-size="9.4" font-weight="700" fill="${C.violet}">Vật h=?</text>
+        <ellipse cx="${xLens}" cy="132" rx="4.8" ry="56" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${xLens - 5},82 ${xLens},74 ${xLens + 5},82" fill="none" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${xLens - 5},182 ${xLens},190 ${xLens + 5},182" fill="none" stroke="${C.blue}" stroke-width="2"/>
         <circle cx="${xLens}" cy="132" r="2.5" fill="${C.blue}"/>
-        <circle cx="${xLens - 45}" cy="132" r="2.6" fill="${C.muted}"/>
-        <circle cx="${xLens + 45}" cy="132" r="2.6" fill="${C.muted}"/>
+        <circle cx="${(xLens - 49.3).toFixed(1)}" cy="132" r="2.6" fill="${C.muted}"/>
+        <circle cx="${(xLens + 49.3).toFixed(1)}" cy="132" r="2.6" fill="${C.muted}"/>
         <text x="${xLens}" y="66" font-size="9.4" font-weight="700" fill="${C.blue}" text-anchor="middle">${pos2 ? 'Kính ở Vị trí 2' : 'Kính ở Vị trí 1'}</text>
-        <line x1="286" y1="54" x2="286" y2="216" stroke="${C.fg}" stroke-width="3"/>
-        <line x1="41" y1="100" x2="${xLens}" y2="100" stroke="${C.amber}" stroke-width="1.5"/>
-        <line x1="${xLens}" y1="100" x2="286" y2="${132 + hImgPx}" stroke="${C.amber}" stroke-width="1.5"/>
-        <line x1="41" y1="100" x2="286" y2="${132 + hImgPx}" stroke="${C.blue}" stroke-width="1.5"/>
-        ${arrow(286, 132, 286, 132 + hImgPx, 'G', 2.8)}
-        <text x="230" y="${132 + hImgPx + 12}" font-size="9.5" font-weight="700" fill="${C.green}">${pos2 ? 'h₂ = 4 mm' : 'h₁ = 16 mm'}</text>`;
+        <line x1="${xScr}" y1="54" x2="${xScr}" y2="216" stroke="${C.fg}" stroke-width="3"/>
+        <line x1="40" y1="100" x2="${xLens}" y2="100" stroke="${C.amber}" stroke-width="1.5"/>
+        <line x1="${xLens}" y1="100" x2="${xScr}" y2="${132 + hImgPx}" stroke="${C.amber}" stroke-width="1.5"/>
+        <line x1="40" y1="100" x2="${xScr}" y2="${132 + hImgPx}" stroke="${C.blue}" stroke-width="1.5"/>
+        ${arrow(xScr, 132, xScr, 132 + hImgPx, 'G', 2.8)}
+        <text x="${xScr - 8}" y="${132 + hImgPx + 12}" font-size="9.5" font-weight="800" fill="${C.green}" text-anchor="end">${pos2 ? 'h₂ = 4 mm' : 'h₁ = 16 mm'}</text>
+        <line x1="278" y1="132" x2="278" y2="196" stroke="${C.green}" stroke-width="${pos2 ? 1.5 : 2.8}" stroke-dasharray="${pos2 ? '3,2' : 'none'}"/>
+        <text x="278" y="210" font-size="9.0" font-weight="700" fill="${C.green}" text-anchor="middle">h₁</text>
+        <line x1="296" y1="132" x2="296" y2="148" stroke="${C.amber}" stroke-width="${pos2 ? 2.8 : 1.5}" stroke-dasharray="${pos2 ? 'none' : '3,2'}"/>
+        <text x="296" y="162" font-size="9.0" font-weight="700" fill="${C.amber}" text-anchor="middle">h₂</text>`;
       svg += `<rect x="314" y="42" width="190" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="326" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Định Lý Nghịch Đảo Abbe</text>
         <text x="326" y="80" font-size="9.4" fill="${C.red}">Bẫy trung bình cộng: 10 mm (Sai!)</text>`;
@@ -2504,30 +2686,38 @@
     min: 14, max: 26, step: 1, init: 24, stage4Val: 20,
     fmtVal: (a) => `${a} cm`,
     render: (st, a) => {
-      const x1 = 68;
-      const sc = 6.2;
+      const x1 = 64;
+      const sc = 6.0;
       const x2 = x1 + a * sc;
       const xF1 = x1 + 30 * sc;
       const r1 = 36;
-      const rAt2 = r1 * Math.abs((30 - a) / 30);
-      const slopeOut = (a - 20) * 0.9;
-      const rEnd = Math.max(4, rAt2 + slopeOut * 3.5);
+      const rAt2 = r1 * ((30 - a) / 30);
+      const xEnd = 298;
+      const rEndSigned = rAt2 + (r1 / (300 * sc)) * (20 - a) * (xEnd - x2);
       const colim = a === 20;
-      let svg = `<line x1="22" y1="136" x2="306" y2="136" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
-        <polygon points="24,${136 - r1} ${x1},${136 - r1} ${x2.toFixed(1)},${(136 - rAt2).toFixed(1)} 302,${(136 - rEnd).toFixed(1)} 302,${(136 + rEnd).toFixed(1)} ${x2.toFixed(1)},${(136 + rAt2).toFixed(1)} ${x1},${136 + r1} 24,${136 + r1}" fill="rgba(5,150,105,0.15)"/>
+      let svg = `<line x1="20" y1="136" x2="306" y2="136" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <polygon points="24,${136 - r1} ${x1},${136 - r1} ${x2.toFixed(1)},${(136 - rAt2).toFixed(1)} ${x2.toFixed(1)},${(136 + rAt2).toFixed(1)} ${x1},${136 + r1} 24,${136 + r1}" fill="rgba(5,150,105,0.15)"/>
+        <polygon points="${x2.toFixed(1)},${(136 - rAt2).toFixed(1)} ${xEnd},${(136 - rEndSigned).toFixed(1)} ${xEnd},${(136 + rEndSigned).toFixed(1)} ${x2.toFixed(1)},${(136 + rAt2).toFixed(1)}" fill="${colim ? 'rgba(5,150,105,0.18)' : 'rgba(220,38,38,0.10)'}"/>
         <line x1="24" y1="${136 - r1}" x2="${x1}" y2="${136 - r1}" stroke="${C.green}" stroke-width="2.2"/>
         <line x1="24" y1="${136 + r1}" x2="${x1}" y2="${136 + r1}" stroke="${C.green}" stroke-width="2.2"/>
         <line x1="${x1}" y1="${136 - r1}" x2="${x2.toFixed(1)}" y2="${(136 - rAt2).toFixed(1)}" stroke="${C.green}" stroke-width="2.2"/>
         <line x1="${x1}" y1="${136 + r1}" x2="${x2.toFixed(1)}" y2="${(136 + rAt2).toFixed(1)}" stroke="${C.green}" stroke-width="2.2"/>
-        <line x1="${x2.toFixed(1)}" y1="${(136 - rAt2).toFixed(1)}" x2="302" y2="${(136 - rEnd).toFixed(1)}" stroke="${colim ? C.green : C.red}" stroke-width="2.2"/>
-        <line x1="${x2.toFixed(1)}" y1="${(136 + rAt2).toFixed(1)}" x2="302" y2="${(136 + rEnd).toFixed(1)}" stroke="${colim ? C.green : C.red}" stroke-width="2.2"/>
-        <line x1="${x2.toFixed(1)}" y1="${(136 - rAt2).toFixed(1)}" x2="${xF1.toFixed(1)}" y2="136" stroke="${C.amber}" stroke-dasharray="3,2"/>
-        <ellipse cx="${x1}" cy="136" rx="4.5" ry="52" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
-        <path d="M ${(x2 - 4).toFixed(1)} 92 Q ${(x2 + 2).toFixed(1)} 136 ${(x2 - 4).toFixed(1)} 180 L ${(x2 + 4).toFixed(1)} 180 Q ${(x2 - 2).toFixed(1)} 136 ${(x2 + 4).toFixed(1)} 92 Z" fill="rgba(124,58,237,0.2)" stroke="${C.violet}" stroke-width="1.8"/>
-        <circle cx="${xF1.toFixed(1)}" cy="136" r="4" fill="${C.amber}"/>
-        <text x="${x1}" y="76" font-size="9.3" font-weight="700" fill="${C.blue}" text-anchor="middle">O₁(+30)</text>
-        <text x="${x2.toFixed(1)}" y="76" font-size="9.3" font-weight="700" fill="${C.violet}" text-anchor="middle">O₂(−10)</text>
-        <text x="${xF1.toFixed(1)}" y="154" font-size="9.3" font-weight="700" fill="${C.amber}" text-anchor="middle">F₁'</text>`;
+        <line x1="${x2.toFixed(1)}" y1="${(136 - rAt2).toFixed(1)}" x2="${xEnd}" y2="${(136 - rEndSigned).toFixed(1)}" stroke="${colim ? C.green : C.red}" stroke-width="2.2"/>
+        <line x1="${x2.toFixed(1)}" y1="${(136 + rAt2).toFixed(1)}" x2="${xEnd}" y2="${(136 + rEndSigned).toFixed(1)}" stroke="${colim ? C.green : C.red}" stroke-width="2.2"/>
+        <line x1="${x2.toFixed(1)}" y1="${(136 - rAt2).toFixed(1)}" x2="${xF1.toFixed(1)}" y2="136" stroke="${C.amber}" stroke-width="1.5" stroke-dasharray="3.5,2.5"/>
+        <line x1="${x2.toFixed(1)}" y1="${(136 + rAt2).toFixed(1)}" x2="${xF1.toFixed(1)}" y2="136" stroke="${C.amber}" stroke-width="1.5" stroke-dasharray="3.5,2.5"/>
+        <ellipse cx="${x1}" cy="136" rx="4.2" ry="50" fill="rgba(2,132,199,0.20)" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${x1 - 5.5},92 ${x1},83 ${x1 + 5.5},92" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
+        <polyline points="${x1 - 5.5},180 ${x1},189 ${x1 + 5.5},180" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
+        <line x1="${x2.toFixed(1)}" y1="93" x2="${x2.toFixed(1)}" y2="179" stroke="${C.violet}" stroke-width="2.2"/>
+        <polyline points="${(x2 - 6).toFixed(1)},85 ${x2.toFixed(1)},93 ${(x2 + 6).toFixed(1)},85" fill="none" stroke="${C.violet}" stroke-width="2.2"/>
+        <polyline points="${(x2 - 6).toFixed(1)},187 ${x2.toFixed(1)},179 ${(x2 + 6).toFixed(1)},187" fill="none" stroke="${C.violet}" stroke-width="2.2"/>
+        <circle cx="${xF1.toFixed(1)}" cy="136" r="3.8" fill="${C.amber}"/>
+        <text x="20" y="92" font-size="9.1" font-weight="700" fill="${C.green}">D₁=24mm</text>
+        ${colim ? `<text x="260" y="116" font-size="9.1" font-weight="800" fill="${C.green}">D₂=8mm</text>` : ''}
+        <text x="${x1}" y="75" font-size="9.3" font-weight="700" fill="${C.blue}" text-anchor="middle">O₁(+30)</text>
+        <text x="${x2.toFixed(1)}" y="75" font-size="9.3" font-weight="700" fill="${C.violet}" text-anchor="middle">O₂(−10)</text>
+        <text x="${xF1.toFixed(1)}" y="156" font-size="9.3" font-weight="700" fill="${C.amber}" text-anchor="middle">${colim ? "F₁' ≡ F₂" : "F₁'"}</text>`;
       svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="328" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Điều Kiện Đồng Tiêu</text>
         <text x="328" y="80" font-size="9.4" fill="${colim ? C.green : C.red}">${colim ? '★ CHÙM LÓ SONG SONG CHUẨN!' : 'Chùm ló đang bị lệch song song'}</text>`;
@@ -2563,22 +2753,38 @@
     render: (st, d) => {
       const dp = (d * 20) / (d - 20);
       const k2 = Math.pow(dp / d, 2);
-      const xL = 148;
-      const sc = 2.2;
+      const xL = 132;
+      const sc = 1.65;
       const xS = xL - d * sc;
-      const xSp = Math.min(298, xL + dp * sc);
-      let svg = `<line x1="18" y1="136" x2="306" y2="136" stroke="${C.fg}" stroke-width="1.5"/>
-        <ellipse cx="${xL}" cy="136" rx="5" ry="54" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
-        <circle cx="${xL - 20 * sc}" cy="136" r="3" fill="${C.muted}"/><text x="${xL - 20 * sc - 5}" y="152" font-size="9.2" fill="${C.muted}">F</text>
-        <circle cx="${xL + 20 * sc}" cy="136" r="3" fill="${C.muted}"/><text x="${xL + 20 * sc - 5}" y="152" font-size="9.2" fill="${C.muted}">F'</text>
+      const xSp = xL + dp * sc;
+      const vSpEnd = Math.min(308, xSp + 7 + 10 * Math.min(5.0, k2));
+      let svg = `<line x1="18" y1="136" x2="310" y2="136" stroke="${C.fg}" stroke-width="1.4"/>
+        <polygon points="${xS.toFixed(1)},136 ${xL},88 ${xSp.toFixed(1)},136 ${xL},184" fill="rgba(217,119,6,0.13)"/>
+        <line x1="${xS.toFixed(1)}" y1="136" x2="${xL}" y2="88" stroke="${C.amber}" stroke-width="1.7"/>
+        ${arrow(xS, 136, 0.45 * xS + 0.55 * xL, 0.45 * 136 + 0.55 * 88, 'A', 1.7)}
+        <line x1="${xS.toFixed(1)}" y1="136" x2="${xL}" y2="112" stroke="${C.amber}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="${xS.toFixed(1)}" y1="136" x2="${xL}" y2="160" stroke="${C.amber}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="${xS.toFixed(1)}" y1="136" x2="${xL}" y2="184" stroke="${C.amber}" stroke-width="1.7"/>
+        ${arrow(xS, 136, 0.45 * xS + 0.55 * xL, 0.45 * 136 + 0.55 * 184, 'A', 1.7)}
+        <line x1="${xL}" y1="88" x2="${xSp.toFixed(1)}" y2="136" stroke="${C.violet}" stroke-width="1.7"/>
+        ${arrow(xL, 88, 0.45 * xL + 0.55 * xSp, 0.45 * 88 + 0.55 * 136, 'V', 1.7)}
+        <line x1="${xL}" y1="112" x2="${xSp.toFixed(1)}" y2="136" stroke="${C.violet}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="${xL}" y1="160" x2="${xSp.toFixed(1)}" y2="136" stroke="${C.violet}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="${xL}" y1="184" x2="${xSp.toFixed(1)}" y2="136" stroke="${C.violet}" stroke-width="1.7"/>
+        ${arrow(xL, 184, 0.45 * xL + 0.55 * xSp, 0.45 * 184 + 0.55 * 136, 'V', 1.7)}
+        <ellipse cx="${xL}" cy="136" rx="4.6" ry="54" fill="rgba(2,132,199,0.22)" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${xL - 5},88 ${xL},80 ${xL + 5},88" fill="none" stroke="${C.blue}" stroke-width="2"/>
+        <polyline points="${xL - 5},184 ${xL},192 ${xL + 5},184" fill="none" stroke="${C.blue}" stroke-width="2"/>
+        <circle cx="${(xL - 20 * sc).toFixed(1)}" cy="136" r="2.8" fill="${C.muted}"/><text x="${(xL - 20 * sc).toFixed(1)}" y="153" font-size="9.1" fill="${C.muted}" text-anchor="middle">F</text>
+        <circle cx="${(xL + 20 * sc).toFixed(1)}" cy="136" r="2.8" fill="${C.muted}"/><text x="${(xL + 20 * sc).toFixed(1)}" y="153" font-size="9.1" fill="${C.muted}" text-anchor="middle">F'</text>
         <circle cx="${xS.toFixed(1)}" cy="136" r="5.5" fill="${C.amber}" stroke="${C.fg}"/>
-        <text x="${(xS - 6).toFixed(1)}" y="118" font-size="9.6" font-weight="800" fill="${C.amber}">S</text>
-        ${arrow(xS + 6, 136, xS + 26, 136, 'A', 2.2)}
+        <text x="${(xS - 7).toFixed(1)}" y="128" font-size="9.6" font-weight="800" fill="${C.amber}" text-anchor="end">S</text>
+        ${arrow(xS + 6, 136, xS + 23, 136, 'A', 2.4)}
+        <text x="${(xS - 7).toFixed(1)}" y="150" font-size="9.1" font-weight="700" fill="${C.amber}" text-anchor="end">v(S)</text>
         <circle cx="${xSp.toFixed(1)}" cy="136" r="5.5" fill="${C.green}" stroke="${C.fg}"/>
-        <text x="${(xSp - 6).toFixed(1)}" y="118" font-size="9.6" font-weight="800" fill="${C.green}">S'</text>
-        ${arrow(xSp + 6, 136, Math.min(304, xSp + 6 + 16 * Math.min(4.5, k2)), 136, 'G', 2.4)}
-        <line x1="${xS.toFixed(1)}" y1="136" x2="${xL}" y2="96" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="${xL}" y1="96" x2="${xSp.toFixed(1)}" y2="136" stroke="${C.violet}" stroke-width="1.3"/>`;
+        <text x="${Math.min(286, xSp).toFixed(1)}" y="121" font-size="9.6" font-weight="800" fill="${C.green}" text-anchor="middle">S'</text>
+        ${arrow(xSp + 6, 136, vSpEnd, 136, 'G', 2.5)}
+        <text x="${Math.min(284, (xSp + vSpEnd) / 2).toFixed(1)}" y="153" font-size="9.1" font-weight="800" fill="${C.green}" text-anchor="middle">v(S)'</text>`;
       svg += `<rect x="316" y="42" width="188" height="186" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="328" y="60" font-size="10.2" font-weight="700" fill="${C.fg}">Đạo Hàm Phương Trình Gauss</text>
         <text x="328" y="80" font-size="9.4" fill="${C.fg}">Tại d=${d}cm ⇒ d'=${dp.toFixed(1)}cm</text>
@@ -2711,7 +2917,7 @@
   registerVariant('405-3', 'Mô Hình Tam Giác Vuông Động Lượng Phản Ứng Hạt Nhân Rutherford α + ¹⁴N', [
     '🖼️ <b>Bước 0/4:</b> Hạt <code>α (4u, K<sub>α</sub> = 6.00 MeV)</code> bắn vào bia <code>¹⁴N (14u)</code> đứng yên sinh ra <code>p (1u)</code> bay vuông góc và <code>¹⁷O (17u)</code>.',
     '👣 <b>Bước 1/4:</b> Phản ứng <b>thu năng lượng</b> <code>ΔE = 1.20 MeV</code> nên tổng động năng sau phản ứng là <code>K<sub>p</sub> + K<sub>O</sub> = 6.00 − 1.20 = 4.80 MeV</code>!',
-    '🔎 <b>Bước 2/4:</b> Vì <code>p⃗<sub>p</sub> ⊥ p⃗<sub>α</sub></code> và <code>p⃗<sub>O</sub> = p⃗<sub>α</sub> − p⃗<sub>p</sub></code>, cạnh huyền tam giác vuông động lượng là <code>p<sub>O</sub></code>: <code>p<sub>O</sub>² = p<sub>α</sub>² + p<sub>p</sub>²</code>!',
+    '🔎 <b>Bước 2/4:</b> Vì <code>p<sub>p</sub> ⊥ p<sub>α</sub></code> và <code>p<sub>O</sub> = p<sub>α</sub> − p<sub>p</sub></code>, cạnh huyền tam giác vuông động lượng là <code>p<sub>O</sub></code>: <code>p<sub>O</sub>² = p<sub>α</sub>² + p<sub>p</sub>²</code>!',
     '📐 <b>Bước 3/4:</b> Thay <code>p² = 2mK</code>: <code>17K<sub>O</sub> = 4K<sub>α</sub> + K<sub>p</sub> ⇒ 17(4.80 − K<sub>p</sub>) = 24.0 + K<sub>p</sub></code>.',
     '🎯 <b>Bước 4/4:</b> Từ <code>18K<sub>p</sub> = 57.6</code> suy ra động năng hạt prôtôn là <b>K<sub>p</sub> = 3.2 MeV</b>!'
   ], {
@@ -2728,9 +2934,6 @@
         <circle cx="${cx}" cy="${cy}" r="12" fill="rgba(2,132,199,0.25)" stroke="${C.blue}" stroke-width="2"/>
         <circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="${C.blue}" stroke-width="1" stroke-dasharray="2,2"/>
         <line x1="28" y1="${cy}" x2="262" y2="${cy}" stroke="${C.muted}" stroke-width="1.0" stroke-dasharray="3,3"/>
-        <circle cx="334" cy="122" r="2.5" fill="${C.amber}"/>
-        <circle cx="414" cy="122" r="2.5" fill="${C.green}"/>
-        <circle cx="414" cy="82" r="2.5" fill="${C.violet}"/>
         <text x="${cx}" y="${cy + 4}" font-size="9.3" font-weight="800" fill="${C.blue}" text-anchor="middle">¹⁴N</text>
         ${arrow(cx, cy, cx + 68 * Math.cos(rad), cy - 68 * Math.sin(rad), 'G', 2.5)}
         <text x="${(cx + 68 * Math.cos(rad) + 6).toFixed(1)}" y="${(cy - 68 * Math.sin(rad)).toFixed(1)}" font-size="9.5" font-weight="700" fill="${C.green}">p (1u)</text>
@@ -2741,10 +2944,11 @@
       }
       svg += `<rect x="308" y="40" width="196" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="320" y="58" font-size="10.2" font-weight="700" fill="${C.fg}">Tam Giác Vectơ Động Lượng</text>
-        <polygon points="334,122 414,122 414,82" fill="rgba(124,58,237,0.12)" stroke="${C.violet}" stroke-width="1.8"/>
-        <text x="374" y="135" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">p(α)</text>
-        <text x="422" y="105" font-size="9.2" font-weight="700" fill="${C.green}">pₚ</text>
-        <text x="364" y="97" font-size="9.2" font-weight="700" fill="${C.violet}">p(O) (huyền!)</text>`;
+        <polygon points="340,124 424,124 424,80" fill="rgba(124,58,237,0.12)" stroke="${C.violet}" stroke-width="1.8"/>
+        <rect x="416" y="116" width="8" height="8" fill="none" stroke="${C.fg}" stroke-width="1.2"/>
+        <text x="382" y="137" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">p(α)</text>
+        <text x="431" y="106" font-size="9.2" font-weight="700" fill="${C.green}">pₚ</text>
+        <text x="376" y="92" font-size="9.2" font-weight="700" fill="${C.violet}" text-anchor="end">p(O) (huyền)</text>`;
       if (st > 0) svg += `<text x="320" y="151" font-size="9.3" font-weight="700" fill="${C.red}">① Kₚ + K(O) = 6.0 − 1.2 = 4.8 MeV</text>`;
       if (st > 1) svg += `<text x="320" y="166" font-size="9.3" font-weight="700" fill="${C.blue}">② 17·K(O) = 4·K(α) + 1·Kₚ</text>`;
       if (st > 2) svg += `<text x="320" y="181" font-size="9.3" font-weight="700" fill="${C.violet}">③ 17(4.8 − Kₚ) = 24 + Kₚ ⇒ 18Kₚ=57.6</text>`;
@@ -3056,7 +3260,7 @@
   ], {
     header: 'CĐ 307 · Bài 1 — Mặt Cắt Khúc Cua Đường Cao Tốc Nghiêng (tan θ = 0.50, R = 90 m, μ = 1/3)',
     sliderLabel: 'Tốc độ vào cua v',
-    min: 15, max: 34, step: 1, init: 24, stage4Val: 30,
+    min: 22, max: 34, step: 1, init: 25, stage4Val: 30,
     fmtVal: (v) => `${v} m/s`,
     render: (st, v) => {
       const aCent = (v * v) / 90;
@@ -3065,12 +3269,14 @@
       const downSlope = v > vIdeal;
       const gx = 190;
       const gy = 131;
-      const fScale = Math.min(38, Math.abs(v * v - 450) * 0.08);
+      const fLen = Math.min(38, 14 + (v - 21.2) * 2.1);
       let svg = `<rect x="22" y="210" width="276" height="10" fill="url(#hatchGnd)"/>
         <line x1="22" y1="210" x2="298" y2="210" stroke="${C.fg}" stroke-width="1.8"/>
-        <line x1="32" y1="64" x2="32" y2="210" stroke="${C.violet}" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="32" y1="60" x2="32" y2="210" stroke="${C.violet}" stroke-width="1.5" stroke-dasharray="4,3"/>
         <circle cx="32" cy="131" r="3.5" fill="${C.violet}"/>
-        <text x="24" y="54" font-size="9.5" font-weight="700" fill="${C.fg}">Tâm cua O · R = 90 m, g = 10 m/s²</text>
+        <text x="22" y="52" font-size="9.3" font-weight="700" fill="${C.violet}">Trục tâm O</text>
+        <line x1="238" y1="64" x2="${(238 - Math.min(84, aCent * 6.2)).toFixed(1)}" y2="64" stroke="${C.green}" stroke-width="2.1" stroke-dasharray="4.5,2.5" marker-end="url(#arrG)"/>
+        <text x="196" y="53" font-size="9.2" font-weight="800" fill="${C.green}" text-anchor="middle">a(ht) = v²/R → tâm O</text>
         <polygon points="72,210 292,210 292,100" fill="rgba(2,132,199,0.14)" stroke="${C.blue}" stroke-width="2"/>
         <line x1="72" y1="210" x2="292" y2="100" stroke="${C.blue}" stroke-width="2.6"/>
         <path d="M 112 210 A 40 40 0 0 0 108 192" fill="none" stroke="${C.blue}" stroke-width="1.6"/>
@@ -3083,24 +3289,15 @@
           <circle cx="-15" cy="-12" r="2" fill="${C.red}"/>
           <circle cx="15" cy="-12" r="2" fill="${C.red}"/>
         </g>
-        <circle cx="${gx}" cy="${gy}" r="3.4" fill="${C.fg}"/>
-        ${arrow(gx, gy, gx, gy + 48, 'A', 2.2)}
-        <text x="${gx + 6}" y="${gy + 46}" font-size="9.4" font-weight="700" fill="${C.amber}">mg</text>
-        ${arrow(gx, gy, gx - 24, gy - 48, 'B', 2.2)}
-        <text x="${gx - 38}" y="${gy - 46}" font-size="9.5" font-weight="700" fill="${C.blue}">N</text>`;
-      if (fScale > 2) {
-        if (downSlope) {
-          svg += arrow(194, 146, 194 - 0.894 * fScale, 146 + 0.447 * fScale, 'R', 2.2);
-          svg += `<text x="134" y="164" font-size="9.4" font-weight="700" fill="${C.red}">fₘₛ</text>`;
-        } else {
-          svg += arrow(194, 146, 194 + 0.894 * (fScale + 12), 146 - 0.447 * (fScale + 12), 'R', 2.0);
-          svg += `<text x="228" y="140" font-size="9.4" font-weight="700" fill="${C.red}">fₘₛ</text>`;
-        }
-      }
+        <circle cx="${gx}" cy="${gy}" r="3.5" fill="${C.fg}"/>
+        ${arrow(gx, gy, gx, gy + 48, 'A', 2.3)}
+        <text x="${gx + 7}" y="${gy + 46}" font-size="9.4" font-weight="800" fill="${C.amber}">P = mg</text>
+        ${arrow(gx, gy, gx - 22, gy - 44, 'B', 2.3)}
+        <text x="${gx - 28}" y="${gy - 40}" font-size="9.5" font-weight="800" fill="${C.blue}" text-anchor="end">N</text>
+        ${arrow(gx, gy, gx - 0.8944 * fLen, gy + 0.4472 * fLen, 'R', 2.3)}
+        <text x="${(gx - 0.8944 * fLen - 5).toFixed(1)}" y="${(gy + 0.4472 * fLen - 4).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.red}" text-anchor="end">fₘₛ</text>`;
       if (st > 0) {
-        svg += `<line x1="32" y1="${gy}" x2="${gx}" y2="${gy}" stroke="${C.green}" stroke-width="1.2" stroke-dasharray="3,3"/>`;
-        svg += arrow(gx, gy, gx - Math.min(68, aCent * 5.2), gy, 'G', 2.3);
-        svg += `<text x="74" y="123" font-size="9.4" font-weight="700" fill="${C.green}">F(ht)=mv²/R</text>`;
+        svg += `<line x1="32" y1="${gy}" x2="${gx}" y2="${gy}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="3,3"/>`;
       }
       svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Cân Bằng Lực Mặt Cua Nghiêng</text>
@@ -3219,8 +3416,8 @@
       const tTop = (k - 5) * mg;
       const slack = k < 5.0;
       const ox = 176;
-      const oy = 134;
-      const R = 58;
+      const oy = 138;
+      const R = 54;
       const hK = Math.round((k / 7.5) * 116);
       let svg = `<rect x="28" y="76" width="18" height="116" rx="4" fill="${C.alt}" stroke="${C.border}"/>
         <rect x="28" y="${192 - hK}" width="18" height="${hK}" rx="4" fill="rgba(2,132,199,0.30)" stroke="${C.blue}"/>
@@ -3232,16 +3429,17 @@
         <circle cx="${ox}" cy="${oy}" r="3.8" fill="${C.fg}"/>
         <text x="${ox + 8}" y="${oy + 4}" font-size="9.5" font-weight="700" fill="${C.fg}">O (ℓ = 0.80 m)</text>
         <circle cx="${ox}" cy="${oy - R}" r="8" fill="${slack ? 'rgba(220,38,38,0.28)' : 'rgba(124,58,237,0.24)'}" stroke="${slack ? C.red : C.violet}" stroke-width="1.8"/>
-        <text x="${ox - 54}" y="${oy - R + 4}" font-size="9.4" font-weight="700" fill="${C.violet}">Đỉnh B</text>
+        <text x="${ox}" y="${oy - R - 13}" font-size="9.4" font-weight="800" fill="${C.violet}" text-anchor="middle">Đỉnh B</text>
         ${arrow(ox, oy - R + 8, ox, oy - R + 28, 'A', 2.0)}
+        <text x="${ox - 6}" y="${oy - R + 25}" font-size="9.1" font-weight="700" fill="${C.amber}" text-anchor="end">mg</text>
         ${!slack && tTop > 0.2 ? arrow(ox + 5, oy - R + 8, ox + 5, oy - R + 12 + tTop * 1.4, 'V', 2.0) : ''}
         ${arrow(ox - 8, oy - R, ox - 36, oy - R, 'B', 1.8)}
         <circle cx="${ox}" cy="${oy + R}" r="8.5" fill="rgba(5,150,105,0.26)" stroke="${C.green}" stroke-width="1.8"/>
         <text x="${ox - 54}" y="${oy + R + 4}" font-size="9.4" font-weight="700" fill="${C.green}">Đáy A</text>
-        ${arrow(ox, oy + R - 8, ox, oy + R - 16 - Math.min(36, tBot * 0.8), 'G', 2.5)}
-        <text x="${ox + 8}" y="${oy + R - 20}" font-size="9.4" font-weight="700" fill="${C.green}">T(đáy)</text>
-        ${arrow(ox, oy + R + 8, ox, oy + R + 27, 'A', 2.0)}
-        <text x="${ox + 8}" y="${oy + R + 25}" font-size="9.3" font-weight="700" fill="${C.amber}">mg</text>
+        ${arrow(ox, oy + R - 8, ox, oy + R - 16 - Math.min(34, tBot * 0.75), 'G', 2.5)}
+        <text x="${ox + 8}" y="${oy + R - 18}" font-size="9.4" font-weight="700" fill="${C.green}">T(đáy)</text>
+        ${arrow(ox, oy + R + 8, ox, oy + R + 26, 'A', 2.0)}
+        <text x="${ox + 8}" y="${oy + R + 24}" font-size="9.3" font-weight="700" fill="${C.amber}">mg</text>
         ${arrow(ox + 9, oy + R, ox + 46, oy + R, 'B', 2.1)}`;
       svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Đối Chiếu Đáy A &amp; Đỉnh B</text>
@@ -3267,7 +3465,7 @@
 
   registerVariant('307-4', 'Mô Hình Quả Bóng Heli Nghiêng Tiến Về Trước Trong Toa Tàu Tăng Tốc', [
     '🖼️ <b>Bước 0/4:</b> Toa tàu kín tăng tốc ngang <code>a = 7.5 m/s²</code> (<code>g = 10 m/s²</code>); bóng heli <code>V = 8.0 L, m = 4.0 g</code> buộc dây xuống sàn trong không khí <code>ρ₀ = 1.25 kg/m³</code>.',
-    '👣 <b>Bước 1/4:</b> Trong hệ quy chiếu toa xe, trường trọng lực hiệu dụng <code>g⃗<sub>hd</sub> = g⃗ − a⃗</code> hướng <b>xuống và lùi về sau</b> nên lực đẩy Ác-si-mét hướng <b>lên và tiến về trước</b>!',
+    '👣 <b>Bước 1/4:</b> Trong hệ quy chiếu toa xe, trường trọng lực hiệu dụng <code>g<sub>hd</sub> = g − a</code> hướng <b>xuống và lùi về sau</b> nên lực đẩy Ác-si-mét hướng <b>lên và tiến về trước</b>!',
     '🔎 <b>Bước 2/4:</b> Độ lớn gia tốc trọng trường biểu kiến tạo bộ ba Pythagore: <code>g<sub>hd</sub> = √(g² + a²) = √(10² + 7.5²) = 12.5 m/s²</code>.',
     '📐 <b>Bước 3/4:</b> Khối lượng không khí bị chiếm chỗ là <code>ρ₀V = 10.0 g &gt; m = 4.0 g</code>; cân bằng dọc sợi dây cho <code>T = (ρ₀V − m)·g<sub>hd</sub></code>.',
     '🎯 <b>Bước 4/4:</b> Thay <code>ρ₀V − m = 6.0 g = 0.0060 kg</code> nhân <code>12.5 m/s²</code> thu được lực căng dây <b>T = 0.075 N = 75 mN</b>!'
@@ -3357,33 +3555,41 @@
       const y20 = ySlit + 2 * r20;
       const y22 = ySlit + 2 * r22;
       let svg = `<rect x="126" y="48" width="172" height="178" rx="6" fill="rgba(2,132,199,0.07)" stroke="${C.border}"/>
-        <line x1="26" y1="68" x2="114" y2="68" stroke="${C.red}" stroke-width="2.8"/>
-        <line x1="26" y1="100" x2="114" y2="100" stroke="${C.blue}" stroke-width="2.8"/>
-        ${arrow(48, 70, 48, 97, 'R', 1.5)}
-        ${arrow(88, 70, 88, 97, 'R', 1.5)}
-        <circle cx="68" cy="78" r="2.2" fill="${C.violet}"/>
-        <circle cx="68" cy="90" r="2.2" fill="${C.violet}"/>
-        <text x="26" y="57" font-size="9.4" font-weight="700" fill="${C.fg}">Lọc Wien (E ⊥ B₁)</text>
-        ${arrow(20, ySlit, 124, ySlit, 'G', 2.2)}
+        <line x1="24" y1="68" x2="114" y2="68" stroke="${C.red}" stroke-width="2.8"/>
+        <line x1="24" y1="100" x2="114" y2="100" stroke="${C.blue}" stroke-width="2.8"/>
+        <text x="30" y="64" font-size="9.0" font-weight="800" fill="${C.red}">+     +     +</text>
+        <text x="30" y="111" font-size="9.0" font-weight="800" fill="${C.blue}">−     −     −</text>
+        ${arrow(44, 70, 44, 97, 'R', 1.5)}
+        ${arrow(94, 70, 94, 97, 'R', 1.5)}
+        <circle cx="69" cy="76" r="4.2" fill="none" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="66.2" y1="73.2" x2="71.8" y2="78.8" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="71.8" y1="73.2" x2="66.2" y2="78.8" stroke="${C.violet}" stroke-width="1.2"/>
+        <circle cx="69" cy="92" r="4.2" fill="none" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="66.2" y1="89.2" x2="71.8" y2="94.8" stroke="${C.violet}" stroke-width="1.2"/>
+        <line x1="71.8" y1="89.2" x2="66.2" y2="94.8" stroke="${C.violet}" stroke-width="1.2"/>
+        <text x="22" y="51" font-size="9.2" font-weight="700" fill="${C.fg}">Lọc Wien (E↓ ⊥ B₁⊗)</text>
+        ${arrow(18, ySlit, 124, ySlit, 'G', 2.2)}
         <line x1="126" y1="48" x2="126" y2="${ySlit - 5}" stroke="${C.fg}" stroke-width="3"/>
         <line x1="126" y1="${ySlit + 5}" x2="126" y2="226" stroke="${C.fg}" stroke-width="3"/>
-        <rect x="119" y="138" width="7" height="84" rx="1.5" fill="rgba(217,119,6,0.32)" stroke="${C.amber}" stroke-width="1.3"/>
-        <circle cx="236" cy="96" r="6" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="232" y1="92" x2="240" y2="100" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="240" y1="92" x2="232" y2="100" stroke="${C.violet}" stroke-width="1.3"/>
-        <circle cx="264" cy="148" r="6" fill="none" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="260" y1="144" x2="268" y2="152" stroke="${C.violet}" stroke-width="1.3"/>
-        <line x1="268" y1="144" x2="260" y2="152" stroke="${C.violet}" stroke-width="1.3"/>
-        <text x="208" y="65" font-size="9.4" font-weight="700" fill="${C.violet}">Buồng B₂=${b2.toFixed(2)}T</text>
+        <rect x="119" y="136" width="7" height="86" rx="1.5" fill="rgba(217,119,6,0.32)" stroke="${C.amber}" stroke-width="1.3"/>
+        <circle cx="234" cy="96" r="6" fill="none" stroke="${C.violet}" stroke-width="1.4"/>
+        <circle cx="234" cy="96" r="1.8" fill="${C.violet}"/>
+        <circle cx="264" cy="146" r="6" fill="none" stroke="${C.violet}" stroke-width="1.4"/>
+        <circle cx="264" cy="146" r="1.8" fill="${C.violet}"/>
+        <circle cx="226" cy="186" r="6" fill="none" stroke="${C.violet}" stroke-width="1.4"/>
+        <circle cx="226" cy="186" r="1.8" fill="${C.violet}"/>
+        <text x="192" y="65" font-size="9.3" font-weight="700" fill="${C.violet}">Buồng B₂ ⊙ = ${b2.toFixed(2)} T</text>
         <path d="M 126 ${ySlit} A ${r20.toFixed(1)} ${r20.toFixed(1)} 0 0 1 126 ${y20.toFixed(1)}" fill="none" stroke="${C.blue}" stroke-width="2.2"/>
         <path d="M 126 ${ySlit} A ${r22.toFixed(1)} ${r22.toFixed(1)} 0 0 1 126 ${y22.toFixed(1)}" fill="none" stroke="${C.red}" stroke-width="2.3"/>
         <circle cx="126" cy="${y20.toFixed(1)}" r="3.6" fill="${C.blue}"/>
         <circle cx="126" cy="${y22.toFixed(1)}" r="3.6" fill="${C.red}"/>
-        <text x="64" y="${(y20 - 3).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.blue}">²⁰Ne⁺</text>
-        <text x="64" y="${(y22 + 9).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.red}">²²Ne⁺</text>`;
+        <text x="24" y="${(y20 - 2).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.blue}">²⁰Ne⁺</text>
+        <text x="24" y="${(y22 + 9).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.red}">²²Ne⁺</text>`;
       if (st > 1) {
-        svg += `<line x1="136" y1="${y20.toFixed(1)}" x2="136" y2="${y22.toFixed(1)}" stroke="${C.green}" stroke-width="2"/>
-          <text x="142" y="${((y20 + y22) / 2 + 4).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.green}">Δd</text>`;
+        svg += `<line x1="104" y1="${y20.toFixed(1)}" x2="116" y2="${y20.toFixed(1)}" stroke="${C.green}" stroke-width="1.3"/>
+          <line x1="104" y1="${y22.toFixed(1)}" x2="116" y2="${y22.toFixed(1)}" stroke="${C.green}" stroke-width="1.3"/>
+          <line x1="107" y1="${y20.toFixed(1)}" x2="107" y2="${y22.toFixed(1)}" stroke="${C.green}" stroke-width="2"/>
+          <text x="101" y="${((y20 + y22) / 2 + 3.5).toFixed(1)}" font-size="9.4" font-weight="800" fill="${C.green}" text-anchor="end">Δd</text>`;
       }
       svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Phân Tách Khối Phổ Đồng Vị</text>
@@ -3443,14 +3649,17 @@
       }
       const xCur = 190 + (n / 80) * 100;
       const yCur = 196 - (kMev / 4.0) * 118;
-      let svg = `<path d="M 92 60 A 62 62 0 0 0 92 184 Z" fill="rgba(2,132,199,0.13)" stroke="${C.blue}" stroke-width="2"/>
-        <path d="M 100 60 A 62 62 0 0 1 100 184 Z" fill="rgba(124,58,237,0.13)" stroke="${C.violet}" stroke-width="2"/>
-        <path d="${spiral}" fill="none" stroke="${C.amber}" stroke-width="1.9"/>
+      let svg = `<path d="M 92 62 A 60 60 0 0 0 92 182 Z" fill="rgba(2,132,199,0.13)" stroke="${C.blue}" stroke-width="2"/>
+        <path d="M 100 62 A 60 60 0 0 1 100 182 Z" fill="rgba(124,58,237,0.13)" stroke="${C.violet}" stroke-width="2"/>
+        <circle cx="58" cy="92" r="5" fill="none" stroke="${C.violet}" stroke-width="1.3"/><circle cx="58" cy="92" r="1.5" fill="${C.violet}"/>
+        <circle cx="134" cy="92" r="5" fill="none" stroke="${C.violet}" stroke-width="1.3"/><circle cx="134" cy="92" r="1.5" fill="${C.violet}"/>
+        <text x="96" y="52" font-size="9.2" font-weight="700" fill="${C.violet}" text-anchor="middle">B ⊙ · p⁺ (+e) xoắn KĐH</text>
+        <path d="${spiral}" fill="none" stroke="${C.amber}" stroke-width="1.9" marker-end="url(#arrA)"/>
         <circle cx="${cx}" cy="${cy}" r="3.2" fill="${C.red}"/>
-        <text x="52" y="126" font-size="9.5" font-weight="800" fill="${C.blue}">D₁</text>
-        <text x="130" y="126" font-size="9.5" font-weight="800" fill="${C.violet}">D₂</text>
-        <line x1="92" y1="184" x2="92" y2="206" stroke="${C.fg}" stroke-width="1.6"/>
-        <line x1="100" y1="184" x2="100" y2="206" stroke="${C.fg}" stroke-width="1.6"/>
+        <text x="48" y="132" font-size="9.5" font-weight="800" fill="${C.blue}">D₁</text>
+        <text x="132" y="132" font-size="9.5" font-weight="800" fill="${C.violet}">D₂</text>
+        <line x1="92" y1="182" x2="92" y2="206" stroke="${C.fg}" stroke-width="1.6"/>
+        <line x1="100" y1="182" x2="100" y2="206" stroke="${C.fg}" stroke-width="1.6"/>
         <circle cx="96" cy="214" r="9" fill="${C.card}" stroke="${C.red}" stroke-width="1.6"/>
         <path d="M 90 214 Q 93 209 96 214 T 102 214" fill="none" stroke="${C.red}" stroke-width="1.4"/>
         <text x="110" y="218" font-size="9.2" font-weight="700" fill="${C.red}">~25 kV</text>
@@ -3485,8 +3694,8 @@
   });
 
   registerVariant('308-3', 'Mô Hình Phối Cảnh 3D Quỹ Đạo Đinh Ốc (Helix) Của Electron Trong Từ Trường', [
-    '🖼️ <b>Bước 0/4:</b> Electron (<code>e/m = 1.76×10¹¹ C/kg</code>) bay vào từ trường đều <code>B = 2.50×10⁻³ T</code> với <code>v = 3.52×10⁷ m/s</code> hợp góc <code>α = 30°</code> với <code>B⃗</code>.',
-    '👣 <b>Bước 1/4:</b> Phân tích vận tốc thành <code>v<sub>∥</sub> = v·cos α</code> dọc theo <code>B⃗</code> (trôi thẳng đều) và <code>v<sub>⊥</sub> = v·sin α</code> vuông góc với <code>B⃗</code> (quay tròn đều)!',
+    '🖼️ <b>Bước 0/4:</b> Electron (<code>e/m = 1.76×10¹¹ C/kg</code>) bay vào từ trường đều <code>B = 2.50×10⁻³ T</code> với <code>v = 3.52×10⁷ m/s</code> hợp góc <code>α = 30°</code> với <code>B</code>.',
+    '👣 <b>Bước 1/4:</b> Phân tích vận tốc thành <code>v<sub>∥</sub> = v·cos α</code> dọc theo <code>B</code> (trôi thẳng đều) và <code>v<sub>⊥</sub> = v·sin α</code> vuông góc với <code>B</code> (quay tròn đều)!',
     '🔎 <b>Bước 2/4:</b> Chỉ thành phần vuông góc <code>v<sub>⊥</sub></code> sinh lực Lorentz hướng tâm: <code>e·v<sub>⊥</sub>·B = m·v<sub>⊥</sub>² / R</code>.',
     '📐 <b>Bước 3/4:</b> Bán kính mặt trụ đinh ốc là <code>R = (v·sin α) / [(e/m)·B]</code> với <code>v / [(e/m)·B] = 0.080 m = 8.0 cm</code>.',
     '🎯 <b>Bước 4/4:</b> Với góc bắn <code>α = 30°</code> (<code>sin 30° = 0.50</code>), bán kính hình trụ xoắn ốc là <b>R = 8.0 × 0.50 = 4.0 cm</b>!'
@@ -3501,30 +3710,42 @@
       const hCm = 2 * Math.PI * 8.0 * Math.cos(rad);
       const rPx = 16 + 38 * Math.sin(rad);
       const cy = 140;
-      let helix = '';
-      for (let i = 0; i <= 120; i++) {
-        const u = i / 120;
+      let helixFront = '';
+      let helixBack = '';
+      let prevFront = null;
+      for (let i = 0; i <= 140; i++) {
+        const u = i / 140;
         const phi = u * 3.5 * 2 * Math.PI;
         const px = 56 + u * 204 - 9 * Math.sin(phi);
         const py = cy - rPx * Math.cos(phi);
-        helix += (i === 0 ? 'M ' : ' L ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+        const isFront = Math.sin(phi) >= 0;
+        if (isFront) {
+          helixFront += (prevFront === true ? ' L ' : ' M ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+        } else {
+          helixBack += (prevFront === false ? ' L ' : ' M ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+        prevFront = isFront;
       }
       const p1x = 56 + (1 / 3.5) * 204;
       const p2x = 56 + (2 / 3.5) * 204;
+      const uMidF = 1.25 / 3.5;
+      const xMidF = 56 + uMidF * 204 - 9;
       let svg = `<ellipse cx="56" cy="${cy}" rx="10" ry="${rPx.toFixed(1)}" fill="rgba(2,132,199,0.08)" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
         <ellipse cx="260" cy="${cy}" rx="10" ry="${rPx.toFixed(1)}" fill="rgba(2,132,199,0.08)" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3,2"/>
         <line x1="56" y1="${(cy - rPx).toFixed(1)}" x2="260" y2="${(cy - rPx).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="4,3"/>
         <line x1="56" y1="${(cy + rPx).toFixed(1)}" x2="260" y2="${(cy + rPx).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="4,3"/>
+        <path d="${helixBack.trim()}" fill="none" stroke="${C.violet}" stroke-width="1.5" stroke-dasharray="3,2" stroke-opacity="0.55"/>
         ${arrow(30, cy, 294, cy, 'B', 1.8)}
-        <text x="240" y="${cy + 16}" font-size="9.3" font-weight="700" fill="${C.blue}">B = 2.5 mT</text>
-        <path d="${helix}" fill="none" stroke="${C.violet}" stroke-width="2.3"/>
+        <text x="238" y="${cy + 15}" font-size="9.3" font-weight="700" fill="${C.blue}">B = 2.5 mT</text>
+        <path d="${helixFront.trim()}" fill="none" stroke="${C.violet}" stroke-width="2.5"/>
+        ${arrow(xMidF - 2, cy - 8, xMidF + 3, cy + 10, 'V', 2.0)}
         <circle cx="56" cy="${(cy - rPx).toFixed(1)}" r="4.2" fill="${C.amber}" stroke="${C.fg}"/>
-        ${arrow(56, cy - rPx, 56 + 32 * Math.cos(rad), cy - rPx - 22 * Math.sin(rad), 'A', 2.0)}
-        <text x="30" y="60" font-size="9.4" font-weight="700" fill="${C.amber}">v (α = ${deg}°)</text>
+        ${arrow(56, cy - rPx, 56 + 26 * Math.cos(rad), cy - rPx + 14 * Math.sin(rad), 'A', 2.0)}
+        <text x="24" y="58" font-size="9.3" font-weight="700" fill="${C.amber}">e⁻(−e), v (α=${deg}°)</text>
         ${arrow(p1x, cy, p1x, cy - rPx, 'R', 2.0)}
         <text x="${(p1x + 5).toFixed(1)}" y="${(cy - rPx * 0.45).toFixed(1)}" font-size="9.5" font-weight="800" fill="${C.red}">R</text>
         <line x1="${p1x.toFixed(1)}" y1="62" x2="${p2x.toFixed(1)}" y2="62" stroke="${C.green}" stroke-width="1.7" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
-        <text x="${((p1x + p2x) / 2).toFixed(1)}" y="54" font-size="9.3" font-weight="700" fill="${C.green}" text-anchor="middle">Bước ốc h</text>`;
+        <text x="${((p1x + p2x) / 2).toFixed(1)}" y="53" font-size="9.3" font-weight="700" fill="${C.green}" text-anchor="middle">Bước ốc h</text>`;
       svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Phân Tích Chuyển Động 3D</text>
         <text x="324" y="77" font-size="9.4" fill="${C.red}">Bán kính trụ thử: R = ${rCm.toFixed(2)} cm</text>
@@ -3549,7 +3770,7 @@
 
   registerVariant('308-4', 'Mô Hình 3D Bản Bán Dẫn Cảm Biến Hall & Cân Bằng Điện Trường Ngang E(H)', [
     '🖼️ <b>Bước 0/4:</b> Bản bán dẫn Hall bề dày <code>d = 0.50 mm</code> đặt vuông góc từ trường <code>B = 0.80 T</code>, dòng điện <code>I = 40 mA</code>, mật độ hạt tải <code>n = 2.50×10²¹ m⁻³</code>.',
-    '👣 <b>Bước 1/4:</b> Lực từ Lorentz đẩy các hạt tải điện dạt sang mép bên của bản, tích tụ điện tích tạo điện trường ngang Hall <code>E⃗<sub>H</sub></code>!',
+    '👣 <b>Bước 1/4:</b> Lực từ Lorentz đẩy các hạt tải điện dạt sang mép bên của bản, tích tụ điện tích tạo điện trường ngang Hall <code>E<sub>H</sub></code>!',
     '🔎 <b>Bước 2/4:</b> Khi ổn định, lực điện ngang cân bằng lực từ: <code>e·E<sub>H</sub> = e·v<sub>d</sub>·B ⇒ U<sub>H</sub> = E<sub>H</sub>·w = v<sub>d</sub>·B·w</code>.',
     '📐 <b>Bước 3/4:</b> Thay tốc độ trôi <code>v<sub>d</sub> = I / (n·e·w·d)</code> thì bề rộng <code>w</code> tự giản ước sạch: <code>U<sub>H</sub> = (I·B) / (n·e·d)</code>!',
     '🎯 <b>Bước 4/4:</b> Thay số SI <code>(0.040 × 0.80) / (2.50×10²¹ × 1.60×10⁻¹⁹ × 0.50×10⁻³)</code> chốt <b>U<sub>H</sub> = 0.160 V = 160 mV</b>!'
@@ -3571,14 +3792,14 @@
         ${arrow(22, 120, 68, 120, 'G', 2.4)}
         <text x="22" y="110" font-size="9.4" font-weight="700" fill="${C.green}">I=${i}mA</text>
         ${arrow(238, 108, 282, 108, 'G', 2.2)}
-        <path d="M 82 108 Q 124 109 148 122" fill="none" stroke="${C.amber}" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arrA)"/>
-        <text x="74" y="138" font-size="9.3" font-weight="800" fill="${C.red}">+   +   +   +</text>
-        <text x="114" y="102" font-size="9.3" font-weight="800" fill="${C.blue}">−   −   −   −</text>
-        ${arrow(168, 121, 192, 97, 'R', 1.9)}
-        <text x="196" y="108" font-size="9.2" font-weight="700" fill="${C.red}">E(H)</text>
+        <path d="M 76 115 Q 116 109 146 96" fill="none" stroke="${C.amber}" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arrA)"/>
+        <text x="108" y="102" font-size="9.3" font-weight="800" fill="${C.red}">+   +   +   +</text>
+        <text x="74" y="138" font-size="9.3" font-weight="800" fill="${C.blue}">−   −   −   −</text>
+        ${arrow(192, 97, 168, 121, 'R', 2.0)}
+        <text x="196" y="109" font-size="9.2" font-weight="700" fill="${C.red}">E(H)</text>
         <text x="22" y="158" font-size="9.2" font-weight="700" fill="${C.fg}">d = 0.50 mm</text>
-        <polyline points="136,144 136,198 142,198" fill="none" stroke="${C.red}" stroke-width="1.6"/>
-        <polyline points="172,92 172,76 266,76 266,198 178,198" fill="none" stroke="${C.blue}" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <polyline points="136,144 136,198 142,198" fill="none" stroke="${C.blue}" stroke-width="1.6"/>
+        <polyline points="172,92 172,76 266,76 266,198 178,198" fill="none" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="3,2"/>
         <circle cx="160" cy="198" r="18" fill="${C.card}" stroke="${C.amber}" stroke-width="2"/>
         <line x1="160" y1="204" x2="${(160 + 13 * Math.sin(needleAng)).toFixed(1)}" y2="${(204 - 13 * Math.cos(needleAng)).toFixed(1)}" stroke="${C.red}" stroke-width="2"/>
         <circle cx="160" cy="204" r="2.2" fill="${C.fg}"/>
@@ -3593,14 +3814,14 @@
       if (st === 4) svg += ansBadge(324, 194, 168, 'U(H) = 160 mV (I = 40 mA)');
       const banners = [
         'Tăng dòng nuôi I từ 15 mA lên 60 mA để quan sát kim milivôn kế Hall lệch tuyến tính theo tích I·B!',
-        'Lực Lorentz làm lệch hạt tải sang mép trước cho tới khi lực điện E(H) cản ngang cân bằng hoàn toàn.',
+        'Theo I × B (I sang phải, B thẳng đứng xuống), hạt tải +e dạt về mép sau (+) tạo E(H) hướng về mép trước (−)!',
         'Nhân E(H) với bề rộng w để tính U(H) = v·B·w làm triệt tiêu bề rộng w trong công thức I = n·e·w·d·v!',
         'Bán dẫn có mật độ hạt tải n nhỏ hơn kim loại hàng triệu lần nên cho tín hiệu U(H) lớn gấp hàng triệu lần.',
         'Tại I = 40 mA, d = 0.50 mm: U(H) = 0.032 / 0.200 = 0.160 V = 160 mV!'
       ];
       const ro = st === 4
         ? `<b>Kết luận Bước 4:</b> Với <code>I = 40 mA, B = 0.80 T, d = 0.50 mm</code>, hiệu điện thế Hall ổn định đạt <code>U<sub>H</sub> = 160 mV</code>.`
-        : `<b>Thử dòng điện I = ${i} mA:</b> Thế cân bằng ngang giữa hai mép bên đạt <code>U<sub>H</sub> = ${uhMv.toFixed(0)} mV</code> (chỉ phụ thuộc bề dày <code>d</code> dọc theo <code>B⃗</code>).`;
+        : `<b>Thử dòng điện I = ${i} mA:</b> Thế cân bằng ngang giữa hai mép bên đạt <code>U<sub>H</sub> = ${uhMv.toFixed(0)} mV</code> (chỉ phụ thuộc bề dày <code>d</code> dọc theo <code>B</code>).`;
       return { svg, banner: banners[st], readout: ro };
     }
   });
@@ -3709,23 +3930,23 @@
         <line x1="34" y1="172" x2="268" y2="172" stroke="${C.fg}" stroke-width="2"/>
         <line x1="268" y1="172" x2="296" y2="172" stroke="${C.muted}" stroke-width="2" stroke-dasharray="4,3"/>`;
       [0, 1, 2].forEach((idx) => {
-        const x0 = 38 + idx * 76;
-        svg += `<line x1="${x0}" y1="78" x2="${x0 + 14}" y2="78" stroke="${C.fg}" stroke-width="2"/>
-          <rect x="${x0 + 14}" y="70" width="40" height="16" rx="3" fill="${C.alt}" stroke="${C.blue}" stroke-width="1.8"/>
-          <text x="${x0 + 34}" y="82" font-size="9.2" font-weight="700" fill="${C.blue}" text-anchor="middle">4Ω</text>
-          <line x1="${x0 + 54}" y1="78" x2="${x0 + 76}" y2="78" stroke="${C.fg}" stroke-width="2"/>
-          <line x1="${x0 + 68}" y1="78" x2="${x0 + 68}" y2="106" stroke="${C.fg}" stroke-width="2"/>
-          <rect x="${x0 + 60}" y="106" width="16" height="38" rx="3" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.8"/>
-          <text x="${x0 + 68}" y="129" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">3</text>
-          <line x1="${x0 + 68}" y1="144" x2="${x0 + 68}" y2="172" stroke="${C.fg}" stroke-width="2"/>
-          <circle cx="${x0 + 68}" cy="78" r="2.8" fill="${C.fg}"/>
-          <circle cx="${x0 + 68}" cy="172" r="2.8" fill="${C.fg}"/>`;
+        const x0 = 36 + idx * 78;
+        svg += `<line x1="${x0}" y1="78" x2="${x0 + 10}" y2="78" stroke="${C.fg}" stroke-width="2"/>
+          <rect x="${x0 + 10}" y="70" width="34" height="16" rx="3" fill="${C.card}" stroke="${C.blue}" stroke-width="1.8"/>
+          <text x="${x0 + 27}" y="82" font-size="9.2" font-weight="700" fill="${C.blue}" text-anchor="middle">4Ω</text>
+          <line x1="${x0 + 44}" y1="78" x2="${x0 + 78}" y2="78" stroke="${C.fg}" stroke-width="2"/>
+          <line x1="${x0 + 62}" y1="78" x2="${x0 + 62}" y2="108" stroke="${C.fg}" stroke-width="2"/>
+          <rect x="${x0 + 50}" y="108" width="24" height="34" rx="3" fill="${C.card}" stroke="${C.amber}" stroke-width="1.8"/>
+          <text x="${x0 + 62}" y="129" font-size="9.2" font-weight="700" fill="${C.amber}" text-anchor="middle">3Ω</text>
+          <line x1="${x0 + 62}" y1="142" x2="${x0 + 62}" y2="172" stroke="${C.fg}" stroke-width="2"/>
+          <circle cx="${x0 + 62}" cy="78" r="2.8" fill="${C.fg}"/>
+          <circle cx="${x0 + 62}" cy="172" r="2.8" fill="${C.fg}"/>`;
       });
-      svg += `<line x1="266" y1="78" x2="294" y2="78" stroke="${C.muted}" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="271" y="129" font-size="9.6" font-weight="800" fill="${C.violet}">… ∞</text>`;
+      svg += `<line x1="270" y1="78" x2="296" y2="78" stroke="${C.muted}" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="275" y="129" font-size="9.6" font-weight="800" fill="${C.violet}">… ∞</text>`;
       if (st > 0) {
-        svg += `<rect x="112" y="50" width="189" height="134" rx="6" fill="rgba(124,58,237,0.06)" stroke="${C.violet}" stroke-width="1.8" stroke-dasharray="5,3"/>
-          <text x="206" y="63" font-size="9.3" font-weight="800" fill="${C.violet}" text-anchor="middle">Mạng con tự đồng dạng ≡ R(AB)</text>`;
+        svg += `<rect x="113" y="50" width="188" height="134" rx="6" fill="rgba(124,58,237,0.06)" stroke="${C.violet}" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="207" y="63" font-size="9.3" font-weight="800" fill="${C.violet}" text-anchor="middle">Mạng con tự đồng dạng ≡ R(AB)</text>`;
       }
       const xBar = 52 + ((rn - 5.8) / 1.4) * 210;
       svg += `<line x1="48" y1="210" x2="282" y2="210" stroke="${C.muted}" stroke-width="1.5"/>
@@ -3853,25 +4074,34 @@
         cI += (z === 0 ? 'M ' : ' L ') + `${gx(z).toFixed(1)} ${gy(ez).toFixed(1)}`;
         cU += (z === 0 ? 'M ' : ' L ') + `${gx(z).toFixed(1)} ${gy(1 - ez).toFixed(1)}`;
       }
-      let svg = `<rect x="22" y="46" width="122" height="78" rx="6" fill="${C.card}" stroke="${C.border}"/>
-        <line x1="36" y1="64" x2="36" y2="112" stroke="${C.fg}" stroke-width="1.8"/>
-        <line x1="29" y1="84" x2="43" y2="84" stroke="${C.red}" stroke-width="2.4"/>
-        <line x1="32" y1="90" x2="40" y2="90" stroke="${C.fg}" stroke-width="2.4"/>
-        <line x1="36" y1="64" x2="64" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
-        <rect x="64" y="58" width="36" height="12" rx="2" fill="${C.alt}" stroke="${C.amber}" stroke-width="1.6"/>
-        <line x1="100" y1="64" x2="124" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
-        <line x1="124" y1="64" x2="124" y2="84" stroke="${C.fg}" stroke-width="1.8"/>
-        <line x1="115" y1="84" x2="133" y2="84" stroke="${C.blue}" stroke-width="2.4"/>
-        <line x1="115" y1="91" x2="133" y2="91" stroke="${C.blue}" stroke-width="2.4"/>
-        <line x1="124" y1="91" x2="124" y2="112" stroke="${C.fg}" stroke-width="1.8"/>
-        <line x1="36" y1="112" x2="124" y2="112" stroke="${C.fg}" stroke-width="1.8"/>
-        <text x="46" y="104" font-size="9.2" font-weight="700" fill="${C.fg}">ℰ=100V, 80μF</text>
-        <rect x="22" y="132" width="122" height="96" rx="6" fill="${C.card}" stroke="${C.border}"/>
-        <text x="30" y="148" font-size="9.3" font-weight="700" fill="${C.fg}">Cán cân A : W(C) : Q</text>
-        <rect x="30" y="156" width="${Math.max(4, (aSrc / 800) * 102).toFixed(1)}" height="11" rx="2" fill="${C.violet}"/>
-        <rect x="30" y="176" width="${Math.max(3, (wCap / 800) * 102).toFixed(1)}" height="11" rx="2" fill="${C.blue}"/>
-        <rect x="30" y="196" width="${Math.max(3, (qHeat / 800) * 102).toFixed(1)}" height="11" rx="2" fill="${C.red}"/>
-        <text x="30" y="221" font-size="9.2" font-weight="700" fill="${C.red}">Tím:A · Xanh:W · Đỏ:Q</text>
+      let svg = `<rect x="18" y="42" width="130" height="86" rx="6" fill="${C.card}" stroke="${C.border}"/>
+        <line x1="34" y1="64" x2="34" y2="83" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="25" y1="83" x2="43" y2="83" stroke="${C.red}" stroke-width="2.3"/>
+        <line x1="29" y1="93" x2="39" y2="93" stroke="${C.fg}" stroke-width="3.5"/>
+        <text x="23" y="79" font-size="9.0" font-weight="800" fill="${C.red}">+</text>
+        <line x1="34" y1="93" x2="34" y2="116" stroke="${C.fg}" stroke-width="1.8"/>
+        <text x="44" y="92" font-size="9.0" font-weight="700" fill="${C.red}">ℰ=100V</text>
+        <line x1="34" y1="64" x2="50" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
+        <circle cx="50" cy="64" r="2.2" fill="${C.card}" stroke="${C.fg}" stroke-width="1.3"/>
+        <circle cx="66" cy="64" r="2.2" fill="${C.card}" stroke="${C.fg}" stroke-width="1.3"/>
+        <line x1="51" y1="63" x2="65" y2="63" stroke="${C.green}" stroke-width="2.2"/>
+        <text x="58" y="55" font-size="9.0" font-weight="800" fill="${C.green}" text-anchor="middle">K</text>
+        <line x1="66" y1="64" x2="78" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
+        <rect x="78" y="58" width="36" height="12" rx="2" fill="${C.card}" stroke="${C.amber}" stroke-width="1.7"/>
+        <text x="96" y="54" font-size="9.0" font-weight="700" fill="${C.amber}" text-anchor="middle">R=500Ω</text>
+        <line x1="114" y1="64" x2="128" y2="64" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="128" y1="64" x2="128" y2="83" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="118" y1="83" x2="138" y2="83" stroke="${C.blue}" stroke-width="2.6"/>
+        <line x1="118" y1="93" x2="138" y2="93" stroke="${C.blue}" stroke-width="2.6"/>
+        <line x1="128" y1="93" x2="128" y2="116" stroke="${C.fg}" stroke-width="1.8"/>
+        <line x1="34" y1="116" x2="128" y2="116" stroke="${C.fg}" stroke-width="1.8"/>
+        <text x="115" y="109" font-size="9.0" font-weight="700" fill="${C.blue}" text-anchor="end">C=80μF</text>
+        <rect x="18" y="134" width="130" height="94" rx="6" fill="${C.card}" stroke="${C.border}"/>
+        <text x="26" y="149" font-size="9.3" font-weight="700" fill="${C.fg}">Cán cân A : W(C) : Q</text>
+        <rect x="26" y="157" width="${Math.max(4, (aSrc / 800) * 108).toFixed(1)}" height="11" rx="2" fill="${C.violet}"/>
+        <rect x="26" y="177" width="${Math.max(3, (wCap / 800) * 108).toFixed(1)}" height="11" rx="2" fill="${C.blue}"/>
+        <rect x="26" y="197" width="${Math.max(3, (qHeat / 800) * 108).toFixed(1)}" height="11" rx="2" fill="${C.red}"/>
+        <text x="26" y="221" font-size="9.1" font-weight="700" fill="${C.red}">Tím:A · Xanh:W · Đỏ:Q</text>
         ${arrow(162, 204, 162, 48, 'B', 1.5)}
         ${arrow(162, 198, 298, 198, 'B', 1.5)}
         <line x1="162" y1="${gy(0.5).toFixed(1)}" x2="294" y2="${gy(0.5).toFixed(1)}" stroke="${C.muted}" stroke-width="1.1" stroke-dasharray="3,2"/>
@@ -4135,7 +4365,7 @@
         const py = 74 - 7 * Math.sin(u * 2 * Math.PI * 5);
         gammaWave += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
       }
-      const bx0 = 72;
+      const bx0 = 84;
       const by0 = 198;
       const wMass = 120;
       const hMom = eg * 0.36;
@@ -4156,7 +4386,7 @@
         <rect x="${bx0 + wMass - 9}" y="${by0 - 9}" width="9" height="9" fill="none" stroke="${C.fg}" stroke-width="1.2"/>
         <text x="${bx0 + wMass / 2}" y="${by0 + 15}" font-size="9.3" font-weight="700" fill="${C.blue}" text-anchor="middle">m₁c² = 300 MeV</text>
         <text x="${bx0 + wMass + 8}" y="${(by0 - hMom / 2 + 3).toFixed(1)}" font-size="9.3" font-weight="700" fill="${C.amber}">p₁c=${eg}</text>
-        <text x="${bx0 + 44}" y="${(by0 - hMom * 0.58 - 6).toFixed(1)}" font-size="9.2" font-weight="700" fill="${matched ? C.green : C.violet}" text-anchor="middle">√(300²+p₁²c²)=${e1Hypot.toFixed(0)}</text>`;
+        <text x="138" y="${(by0 - hMom * 0.55 - 12).toFixed(1)}" font-size="9.2" font-weight="700" fill="${matched ? C.green : C.violet}" text-anchor="end">√(300²+p₁²c²)=${e1Hypot.toFixed(0)}</text>`;
       svg += `<rect x="312" y="40" width="192" height="191" rx="8" fill="${C.card}" stroke="${C.border}"/>
         <text x="324" y="58" font-size="10.1" font-weight="700" fill="${C.fg}">Khớp Tam Giác Einstein</text>
         <text x="324" y="77" font-size="9.3" fill="${C.blue}">Ngân sách: 500 − E(γ) = ${e1Budget} MeV</text>
