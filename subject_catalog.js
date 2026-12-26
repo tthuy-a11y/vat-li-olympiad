@@ -1,8 +1,8 @@
 /* ==========================================================================
-   VẬT LÍ OLYMPIAD STUDIO v3.5 — GLOBAL WORLD ARCHIVE & PRECISION SVG EDITION
-   32 Core Topics (128 Problems & 128 5-Stage SVG Virtual Labs) • 12 Exam Sets
+   VẬT LÍ OLYMPIAD STUDIO v6.0 — GLOBAL WORLD ARCHIVE & PRECISION SVG EDITION
+   52 Core Topics (208 Problems & 208 5-Stage SVG Virtual Labs) • 20 Exam Sets
    8 Global Traditions • 20 World Organizations & Open Archives •
-   20 Classic Textbooks • 22 International Physics Competitions
+   20 Classic Textbooks • 24 International Physics Competitions
    ========================================================================== */
 
 window.SUBJECT_CONFIG = {
@@ -38,12 +38,12 @@ window.SUBJECT_CONFIG = {
 };
 
 window.DOMAIN_CATALOG_V15 = [
-  { key: 'mech', order: 1, icon: '①', short: 'Cơ học, Thủy tĩnh & Thiên văn', label: 'Trục 1: Cơ Học, Thủy Tĩnh – Dòng Chảy, Bảo Toàn, Vật Rắn & Thiên Văn Kepler' },
-  { key: 'thermo', order: 2, icon: '②', short: 'Nhiệt học & Nhiệt động', label: 'Trục 2: Nhiệt Học, Chuyển Pha, Khí Lý Tưởng & Chu Trình Nhiệt Động Lực Học' },
-  { key: 'elec', order: 3, icon: '③', short: 'Điện, Từ trường & Lưới mạch', label: 'Trục 3: Mạch Điện, Tĩnh Điện Ảnh Điện, Từ Trường Lorentz, Quá Độ RC & RLC' },
-  { key: 'opt', order: 4, icon: '④', short: 'Quang hình & Giao thoa sóng', label: 'Trục 4: Quang Hình Học, Khúc Xạ – Thấu Kính, Lăng Kính & Giao Thoa Khe Young' },
-  { key: 'wave', order: 5, icon: '⑤', short: 'Dao động, Sóng, Âm & Lượng tử', label: 'Trục 5: Dao Động Cơ, Sóng Âm (dB / Doppler), Lượng Tử & Tương Đối Tính Hẹp' },
-  { key: 'exp', order: 6, icon: '⑥', short: 'Thực nghiệm, Hộp đen & Thứ nguyên', label: 'Trục 6: Phương Pháp Thực Nghiệm, Thước Du Xích, Hộp Đen, Sai Số & Thứ Nguyên Π' }
+  { key: 'mech', order: 1, icon: '①', short: 'Cơ học, Thủy lực & Thiên văn', label: 'Trục 1: Cơ Học, Vận Tốc Tương Đối, Mômen, Bernoulli, Biến Khối Lượng – Coriolis & Thiên Văn' },
+  { key: 'thermo', order: 2, icon: '②', short: 'Nhiệt học, Mao dẫn & Bức xạ', label: 'Trục 2: Nhiệt Học, Nở Nhiệt, Dẫn Nhiệt Fourier, Mao Dẫn Laplace, Chu Trình p–V & Bức Xạ Vật Đen' },
+  { key: 'elec', order: 3, icon: '③', short: 'Điện, Từ, Đẳng thế & Quá độ', label: 'Trục 3: Tĩnh Điện Gauss, Mạch Cầu – Lập Phương Δ↔Y, Trường Lorentz, Ảnh Điện & Quá Độ RC/RL/LC' },
+  { key: 'opt', order: 4, icon: '④', short: 'Quang hình, Quang cụ & Sóng ánh sáng', label: 'Trục 4: Gương Phẳng Quay, Thấu Kính – Mắt – Hiển Vi – Thiên Văn, Bản Mỏng, Cách Tử & Phân Cực' },
+  { key: 'wave', order: 5, icon: '⑤', short: 'Dao động ghép, Sóng, Lượng tử & Vũ trụ', label: 'Trục 5: Dao Động Ghép – Phách Âm, Sóng Âm (dB / Doppler), Hố Thế De Broglie & Tương Đối Tính – Lỗ Đen' },
+  { key: 'exp', order: 6, icon: '⑥', short: 'Thực nghiệm, Hộp đen & Thứ nguyên', label: 'Trục 6: Phương Pháp Thực Nghiệm, Thước Du Xích, Hộp Đen, Sai Số Hồi Quy & Thứ Nguyên Buckingham Π' }
 ];
 
 window.TRADITION_CATALOG_V15 = [
@@ -60,70 +60,90 @@ window.TRADITION_CATALOG_V15 = [
 window.LEVEL_METADATA = {
   1: {
     grade: 1,
-    baseTitle: 'Cấp Độ 1 (Lớp 6–7) — Nền Tảng KHTN & Vật Lí Trẻ Thế Giới: Chuyển Động, Archimedes, Thủy Lực Pascal, Nhiệt, Mạch Điện Sơ Cấp, Gương, Sonar & Đo Lường',
+    baseTitle: 'Cấp Độ 1 (Lớp 6–7 • 13 CĐ • 52 Bài) — Nền Tảng KHTN & Vật Lí Thiếu Niên Quốc Tế: Đồ Thị & Vận Tốc Tương Đối, Archimedes, Pascal, Hooke & Máy Cơ, Nở Nhiệt, Tĩnh Điện – La Bàn, Gương, Sonar, Thiên Văn Eratosthenes & Đo Lường',
     sub: 'Nguồn chuẩn: KHTN GDPT 2018 • Oxford BPhO Junior (JPC) • Physik-Wettbewerb (Đức) • Vanda Global • Kangaroo Science • IJSO Junior',
     color: '#10b981'
   },
   2: {
     grade: 2,
-    baseTitle: 'Cấp Độ 2 (Lớp 8–9) — Chuyên Lý, IJSO & Thực Nghiệm Châu Âu: Ròng Rọc, Bình Thông Nhau – Lưu Lượng, Chuyển Pha, Mạch Cầu, Điện Từ, Thấu Kính, Âm dB & Hộp Đen',
+    baseTitle: 'Cấp Độ 2 (Lớp 8–9 • 15 CĐ • 60 Bài) — Chuyên Lý, IJSO & Thực Nghiệm Châu Âu: Ròng Rọc, Mômen Thang – Khối Lượng Âm, Bình Thông Nhau – Bernoulli – Xi-Phông, Chuyển Pha – Dẫn Nhiệt Fourier, Mạch Cầu – Lập Phương Δ↔Y – Đốt Nhiệt, Gương Quay – Mắt – Kính Thiên Văn, Âm dB & Hộp Đen',
     sub: 'Nguồn chuẩn: Vào 10 Chuyên Lý (KHTN, ĐHSP, PTNK, Ams) • IJSO Quốc tế • EOES Châu Âu • BPhO Intermediate (IPC) • SJPO Singapore • Vseros Gr.8–9',
     color: '#0284c7'
   },
   3: {
     grade: 3,
-    baseTitle: 'Cấp Độ 3 (Lớp 10–11) — Chuyên THPT & Quốc Gia Các Cường Quốc: Va Chạm – Nêm, Tròn – Ném Xiên Cực Trị, Chu Trình p–V, Kirchhoff, Trường Lorentz, Lăng Kính & Dao Động',
+    baseTitle: 'Cấp Độ 3 (Lớp 10–11 • 12 CĐ • 48 Bài) — Chuyên THPT & Quốc Gia Các Cường Quốc: Va Chạm – Nêm, Cua Nghiêng – Phi Quán Tính, Chu Trình p–V, Mao Dẫn Laplace & Độ Ẩm, Kirchhoff, Định Lý Gauss & Điện Môi, Trường Lorentz, Dao Động Ghép – Phách, Lăng Kính – Bản Mỏng – Cách Tử – Phân Cực & Sai Số',
     sub: 'Nguồn chuẩn: Olympic 30/4 & Duyên Hải • AAPT F=ma & USAPhO (Mỹ) • Waterloo SIN (Canada) • Oxford BPhO R1 • CPhO (Trung Quốc) • INPhO (Ấn Độ) • Savchenko',
     color: '#7c3aed'
   },
   4: {
     grade: 4,
-    baseTitle: 'Cấp Độ 4 (Lớp 11–12) — Đỉnh Cao VPhO, EuPhO, APhO, Kvant & IPhO: Vật Rắn – Kepler, Đoạn Nhiệt, Cảm Ứng – RLC, Ảnh Điện – Lưới Vô Hạn, Quang Hệ, Lượng Tử & Tương Đối Tính',
+    baseTitle: 'Cấp Độ 4 (Lớp 11–12 • 12 CĐ • 48 Bài) — Đỉnh Cao VPhO, EuPhO, APhO, Kvant & IPhO: Vật Rắn – Kepler, Biến Khối Lượng – Xích Rơi – Coriolis, Đoạn Nhiệt – Carnot, Bức Xạ Stefan–Boltzmann, Cảm Ứng – RLC – Quá Độ RL/LC – Áp Suất Laser, Ảnh Điện – Lưới Vô Hạn, Quang Hệ, Bohr – De Broglie – Hố Thế & Tương Đối Tính – Lỗ Đen',
     sub: 'Nguồn chuẩn: VPhO & TST Việt Nam • EuPhO & Jaan Kalda • Kvant & Vseros Nga • Princeton PUPC • Asian Physics Olympiad (APhO) • IPhO (1967–2025)',
     color: '#f59e0b'
   }
 };
 
 window.SUBJECT_SYLLABUS_BLUEPRINT = [
-  /* CẤP 1 (L6–7): Chuyển động → Archimedes → Áp suất & Pascal → Nhiệt → Mạch điện sơ cấp → Gương → Sonar → Đo lường */
+  /* CẤP 1 (L6–7 • 13 Chuyên đề = 52 Bài) */
   { id: 101, grade: 1, domain: 'mech', rank: 1, vizId: 'phys_101_motion', traditions: ['vn', 'asia'], shortTitle: 'Đồ Thị Chuyển Động x(t) & Bài Toán Hai Xe Gặp Nhau' },
-  { id: 102, grade: 1, domain: 'mech', rank: 2, vizId: 'phys_102_archimedes', traditions: ['ru_eu', 'vn'], shortTitle: 'Đòn Bẩy, Khối Lượng Riêng & Lực Đẩy Archimedes' },
-  { id: 107, grade: 1, domain: 'mech', rank: 3, vizId: 'phys_107_pascal', traditions: ['uk_eu', 'eu_cont', 'ru_eu'], shortTitle: 'Áp Suất Chất Rắn – Thủy Tĩnh, Bình Thông Nhau & Máy Ép Thủy Lực Pascal' },
-  { id: 103, grade: 1, domain: 'thermo', rank: 4, vizId: 'phys_103_calorim', traditions: ['vn', 'asia'], shortTitle: 'Truyền Nhiệt & Phương Trình Cân Bằng Nhiệt Cơ Bản' },
-  { id: 108, grade: 1, domain: 'elec', rank: 5, vizId: 'phys_108_circuit1', traditions: ['uk_eu', 'asia', 'eu_cont'], shortTitle: 'Mạch Điện Sơ Cấp, Dòng Điện Định Nghĩa (I = q/t) & Điện Năng Tiêu Thụ (kWh)' },
-  { id: 104, grade: 1, domain: 'opt', rank: 6, vizId: 'phys_104_mirror', traditions: ['vn', 'uk_eu'], shortTitle: 'Bóng Tối – Bóng Nửa Tối, Nhật Thực & Phản Xạ Gương Phẳng' },
-  { id: 105, grade: 1, domain: 'wave', rank: 7, vizId: 'phys_105_echo', traditions: ['asia', 'us'], shortTitle: 'Tần Số Âm, Truyền Âm Đa Môi Trường & Tiếng Vang Sonar' },
-  { id: 106, grade: 1, domain: 'exp', rank: 8, vizId: 'phys_106_measure', traditions: ['uk_eu', 'asia'], shortTitle: 'Độ Chia Nhỏ Nhất, Thước Kẹp Du Xích & Đọc Đồ Thị Thực Nghiệm' },
+  { id: 109, grade: 1, domain: 'mech', rank: 2, vizId: 'phys_109_relmotion', traditions: ['ru_eu', 'vn', 'asia'], shortTitle: 'Vận Tốc Tương Đối, Cano Xuôi–Ngược Dòng, Thang Cuốn & Đua Vòng Tròn' },
+  { id: 102, grade: 1, domain: 'mech', rank: 3, vizId: 'phys_102_archimedes', traditions: ['ru_eu', 'vn'], shortTitle: 'Đòn Bẩy, Khối Lượng Riêng & Lực Đẩy Archimedes' },
+  { id: 107, grade: 1, domain: 'mech', rank: 4, vizId: 'phys_107_pascal', traditions: ['uk_eu', 'eu_cont', 'ru_eu'], shortTitle: 'Áp Suất Chất Rắn – Thủy Tĩnh, Bình Thông Nhau & Máy Ép Thủy Lực Pascal' },
+  { id: 110, grade: 1, domain: 'mech', rank: 5, vizId: 'phys_110_hooke_machine', traditions: ['vn', 'uk_eu', 'ru_eu'], shortTitle: 'Định Luật Hooke (Cắt & Ghép Lò Xo), Mặt Phẳng Nghiêng Có Ma Sát & Trục Tời' },
+  { id: 113, grade: 1, domain: 'mech', rank: 6, vizId: 'phys_113_astro_time', traditions: ['intl', 'eu_cont', 'us'], shortTitle: 'Thiên Văn Thiếu Niên: Thí Nghiệm Eratosthenes, Chu Kỳ Tuần Trăng, Tín Hiệu Sao Hỏa & Buồng Tối' },
+  { id: 103, grade: 1, domain: 'thermo', rank: 7, vizId: 'phys_103_calorim', traditions: ['vn', 'asia'], shortTitle: 'Truyền Nhiệt & Phương Trình Cân Bằng Nhiệt Cơ Bản' },
+  { id: 111, grade: 1, domain: 'thermo', rank: 8, vizId: 'phys_111_thermal_exp', traditions: ['uk_eu', 'vn', 'asia'], shortTitle: 'Sự Nở Vì Nhiệt, Hiệu Chỉnh Nhiệt Kế Lệch Thang, Bình Tràn & Đồng Hồ Quả Lắc' },
+  { id: 108, grade: 1, domain: 'elec', rank: 9, vizId: 'phys_108_circuit1', traditions: ['uk_eu', 'asia', 'eu_cont'], shortTitle: 'Mạch Điện Sơ Cấp, Dòng Điện Định Nghĩa (I = q/t) & Điện Năng Tiêu Thụ (kWh)' },
+  { id: 112, grade: 1, domain: 'elec', rank: 10, vizId: 'phys_112_electrostat_mag', traditions: ['vn', 'uk_eu', 'us'], shortTitle: 'Tĩnh Điện Học (Chia Sẻ Điện Tích, Đếm Electron), Từ Trường La Bàn & Nam Châm Điện' },
+  { id: 104, grade: 1, domain: 'opt', rank: 11, vizId: 'phys_104_mirror', traditions: ['vn', 'uk_eu'], shortTitle: 'Bóng Tối – Bóng Nửa Tối, Nhật Thực & Phản Xạ Gương Phẳng' },
+  { id: 105, grade: 1, domain: 'wave', rank: 12, vizId: 'phys_105_echo', traditions: ['asia', 'us'], shortTitle: 'Tần Số Âm, Truyền Âm Đa Môi Trường & Tiếng Vang Sonar' },
+  { id: 106, grade: 1, domain: 'exp', rank: 13, vizId: 'phys_106_measure', traditions: ['uk_eu', 'asia'], shortTitle: 'Độ Chia Nhỏ Nhất, Thước Kẹp Du Xích & Đọc Đồ Thị Thực Nghiệm' },
 
-  /* CẤP 2 (L8–9): Ròng rọc → Bình thông nhau & Lưu lượng → Chuyển pha → Mạch cầu → Điện từ Lenz → Thấu kính → Sóng & Âm dB/Doppler → Hộp đen */
+  /* CẤP 2 (L8–9 • 15 Chuyên đề = 60 Bài) */
   { id: 201, grade: 2, domain: 'mech', rank: 1, vizId: 'phys_201_pulley', traditions: ['vn', 'ru_eu'], shortTitle: 'Hệ Ròng Rọc Động, Liên Kết Động Học Dây & Công Cơ Học' },
-  { id: 207, grade: 2, domain: 'mech', rank: 2, vizId: 'phys_207_fluid', traditions: ['vn', 'ru_eu', 'asia'], shortTitle: 'Bình Thông Nhau Đa Chất Lỏng, Piston Thủy Tĩnh & Lưu Lượng Dòng Chảy (S₁v₁ = S₂v₂)' },
-  { id: 202, grade: 2, domain: 'thermo', rank: 3, vizId: 'phys_202_phase', traditions: ['vn', 'asia'], shortTitle: 'Cân Bằng Nhiệt Chuyển Pha Nước Đá – Nước – Hơi Nước' },
-  { id: 203, grade: 2, domain: 'elec', rank: 4, vizId: 'phys_203_bridge', traditions: ['vn', 'ru_eu'], shortTitle: 'Mạch Cầu Điện Trở & Cực Đại Công Suất Trên Biến Trở' },
-  { id: 205, grade: 2, domain: 'elec', rank: 5, vizId: 'phys_205_emag', traditions: ['asia', 'uk_eu'], shortTitle: 'Lực Từ, Khung Dây Từ Trường & Cảm Ứng Sơ Cấp (Quy Tắc Lenz)' },
-  { id: 204, grade: 2, domain: 'opt', rank: 6, vizId: 'phys_204_lens', traditions: ['vn', 'asia'], shortTitle: 'Khúc Xạ Snell, Phản Xạ Toàn Phần & Hệ Thấu Kính Mỏng' },
-  { id: 208, grade: 2, domain: 'wave', rank: 7, vizId: 'phys_208_decibel', traditions: ['asia', 'uk_eu', 'us'], shortTitle: 'Truyền Sóng Cơ, Mức Cường Độ Âm (L = 10 log₁₀(I/I₀) dB) & Hiệu Ứng Doppler' },
-  { id: 206, grade: 2, domain: 'exp', rank: 8, vizId: 'phys_206_blackbox', traditions: ['vn', 'ru_eu'], shortTitle: 'Hộp Đen Điện Trở & Sai Số Mắc Vôn Kế – Ampe Kế Thực' },
+  { id: 209, grade: 2, domain: 'mech', rank: 2, vizId: 'phys_209_torque_ladder', traditions: ['vn', 'ru_eu', 'us'], shortTitle: 'Cân Bằng Mômen Vật Rắn: Thang Tựa Tường, Đĩa Khoét Lỗ (Khối Lượng Âm) & Điều Kiện Lật' },
+  { id: 207, grade: 2, domain: 'mech', rank: 3, vizId: 'phys_207_fluid', traditions: ['vn', 'ru_eu', 'asia'], shortTitle: 'Bình Thông Nhau Đa Chất Lỏng, Piston Thủy Tĩnh & Lưu Lượng Dòng Chảy (S₁v₁ = S₂v₂)' },
+  { id: 212, grade: 2, domain: 'mech', rank: 4, vizId: 'phys_212_bernoulli_siphon', traditions: ['ru_eu', 'us', 'eu_cont'], shortTitle: 'Định Luật Torricelli, Tầm Phun Xa Cực Đại, Lưu Lượng Kế Venturi & Giới Hạn Ống Xi-Phông' },
+  { id: 202, grade: 2, domain: 'thermo', rank: 5, vizId: 'phys_202_phase', traditions: ['vn', 'asia'], shortTitle: 'Cân Bằng Nhiệt Chuyển Pha Nước Đá – Nước – Hơi Nước' },
+  { id: 214, grade: 2, domain: 'thermo', rank: 6, vizId: 'phys_214_heat_engine_cond', traditions: ['eu_cont', 'ru_eu', 'vn'], shortTitle: 'Dẫn Nhiệt Fourier Tường Ghép, Tiêu Thụ Nhiên Liệu Ô Tô, Làm Nguội Newton & Đóng Băng Hồ' },
+  { id: 203, grade: 2, domain: 'elec', rank: 7, vizId: 'phys_203_bridge', traditions: ['vn', 'ru_eu'], shortTitle: 'Mạch Cầu Điện Trở & Cực Đại Công Suất Trên Biến Trở' },
+  { id: 211, grade: 2, domain: 'elec', rank: 8, vizId: 'phys_211_nonlinear_heater', traditions: ['vn', 'ru_eu', 'uk_eu'], shortTitle: 'Ấm Điện Đa Dây Đốt, Chiết Áp Phân Áp Có Tải, Đun Nước Hao Phí Tuyến Tính & Ghép Đèn Cực Đại' },
+  { id: 215, grade: 2, domain: 'elec', rank: 9, vizId: 'phys_215_star_delta_sym', traditions: ['ru_eu', 'eu_cont', 'vn'], shortTitle: 'Đối Xứng Đẳng Thế Khối Lập Phương 12 Điện Trở (5R/6, 7R/12, 3R/4) & Biến Đổi Sao–Tam Giác' },
+  { id: 205, grade: 2, domain: 'elec', rank: 10, vizId: 'phys_205_emag', traditions: ['asia', 'uk_eu'], shortTitle: 'Lực Từ, Khung Dây Từ Trường & Cảm Ứng Sơ Cấp (Quy Tắc Lenz)' },
+  { id: 210, grade: 2, domain: 'opt', rank: 11, vizId: 'phys_210_mirror_rot', traditions: ['vn', 'ru_eu', 'asia'], shortTitle: 'Hệ Hai Gương Phẳng Hợp Góc, Gương Quay, Vận Tốc Ảnh Động & Đường Đi Ngắn Nhất Fermat' },
+  { id: 204, grade: 2, domain: 'opt', rank: 12, vizId: 'phys_204_lens', traditions: ['vn', 'asia'], shortTitle: 'Khúc Xạ Snell, Phản Xạ Toàn Phần & Hệ Thấu Kính Mỏng' },
+  { id: 213, grade: 2, domain: 'opt', rank: 13, vizId: 'phys_213_eye_micro_tele', traditions: ['vn', 'uk_eu', 'asia'], shortTitle: 'Quang Học Mắt (Kính Cận – Kính Viễn), Kính Hiển Vi & Kính Thiên Văn Khúc Xạ' },
+  { id: 208, grade: 2, domain: 'wave', rank: 14, vizId: 'phys_208_decibel', traditions: ['asia', 'uk_eu', 'us'], shortTitle: 'Truyền Sóng Cơ, Mức Cường Độ Âm (L = 10 log₁₀(I/I₀) dB) & Hiệu Ứng Doppler' },
+  { id: 206, grade: 2, domain: 'exp', rank: 15, vizId: 'phys_206_blackbox', traditions: ['vn', 'ru_eu'], shortTitle: 'Hộp Đen Điện Trở & Sai Số Mắc Vôn Kế – Ampe Kế Thực' },
 
-  /* CẤP 3 (L10–11): Bảo toàn va chạm/nêm → Tròn/Ném xiên/Phi quán tính → Chu trình p–V → Kirchhoff/Tụ → Lorentz/Wien/Cyclotron/Hall → Lăng kính/Young → Dao động/Sóng dừng → Sai số con lắc */
+  /* CẤP 3 (L10–11 • 12 Chuyên đề = 48 Bài) */
   { id: 301, grade: 3, domain: 'mech', rank: 1, vizId: 'phys_301_collide', traditions: ['us', 'vn', 'ru_eu'], shortTitle: 'Bảo Toàn Động Lượng – Cơ Năng, Va Chạm & Nêm Di Động' },
   { id: 307, grade: 3, domain: 'mech', rank: 2, vizId: 'phys_307_circproj', traditions: ['us', 'ru_eu', 'vn'], shortTitle: 'Động Lực Học Chuyển Động Tròn, Ném Xiên Cực Trị & Hệ Quy Chiếu Phi Quán Tính' },
   { id: 302, grade: 3, domain: 'thermo', rank: 3, vizId: 'phys_302_pvcycle', traditions: ['vn', 'ru_eu'], shortTitle: 'Chu Trình Khí Lý Tưởng p–V & Hiệu Suất Động Cơ Nhiệt' },
-  { id: 303, grade: 3, domain: 'elec', rank: 4, vizId: 'phys_303_kirchhoff', traditions: ['vn', 'us'], shortTitle: 'Định Luật Kirchhoff & Mạch Tụ Điện Chuyển Khóa Bảo Toàn Điện Tích' },
-  { id: 308, grade: 3, domain: 'elec', rank: 5, vizId: 'phys_308_lorentz', traditions: ['us', 'asia', 'uk_eu'], shortTitle: 'Hạt Mang Điện Trong Trường Điện Từ: Bộ Lọc Wien, Khối Phổ Bainbridge, Cyclotron & Hall' },
-  { id: 304, grade: 3, domain: 'opt', rank: 6, vizId: 'phys_304_prism', traditions: ['vn', 'uk_eu'], shortTitle: 'Góc Lệch Cực Tiểu Lăng Kính & Giao Thoa Ánh Sáng Khe Young' },
-  { id: 305, grade: 3, domain: 'wave', rank: 7, vizId: 'phys_305_shm', traditions: ['vn', 'us'], shortTitle: 'Con Lắc Lò Xo Thẳng Đứng & Sóng Dừng Trên Dây Đàn Hồi' },
-  { id: 306, grade: 3, domain: 'exp', rank: 8, vizId: 'phys_306_pendexp', traditions: ['uk_eu', 'us'], shortTitle: 'Thực Nghiệm Con Lắc Đơn Đo g & Quy Tắc Truyền Sai Số' },
+  { id: 309, grade: 3, domain: 'thermo', rank: 4, vizId: 'phys_309_surface_capillary', traditions: ['ru_eu', 'vn', 'eu_cont'], shortTitle: 'Sức Căng Bề Mặt, Mao Dẫn Jurin, Áp Suất Laplace Bong Bóng Kép & Ngưng Tụ Hơi Nước Bão Hòa' },
+  { id: 303, grade: 3, domain: 'elec', rank: 5, vizId: 'phys_303_kirchhoff', traditions: ['vn', 'us'], shortTitle: 'Định Luật Kirchhoff & Mạch Tụ Điện Chuyển Khóa Bảo Toàn Điện Tích' },
+  { id: 310, grade: 3, domain: 'elec', rank: 6, vizId: 'phys_310_gauss_dielectric', traditions: ['ru_eu', 'us', 'eu_cont'], shortTitle: 'Định Lý Gauss (Hốc Cầu Đều Trường), Tụ Điện Lồng Kim Loại – Điện Môi & Công Rút Điện Môi' },
+  { id: 308, grade: 3, domain: 'elec', rank: 7, vizId: 'phys_308_lorentz', traditions: ['us', 'asia', 'uk_eu'], shortTitle: 'Hạt Mang Điện Trong Trường Điện Từ: Bộ Lọc Wien, Khối Phổ Bainbridge, Cyclotron & Hall' },
+  { id: 304, grade: 3, domain: 'opt', rank: 8, vizId: 'phys_304_prism', traditions: ['vn', 'uk_eu'], shortTitle: 'Góc Lệch Cực Tiểu Lăng Kính & Giao Thoa Ánh Sáng Khe Young' },
+  { id: 312, grade: 3, domain: 'opt', rank: 9, vizId: 'phys_312_thinfilm_grating', traditions: ['uk_eu', 'asia', 'vn'], shortTitle: 'Giao Thoa Bản Mỏng Chống Phản Xạ, Vân Tròn Newton, Cách Tử Nhiễu Xạ & Phân Cực Malus' },
+  { id: 305, grade: 3, domain: 'wave', rank: 10, vizId: 'phys_305_shm', traditions: ['vn', 'us'], shortTitle: 'Con Lắc Lò Xo Thẳng Đứng & Sóng Dừng Trên Dây Đàn Hồi' },
+  { id: 311, grade: 3, domain: 'wave', rank: 11, vizId: 'phys_311_coupled_beats', traditions: ['us', 'ru_eu', 'vn'], shortTitle: 'Dao Động Ghép Hai Vật (Khối Lượng Rút Gọn μ & Mode Chuẩn), Phách Âm & Tổng Hợp Vuông Pha' },
+  { id: 306, grade: 3, domain: 'exp', rank: 12, vizId: 'phys_306_pendexp', traditions: ['uk_eu', 'us'], shortTitle: 'Thực Nghiệm Con Lắc Đơn Đo g & Quy Tắc Truyền Sai Số' },
 
-  /* CẤP 4 (L11–12): Vật rắn & Kepler → Đoạn nhiệt & Carnot → Thanh trượt từ trường & RLC → Ảnh điện, Lưới vô hạn & Quá độ RC → Quang hệ đồng trục → Lượng tử Bohr & Hạt nhân → Tương đối tính & Compton → Thứ nguyên Buckingham Π */
+  /* CẤP 4 (L11–12 • 12 Chuyên đề = 48 Bài) */
   { id: 401, grade: 4, domain: 'mech', rank: 1, vizId: 'phys_401_rigid', traditions: ['vn', 'us', 'intl'], shortTitle: 'Vật Rắn Lăn Không Trượt, Mômen Động Lượng & Quỹ Đạo Thiên Văn Kepler' },
-  { id: 402, grade: 4, domain: 'thermo', rank: 2, vizId: 'phys_402_adiabat', traditions: ['ru_eu', 'intl'], shortTitle: 'Quá Trình Đoạn Nhiệt Poisson & Hiệu Suất Chu Trình Carnot' },
-  { id: 403, grade: 4, domain: 'elec', rank: 3, vizId: 'phys_403_induct', traditions: ['vn', 'asia', 'intl'], shortTitle: 'Thanh Dẫn Trượt Trong Từ Trường & Cực Trị Cộng Hưởng Mạch RLC' },
-  { id: 407, grade: 4, domain: 'elec', rank: 4, vizId: 'phys_407_imginf', traditions: ['ru_eu', 'eu_cont', 'vn'], shortTitle: 'Phương Pháp Ảnh Điện, Mạng Điện Trở Lưới Vô Hạn & Quá Trình Quá Độ Mạch RC' },
-  { id: 404, grade: 4, domain: 'opt', rank: 5, vizId: 'phys_404_optaxis', traditions: ['vn', 'ru_eu'], shortTitle: 'Quang Hệ Đồng Trục Đa Thấu Kính & Dịch Chuyển Ảnh' },
-  { id: 405, grade: 4, domain: 'wave', rank: 6, vizId: 'phys_405_modern', traditions: ['vn', 'intl'], shortTitle: 'Hiệu Ứng Quang Điện Einstein, Nguyên Tử Bohr & Phản Ứng Hạt Nhân' },
-  { id: 408, grade: 4, domain: 'wave', rank: 7, vizId: 'phys_408_relativ', traditions: ['intl', 'us', 'asia'], shortTitle: 'Tương Đối Tính Hẹp Einstein (γ, Tứ Xung Lượng), Tán Xạ Compton & Phân Rã Hạt' },
-  { id: 406, grade: 4, domain: 'exp', rank: 8, vizId: 'phys_406_iphoexp', traditions: ['intl', 'uk_eu', 'latam'], shortTitle: 'Phân Tích Thứ Nguyên Buckingham Π & Tuyến Tính Hóa Hồi Quy IPhO' }
+  { id: 409, grade: 4, domain: 'mech', rank: 2, vizId: 'phys_409_varmass_coriolis', traditions: ['ru_eu', 'us', 'intl'], shortTitle: 'Khối Lượng Biến Thiên (Xích Rơi 3λgx, Tên Lửa Tsiolkovsky), Đai Quay Căng & Lực Coriolis' },
+  { id: 402, grade: 4, domain: 'thermo', rank: 3, vizId: 'phys_402_adiabat', traditions: ['ru_eu', 'intl'], shortTitle: 'Quá Trình Đoạn Nhiệt Poisson & Hiệu Suất Chu Trình Carnot' },
+  { id: 410, grade: 4, domain: 'thermo', rank: 4, vizId: 'phys_410_stat_radiation', traditions: ['eu_cont', 'intl', 'us'], shortTitle: 'Bức Xạ Vật Đen Stefan–Boltzmann, Màn Chắn Bức Xạ, Dịch Chuyển Wien & Khí Quyển Boltzmann' },
+  { id: 403, grade: 4, domain: 'elec', rank: 5, vizId: 'phys_403_induct', traditions: ['vn', 'asia', 'intl'], shortTitle: 'Thanh Dẫn Trượt Trong Từ Trường & Cực Trị Cộng Hưởng Mạch RLC' },
+  { id: 411, grade: 4, domain: 'elec', rank: 6, vizId: 'phys_411_rl_lc_poynting', traditions: ['eu_cont', 'ru_eu', 'intl'], shortTitle: 'Quá Độ Ngắt Khóa Cuộn Cảm RL, Dao Động Điện Từ Ghép C₁–L–C₂, Áp Suất Bức Xạ Laser & Hãm Từ' },
+  { id: 407, grade: 4, domain: 'elec', rank: 7, vizId: 'phys_407_imginf', traditions: ['ru_eu', 'eu_cont', 'vn'], shortTitle: 'Phương Pháp Ảnh Điện, Mạng Điện Trở Lưới Vô Hạn & Quá Trình Quá Độ Mạch RC' },
+  { id: 404, grade: 4, domain: 'opt', rank: 8, vizId: 'phys_404_optaxis', traditions: ['vn', 'ru_eu'], shortTitle: 'Quang Hệ Đồng Trục Đa Thấu Kính & Dịch Chuyển Ảnh' },
+  { id: 405, grade: 4, domain: 'wave', rank: 9, vizId: 'phys_405_modern', traditions: ['vn', 'intl'], shortTitle: 'Hiệu Ứng Quang Điện Einstein, Nguyên Tử Bohr & Phản Ứng Hạt Nhân' },
+  { id: 412, grade: 4, domain: 'wave', rank: 10, vizId: 'phys_412_debroglie_well', traditions: ['intl', 'us', 'uk_eu'], shortTitle: 'Bước Sóng De Broglie, Hố Thế Lượng Tử 1D, Dịch Chuyển Đỏ Tương Đối Tính & Lỗ Đen Schwarzschild' },
+  { id: 408, grade: 4, domain: 'wave', rank: 11, vizId: 'phys_408_relativ', traditions: ['intl', 'us', 'asia'], shortTitle: 'Tương Đối Tính Hẹp Einstein (γ, Tứ Xung Lượng), Tán Xạ Compton & Phân Rã Hạt' },
+  { id: 406, grade: 4, domain: 'exp', rank: 12, vizId: 'phys_406_iphoexp', traditions: ['intl', 'uk_eu', 'latam'], shortTitle: 'Phân Tích Thứ Nguyên Buckingham Π & Tuyến Tính Hóa Hồi Quy IPhO' }
 ];
 
 window.CURRICULUM_TAXONOMY_V15 = {};
@@ -145,8 +165,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.ipho-new.org/',
     openResources: 'Toàn bộ đề thi Lý thuyết (3 bài lớn × 5 giờ) và Thực nghiệm (1–2 bài × 5 giờ) cùng đáp án chi tiết từ năm 1967 đến nay và bản Đề cương IPhO chuẩn hóa.',
     howToUse: 'Nguồn chuẩn cao nhất thế giới để rèn tư duy tách bài toán nghiên cứu phức tạp (sóng hấp dẫn, lỗ đen, bán dẫn, quang lượng tử) thành chuỗi câu hỏi sơ cấp giải được từng bước.',
-    sampleTopicIds: [401, 405, 406, 408],
-    sampleExamSetId: 'phys_exam_12'
+    sampleTopicIds: [401, 405, 408, 409, 412],
+    sampleExamSetId: 'phys_exam_20'
   },
   {
     code: 'AAPT-USAPHO',
@@ -158,8 +178,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.aapt.org/physicsteam/PT-landing.cfm',
     openResources: 'Kho đề và lời giải chính thức hơn 20 năm của kỳ thi F=ma (25 câu Cơ học sâu trong 75 phút), USAPhO (6 bài tự luận lớn 3 giờ) và giải quốc tế PhysicsBowl.',
     howToUse: 'Luyện đề F=ma để đạt phản xạ cực nhanh về Cơ học vật rắn, thủy tĩnh, va chạm, thiên văn Kepler và phân tích thứ nguyên; luyện USAPhO cho Điện từ & Tương đối tính.',
-    sampleTopicIds: [301, 307, 308, 401],
-    sampleExamSetId: 'phys_exam_07'
+    sampleTopicIds: [209, 301, 307, 311, 409],
+    sampleExamSetId: 'phys_exam_11'
   },
   {
     code: 'OXFORD-BPHO',
@@ -171,8 +191,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.bpho.org.uk/past-papers',
     openResources: 'Kho đề mở miễn phí kèm hướng dẫn chấm đầy đủ cho mọi lứa tuổi: Junior Physics Challenge (Lớp 8–9), Intermediate (Lớp 10–11), Senior (Lớp 11) và BPhO Round 1 & Round 2 (Lớp 12).',
     howToUse: 'Hệ thống phân tầng mượt nhất bằng tiếng Anh từ THCS đến Quốc tế, nổi tiếng với các bài toán thực nghiệm đo đạc, mạch điện, âm học decibel và quang học thực tế.',
-    sampleTopicIds: [106, 107, 108, 208, 306],
-    sampleExamSetId: 'phys_exam_03'
+    sampleTopicIds: [106, 110, 111, 211, 312],
+    sampleExamSetId: 'phys_exam_04'
   },
   {
     code: 'CAMBRIDGE-ISAAC',
@@ -184,8 +204,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://isaacphysics.org/',
     openResources: 'Hơn 3000 bài toán phân bậc kỹ năng tự chấm trực tuyến, chuyên mục Extraordinary Problems và cẩm nang Mastering Essential Pre-University Physics.',
     howToUse: 'Cực mạnh để rèn kỷ luật biến đổi đại số chữ (symbolic manipulation), kiểm chứng thứ nguyên và xét giới hạn biên trước khi thay số.',
-    sampleTopicIds: [204, 303, 305, 403],
-    sampleExamSetId: 'phys_exam_07'
+    sampleTopicIds: [213, 303, 311, 403, 411],
+    sampleExamSetId: 'phys_exam_12'
   },
   {
     code: 'KALDA-TALTECH',
@@ -197,8 +217,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://physicscup.ee/',
     openResources: 'Bộ tài liệu huyền thoại Kalda Handouts (Mechanics, Circuits, Kinematics, Thermodynamics, Optics, Wave Optics), kho 200 bài Estonian–Finnish PhO và giải toàn cầu Physics Cup.',
     howToUse: 'Kho phương pháp giải nhanh số 1 thế giới về mạch điện lưới vô hạn, phương pháp ảnh điện, vi phân ảo, bất biến đoạn nhiệt và quang hình.',
-    sampleTopicIds: [302, 402, 407, 408],
-    sampleExamSetId: 'phys_exam_11'
+    sampleTopicIds: [215, 310, 402, 407, 411],
+    sampleExamSetId: 'phys_exam_19'
   },
   {
     code: 'EUPHO-OFFICIAL',
@@ -210,8 +230,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://eupho.ee/',
     openResources: 'Toàn bộ đề Lý thuyết (chỉ gói gọn trên 1 trang giấy cho 3 bài!) và Thực nghiệm mô phỏng/thiết bị thật kèm lời giải đa cách chính thức.',
     howToUse: 'Trái ngược với đề dài nhiều câu gợi ý nhỏ, EuPhO buộc thí sinh tự xây dựng mô hình, tự chọn phép xấp xỉ hợp lý và kiểm soát quá trình quá độ RC/RL.',
-    sampleTopicIds: [308, 403, 406, 407],
-    sampleExamSetId: 'phys_exam_11'
+    sampleTopicIds: [309, 310, 407, 410, 411],
+    sampleExamSetId: 'phys_exam_17'
   },
   {
     code: 'KVANT-VSEROS-RU',
@@ -223,8 +243,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://kvant.mccme.ru/',
     openResources: 'Kho lưu trữ mở hơn 50 năm tạp chí toán–lý Kvant, đề thi 4 vòng Vseros từ Lớp 7 đến Lớp 11, Moscow Physics Olympiad và đề Phystech MIPT.',
     howToUse: 'Cái nôi của những bài toán đẹp như thơ: bình thông nhau đa chất lỏng, tảng băng ngậm chì, hộp đen điện trở, nêm di động và chọn hệ quy chiếu phi quán tính.',
-    sampleTopicIds: [102, 201, 206, 207, 307],
-    sampleExamSetId: 'phys_exam_06'
+    sampleTopicIds: [109, 201, 210, 215, 409],
+    sampleExamSetId: 'phys_exam_09'
   },
   {
     code: 'CHARLES-FYKOS-CZ',
@@ -236,8 +256,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://fykos.org/',
     openResources: 'Seminar giải toán qua thư quốc tế bằng tiếng Anh FYKOS (35+ năm đề và lời giải chuyên sâu) cùng kho đề giải đồng đội tốc độ lớn nhất Châu Âu Fyziklání.',
     howToUse: 'Mỗi đợt FYKOS gồm cả bài thực nghiệm tự làm tại nhà (experimental problem) và các bài cơ – nhiệt – điện – thiên văn cực kỳ sáng tạo.',
-    sampleTopicIds: [207, 306, 401, 404],
-    sampleExamSetId: 'phys_exam_09'
+    sampleTopicIds: [212, 214, 309, 404, 410],
+    sampleExamSetId: 'phys_exam_14'
   },
   {
     code: 'IPN-DE-PHYSIK',
@@ -249,7 +269,7 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.scienceolympiaden.de/ipho',
     openResources: 'Kho đề 4 vòng tuyển chọn đội tuyển Đức, ngân hàng bài tập trực tuyến Orpheus-Seminare và giải tranh biện vật lý trẻ Đức GYPT.',
     howToUse: 'Chuẩn mực Đức về tính chính xác của phép đo, máy ép thủy lực, công – điện năng thực tế và trình bày báo cáo thực nghiệm không sai sót.',
-    sampleTopicIds: [107, 108, 302, 306],
+    sampleTopicIds: [107, 111, 214, 302, 306],
     sampleExamSetId: 'phys_exam_03'
   },
   {
@@ -262,8 +282,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.kgof.edu.pl/',
     openResources: 'Hơn 70 kỳ lưu trữ đầy đủ đề Lý thuyết và Thực hành Olimpiada Fizyczna từ Vòng I tới Chung kết toàn quốc tại Warszawa.',
     howToUse: 'Rất mạnh về nhiệt động khí thực, quang sóng giao thoa – nhiễu xạ, dao động phi tuyến và phân tích sai số thực nghiệm.',
-    sampleTopicIds: [304, 402, 404, 406],
-    sampleExamSetId: 'phys_exam_11'
+    sampleTopicIds: [304, 312, 402, 404, 410],
+    sampleExamSetId: 'phys_exam_15'
   },
   {
     code: 'PUPC-OPHO-US',
@@ -275,8 +295,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://pupc.princeton.edu/',
     openResources: 'Đề thi Onsite (90 phút tự luận tốc độ cao) & Online (1 tuần giải bài toán nghiên cứu tiền tiến) của PUPC và kho đề OPhO Open & Invitational.',
     howToUse: 'Cầu nối trực tiếp từ Vật lí Olympiad THPT lên cơ học thiên thể hiện đại, tương đối tính hẹp Einstein và vật lý thống kê đại học.',
-    sampleTopicIds: [307, 401, 407, 408],
-    sampleExamSetId: 'phys_exam_11'
+    sampleTopicIds: [310, 401, 408, 409, 412],
+    sampleExamSetId: 'phys_exam_18'
   },
   {
     code: 'WATERLOO-CAP-CA',
@@ -288,8 +308,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://uwaterloo.ca/sir-isaac-newton-exam/',
     openResources: 'Tuyển tập hơn 50 năm đề thi SIN giàu tính hài hước khoa học và kho đề tự luận/trắc nghiệm tuyển chọn đội tuyển Canada CAP Prize Exam.',
     howToUse: 'Đề SIN đặc biệt xuất sắc ở mảng chuyển động tương đối, hiệu ứng Doppler âm học, vòng quay thẳng đứng và định luật bảo toàn cơ học.',
-    sampleTopicIds: [208, 301, 305, 307],
-    sampleExamSetId: 'phys_exam_09'
+    sampleTopicIds: [109, 208, 301, 311],
+    sampleExamSetId: 'phys_exam_13'
   },
   {
     code: 'CPS-CPHO-CN',
@@ -301,8 +321,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'http://www.cps-net.org.cn/',
     openResources: 'Hệ thống đề CPhO 3 vòng (Tháng 9 & Tháng 10 hàng năm) nổi tiếng có kỹ thuật giải tích sơ cấp, hình học quỹ đạo và trường điện từ sâu bậc nhất thế giới.',
     howToUse: 'Thử thách đỉnh cao để rèn quỹ đạo hạt mang điện trong trường điện từ chéo (xicloit, khối phổ Bainbridge), vật rắn nhiều bậc tự do và quang hệ.',
-    sampleTopicIds: [308, 401, 403, 404],
-    sampleExamSetId: 'phys_exam_09'
+    sampleTopicIds: [308, 310, 401, 403, 411],
+    sampleExamSetId: 'phys_exam_16'
   },
   {
     code: 'HBCSE-INPHO-IN',
@@ -314,8 +334,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://olympiads.hbcse.tifr.res.in/how-to-prepare/past-papers/',
     openResources: 'Kho đề tiếng Anh miễn phí 100% kèm đáp án chi tiết của INJSO (Khoa học trẻ U16), NSEP (Vòng 1) và INPhO (Vòng 2 tự luận 3 giờ từ 2008–nay).',
     howToUse: 'Nguồn đề tiếng Anh cực kỳ chuẩn mực, kết hợp nhuần nhuyễn nhiệt động lực học, máy gia tốc cyclotron, cảm ứng điện từ và vật lý hạt nhân.',
-    sampleTopicIds: [202, 302, 308, 405],
-    sampleExamSetId: 'phys_exam_09'
+    sampleTopicIds: [202, 213, 302, 308, 405],
+    sampleExamSetId: 'phys_exam_14'
   },
   {
     code: 'APHO-ASIA',
@@ -327,8 +347,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://apho.org/',
     openResources: 'Tuyển tập 25 năm đề Lý thuyết & Thực nghiệm APhO (vốn thường được đánh giá có độ khó tính toán và mô hình hóa vượt cả IPhO).',
     howToUse: 'Bài kiểm tra bản lĩnh cuối cùng cho học sinh đội tuyển Quốc gia về cộng hưởng phi tuyến, hiệu ứng Hall lượng tử/bán dẫn, tương đối tính và cơ học chất lưu.',
-    sampleTopicIds: [401, 403, 406, 408],
-    sampleExamSetId: 'phys_exam_12'
+    sampleTopicIds: [401, 403, 409, 411, 412],
+    sampleExamSetId: 'phys_exam_19'
   },
   {
     code: 'IPS-SINGAPORE',
@@ -340,8 +360,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.PhysicsOlympiadSG.com/',
     openResources: 'Hệ thống đề SJPO (dành cho học sinh THCS Sec 1–4) và SPhO (dành cho THPT JC 1–2) viết bằng tiếng Anh rõ ràng, giàu tính ứng dụng kỹ thuật.',
     howToUse: 'Bước đệm tuyệt vời cho học sinh Lớp 7–9 chuyển từ Vật lí KHTN sang các bài toán Sonar, lưu lượng dòng chảy, mạch cầu và sóng cơ quốc tế.',
-    sampleTopicIds: [105, 203, 207, 208],
-    sampleExamSetId: 'phys_exam_05'
+    sampleTopicIds: [105, 112, 207, 212, 208],
+    sampleExamSetId: 'phys_exam_07'
   },
   {
     code: 'JPHO-ASOE-PAC',
@@ -353,8 +373,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.asi.edu.au/program/australian-science-olympiads/',
     openResources: 'Kho đề và đáp án mở hoàn toàn của ASOE Physics (Úc, 2007–nay), Big Science Competition (THCS) và báo cáo thực nghiệm Physics Challenge Nhật Bản.',
     howToUse: 'Đề Úc & Nhật Bản cực mạnh về kỹ năng đọc đồ thị thực nghiệm lạ, xử lý điểm đo dị biệt (outliers) và mô hình hóa thiết bị đời sống.',
-    sampleTopicIds: [106, 204, 304, 306],
-    sampleExamSetId: 'phys_exam_02'
+    sampleTopicIds: [106, 113, 204, 304, 306],
+    sampleExamSetId: 'phys_exam_05'
   },
   {
     code: 'EOES-IJSO-LAB',
@@ -366,8 +386,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://eoes.science/',
     openResources: 'Kho đề Lý thuyết – Thực nghiệm liên môn Lý – Hóa – Sinh của IJSO (50+ nước) và nhiệm vụ phòng thí nghiệm 4 giờ của EOES Châu Âu.',
     howToUse: 'Rèn nền tảng đo khối lượng riêng, nhiệt lượng kế chuyển pha, khúc xạ ánh sáng, âm học cộng hưởng và truyền sai số ngay từ Lớp 8–10.',
-    sampleTopicIds: [103, 202, 207, 208],
-    sampleExamSetId: 'phys_exam_06'
+    sampleTopicIds: [103, 202, 212, 213, 208],
+    sampleExamSetId: 'phys_exam_10'
   },
   {
     code: 'OIBF-OBF-LATAM',
@@ -379,8 +399,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'http://www.sbfisica.org.br/v1/olimpiada/',
     openResources: 'Kho đề mở từ năm 1991–nay của OIbF và 3 vòng thi OBF (từ Lớp 8 THCS đến Lớp 12 THPT tại Brazil), bao gồm cả vòng Thực nghiệm sáng tạo.',
     howToUse: 'Cung cấp nhiều bài toán thú vị về thiên văn vật lý Nam bán cầu, thủy điện, nhiệt động khí quyển và phân tích thứ nguyên Buckingham Π.',
-    sampleTopicIds: [107, 302, 401, 406],
-    sampleExamSetId: 'phys_exam_11'
+    sampleTopicIds: [113, 212, 302, 406, 410],
+    sampleExamSetId: 'phys_exam_15'
   },
   {
     code: 'IYPT-MIT-OPEN',
@@ -392,8 +412,8 @@ window.GLOBAL_ORGANIZATIONS_AND_ARCHIVES = [
     officialUrl: 'https://www.iypt.org/problems/',
     openResources: 'Bộ 17 bài toán nghiên cứu mở hàng năm của IYPT (iypt.org), kho tài liệu tham khảo IYPT Kit và bài giảng/đề thi Walter Lewin – Kleppner MIT OCW 8.012/8.022.',
     howToUse: 'Phát triển tư duy nhà vật lý thực nghiệm: tự thiết lập giả thuyết, quay video tốc độ cao phân tích chuyển động và bảo vệ mô hình trước phản biện.',
-    sampleTopicIds: [305, 306, 406, 407],
-    sampleExamSetId: 'phys_exam_12'
+    sampleTopicIds: [309, 311, 406, 409, 410],
+    sampleExamSetId: 'phys_exam_20'
   }
 ];
 
@@ -604,9 +624,27 @@ window.WORLD_OLYMPIAD_LIBRARY_V15 = [
 ];
 
 /* ==========================================================================
-   22 KỲ THI VẬT LÍ TRẺ, QUỐC GIA & QUỐC TẾ TIÊU BIỂU TRÊN KHẮP THẾ GIỚI
+   24 KỲ THI VẬT LÍ TRẺ, QUỐC GIA & QUỐC TẾ TIÊU BIỂU TRÊN KHẮP THẾ GIỚI
    ========================================================================== */
 window.US_INTL_CONTEST_GUIDE = [
+  {
+    region: 'Quốc Tế Trẻ • Lớp 7–10 (Thiên Văn & Vật Lí Thiên Thể)',
+    ages: '12–16 tuổi',
+    name: 'International Astronomy Olympiad (IAO Junior) & IOAA-Jr',
+    format: 'Bài thi Lý thuyết + Xử lý số liệu quan sát bầu trời dành cho học sinh thiếu niên yêu thiên văn và vật lý vũ trụ.',
+    signature: 'Đo bán kính Trái Đất Eratosthenes, chu kỳ giao hội Mặt Trăng – hành tinh, thời gian trễ tàu thăm dò và buồng tối Mặt Trời.',
+    sampleId: 113,
+    sampleExam: 1
+  },
+  {
+    region: 'Nga (MIPT & Moscow) • Lớp 7–9 THCS',
+    ages: '12–15 tuổi',
+    name: 'Vseros Junior Stage & Maxwell Physics Olympiad (Lớp 7–8 Toàn Nga)',
+    format: '4 bài tự luận sáng tạo + 1–2 bài thực nghiệm dành riêng cho học sinh Lớp 7–8 toàn Liên bang Nga (tiền thân Vseros THPT).',
+    signature: 'Tuyệt phẩm về cano rơi phao, thang cuốn siêu thị, cắt ghép lò xo Hooke, nhiệt kế lệch thang, gương phẳng quay và khối lập phương điện trở.',
+    sampleId: 109,
+    sampleExam: 1
+  },
   {
     region: 'Vương Quốc Anh (Oxford) • Lớp 7–9',
     ages: '12–15 tuổi',
