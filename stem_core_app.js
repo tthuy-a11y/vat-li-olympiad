@@ -1655,6 +1655,7 @@
 
     injectUniversalSliderSimControls();
     attachVizCrosshairListeners();
+    syncVizLabGridOverlay();
     updateAnswerFormatCoupleTip();
   }
 
@@ -3900,7 +3901,8 @@
       const ways = !subObj
         ? (prob.solutions || []).map((s, idx) => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '', true)}</div>`).join('')
         : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml, '', true)}</div>` +
-          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml, 'CÁCH 2', true)}</div>` : '');
+          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml, 'CÁCH 2', true)}</div>` : '') +
+          (subObj.thirdWayHtml ? `<div class="p-way"><h4>${subObj.thirdWayTab || 'Cách 3: Phương pháp thứ 3'} — ${subObj.thirdWayTitle || 'Góc nhìn tối ưu &amp; đối chiếu bản chất'}</h4>${formatEditorialSolutionHtml(subObj.thirdWayHtml, 'CÁCH 3', true)}</div>` : '');
       const trapHtml = subObj ? (subObj.altMethodAndTrapHtml || prob.trapHtml) : prob.trapHtml;
       const activeObj = subObj || prob;
       const ansHtml = activeObj.finalAnswerHtml || '';
@@ -4067,10 +4069,18 @@
         bodyHtml: subObj.secondWayHtml
       }
     ];
+    if (subObj.thirdWayHtml) {
+      vWays.push({
+        shortTab: 'Cách 3',
+        tab: subObj.thirdWayTab || 'Cách 3: Góc nhìn thứ 3',
+        title: subObj.thirdWayTitle || 'Phương pháp độc lập thứ 3 & tối ưu tư duy',
+        bodyHtml: subObj.thirdWayHtml
+      });
+    }
 
     if (firstWayOnly) {
       if (heading) heading.textContent = 'Lời giải cốt lõi (Từng nhịp):';
-      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / 2</span>`;
+      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / ${vWays.length}</span>`;
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title"><span>${vWays[0].tab} — ${vWays[0].title}</span></h4>
@@ -4082,11 +4092,13 @@
     }
 
     if (heading) heading.textContent = 'Lời Giải Chi Tiết Từng Bước';
-    const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : (activeSolIdx === 'all' ? 'all' : 0);
-    tabsEl.innerHTML = `
-      <button type="button" class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].shortTab}</button>
-      <button type="button" class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].shortTab}</button>
-      <button type="button" class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">Xem gộp (2)</button>
+    const safeIdx = (typeof activeSolIdx === 'number' && activeSolIdx >= 0 && activeSolIdx < vWays.length)
+      ? activeSolIdx
+      : (activeSolIdx === 'all' ? 'all' : 0);
+    tabsEl.innerHTML = vWays.map((w, idx) =>
+      `<button type="button" class="sol-tab ${safeIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})">${w.shortTab}</button>`
+    ).join('') + `
+      <button type="button" class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">Xem gộp (${vWays.length})</button>
     `;
     const list = safeIdx === 'all'
       ? vWays.map((s, idx) => ({ s, idx }))
@@ -5366,7 +5378,13 @@
     { sym: 'μ₀', val: '4π × 10⁻⁷ N/A² (1.2566 × 10⁻⁶)', copy: '1.2566e-6', name: 'Độ từ thẩm chân không' },
     { sym: 'G', val: '6.67430 × 10⁻¹¹ N·m²/kg²', copy: '6.674e-11', name: 'Hằng số hấp dẫn Newton' },
     { sym: 'σ', val: '5.67037 × 10⁻⁸ W/(m²·K⁴)', copy: '5.67e-8', name: 'Hằng số bức xạ Stefan–Boltzmann' },
-    { sym: 'hc', val: '1239.84 eV·nm (1.9864 × 10⁻²⁵ J·m)', copy: '1240', name: 'Tích lượng tử phôtôn tính nhanh' }
+    { sym: 'b_W', val: '2.89777 × 10⁻³ m·K', copy: '2.898e-3', name: 'Hằng số dịch chuyển bức xạ Wien' },
+    { sym: 'hc', val: '1239.84 eV·nm (1.9864 × 10⁻²⁵ J·m)', copy: '1240', name: 'Tích lượng tử phôtôn tính nhanh' },
+    { sym: 'ω_⊕', val: '7.2921 × 10⁻⁵ rad/s', copy: '7.29e-5', name: 'Tốc độ góc tự quay Trái Đất (Coriolis)' },
+    { sym: '1 AU', val: '1.49598 × 10¹¹ m (≈ 1.50 × 10⁸ km)', copy: '1.5e11', name: 'Đơn vị thiên văn Mặt Trời – Trái Đất' },
+    { sym: 'M_⊙', val: '1.9889 × 10³⁰ kg (R_⊙ = 6.96 × 10⁸ m)', copy: '1.989e30', name: 'Khối lượng & Bán kính Mặt Trời' },
+    { sym: 'σ_H₂O', val: '0.0728 N/m (ở 20 °C)', copy: '0.0728', name: 'Hệ số căng bề mặt của nước sạch' },
+    { sym: 'c_H₂O', val: '4184 – 4200 J/(kg·K)', copy: '4200', name: 'Nhiệt dung riêng của nước lỏng' }
   ];
 
   const CHEM_ELEMENTS = [
@@ -5453,6 +5471,82 @@
     outEl.textContent = res;
   };
 
+  window.onPhysQuickCalc = function () {
+    const r1El = document.getElementById('v70-phys-r1');
+    const r2El = document.getElementById('v70-phys-r2');
+    const rOut = document.getElementById('v70-phys-r-out');
+    if (r1El && r2El && rOut) {
+      const r1 = parseFloat(r1El.value), r2 = parseFloat(r2El.value);
+      if (r1 > 0 && r2 > 0) {
+        const rPar = (r1 * r2) / (r1 + r2);
+        rOut.textContent = `R(nt) = ${(r1 + r2).toFixed(3)} Ω · R(∥) = ${rPar.toFixed(4)} Ω · Δ đều cạnh R₁ → Y = ${(r1 / 3).toFixed(3)} Ω`;
+      }
+    }
+    const fEl = document.getElementById('v70-phys-f');
+    const dEl = document.getElementById('v70-phys-d');
+    const optOut = document.getElementById('v70-phys-opt-out');
+    if (fEl && dEl && optOut) {
+      const f = parseFloat(fEl.value), d = parseFloat(dEl.value);
+      if (!Number.isNaN(f) && !Number.isNaN(d) && f !== 0 && d !== 0) {
+        if (Math.abs(d - f) < 1e-9) {
+          optOut.textContent = `d = f ⇒ Chùm tia ló song song (ảnh ở vô cực d' → ∞)`;
+        } else {
+          const dp = (d * f) / (d - f);
+          const k = -dp / d;
+          optOut.textContent = `d' = ${dp.toFixed(3)} cm (${dp > 0 ? 'Ảnh thật' : 'Ảnh ảo'}) · k = ${k.toFixed(3)} · D = ${(100 / f).toFixed(2)} dp`;
+        }
+      }
+    }
+    const bEl = document.getElementById('v70-phys-beta');
+    const lEl = document.getElementById('v70-phys-lam');
+    const modOut = document.getElementById('v70-phys-mod-out');
+    if (bEl && lEl && modOut) {
+      const b = parseFloat(bEl.value), lam = parseFloat(lEl.value);
+      const gTxt = (!Number.isNaN(b) && Math.abs(b) < 1) ? `γ = ${(1 / Math.sqrt(1 - b * b)).toFixed(5)}` : 'γ: cần |v/c| < 1';
+      const eTxt = (lam > 0) ? `ε = ${(1239.84 / lam).toFixed(3)} eV` : '';
+      modOut.textContent = `${gTxt}  ·  ${eTxt}`;
+    }
+  };
+
+  let vizLabGridOpen = false;
+  function syncVizLabGridOverlay() {
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg) return;
+    const old = svg.querySelector('g[data-v70-lab-grid]');
+    if (!vizLabGridOpen) {
+      if (old) old.remove();
+      return;
+    }
+    if (old) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('data-v70-lab-grid', '1');
+    g.setAttribute('pointer-events', 'none');
+    g.setAttribute('opacity', '0.26');
+    let linesHtml = '';
+    for (let x = 20; x <= 500; x += 20) {
+      const maj = (x % 100 === 0);
+      linesHtml += `<line x1="${x}" y1="8" x2="${x}" y2="268" stroke="${maj ? '#0284c7' : 'var(--border-bright)'}" stroke-width="${maj ? '0.95' : '0.55'}" stroke-dasharray="${maj ? 'none' : '2 2'}"/>`;
+    }
+    for (let y = 20; y <= 260; y += 20) {
+      const maj = (y % 100 === 0);
+      linesHtml += `<line x1="8" y1="${y}" x2="512" y2="${y}" stroke="${maj ? '#0284c7' : 'var(--border-bright)'}" stroke-width="${maj ? '0.95' : '0.55'}" stroke-dasharray="${maj ? 'none' : '2 2'}"/>`;
+    }
+    g.innerHTML = linesHtml;
+    const firstNonDefs = Array.from(svg.children).find(ch => ch.tagName.toLowerCase() !== 'defs');
+    if (firstNonDefs) svg.insertBefore(g, firstNonDefs);
+    else svg.appendChild(g);
+  }
+
+  window.toggleVizLabGrid = function (force) {
+    vizLabGridOpen = typeof force === 'boolean' ? force : !vizLabGridOpen;
+    const btn = document.getElementById('btn-viz-grid');
+    if (btn) btn.classList.toggle('active-tool', vizLabGridOpen);
+    v24VizMutGuard = true;
+    syncVizLabGridOverlay();
+    setTimeout(() => { v24VizMutGuard = false; }, 0);
+  };
+
   window.onChemQuickCalc = function () {
     const phIn = document.getElementById('v45-chem-ph');
     const phOut = document.getElementById('v45-chem-ph-out');
@@ -5483,6 +5577,41 @@
       if (!Number.isNaN(p) && p >= 0 && p <= 1) {
         const q = 1 - p;
         pOut.textContent = `q = ${q.toFixed(4)} ⇒ p²(AA) = ${(p * p).toFixed(4)} (${(p * p * 100).toFixed(2)}%) · 2pq(Aa) = ${(2 * p * q).toFixed(4)} (${(2 * p * q * 100).toFixed(2)}%) · q²(aa) = ${(q * q).toFixed(4)} (${(q * q * 100).toFixed(2)}%)`;
+      }
+    }
+    const cOutEl = document.getElementById('v60-bio-cout');
+    const cInEl = document.getElementById('v60-bio-cin');
+    const zEl = document.getElementById('v60-bio-z');
+    const nernstOut = document.getElementById('v60-bio-nernst-out');
+    if (cOutEl && cInEl && zEl && nernstOut) {
+      const cOut = parseFloat(cOutEl.value);
+      const cIn = parseFloat(cInEl.value);
+      const z = parseFloat(zEl.value);
+      if (!Number.isNaN(cOut) && !Number.isNaN(cIn) && !Number.isNaN(z) && cOut > 0 && cIn > 0 && z !== 0) {
+        const e37 = (61.54 / z) * Math.log10(cOut / cIn);
+        const e25 = (59.16 / z) * Math.log10(cOut / cIn);
+        nernstOut.textContent = `Ở 37 °C: E = ${e37.toFixed(2)} mV  ·  Ở 25 °C: E = ${e25.toFixed(2)} mV`;
+      }
+    }
+    const hcoEl = document.getElementById('v60-bio-hco3');
+    const pcoEl = document.getElementById('v60-bio-pco2');
+    const hhOut = document.getElementById('v60-bio-hh-out');
+    if (hcoEl && pcoEl && hhOut) {
+      const hco = parseFloat(hcoEl.value);
+      const pco = parseFloat(pcoEl.value);
+      if (!Number.isNaN(hco) && !Number.isNaN(pco) && hco > 0 && pco > 0) {
+        const ph = 6.10 + Math.log10(hco / (0.03 * pco));
+        const st = ph < 7.35 ? 'Nhiễm toan máu' : (ph > 7.45 ? 'Nhiễm kiềm máu' : 'Sinh lý bình thường');
+        hhOut.textContent = `pH máu = ${ph.toFixed(3)} (${st})`;
+      }
+    }
+    const ctEl = document.getElementById('v60-bio-ddct');
+    const ctOut = document.getElementById('v60-bio-ddct-out');
+    if (ctEl && ctOut) {
+      const ddct = parseFloat(ctEl.value);
+      if (!Number.isNaN(ddct) && ddct >= -30 && ddct <= 30) {
+        const fold = Math.pow(2, -ddct);
+        ctOut.textContent = `Mức biểu hiện tương đối 2^(−ΔΔCt) = ${fold >= 0.01 && fold <= 10000 ? fold.toFixed(4) : fold.toExponential(3)} lần`;
       }
     }
   };
@@ -5582,6 +5711,9 @@
         { k: 'tab1', lbl: '🧬 Mã Di Truyền & Hằng Số Phân Tử' },
         { k: 'tab2', lbl: '📊 Cân Bằng Hardy–Weinberg & Thống Kê χ²' }
       ];
+      if (!sciRefRestricted) tabs.push({ k: 'tab3', lbl: '🧪 Máy Tính Nernst, Đệm Máu & qPCR' });
+      else if (sciRefTab === 'tab3') sciRefTab = 'tab1';
+
       if (sciRefTab === 'tab1') {
         bodyHtml = `
           <div class="sci-conv-box">
@@ -5600,6 +5732,33 @@
                 • <b>Tần số hoán vị gen:</b> <code>1 cM (centiMorgan) = 1%</code> giao tử hoán vị (tối đa <code>f ≤ 50%</code>).<br/>
                 • <b>Thủy phân ATP chuẩn sinh lý:</b> <code>ΔG°' ≈ −30.5 kJ/mol</code> (~<code>30–32 ATP / 1 Glucose</code>).
               </div>
+            </div>
+          </div>
+        `;
+      } else if (sciRefTab === 'tab3' && !sciRefRestricted) {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            <div class="sci-conv-card">
+              <div style="font-size:12.4px;font-weight:850;color:var(--primary);margin-bottom:4px;">⚡ Điện Thế Nernst Ion: nhập [C]ngoài (mM), [C]trong (mM), hóa trị z</div>
+              <div style="display:flex;gap:6px;">
+                <input id="v60-bio-cout" type="number" step="any" value="5" class="sci-conv-input" placeholder="[C]ngoài" oninput="onBioQuickCalc()" />
+                <input id="v60-bio-cin" type="number" step="any" value="140" class="sci-conv-input" placeholder="[C]trong" oninput="onBioQuickCalc()" />
+                <input id="v60-bio-z" type="number" step="1" value="1" class="sci-conv-input" style="max-width:74px;" placeholder="z" oninput="onBioQuickCalc()" />
+              </div>
+              <div id="v60-bio-nernst-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--blue);">Ở 37 °C: E = -89.06 mV  ·  Ở 25 °C: E = -85.62 mV</div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-size:12.4px;font-weight:850;color:var(--primary);margin-bottom:4px;">🩸 Đệm Máu Henderson–Hasselbalch: [HCO₃⁻] (mM) &amp; pCO₂ (mmHg)</div>
+              <div style="display:flex;gap:6px;">
+                <input id="v60-bio-hco3" type="number" step="any" value="24" class="sci-conv-input" placeholder="[HCO₃⁻] mM" oninput="onBioQuickCalc()" />
+                <input id="v60-bio-pco2" type="number" step="any" value="40" class="sci-conv-input" placeholder="pCO₂ mmHg" oninput="onBioQuickCalc()" />
+              </div>
+              <div id="v60-bio-hh-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--blue);">pH máu = 7.401 (Sinh lý bình thường)</div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-size:12.4px;font-weight:850;color:var(--primary);margin-bottom:4px;">🧬 Biểu Hiện Gen Tương Đối RT-qPCR: nhập ΔΔCt</div>
+              <input id="v60-bio-ddct" type="number" step="0.5" value="-3" class="sci-conv-input" oninput="onBioQuickCalc()" />
+              <div id="v60-bio-ddct-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--blue);">Mức biểu hiện tương đối 2^(−ΔΔCt) = 8.0000 lần</div>
             </div>
           </div>
         `;
@@ -5623,11 +5782,15 @@
     } else {
       // Default: Physics
       tabs = [
-        { k: 'tab1', lbl: '⚛️ Hằng Số Vật Lí Quốc Tế CODATA SI' },
-        { k: 'tab3', lbl: '📏 Tiền Tố Lũy Thừa 10 & Thứ Nguyên SI' }
+        { k: 'tab1', lbl: '⚛️ Hằng Số CODATA SI' },
+        { k: 'tab3', lbl: '📏 Tiền Tố, Thứ Nguyên & Vật Liệu' }
       ];
-      if (!sciRefRestricted) tabs.splice(1, 0, { k: 'tab2', lbl: '🔄 Máy Quy Đổi Đơn Vị Tức Thì' });
-      else if (sciRefTab === 'tab2') sciRefTab = 'tab1';
+      if (!sciRefRestricted) {
+        tabs.splice(1, 0, { k: 'tab2', lbl: '🔄 Quy Đổi Đơn Vị' });
+        tabs.push({ k: 'tab4', lbl: '🧮 Máy Tính Nhanh Vật Lí' });
+      } else if (sciRefTab === 'tab2' || sciRefTab === 'tab4') {
+        sciRefTab = 'tab1';
+      }
 
       if (sciRefTab === 'tab1') {
         bodyHtml = `
@@ -5670,13 +5833,43 @@
             </div>
           </div>
         `;
+      } else if (sciRefTab === 'tab4' && !sciRefRestricted) {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            <div class="sci-conv-card">
+              <div style="font-size:12.4px;font-weight:850;color:var(--blue);margin-bottom:4px;">⚡ Ghép Điện Trở R₁, R₂ (Ω) &amp; Biến Đổi Δ → Y</div>
+              <div style="display:flex;gap:6px;">
+                <input id="v70-phys-r1" type="number" step="any" value="12" class="sci-conv-input" placeholder="R₁ (Ω)" oninput="onPhysQuickCalc()" />
+                <input id="v70-phys-r2" type="number" step="any" value="6" class="sci-conv-input" placeholder="R₂ (Ω)" oninput="onPhysQuickCalc()" />
+              </div>
+              <div id="v70-phys-r-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--primary);">R(nt) = 18.000 Ω · R(∥) = 4.0000 Ω · Δ đều cạnh R₁ → Y = 4.000 Ω</div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-size:12.4px;font-weight:850;color:var(--blue);margin-bottom:4px;">🔭 Thấu Kính Mỏng: nhập f (cm) và d (cm)</div>
+              <div style="display:flex;gap:6px;">
+                <input id="v70-phys-f" type="number" step="any" value="20" class="sci-conv-input" placeholder="f (cm)" oninput="onPhysQuickCalc()" />
+                <input id="v70-phys-d" type="number" step="any" value="30" class="sci-conv-input" placeholder="d (cm)" oninput="onPhysQuickCalc()" />
+              </div>
+              <div id="v70-phys-opt-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--primary);">d' = 60.000 cm (Ảnh thật) · k = -2.000 · D = 5.00 dp</div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-size:12.4px;font-weight:850;color:var(--blue);margin-bottom:4px;">🚀 Hệ Số Lorentz γ(v/c) &amp; Năng Lượng Phôtôn λ (nm)</div>
+              <div style="display:flex;gap:6px;">
+                <input id="v70-phys-beta" type="number" step="0.05" value="0.8" class="sci-conv-input" placeholder="β = v/c" oninput="onPhysQuickCalc()" />
+                <input id="v70-phys-lam" type="number" step="10" value="496" class="sci-conv-input" placeholder="λ (nm)" oninput="onPhysQuickCalc()" />
+              </div>
+              <div id="v70-phys-mod-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--primary);">γ = 1.66667  ·  ε = 2.500 eV</div>
+            </div>
+          </div>
+        `;
       } else {
         bodyHtml = `
           <div class="sci-conv-box">
             <div class="sci-conv-card">
-              <div style="font-weight:900;font-size:13px;color:var(--blue);margin-bottom:5px;">🔢 Dải Tiền Tố Hệ Đo Lường Quốc Tế SI</div>
-              <div style="font-size:12.3px;line-height:1.62;">
-                <code>f (femto) = 10⁻¹⁵</code> · <code>p (pico) = 10⁻¹²</code> · <code>n (nano) = 10⁻⁹</code> · <code>μ (micro) = 10⁻⁶</code> · <code>m (mili) = 10⁻³</code> · <code>c (xenti) = 10⁻²</code> · <code>k (kilo) = 10³</code> · <code>M (mega) = 10⁶</code> · <code>G (giga) = 10⁹</code> · <code>T (tera) = 10¹²</code>.
+              <div style="font-weight:900;font-size:13px;color:var(--blue);margin-bottom:5px;">🔢 Dải Tiền Tố Hệ Đo Lường Quốc Tế SI &amp; Hằng Số Thực Chiến</div>
+              <div style="font-size:12.2px;line-height:1.6;">
+                <code>f = 10⁻¹⁵</code> · <code>p = 10⁻¹²</code> · <code>n = 10⁻⁹</code> · <code>μ = 10⁻⁶</code> · <code>m = 10⁻³</code> · <code>c = 10⁻²</code> · <code>k = 10³</code> · <code>M = 10⁶</code> · <code>G = 10⁹</code> · <code>1 Å = 0.1 nm = 10⁻¹⁰ m</code>.<br/>
+                • <b>Nước chuẩn:</b> <code>D = 1000 kg/m³</code> · <code>c = 4200 J/(kg·K)</code> · <code>c_đá = 2100</code> · <code>λ_nc = 3.34×10⁵ J/kg</code> · <code>L_hh = 2.26×10⁶ J/kg</code> · <code>n = 4/3</code>.
               </div>
             </div>
             <div class="sci-conv-card">
@@ -5745,7 +5938,7 @@
       refBtn.id = 'btn-sci-ref';
       refBtn.className = 'btn-strip-action';
       refBtn.title = 'Mở Sổ tay Hằng số Quốc tế, Bảng tuần hoàn & Máy quy đổi đơn vị SI (Phím C)';
-      refBtn.textContent = CFG.subjectKey === 'chemistry' ? '⚛️ Tuần hoàn & Hằng số' : '⚛️ Tra cứu SI';
+      refBtn.textContent = CFG.subjectKey === 'chemistry' ? '⚛️ Tuần hoàn & Hằng số' : (CFG.subjectKey === 'biology' ? '🧬 Tra cứu Sinh' : '⚛️ Tra cứu SI');
       refBtn.onclick = () => window.toggleScientificRefDrawer();
       const padBtn = document.getElementById('btn-scratchpad');
       if (padBtn) stripTools.insertBefore(refBtn, padBtn);
@@ -5764,6 +5957,18 @@
       const zoomBtn = document.getElementById('btn-viz-zoom');
       if (zoomBtn && zoomBtn.nextSibling) vizTools.insertBefore(xhBtn, zoomBtn.nextSibling);
       else vizTools.appendChild(xhBtn);
+    }
+    if (vizTools && !document.getElementById('btn-viz-grid')) {
+      const grBtn = document.createElement('button');
+      grBtn.type = 'button';
+      grBtn.id = 'btn-viz-grid';
+      grBtn.className = 'btn-strip-action';
+      grBtn.title = 'Bật/tắt giấy kẻ ô li milimét chuẩn phòng thí nghiệm dưới nền SVG';
+      grBtn.textContent = '▦ Lưới';
+      grBtn.onclick = () => window.toggleVizLabGrid();
+      const xhBtn = document.getElementById('btn-viz-crosshair');
+      if (xhBtn && xhBtn.nextSibling) vizTools.insertBefore(grBtn, xhBtn.nextSibling);
+      else vizTools.appendChild(grBtn);
     }
   }
 

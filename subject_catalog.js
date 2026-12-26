@@ -1,8 +1,8 @@
 /* ==========================================================================
-   VẬT LÍ OLYMPIAD STUDIO v6.0 — GLOBAL WORLD ARCHIVE & PRECISION SVG EDITION
-   52 Core Topics (208 Problems & 208 5-Stage SVG Virtual Labs) • 20 Exam Sets
-   8 Global Traditions • 20 World Organizations & Open Archives •
-   20 Classic Textbooks • 24 International Physics Competitions
+   VẬT LÍ OLYMPIAD STUDIO v7.0 — GLOBAL WORLD ARCHIVE & PRECISION SVG EDITION
+   60 Core Topics (240 Problems & 240 5-Stage SVG Virtual Labs) • 24 Exam Sets
+   100% 3-Way Solutions Across All 240 Problems • 60 Parametric Drills •
+   8 Global Traditions • 20 World Organizations • 20 Textbooks • 24 Competitions
    ========================================================================== */
 
 window.SUBJECT_CONFIG = {
@@ -60,14 +60,14 @@ window.TRADITION_CATALOG_V15 = [
 window.LEVEL_METADATA = {
   1: {
     grade: 1,
-    baseTitle: 'Cấp Độ 1 (Lớp 6–7 • 13 CĐ • 52 Bài) — Nền Tảng KHTN & Vật Lí Thiếu Niên Quốc Tế: Đồ Thị & Vận Tốc Tương Đối, Archimedes, Pascal, Hooke & Máy Cơ, Nở Nhiệt, Tĩnh Điện – La Bàn, Gương, Sonar, Thiên Văn Eratosthenes & Đo Lường',
+    baseTitle: 'Cấp Độ 1 (Lớp 6–7 • 17 CĐ • 68 Bài) — Nền Tảng KHTN & Vật Lí Thiếu Niên Quốc Tế: Đồ Thị & Vận Tốc Tương Đối, Archimedes, Pascal, Hooke & Máy Cơ, Ma Sát – Dù Nhảy, Nở Nhiệt – Chuyển Thể – Gió Biển, Tĩnh Điện – La Bàn, Gương – Trắc Quang – Lọc Màu, Sonar, Thiên Văn Eratosthenes, Năng Lượng Xanh & Đo Lường',
     sub: 'Nguồn chuẩn: KHTN GDPT 2018 • Oxford BPhO Junior (JPC) • Physik-Wettbewerb (Đức) • Vanda Global • Kangaroo Science • IJSO Junior',
     color: '#10b981'
   },
   2: {
     grade: 2,
-    baseTitle: 'Cấp Độ 2 (Lớp 8–9 • 15 CĐ • 60 Bài) — Chuyên Lý, IJSO & Thực Nghiệm Châu Âu: Ròng Rọc, Mômen Thang – Khối Lượng Âm, Bình Thông Nhau – Bernoulli – Xi-Phông, Chuyển Pha – Dẫn Nhiệt Fourier, Mạch Cầu – Lập Phương Δ↔Y – Đốt Nhiệt, Gương Quay – Mắt – Kính Thiên Văn, Âm dB & Hộp Đen',
-    sub: 'Nguồn chuẩn: Vào 10 Chuyên Lý (KHTN, ĐHSP, PTNK, Ams) • IJSO Quốc tế • EOES Châu Âu • BPhO Intermediate (IPC) • SJPO Singapore • Vseros Gr.8–9',
+    baseTitle: 'Cấp Độ 2 (Lớp 8–9 • 19 CĐ • 76 Bài) — Chuyên Lý, IJSO & Thực Nghiệm Châu Âu: Ròng Rọc, Mômen – Cực Trị Cơ Học, Bình Thông Nhau – Bernoulli – Xi-Phông, Chuyển Pha – Rót Ca Lặp – Dẫn Nhiệt Fourier, Mạch Cầu – Lập Phương Δ↔Y – Mạng Thang – Đèn Phi Tuyến, Gương Quay – Lưỡng Chất Phẳng – Mắt – Quang Cụ, Âm dB & Hộp Đen',
+    sub: 'Nguồn chuẩn: Vào 10 Chuyên Lý (KHTN, ĐHSP, PTNK, Ams) • IJSO Quốc tế • EOES Châu Âu • BPhO Intermediate (IPC) • SJPO Singapore • Vseros & Maxwell Gr.7–9',
     color: '#0284c7'
   },
   3: {
@@ -99,6 +99,10 @@ window.SUBJECT_SYLLABUS_BLUEPRINT = [
   { id: 104, grade: 1, domain: 'opt', rank: 11, vizId: 'phys_104_mirror', traditions: ['vn', 'uk_eu'], shortTitle: 'Bóng Tối – Bóng Nửa Tối, Nhật Thực & Phản Xạ Gương Phẳng' },
   { id: 105, grade: 1, domain: 'wave', rank: 12, vizId: 'phys_105_echo', traditions: ['asia', 'us'], shortTitle: 'Tần Số Âm, Truyền Âm Đa Môi Trường & Tiếng Vang Sonar' },
   { id: 106, grade: 1, domain: 'exp', rank: 13, vizId: 'phys_106_measure', traditions: ['uk_eu', 'asia'], shortTitle: 'Độ Chia Nhỏ Nhất, Thước Kẹp Du Xích & Đọc Đồ Thị Thực Nghiệm' },
+  { id: 114, grade: 1, domain: 'exp', rank: 14, vizId: 'phys_114_green_energy', traditions: ['uk_eu', 'eu_cont', 'asia'], shortTitle: 'Vật Lí Năng Lượng Đời Sống: Bình Thái Dương Năng, Pin Sạc Dự Phòng mAh, Bếp Gas & Điện Gió' },
+  { id: 115, grade: 1, domain: 'mech', rank: 15, vizId: 'phys_115_friction_drag', traditions: ['vn', 'uk_eu', 'ru_eu'], shortTitle: 'Ma Sát Nghỉ – Ma Sát Trượt, Tốc Độ Giới Hạn Nhảy Dù & Ròng Rọc Cố Định Giữ Cân Bằng' },
+  { id: 116, grade: 1, domain: 'opt', rank: 16, vizId: 'phys_116_photometry_color', traditions: ['uk_eu', 'ru_eu', 'asia'], shortTitle: 'Trắc Quang Học (Độ Rọi Nghịch Đảo Bình Phương), Kính Tiềm Vọng & Lọc Màu Ánh Sáng RGB' },
+  { id: 117, grade: 1, domain: 'thermo', rank: 17, vizId: 'phys_117_melting_breeze', traditions: ['vn', 'uk_eu', 'asia'], shortTitle: 'Đồ Thị Nóng Chảy Băng Phiến T(t), Tỉ Số Nhiệt Dung Pha Rắn–Lỏng, Bay Hơi Làm Lạnh & Gió Biển' },
 
   /* CẤP 2 (L8–9 • 15 Chuyên đề = 60 Bài) */
   { id: 201, grade: 2, domain: 'mech', rank: 1, vizId: 'phys_201_pulley', traditions: ['vn', 'ru_eu'], shortTitle: 'Hệ Ròng Rọc Động, Liên Kết Động Học Dây & Công Cơ Học' },
@@ -116,6 +120,10 @@ window.SUBJECT_SYLLABUS_BLUEPRINT = [
   { id: 213, grade: 2, domain: 'opt', rank: 13, vizId: 'phys_213_eye_micro_tele', traditions: ['vn', 'uk_eu', 'asia'], shortTitle: 'Quang Học Mắt (Kính Cận – Kính Viễn), Kính Hiển Vi & Kính Thiên Văn Khúc Xạ' },
   { id: 208, grade: 2, domain: 'wave', rank: 14, vizId: 'phys_208_decibel', traditions: ['asia', 'uk_eu', 'us'], shortTitle: 'Truyền Sóng Cơ, Mức Cường Độ Âm (L = 10 log₁₀(I/I₀) dB) & Hiệu Ứng Doppler' },
   { id: 206, grade: 2, domain: 'exp', rank: 15, vizId: 'phys_206_blackbox', traditions: ['vn', 'ru_eu'], shortTitle: 'Hộp Đen Điện Trở & Sai Số Mắc Vôn Kế – Ampe Kế Thực' },
+  { id: 216, grade: 2, domain: 'mech', rank: 16, vizId: 'phys_216_mech_extrema', traditions: ['vn', 'ru_eu', 'us'], shortTitle: 'Cực Trị Cơ Học Chuyên Lý: Góc Kéo Tối Ưu Có Ma Sát, Khoảng Cách Ngắn Nhất Hai Tàu & Bập Bênh' },
+  { id: 217, grade: 2, domain: 'thermo', rank: 17, vizId: 'phys_217_calorim_pour', traditions: ['vn', 'ru_eu', 'eu_cont'], shortTitle: 'Thực Nghiệm Nhiệt Học Chuyên Lý: Rót Ca Nước Qua Lại Hai Bình, Nhiệt Dung Ẩn & Bơm Nhiệt COP' },
+  { id: 218, grade: 2, domain: 'elec', rank: 18, vizId: 'phys_218_ladder_ring_iv', traditions: ['vn', 'ru_eu', 'uk_eu'], shortTitle: 'Mạch Điện Chuyên Lý Nâng Cao: Mạng Thang Điện Trở Hữu Hạn, Khung Vòng Tròn & Đèn Phi Tuyến I(U)' },
+  { id: 219, grade: 2, domain: 'opt', rank: 19, vizId: 'phys_219_diopter_doublet', traditions: ['vn', 'asia', 'ru_eu'], shortTitle: 'Thực Nghiệm Quang Học Chuyên Lý: Lưỡng Chất Phẳng (Cá Nhìn Chim), Bản Mặt Song Song & Thấu Kính Ghép' },
 
   /* CẤP 3 (L10–11 • 12 Chuyên đề = 48 Bài) */
   { id: 301, grade: 3, domain: 'mech', rank: 1, vizId: 'phys_301_collide', traditions: ['us', 'vn', 'ru_eu'], shortTitle: 'Bảo Toàn Động Lượng – Cơ Năng, Va Chạm & Nêm Di Động' },
