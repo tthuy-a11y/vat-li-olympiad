@@ -274,6 +274,7 @@
   /* 101-2: Tốc độ trung bình kết hợp không gian & thời gian */
   window.VARIANT_STAGE_CAPTIONS['101-2'] = {
     title: 'Mô Hình Phân Đoạn Quãng Đường – Thời Gian & Tốc Độ Trung Bình',
+    guide: 'Kéo thanh trượt tiến trình trên tuyến <code>MN</code> để so sánh thời gian xe đi nửa quãng đường đầu với hai nửa thời gian bằng nhau ở chặng sau trên đồ thị.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Hành trình <code>MN</code> gồm nửa quãng đường đầu đi với <code>v₁ = 30 km/h</code> và nửa quãng đường sau chia thành hai nửa thời gian (<code>50 km/h</code> và <code>70 km/h</code>).',
       '👣 <b>Bước 1/4:</b> Xét riêng nửa quãng đường sau (chia đôi theo <i>thời gian</i>): diện tích hình chữ nhật tương đương trên đồ thị <code>v–t</code> cho <code>v₂₃ = (50 + 70) ÷ 2 = 60 km/h</code>.',
@@ -352,6 +353,7 @@
   /* 101-3: Đoàn tàu vượt người đi bộ và qua cầu */
   window.VARIANT_STAGE_CAPTIONS['101-3'] = {
     title: 'Mô Hình Đoàn Tàu Vượt Người Đi Bộ Ngược Chiều & Qua Cầu Thép',
+    guide: 'Kéo thanh trượt tốc độ giả định <code>v</code> của đoàn tàu để tìm điểm giao khớp khít giữa chiều dài tàu tính từ phép vượt người đi bộ và phép qua cầu thép.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Thử điều chỉnh tốc độ giả định <code>v</code> của đoàn tàu để đối chiếu chiều dài tàu tính từ phép đo vượt người đi bộ (<code>8 s</code>) và phép đo qua cầu (<code>328 m</code> trong <code>25 s</code>).',
       '👣 <b>Bước 1/4:</b> Đổi tốc độ người đi bộ ngược chiều <code>v₀ = 5.4 km/h = 1.5 m/s</code> ⇒ Chiều dài tàu theo dữ kiện 1 là <code>L₁ = 8(v + 1.5)</code>.',
@@ -412,6 +414,7 @@
   /* 101-4: Drone bay con thoi và đáp sớm 15 phút */
   window.VARIANT_STAGE_CAPTIONS['101-4'] = {
     title: 'Đồ Thị Không – Thời Gian Drone Bay Con Thoi & Mốc Hạ Cánh Sớm',
+    guide: 'Kéo thanh trượt thời gian <code>t</code> để theo dõi đường bay dích dắc con thoi của drone giữa hai xe đang khép kín khoảng cách cho tới mốc hạ cánh sớm.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Xe tải (<code>28 km/h</code> từ P) và xe khách (<code>36 km/h</code> từ Q, cách <code>96 km</code>) tiến lại gần nhau; drone bay con thoi ở tốc độ không đổi <code>u = 60 km/h</code>.',
       '👣 <b>Bước 1/4:</b> Drone chạm xe khách lần đầu tại <code>t = 1.00 h</code> (<code>x = 60 km</code>) rồi lập tức quay đầu bay ngược về phía xe tải.',
@@ -531,7 +534,7 @@
     '👣 <b>Bước 1/4 (Nhúng chìm 100%):</b> Khi ngập hoàn toàn, lực kế giảm xuống còn <code>F = 8.5 N</code> ⇒ Lực đẩy Archimedes <code>F<sub>A</sub> = 13.5 − 8.5 = 5.0 N</code>.',
     '🔎 <b>Bước 2/4 (Thể tích nước dâng):</b> Từ <code>F<sub>A</sub> = d₀ V</code> với <code>d₀ = 10000 N/m³</code>, suy ra thể tích khối hợp kim <code>V = 500 cm³ = 5 × 10⁻⁴ m³</code>.',
     '📐 <b>Bước 3/4 (Lập tỉ số bất biến):</b> Khối lượng vật <code>m = 1.35 kg</code>, hoặc dùng tỉ số trực tiếp <code>D ÷ D₀ = P ÷ F<sub>A</sub> = 13.5 ÷ 5.0 = 2.7</code>.',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Khối lượng riêng của hợp kim là <b>D = 2700 kg/m³</b> (hợp kim nhôm)!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Huy hiệu kết quả trên bảng đo xác nhận khối lượng riêng hợp kim từ <code>D = D₀·(P ÷ F<sub>A</sub>)</code> là <b>D = 2700 kg/m³</b> (nhôm)!'
   ];
 
   window.VIZ_REGISTRY.phys_102_archimedes = function (mountEl) {
@@ -591,12 +594,13 @@
   /* 102-2: Khối gỗ nổi giữa hai lớp Nước – Dầu */
   window.VARIANT_STAGE_CAPTIONS['102-2'] = {
     title: 'Khối Gỗ Lập Phương Cân Bằng Giữa Hai Lớp Chất Lỏng Nước – Dầu',
+    guide: 'Kéo thanh trượt độ sâu ngập trong nước <code>h</code> của khối lập phương gỗ tại mặt phân cách dầu – nước để quan sát hai lực đẩy thành phần cân bằng với trọng lực.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Kéo thử độ sâu ngập trong nước <code>h</code> của khối gỗ cạnh <code>a = 10 cm</code> (<code>D = 850 kg/m³</code>) nằm giữa lớp dầu (<code>750</code>) và lớp nước (<code>1000 kg/m³</code>).',
       '👣 <b>Bước 1/4:</b> Vì lớp dầu dày <code>12 cm &gt; 10 cm</code>, phần khối gỗ cao <code>(10 − h)</code> nằm hoàn toàn trong dầu, chịu thêm lực đẩy <code>F<sub>A,dầu</sub></code>!',
-      '🔎 <b>Bước 2/4:</b> Phương trình cân bằng áp suất hiệu dụng: <code>1000 h + 750(10 − h) = 850 × 10</code>.',
-      '📐 <b>Bước 3/4:</b> Rút gọn <code>250 h = 1000</code> (tỉ lệ chia phần ngập Nước : Dầu là <code>2 : 3</code>).',
-      '🎯 <b>Bước 4/4:</b> Hợp lực bằng không chính xác khi phần khối gỗ ngập trong nước cao <b>h = 4 cm</b>!'
+      '🔎 <b>Bước 2/4:</b> Quan sát hai mũi tên lực đẩy trên mặt phân cách dầu – nước để lập cân bằng <code>F<sub>A,nước</sub> + F<sub>A,dầu</sub> = P ⇔ 1000h + 750(10 − h) = 850 × 10</code>.',
+      '📐 <b>Bước 3/4:</b> Đối chiếu bảng cân bằng lực bên phải khi rút gọn đại số <code>(1000 − 750)h = 8500 − 7500 ⇒ 250h = 1000</code> (tỉ lệ ngập Nước : Dầu là <code>2 : 3</code>).',
+      '🎯 <b>Bước 4/4:</b> Khi mũi tên hợp lực trên khối gỗ triệt tiêu về <code>0 N</code>, vạch mặt phân cách chốt chiều cao phần gỗ ngập trong nước là <b>h = 4 cm</b>!'
     ]
   };
 
@@ -656,6 +660,7 @@
   /* 102-3: Đòn bẩy hai quả cầu nhúng trong nước */
   window.VARIANT_STAGE_CAPTIONS['102-3'] = {
     title: 'Đòn Bẩy Cân Bằng Hai Quả Cầu Sắt Và Nhôm Nhúng Chìm Trong Nước',
+    guide: 'Kéo thanh trượt dịch chuyển vị trí điểm tựa <code>OA</code> dọc đòn bẩy để tìm trạng thái cân bằng mô-men giữa quả cầu sắt và quả cầu nhôm cùng ngập trong nước.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Thanh đòn bẩy <code>AB = 55 cm</code> treo cầu sắt (<code>1.56 kg</code>) ở A và cầu nhôm (<code>0.81 kg</code>) ở B cùng ngập trong nước. Kéo thử vị trí điểm tựa <code>OA</code>!',
       '👣 <b>Bước 1/4:</b> Cầu sắt thể tích <code>200 cm³</code> chịu lực đẩy <code>2.0 N</code> ⇒ Lực căng dây tại A là <code>T₁ = 15.6 − 2.0 = 13.6 N</code>.',
@@ -732,6 +737,7 @@
   /* 102-4: Bài toán Gamow–Feynman thả bi thép từ hộp nổi xuống đáy */
   window.VARIANT_STAGE_CAPTIONS['102-4'] = {
     title: 'Thí Nghiệm Gamow–Feynman: Nhấc Bi Thép Từ Hộp Nổi Thả Chìm Xuống Đáy Bể',
+    guide: 'Kéo thanh trượt tiến trình nhấc hòn bi thép từ hộp nhựa nổi thả chìm xuống đáy bể để quan sát sự sụt giảm thể tích nước chiếm chỗ và độ hạ mực nước.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Ban đầu hòn bi thép (<code>m = 1.56 kg, D = 7800 kg/m³</code>) nằm gọn trong lòng chiếc hộp nhựa nổi trên mặt bể rộng <code>S = 400 cm²</code>.',
       '👣 <b>Bước 1/4:</b> Khi nằm trong hộp nổi, riêng trọng lượng hòn bi ép hộp chìm sâu chiếm thêm thể tích nước <code>V₁ = m ÷ D₀ = 1560 cm³</code>!',
@@ -876,9 +882,10 @@
   /* 103-2: Rót liên tiếp các ca nước nóng */
   window.VARIANT_STAGE_CAPTIONS['103-2'] = {
     title: 'Đồ Thị Hội Tụ Nhiệt Độ Khi Rót Liên Tiếp Các Ca Nước Nóng 80 °C',
+    guide: 'Kéo thanh trượt thử tỉ số khối lượng <code>k = M ÷ m</code> để khớp nấc tăng nhiệt độ sau ca nước nóng đầu tiên và theo dõi chuỗi hội tụ nhiệt độ qua từng lần rót.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Rót từng ca nước nóng <code>80 °C</code> (khối lượng <code>m</code>) vào bình nước lạnh <code>20 °C</code> (khối lượng <code>M</code>). Kéo thử tỉ số giả định <code>M ÷ m</code>!',
-      '👣 <b>Bước 1/4:</b> Ca thứ nhất đưa bình từ <code>20 °C</code> lên <code>35 °C</code> ⇒ <code>M(35 − 20) = m(80 − 35) ⇒ M = 3m</code>!',
+      '👣 <b>Bước 1/4:</b> Quan sát nấc nhảy đầu tiên trên đồ thị nhiệt độ từ <code>20 °C</code> lên <code>35 °C</code>: cân bằng nhiệt <code>M(35 − 20) = m(80 − 35)</code> khóa tỉ số <code>M = 3m</code>!',
       '🔎 <b>Bước 2/4:</b> Rót thêm ca thứ hai (vào <code>4m</code> ở <code>35 °C</code>): nhiệt độ lên <code>44 °C</code> (chỉ tăng thêm <code>+9 °C</code>, không phải <code>+15 °C</code>!).',
       '📐 <b>Bước 3/4:</b> Rót thêm ca thứ ba (tổng cộng <code>3m</code> nước nóng <code>80 °C</code> trộn với <code>M = 3m</code> nước lạnh <code>20 °C</code>).',
       '🎯 <b>Bước 4/4:</b> Hai khối lượng nóng – lạnh bằng nhau (<code>3m = 3m</code>) nên nhiệt độ cân bằng cuối cùng là <b>50 °C</b>!'
@@ -936,12 +943,13 @@
   /* 103-3: Bộ đun nước năng lượng mặt trời */
   window.VARIANT_STAGE_CAPTIONS['103-3'] = {
     title: 'Dòng Chảy Thu Nhiệt Mặt Trời & Giản Đồ Năng Lượng Sankey',
+    guide: 'Kéo thanh trượt lưu lượng dòng nước <code>q</code> chảy qua ống thu để quan sát độ tăng nhiệt độ đầu ra đồng bộ với tỉ lệ phân nhánh năng lượng trên giản đồ Sankey.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Bức xạ mặt trời <code>P₀ = 2100 W</code> chiếu lên ống thu có dòng nước chảy từ <code>t₁ = 24 °C</code>. Kéo thử lưu lượng dòng nước <code>q</code>!',
       '👣 <b>Bước 1/4:</b> Tại lưu lượng đề bài <code>q = 1.5 lít/phút</code>, trong mỗi phút (<code>60 s</code>) có đúng <code>m = 1.5 kg</code> nước đi qua ống và tăng lên <code>t₂ = 36 °C</code>.',
       '🔎 <b>Bước 2/4:</b> Nhiệt lượng có ích nước nhận trong <code>60 s</code> là <code>Q<sub>ích</sub> = 1.5 × 4200 × 12 = 75 600 J</code> (tức công suất có ích <code>1260 W</code>).',
-      '📐 <b>Bước 3/4:</b> Năng lượng mặt trời chiếu tới trong <code>60 s</code> là <code>E<sub>tp</sub> = 2100 × 60 = 126 000 J</code>.',
-      '🎯 <b>Bước 4/4:</b> Hiệu suất bộ thu nhiệt mặt trời là <code>H = (75 600 ÷ 126 000) × 100%</code> = <b>60%</b>!'
+      '📐 <b>Bước 3/4:</b> Trên giản đồ dòng năng lượng Sankey, tổng quang năng mặt trời chiếu lên ống thu trong <code>60 s</code> là <code>E<sub>tp</sub> = P₀·t = 2100 × 60 = 126 000 J</code>.',
+      '🎯 <b>Bước 4/4:</b> Đối chiếu nhánh nhiệt có ích với nhánh quang năng đầu vào trên giản đồ Sankey chốt hiệu suất <code>H = (75 600 ÷ 126 000) × 100%</code> = <b>60%</b>!'
     ]
   };
 
@@ -997,6 +1005,7 @@
   /* 103-4: Trao đổi nhiệt phân tầng 2 bước không trộn lẫn */
   window.VARIANT_STAGE_CAPTIONS['103-4'] = {
     title: 'Trao Đổi Nhiệt Phân Tầng Hai Túi Nước Nóng Không Trộn Lẫn',
+    guide: 'Kéo thanh trượt tiến trình trao đổi nhiệt 2 bước tuần tự để thấy việc nhúng từng túi nước nóng riêng biệt nâng nhiệt độ bình cao hơn hẳn trộn gộp một lần.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Bình A chứa <code>2 kg</code> nước ở <code>18 °C</code>; hai túi kín (mỗi túi <code>1 kg</code> nước ở <code>90 °C</code>) chuẩn bị nhúng tuần tự không trộn lẫn.',
       '👣 <b>Bước 1/4:</b> Nhúng Túi 1 vào bình A: cân bằng <code>2(t₁ − 18) = 1(90 − t₁) ⇒ t₁ = 42 °C</code>, sau đó <b>nhấc bỏ Túi 1 ra ngoài</b>!',
@@ -1173,6 +1182,7 @@
   /* 104-2: Gương phẳng tối thiểu soi toàn thân */
   window.VARIANT_STAGE_CAPTIONS['104-2'] = {
     title: 'Dựng Ảnh Đối Xứng & Chiều Cao Gương Phẳng Tối Thiểu Soi Toàn Thân',
+    guide: 'Kéo thanh trượt thay đổi chiều cao tấm gương phẳng <code>L</code> treo trên tường để kiểm tra điều kiện chùm tia phản xạ từ đỉnh đầu và mũi chân đều lọt vào mắt.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Học sinh cao <code>H = 164 cm</code> (mắt cách đỉnh đầu <code>12 cm</code>) đứng trước gương phẳng. Kéo thử chiều dài tấm gương <code>L</code>!',
       '👣 <b>Bước 1/4:</b> Dựng ảnh ảo <code>A\'B\' = 164 cm</code> đối xứng với học sinh <code>AB</code> qua mặt phẳng tường treo gương.',
@@ -1259,6 +1269,7 @@
   /* 104-3: Nguyên lý Fermat tia phản xạ ngắn nhất */
   window.VARIANT_STAGE_CAPTIONS['104-3'] = {
     title: 'Nguyên Lý Fermat: Đường Truyền Tia Phản Xạ Ngắn Nhất Qua Ảnh Đối Xứng S\'',
+    guide: 'Kéo thanh trượt dịch chuyển điểm chạm gương <code>x = AI</code> dọc mặt gương phẳng để quan sát tổng đường đi <code>SI + IM</code> đạt cực tiểu khi thẳng hàng với ảnh đối xứng <code>S\'</code>.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Điểm sáng <code>S</code> (cao <code>5 cm</code>) và máy thu <code>M</code> (cao <code>13 cm</code>) đặt trên gương ngang <code>AB = 24 cm</code>. Kéo thử điểm chạm gương <code>AI = x</code>!',
       '👣 <b>Bước 1/4:</b> Dựng ảnh ảo <code>S\'</code> đối xứng với <code>S</code> qua gương phẳng (<code>AS\' = AS = 5 cm</code>) ⇒ Với mọi điểm <code>I</code>, ta luôn có <code>SI = S\'I</code>!',
@@ -1341,6 +1352,7 @@
   /* 104-4: Hệ hai gương phẳng góc 18° */
   window.VARIANT_STAGE_CAPTIONS['104-4'] = {
     title: 'Hệ Hai Gương Phẳng Hợp Góc Nhọn α = 18° & Quạt Trải Phẳng Gương Ảo',
+    guide: 'Kéo thanh trượt hành trình tia sáng để quan sát tia phản xạ dích dắc trong hốc hai gương phẳng hợp góc <code>18°</code> tương đương một đường thẳng cắt qua quạt gương ảo.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Tia sáng đi vào song song với gương <code>G₁</code>, chạm gương <code>G₂</code> (góc giữa hai gương <code>α = 18°</code>). Kéo thanh trượt hành trình tia sáng!',
       '👣 <b>Bước 1/4:</b> Phương pháp trải gương: lật đối xứng liên tiếp tạo quạt các vạch gương ảo ở các góc <code>18°, 36°, 54°, …</code> quanh đỉnh <code>O</code>; đường đi tia sáng duỗi thành 1 đường thẳng ngang!',
@@ -1461,7 +1473,7 @@
     '👣 <b>Bước 1/4 (Chạm đáy biển tại nửa hành trình):</b> Tại <code>t = 0.90 s</code>, xung siêu âm chạm đúng mặt đáy đại dương ở độ sâu <code>h</code>.',
     '🔎 <b>Bước 2/4 (Phản xạ khứ hồi):</b> Xung siêu âm dội ngược từ đáy biển hướng thẳng đứng lên đầu thu dưới đáy tàu (tổng đường đi khứ hồi là <code>2h</code>).',
     '📐 <b>Bước 3/4 (Thu tín hiệu tại Δt = 1.80 s):</b> Tổng quãng đường sóng đi và về trong <code>1.80 s</code> là <code>S = 1500 × 1.80 = 2700 m = 2h</code>.',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Chia đôi quãng đường khứ hồi thu được độ sâu đáy biển <b>h = 1350 m</b>!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Khi xung phản xạ chạm đáy tàu trên mặt cắt đại dương, chia đôi quãng đường khứ hồi <code>h = S ÷ 2 = 2700 ÷ 2</code> chốt độ sâu <b>h = 1350 m</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_105_echo = function (mountEl) {
@@ -1515,12 +1527,13 @@
   /* 105-2: Tiếng gõ ống thép 2 môi trường */
   window.VARIANT_STAGE_CAPTIONS['105-2'] = {
     title: 'Đua Tốc Độ Truyền Âm Một Chiều Qua Thành Ống Thép & Không Khí',
+    guide: 'Kéo thanh trượt thử chiều dài đường ống thép <code>L</code> để đối chiếu cuộc đua truyền âm một chiều trong thành thép và trong không khí tới khi khớp độ trễ thời gian.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Nhát búa gõ ở đầu ống phát đồng thời sóng âm trong thép (<code>v₂ = 5100 m/s</code>) và trong không khí (<code>v₁ = 340 m/s</code>). Kéo thử chiều dài ống <code>L</code>!',
       '👣 <b>Bước 1/4:</b> Nhận xét tỉ số vàng: <code>5100 ÷ 340 = 15</code> ⇒ Âm đi trong không khí tốn thời gian gấp đúng <code>15 lần</code> âm đi trong thép (<code>t₁ = 15 t₂</code>)!',
-      '🔎 <b>Bước 2/4:</b> Hiệu thời gian hai tiếng gõ đến tai kỹ sư là <code>Δt = t₁ − t₂ = 14 t₂</code>.',
+      '🔎 <b>Bước 2/4:</b> Quan sát khoảng cách tách đôi giữa mặt sóng đỏ (trong thép) và mặt sóng lam (trong khí): hiệu thời gian tới đầu thu là <code>Δt = t₁ − t₂ = 15t₂ − t₂ = 14t₂</code>.',
       '📐 <b>Bước 3/4:</b> Với <code>Δt = 2.80 s</code>, suy ra thời gian âm truyền trong thép là <code>t₂ = 2.80 ÷ 14 = 0.20 s</code> (và trong không khí là <code>3.00 s</code>).',
-      '🎯 <b>Bước 4/4:</b> Chiều dài đường ống thép là <code>L = 5100 × 0.20</code> = <b>1020 m</b>!'
+      '🎯 <b>Bước 4/4:</b> Tại vạch đích có độ trễ <code>Δt = 2.80 s</code> trên thước đo ống, nhân <code>L = v₂·t₂ = 5100 × 0.20</code> xác định chính xác chiều dài đường ống thép <b>1020 m</b>!'
     ]
   };
 
@@ -1573,12 +1586,13 @@
   /* 105-3: Hai vách núi song song */
   window.VARIANT_STAGE_CAPTIONS['105-3'] = {
     title: 'Phản Xạ Sóng Âm Giữa Hai Vách Núi Đá Song Song',
+    guide: 'Kéo thanh trượt thời gian <code>t</code> sau tiếng pháo hiệu để theo dõi hai mặt sóng âm tách sang hai bên, phản xạ trên hai vách núi song song rồi lần lượt quay về.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Nhà địa chất nổ pháo hiệu tại <code>M</code> giữa hai vách núi song song (<code>v = 340 m/s</code>). Kéo thanh trượt thời gian <code>t</code>!',
       '👣 <b>Bước 1/4:</b> Lúc <code>t₁ = 1.20 s</code>, sóng phản xạ từ vách núi gần (bên trái) về tới <code>M</code> ⇒ <code>d₁ = 340 × 1.2 ÷ 2 = 204 m</code>.',
       '🔎 <b>Bước 2/4:</b> Tiếng vang thứ hai đến "sau đó thêm 0.8 s", tức tại thời điểm tuyệt đối <code>t₂ = 1.2 + 0.8 = 2.00 s</code> kể từ lúc nổ pháo!',
       '📐 <b>Bước 3/4:</b> Lúc <code>t₂ = 2.00 s</code>, sóng phản xạ từ vách núi xa (bên phải) về tới <code>M</code> ⇒ <code>d₂ = 340 × 2.0 ÷ 2 = 340 m</code>.',
-      '🎯 <b>Bước 4/4:</b> Khoảng cách giữa hai vách núi là <code>D = d₁ + d₂ = 204 + 340</code> = <b>544 m</b>!'
+      '🎯 <b>Bước 4/4:</b> Cộng hai mũi tên kích thước ngang từ điểm nổ <code>M</code> tới hai vách đá trên sơ đồ thung lũng cho tổng khoảng cách <code>D = d₁ + d₂ = 204 + 340</code> = <b>544 m</b>!'
     ]
   };
 
@@ -1636,10 +1650,11 @@
   /* 105-4: Tàu hỏa kéo còi trước vách núi */
   window.VARIANT_STAGE_CAPTIONS['105-4'] = {
     title: 'Tiếng Vang Khi Đầu Máy Xe Lửa Đang Tiến Về Phía Vách Núi',
+    guide: 'Kéo thanh trượt thời gian <code>t</code> kể từ lúc kéo còi để quan sát mặt sóng âm lao tới vách núi rồi dội ngược lại đón gặp đúng đầu máy xe lửa đang tiến lên.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Tàu chạy đều <code>u = 72 km/h = 20 m/s</code> kéo còi tại <code>A</code> hướng về vách núi <code>H</code> (<code>v<sub>âm</sub> = 340 m/s</code>). Kéo thanh trượt thời gian <code>t</code>!',
       '👣 <b>Bước 1/4:</b> Trong <code>Δt = 4.0 s</code>, đầu tàu tiến từ <code>A</code> đến <code>B</code> được đoạn <code>AB = 20 × 4.0 = 80 m</code>, còn sóng âm đi được tổng cộng <code>1360 m</code>.',
-      '🔎 <b>Bước 2/4:</b> Sóng âm đi từ <code>A → H</code> (<code>L₁ + 80</code>) rồi dội từ <code>H → B</code> (<code>L₁</code>) đón đầu tàu ngay tại <code>B</code>!',
+      '🔎 <b>Bước 2/4:</b> Theo dõi đường gấp khúc tia âm trên hình: sóng truyền <code>A → H</code> (<code>L₁ + 80 m</code>) rồi dội ngược <code>H → B</code> (<code>L₁</code>) gặp đúng mũi tàu vừa tới <code>B</code>!',
       '📐 <b>Bước 3/4:</b> Phương trình khép kín: <code>(L₁ + 80) + L₁ = 1360 ⇒ 2 L₁ = 1280</code> (lúc phát còi cách <code>L₀ = 720 m</code>).',
       '🎯 <b>Bước 4/4:</b> Ngay tại thời điểm nghe thấy tiếng vang (tại <code>B</code>), đầu tàu cách vách núi <b>L₁ = 640 m</b>!'
     ]
@@ -1710,7 +1725,7 @@
     '👣 <b>Bước 1/4 (Xác định ĐCNN):</b> Mỗi khoảng chia nhỏ trên bình ứng với <code>ĐCNN = (40 − 20) ÷ 10 = 2 cm³</code> (lớn hơn thể tích 1 viên bi!).',
     '🔎 <b>Bước 2/4 (Đo gộp N = 20 viên bi):</b> Thả đủ <code>20 viên bi</code> giống nhau, đáy mặt khum nước dâng lên đúng vạch thứ <code>7</code> trên mốc <code>60 cm³</code>, tức <code>V<sub>sau</sub> = 60 + 7 × 2 = 74 cm³</code>.',
     '📐 <b>Bước 3/4 (Tổng thể tích chiếm chỗ):</b> Tổng thể tích 20 viên bi là <code>ΔV = 74 − 44 = 30 cm³</code> (giúp giảm sai số đọc vạch đi 20 lần!).',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Thể tích trung bình của một viên bi thép là <code>30 ÷ 20</code> = <b>1.5 cm³</b>!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Đối chiếu độ dâng mặt khum chất lỏng <code>ΔV = 30 cm³</code> cho <code>N = 20</code> viên bi chìm dưới đáy ống chốt thể tích 1 viên là <code>30 ÷ 20</code> = <b>1.5 cm³</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_106_measure = function (mountEl) {
@@ -1771,12 +1786,13 @@
   /* 106-2: Thước kẹp du xích Vernier 1/20 mm */
   window.VARIANT_STAGE_CAPTIONS['106-2'] = {
     title: 'Thước Kẹp Du Xích Vernier (Độ Chính Xác 1/20 = 0.05 mm)',
+    guide: 'Kéo thanh trượt độ mở mỏ thước kẹp Vernier để quan sát vạch <code>0</code> du xích chỉ phần nguyên và tìm đúng vạch phụ du xích trùng thẳng hàng với thước chính.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Kéo thử hàm trượt thước kẹp (<code>20 khoảng du xích = 19 mm</code> thước chính) để quan sát sự trùng vạch du xích!',
       '👣 <b>Bước 1/4:</b> Áp khít hàm kẹp vào ống đồng: vạch số <code>0</code> của du xích vượt qua vạch <code>24 mm</code> (chưa tới <code>25 mm</code>) ⇒ Phần nguyên <code>L₀ = 24 mm</code>.',
       '🔎 <b>Bước 2/4:</b> Độ chính xác của du xích là hiệu 1 khoảng thước chính và 1 khoảng du xích: <code>Δ = 1.00 − 0.95 = 0.05 mm</code>.',
       '📐 <b>Bước 3/4:</b> Dò dọc du xích thấy <b>vạch thứ 13</b> trùng khít thẳng hàng tuyệt đối với vạch <code>37 mm</code> của thước chính ⇒ Phần lẻ <code>13 × 0.05 = 0.65 mm</code>.',
-      '🎯 <b>Bước 4/4:</b> Đường kính ngoài của ống đồng là <code>24 + 0.65</code> = <b>24.65 mm</b>!'
+      '🎯 <b>Bước 4/4:</b> Ghép vạch nguyên <code>24 mm</code> trước mốc <code>0</code> với mũi tên đỏ tại vạch trùng <code>#13</code> trên du xích chốt đường kính ngoài ống đồng <code>d = 24 + 0.65</code> = <b>24.65 mm</b>!'
     ]
   };
 
@@ -1859,10 +1875,11 @@
   /* 106-3: Hiệu chuẩn lò xo đo khối lượng riêng dung dịch */
   window.VARIANT_STAGE_CAPTIONS['106-3'] = {
     title: 'Đồ Thị Hiệu Chuẩn Tuyến Tính Lò Xo ℓ(m) & Phép Cân Trừ Bì Cốc Dung Dịch',
+    guide: 'Kéo thanh trượt khối lượng treo <code>m</code> dọc đường thẳng hiệu chuẩn độ dãn lò xo <code>ℓ(m)</code> để thực hiện phép trừ bì cốc rỗng và suy ra khối lượng dung dịch.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Đường thẳng đàn hồi đi qua hai điểm chuẩn <code>(150 g; 18.0 cm)</code> và <code>(400 g; 23.0 cm)</code>. Kéo thử khối lượng treo <code>m</code>!',
       '👣 <b>Bước 1/4:</b> Độ dốc hiệu chuẩn: <code>κ = (400 − 150) ÷ (23.0 − 18.0) = 50 g/cm</code> (tung độ gốc <code>ℓ₀ = 15.0 cm ≠ 0</code>!).',
-      '🔎 <b>Bước 2/4:</b> Treo cốc nhựa rỗng làm lò xo dài <code>ℓ<sub>c</sub> = 16.6 cm</code> (tương ứng bì cốc nặng <code>80 g</code>).',
+      '🔎 <b>Bước 2/4:</b> Đánh dấu chấm tím trên đường chuẩn ứng với cốc nhựa rỗng tại <code>ℓ<sub>c</sub> = 16.6 cm</code> để trừ bì khối lượng cốc <code>m<sub>c</sub> = 50 × (16.6 − 15.0) = 80 g</code>.',
       '📐 <b>Bước 3/4:</b> Rót <code>200 cm³</code> dung dịch muối làm lò xo dãn lên <code>21.2 cm</code> ⇒ Độ dãn riêng do dung dịch <code>Δℓ = 4.6 cm ⇒ m<sub>dd</sub> = 50 × 4.6 = 230 g</code>!',
       '🎯 <b>Bước 4/4:</b> Khối lượng riêng của dung dịch muối là <code>230 g ÷ 200 cm³ = 1.15 g/cm³</code> = <b>1150 kg/m³</b>!'
     ]
@@ -1923,12 +1940,13 @@
   /* 106-4: Xử lý điểm dị biệt Outlier trong phép đo chu kỳ con lắc */
   window.VARIANT_STAGE_CAPTIONS['106-4'] = {
     title: 'Biểu Đồ Phân Tán 5 Lần Đo & Loại Bỏ Điểm Sai Số Thô (Outlier)',
+    guide: 'Kéo thanh trượt rà soát lần lượt 5 điểm đo thời gian dao động trên biểu đồ phân tán để nhận diện và gạch bỏ điểm dị biệt sai số thô (outlier) trước khi lấy trung bình.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Bảng 5 lần bấm giây cho <code>N = 20 dao động</code> con lắc: <code>31.8, 32.1, 31.9, 28.2, 32.2 s</code>. Kéo thanh chọn kiểm tra từng lần đo!',
       '👣 <b>Bước 1/4:</b> Phát hiện điểm dị biệt: lần đo #4 (<code>28.2 s</code>) lệch tới <code>−3.8 s</code> so với cụm 4 điểm còn lại (do học sinh đếm thiếu số dao động!).',
       '🔎 <b>Bước 2/4:</b> Loại bỏ điểm sai số thô <code>t₄ = 28.2 s</code>, giữ lại tập mẫu chuẩn gồm đúng <code>n = 4</code> lần đo hợp lệ.',
       '📐 <b>Bước 3/4:</b> Thời gian trung bình của 20 dao động trên 4 lần hợp lệ là <code>t<sub>tb</sub> = (31.8 + 32.1 + 31.9 + 32.2) ÷ 4 = 32.0 s</code>.',
-      '🎯 <b>Bước 4/4:</b> Chia cho <code>N = 20</code> dao động thu được chu kỳ trung bình chính xác <b>T = 1.60 s</b>!'
+      '🎯 <b>Bước 4/4:</b> Đường trung bình nét đứt lục qua 4 điểm hợp lệ ở <code>t<sub>tb</sub> = 32.0 s</code> chia cho <code>N = 20</code> dao động chốt chu kỳ con lắc <b>T = 1.60 s</b>!'
     ]
   };
 
@@ -2003,7 +2021,7 @@
     '👣 <b>Bước 1/4 (Lực căng dây tầng 1):</b> Ròng rọc động <code>R₁</code> gánh <code>680 + 40 = 720 N</code> chia đều cho 2 nhánh dây 1 ⇒ <code>T₁ = 360 N</code>.',
     '🔎 <b>Bước 2/4 (Lực kéo tay người):</b> Ròng rọc động <code>R₂</code> chịu <code>T₁ + 40 = 400 N</code> chia đều cho 2 nhánh dây 2 ⇒ Lực kéo của người <code>F = 200 N</code>.',
     '📐 <b>Bước 3/4 (Liên kết động học quãng đường):</b> Khi tải lên cao <code>h = 1.5 m</code>, <code>R₂</code> đi lên <code>2h = 3.0 m</code> và tay người kéo đi xuống <code>s = 4h = 6.0 m</code> (<code>A<sub>ích</sub> = 1020 J, A<sub>tp</sub> = 1200 J</code>)!',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Hiệu suất cơ học của hệ ròng rọc là <code>(1020 ÷ 1200) × 100%</code> = <b>85%</b>!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Đối chiếu bảng đo công có ích nâng tải và công toàn phần ở dây kéo chốt hiệu suất cơ học <code>H = (1020 ÷ 1200) × 100%</code> = <b>85%</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_201_pulley = function (mountEl) {
@@ -2075,6 +2093,7 @@
   /* 201-2: Người đứng trên sàn tự nâng mình */
   window.VARIANT_STAGE_CAPTIONS['201-2'] = {
     title: 'Phương Pháp Biên Hệ Kín {Người + Sàn} Tự Nâng Qua 3 Nhánh Dây',
+    guide: 'Kéo thanh trượt lực kéo tay <code>F</code> của người thợ đứng trên sàn treo để kiểm tra tổng lực nâng của 3 nhánh dây cắt qua đường biên hệ kín và áp lực chân nén sàn.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Người thợ (<code>60 kg</code>) đứng trên sàn treo (<code>24 kg</code>) tự kéo nhánh dây thứ 3 thẳng đứng xuống. Kéo thử lực kéo <code>F</code>!',
       '👣 <b>Bước 1/4:</b> Khoanh đường biên hệ kín <code>{Người + Sàn + R₂}</code>: phản lực giữa chân người và mặt sàn trở thành nội lực tự triệt tiêu!',
@@ -2157,12 +2176,13 @@
   /* 201-3: Công suất kéo qua ròng rọc động trên mặt phẳng nghiêng */
   window.VARIANT_STAGE_CAPTIONS['201-3'] = {
     title: 'Hệ Ròng Rọc Động Trên Mặt Phẳng Nghiêng Có Ma Sát & Công Suất Động Cơ',
+    guide: 'Kéo thanh trượt thời gian cuốn cáp <code>t</code> để so sánh quãng đường dây thu vào tang động cơ gấp đôi quãng đường xe goòng leo lên dọc mặt phẳng nghiêng có ma sát.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Xe <code>A</code> (<code>50 kg</code>) đi lên mặt nghiêng (<code>L = 5 m, h = 3 m</code>) nhờ động cơ cuốn cáp ở tốc độ dây <code>v<sub>d</sub> = 1.2 m/s</code>.',
       '👣 <b>Bước 1/4:</b> Thành phần trọng lực dọc dốc là <code>mg(h ÷ L) = 500 × 3/5 = 300 N</code>; cộng ma sát <code>50 N</code> cho tổng lực cản tại xe <code>F<sub>xe</sub> = 350 N</code>.',
       '🔎 <b>Bước 2/4:</b> Ròng rọc động gắn đầu xe chia đôi lực kéo cho 2 nhánh cáp song song mặt dốc ⇒ Lực căng cáp vào động cơ <code>F = 350 ÷ 2 = 175 N</code>.',
       '📐 <b>Bước 3/4:</b> Liên kết vận tốc: dây thu vào <code>v<sub>d</sub> = 1.2 m/s</code> thì xe chỉ tiến lên với tốc độ một nửa <code>v<sub>xe</sub> = 0.6 m/s</code>!',
-      '🎯 <b>Bước 4/4:</b> Công suất cơ học của động cơ là <code>P = 175 × 1.2 = 350 × 0.6</code> = <b>210 W</b>!'
+      '🎯 <b>Bước 4/4:</b> Bảng đo động lực học tại tang cuốn xác nhận bảo toàn công suất qua ròng rọc động: <code>P = F·v<sub>d</sub> = 175 × 1.2 = 350 × 0.6</code> = <b>210 W</b>!'
     ]
   };
 
@@ -2246,12 +2266,13 @@
   /* 201-4: Liên kết dây liên tục 4 ròng rọc Kvant */
   window.VARIANT_STAGE_CAPTIONS['201-4'] = {
     title: 'Hệ Bốn Ròng Rọc Một Dây Liên Tục & Phương Trình Bảo Toàn Dây 3y₁ + 2y₂ = L',
+    guide: 'Kéo thanh trượt thử khối lượng tải <code>m<sub>B</sub></code> để quan sát độ dịch chuyển ngược chiều theo phương trình bảo toàn dây liên tục <code>3y₁ + 2y₂ = const</code> của hệ 4 ròng rọc.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Vật <code>A</code> (<code>21 kg</code>) treo ở <code>D₁</code> (có khung thép cứng đón nhánh dây thứ 5 từ <code>C₂</code> thả thẳng xuống!), vật <code>B</code> treo ở <code>D₂</code>. Kéo thử khối lượng <code>m<sub>B</sub></code>!',
       '👣 <b>Bước 1/4:</b> Toàn hệ chỉ có <b>1 sợi dây liên tục duy nhất</b> không ma sát nên cả 5 nhánh dây thẳng đứng đều có cùng lực căng <code>T</code>!',
       '🔎 <b>Bước 2/4:</b> Cụm <code>{D₁ + A}</code> được nâng bởi 2 nhánh vành + 1 đầu dây từ <code>C₂</code> buộc vào khung cứng của <code>D₁</code> = <b>3 nhánh hướng lên</b> ⇒ <code>3T = 210 N ⇒ T = 70 N</code>.',
       '📐 <b>Bước 3/4:</b> Cụm <code>{D₂ + B}</code> chỉ có <b>2 nhánh hướng lên</b> (<code>2T</code>), khớp bảo toàn chiều dài dây <code>3y₁ + 2y₂ = const ⇒ Δy₂ = −1.5 Δy₁</code>!',
-      '🎯 <b>Bước 4/4:</b> Hệ nằm cân bằng chính xác khi <code>m<sub>B</sub> = (2/3) × 21</code> = <b>14 kg</b>!'
+      '🎯 <b>Bước 4/4:</b> Khi cụm <code>3 nhánh</code> ở khung <code>D₁</code> cân bằng với cụm <code>2 nhánh</code> ở <code>D₂</code> trên sơ đồ dây liên tục, khối lượng vật B chốt tại <code>m<sub>B</sub> = (2/3) × 21</code> = <b>14 kg</b>!'
     ]
   };
 
@@ -2388,12 +2409,13 @@
   /* 202-2: Sục hơi nước 100 °C vào hỗn hợp đá + nước ở 0 °C */
   window.VARIANT_STAGE_CAPTIONS['202-2'] = {
     title: 'Cân Bằng Nhiệt Chuyển Pha Kép: Sục Hơi Nước 100 °C Vào Đá – Nước 0 °C',
+    guide: 'Kéo thanh trượt nhiệt độ thử nghiệm <code>t</code> để tìm giao điểm cân bằng giữa đường nhiệt tỏa của hơi nước ngưng tụ và đường nhiệt thu của hỗn hợp nước đá đang tan.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Dẫn <code>50 g</code> hơi nước <code>100 °C</code> vào hỗn hợp <code>300 g</code> nước + <code>150 g</code> đá ở <code>0 °C</code>. Kéo thử nhiệt độ cuối <code>t</code>!',
       '👣 <b>Bước 1/4:</b> Chỉ riêng quá trình ngưng tụ <code>50 g</code> hơi ở <code>100 °C</code> đã tỏa <code>m₃L = 113.4 kJ</code> &gt; nhiệt làm tan hết <code>150 g</code> đá (<code>50.4 kJ</code>)!',
       '🔎 <b>Bước 2/4:</b> Cộng thêm phần nhiệt lượng của <code>50 g</code> nước sôi vừa ngưng tụ hạ từ <code>100 °C</code> xuống <code>t</code>: <code>Q<sub>tỏa</sub> = 113.4 + 0.21(100 − t)</code> (kJ).',
       '📐 <b>Bước 3/4:</b> Đá tan hết thành nước ở <code>0 °C</code> rồi cùng <code>300 g</code> nước tăng lên <code>t</code> ⇒ Tổng khối lượng nước cuối cùng là <code>300 + 150 + 50 = 500 g</code>!',
-      '🎯 <b>Bước 4/4:</b> Cân bằng tại <code>126.0 kJ</code> cho nhiệt độ cuối cùng của <code>500 g</code> nước là <b>t = 40 °C</b>!'
+      '🎯 <b>Bước 4/4:</b> Giao điểm hai đường nhiệt lượng <code>Q<sub>tỏa</sub>(t)</code> và <code>Q<sub>thu</sub>(t)</code> trên đồ thị tại mức <code>126.0 kJ</code> chốt nhiệt độ cân bằng của <code>500 g</code> nước là <b>t = 40 °C</b>!'
     ]
   };
 
@@ -2452,6 +2474,7 @@
   /* 202-3: Đồ thị đun nóng khối nước đá theo thời gian T(τ) */
   window.VARIANT_STAGE_CAPTIONS['202-3'] = {
     title: 'Đọc Độ Dốc Đồ Thị Đun Nóng Chuyển Pha T(τ) Với Công Suất Không Đổi',
+    guide: 'Kéo thanh trượt thời điểm đun <code>τ</code> dọc đồ thị chuyển pha <code>T(τ)</code> để so sánh độ dốc đoạn tăng nhiệt và bề rộng đoạn nằm ngang nóng chảy dưới công suất không đổi.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Đun khối nước đá từ <code>−20 °C</code> bằng công suất không đổi <code>P</code>. Kéo con trỏ thời gian đun <code>τ</code> trên đồ thị!',
       '👣 <b>Bước 1/4:</b> Giai đoạn 1 (<code>0 → 2 phút</code>): nước đá tăng <code>20 °C</code> trong <code>2 phút</code> ⇒ Tốc độ tăng nhiệt ở pha rắn là <code>10 °C/phút</code>.',
@@ -2514,6 +2537,7 @@
   /* 202-4: Tảng nước đá ngậm viên bạc tan trong bình trụ */
   window.VARIANT_STAGE_CAPTIONS['202-4'] = {
     title: 'Định Lý Bất Biến Nước Đá Tan & Độ Hạ Mực Nước Khi Viên Bạc Rơi Xuống Đáy',
+    guide: 'Kéo thanh trượt phần trăm khối nước đá đã tan để quan sát viên bi bạc tách rơi xuống đáy bình trụ làm giảm thể tích chiếm chỗ và hạ thấp mực nước.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Tảng đá (<code>2500 g</code>) ngậm viên bi bạc (<code>210 g, D = 10.5 g/cm³</code>) nổi tự do trong bình trụ <code>S = 100 cm²</code>. Kéo thanh trượt tiến trình đá tan!',
       '👣 <b>Bước 1/4:</b> Khi đang nổi, khối <code>{đá + bạc}</code> chiếm tổng thể tích nước <code>V<sub>đầu</sub> = 2500 + 210 = 2710 cm³</code>.',
@@ -2580,7 +2604,7 @@
     '👣 <b>Bước 1/4 (Chập nút thế M ≡ N):</b> Vì <code>R<sub>A</sub> = 0</code> nên <code>V<sub>M</sub> = V<sub>N</sub></code>; mạch chập thành <code>(R₁ ∥ R₃ = 2 Ω)</code> nối tiếp <code>(R₂ ∥ R₄ = 3 Ω) ⇒ R<sub>td</sub> = 5 Ω</code>.',
     '🔎 <b>Bước 2/4 (Phân áp tại U = 60 V):</b> Dòng mạch chính <code>I = 60 ÷ 5 = 12 A</code> ⇒ <code>U<sub>AM</sub> = 24 V</code> và <code>U<sub>MB</sub> = 36 V</code>.',
     '📐 <b>Bước 3/4 (Định luật nút dòng tại M):</b> Dòng qua <code>R₁</code> vào M là <code>I₁ = 24 ÷ 3 = 8 A</code>; dòng qua <code>R₂</code> rời M là <code>I₂ = 36 ÷ 12 = 3 A</code>.',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Dòng điện chạy qua ampe kế từ <code>M → N</code> có số chỉ <code>8 − 3</code> = <b>5 A</b>!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Theo mũi tên dòng điện qua nhánh cầu chập nút <code>M → N</code> trên sơ đồ, định luật Kirchhoff I chốt số chỉ ampe kế <code>I<sub>A</sub> = I₁ − I₂ = 8 − 3</code> = <b>5 A</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_203_bridge = function (mountEl) {
@@ -2642,12 +2666,13 @@
   /* 203-2: Mạch cầu tổng quát 5 điện trở */
   window.VARIANT_STAGE_CAPTIONS['203-2'] = {
     title: 'Phương Pháp Điện Thế Nút Trên Mạch Cầu Không Cân Bằng 5 Điện Trở',
+    guide: 'Kéo thanh trượt thử điện thế nút <code>V<sub>M</sub></code> trên mạch cầu 5 điện trở đối xứng chéo để quan sát tổng dòng vào – ra nút <code>M</code> hội tụ về trạng thái bảo toàn Kirchhoff.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Mạch cầu 5 điện trở (<code>R₁ = R₄ = 2 Ω, R₂ = R₃ = 6 Ω, R₅ = 2 Ω</code>, <code>U<sub>AB</sub> = 30 V</code>). Kéo thử điện thế nút <code>V<sub>M</sub></code>!',
       '👣 <b>Bước 1/4:</b> Chọn <code>V<sub>B</sub> = 0 V, V<sub>A</sub> = 30 V</code>; nhờ tính đối xứng chéo của cầu, ta luôn có <code>V<sub>M</sub> + V<sub>N</sub> = 30 V</code>!',
       '🔎 <b>Bước 2/4:</b> Viết định luật bảo toàn dòng tại nút <code>M</code>: tổng dòng đi vào <code>I₁</code> phải bằng tổng dòng đi ra <code>I₂ + I₅</code>.',
       '📐 <b>Bước 3/4:</b> Sự mất cân bằng dòng tại nút <code>M</code> triệt tiêu về <code>0</code> khi <code>V<sub>M</sub> = 18.0 V</code> và <code>V<sub>N</sub> = 12.0 V</code> (<code>U<sub>MN</sub> = 6.0 V</code>).',
-      '🎯 <b>Bước 4/4:</b> Cường độ dòng điện qua điện trở cầu <code>R₅ = 2 Ω</code> là <code>6.0 ÷ 2</code> = <b>3 A</b>!'
+      '🎯 <b>Bước 4/4:</b> Khi độ lệch dòng nút trên bảng kiểm tra về <code>0 A</code> (<code>U<sub>MN</sub> = 6.0 V</code>), định luật Ohm trên nhánh cầu giữa chốt dòng qua <code>R₅ = 2 Ω</code> là <code>6.0 ÷ 2</code> = <b>3 A</b>!'
     ]
   };
 
@@ -2710,6 +2735,7 @@
   /* 203-3: Cực đại công suất biến trở P(Rx) */
   window.VARIANT_STAGE_CAPTIONS['203-3'] = {
     title: 'Đường Cong Công Suất Biến Trở P(Rₓ) & Điểm Rơi Bất Đẳng Thức Cauchy',
+    guide: 'Kéo thanh trượt giá trị biến trở <code>R<sub>x</sub></code> để dò đỉnh cực đại trên đường cong công suất tỏa nhiệt <code>P(R<sub>x</sub>)</code> khi biến trở khớp với điện trở nguồn tương đương.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Nguồn <code>U = 30 V</code> cấp cho <code>R₀ = 6 Ω</code> nối tiếp <code>(R₁ = 12 Ω ∥ R<sub>x</sub>)</code>. Kéo con chạy biến trở <code>R<sub>x</sub></code> để khảo sát công suất!',
       '👣 <b>Bước 1/4:</b> Biểu diễn điện áp trên nhánh song song rút gọn nhân tử <code>(12 + R<sub>x</sub>)</code> còn <code>U<sub>x</sub> = 20 R<sub>x</sub> ÷ (R<sub>x</sub> + 4)</code>.',
@@ -2788,12 +2814,13 @@
   /* 203-4: Hai giá trị biến trở cùng công suất — Viète */
   window.VARIANT_STAGE_CAPTIONS['203-4'] = {
     title: 'Hai Nghiệm Biến Trở Cùng Công Suất & Định Lý Viète r = √(R₁R₂)',
+    guide: 'Kéo thanh trượt quét biến trở <code>R<sub>x</sub></code> qua hai nghiệm cho cùng công suất trên đường cong <code>P(R)</code> để kiểm chứng định lý Viète trung bình nhân tại đỉnh cực đại.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Tại <code>R₁ = 2 Ω</code> và <code>R₂ = 8 Ω</code>, biến trở cho cùng một công suất <code>P₀ = 32 W</code>. Kéo con chạy <code>R<sub>x</sub></code> dọc đường cong!',
       '👣 <b>Bước 1/4:</b> Đường cắt ngang <code>P = 32 W</code> cắt đồ thị tại hai nghiệm <code>R₁ = 2 Ω</code> và <code>R₂ = 8 Ω</code> của phương trình <code>P₀ R² − (U² − 2P₀r)R + P₀r² = 0</code>.',
       '🔎 <b>Bước 2/4:</b> Áp dụng Định lý Viète cho tích hai nghiệm: <code>R₁ R₂ = r² ⇒ r = √(2 × 8) = 4 Ω</code> (trung bình nhân, không phải trung bình cộng 5 Ω!).',
       '📐 <b>Bước 3/4:</b> Thay <code>r = 4 Ω, R₁ = 2 Ω, P₀ = 32 W</code> tìm được bình phương điện áp nguồn <code>U² = 576</code> (<code>U = 24 V</code>).',
-      '🎯 <b>Bước 4/4:</b> Tại đỉnh <code>R<sub>x</sub> = r = 4 Ω</code>, công suất đạt cực đại <code>576 ÷ (4 × 4)</code> = <b>36 W</b>!'
+      '🎯 <b>Bước 4/4:</b> Đưa con trỏ lên đúng đỉnh parabol công suất tại điểm phối hợp trở kháng <code>R<sub>x</sub> = r = 4 Ω</code>, ta đọc được <code>P<sub>max</sub> = U² ÷ (4r) = 576 ÷ 16</code> = <b>36 W</b>!'
     ]
   };
 
@@ -2852,8 +2879,8 @@
     '🖼️ <b>Bước 0/4 (Khúc xạ qua bản thủy tinh):</b> Điểm sáng <code>S</code> ở mặt dưới bản thủy tinh dày <code>h = 24 cm</code> (chiết suất <code>n = 5/3</code>). Kéo thử bán kính điểm tới <code>r</code> trên mặt trên!',
     '👣 <b>Bước 1/4 (Tiệm cận góc giới hạn):</b> Theo định luật Snell <code>(5/3) sin i = sin r<sub>kk</sub></code>; khi <code>sin i<sub>gh</sub> = 3/5</code> thì tia khúc xạ là là sát mặt thoáng (<code>r<sub>kk</sub> = 90°</code>)!',
     '🔎 <b>Bước 2/4 (Vùng phản xạ toàn phần):</b> Mọi tia chạm mặt trên ở ngoài bán kính tới hạn đều bị <b>phản xạ toàn phần 100%</b> trở lại lòng thủy tinh mà không cần che!',
-    '📐 <b>Bước 3/4 (Tam giác vuông 3–4–5):</b> Với <code>sin i<sub>gh</sub> = 3/5 ⇒ cos i<sub>gh</sub> = 4/5 ⇒ tan i<sub>gh</sub> = 3/4</code>.',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Bán kính đĩa chắn sáng tối thiểu là <code>R<sub>min</sub> = 24 × (3/4)</code> = <b>18 cm</b>!'
+    '📐 <b>Bước 3/4 (Tam giác vuông 3–4–5):</b> Quan sát tam giác vuông tạo bởi tia tới hạn đỏ và trục đứng <code>SO</code>: từ <code>sin i<sub>gh</sub> = 3/5</code> suy ra <code>cos i<sub>gh</sub> = 4/5</code> và <code>tan i<sub>gh</sub> = 3/4</code>.',
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Đĩa chắn sáng trên mặt bản thủy tinh vừa khít nón tới hạn xác định bán kính tối thiểu <code>R<sub>min</sub> = h·tan i<sub>gh</sub> = 24 × (3/4)</code> = <b>18 cm</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_204_lens = function (mountEl) {
@@ -2926,12 +2953,13 @@
   /* 204-2: Phương pháp Bessel hai vị trí thấu kính */
   window.VARIANT_STAGE_CAPTIONS['204-2'] = {
     title: 'Băng Quang Học Bessel: Hai Vị Trí Thấu Kính Hội Tụ Cho Ảnh Nét Trên Màn',
+    guide: 'Kéo thanh trượt vị trí thấu kính <code>d</code> dọc băng quang học Bessel giữa vật và màn cố định để tìm hai vị trí liên hợp đối xứng đều cho ảnh thật sắc nét trên màn.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Vật <code>AB</code> và màn <code>E</code> cố định cách nhau <code>L = 90 cm</code>. Kéo dịch chuyển thấu kính hội tụ dọc băng quang học để dò vị trí ảnh rõ nét!',
       '👣 <b>Bước 1/4:</b> Vị trí ảnh nét thứ nhất tại <code>d₁ = 30 cm</code> (<code>d₁\' = 60 cm</code>): ảnh thật trên màn ngược chiều, cao gấp 2 lần vật.',
       '🔎 <b>Bước 2/4:</b> Dịch thấu kính thêm đúng <code>ℓ = 30 cm</code> sang vị trí liên hợp <code>d₂ = 60 cm</code> (<code>d₂\' = 30 cm</code>): ảnh thật lại nét căng trên màn (thu nhỏ 1/2 lần)!',
       '📐 <b>Bước 3/4:</b> Giải hệ tổng – hiệu <code>d₁ + d₁\' = 90 cm</code> và <code>d₁\' − d₁ = 30 cm</code> (hoặc công thức Bessel <code>f = (L² − ℓ²) ÷ 4L</code>).',
-      '🎯 <b>Bước 4/4:</b> Tiêu cự của thấu kính hội tụ là <code>1 ÷ (1/30 + 1/60)</code> = <b>20 cm</b>!'
+      '🎯 <b>Bước 4/4:</b> Đối chiếu hai vị trí liên hợp đối xứng trên băng quang học Bessel (<code>d = 30 cm, d\' = 60 cm</code>) chốt tiêu cự thấu kính <code>f = 1 ÷ (1/30 + 1/60)</code> = <b>20 cm</b>!'
     ]
   };
 
@@ -3003,11 +3031,12 @@
   /* 204-3: Dịch vật qua tiêu điểm đổi từ ảnh thật sang ảnh ảo gấp đôi */
   window.VARIANT_STAGE_CAPTIONS['204-3'] = {
     title: 'Đổi Bản Chất Ảnh Thật Sang Ảnh Ảo Khi Dịch Vật Qua Tiêu Điểm Chính F',
+    guide: 'Kéo thanh trượt thử tiêu cự <code>f</code> của thấu kính hội tụ để đối chiếu chùm tia tạo ảnh thật ngược chiều khi vật ở ngoài tiêu điểm với ảnh ảo cùng chiều khi dịch vào trong.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Vật đặt ở <code>d₁ = 24 cm</code> cho chùm tia hội tụ tạo ảnh thật <code>A₁B₁</code>; dịch vào <code>d₂ = 12 cm &lt; f</code> cho ảnh ảo cao gấp 2 lần. Kéo thử tiêu cự <code>f</code>!',
       '👣 <b>Bước 1/4:</b> Điều kiện tạo ảnh thật ở <code>24 cm</code> và ảnh ảo ở <code>12 cm</code> khóa tiêu cự: <code>12 cm &lt; f &lt; 24 cm</code>.',
       '🔎 <b>Bước 2/4:</b> Tại <code>d₂ = 12 cm</code> (trong khoảng <code>OF</code>): chùm tia ló phân kỳ có đường kéo dài nét đứt cắt nhau phía trước thấu kính tại ảnh ảo <code>A₂B₂</code> (<code>k₂ = f ÷ (f − 12)</code>)!',
-      '📐 <b>Bước 3/4:</b> Giải phương trình tỉ số độ cao hai ảnh: <code>k₂ ÷ k₁ = (24 − f) ÷ (f − 12) = 2</code>.',
+      '📐 <b>Bước 3/4:</b> So sánh chiều cao ảnh ảo nét đứt <code>A₂B₂</code> với ảnh thật <code>A₁B₁</code> trên hình vẽ để lập tỉ số phóng đại <code>k₂ ÷ k₁ = (24 − f) ÷ (f − 12) = 2</code>.',
       '🎯 <b>Bước 4/4:</b> Tỉ số độ cao bằng đúng <code>2.00</code> khi tiêu cự thấu kính là <b>f = 16 cm</b> (<code>k₁ = 2, k₂ = 4</code>)!'
     ]
   };
@@ -3097,6 +3126,7 @@
   /* 204-4: Quang hệ hai thấu kính đồng trục (Hội tụ + Phân kỳ) */
   window.VARIANT_STAGE_CAPTIONS['204-4'] = {
     title: 'Quang Hệ Đồng Trục: Thấu Kính Hội Tụ L₁ Ghép Với Thấu Kính Phân Kỳ L₂',
+    guide: 'Kéo thanh trượt khoảng cách vật <code>d₁</code> trước thấu kính hội tụ <code>L₁</code> để theo dõi tia sáng qua ảnh trung gian truyền tiếp tới thấu kính phân kỳ <code>L₂</code> tạo ảnh cuối cùng.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Thấu kính hội tụ <code>L₁ (f₁ = +20 cm)</code> đặt cách thấu kính phân kỳ <code>L₂ (f₂ = −30 cm)</code> một khoảng <code>a = 80 cm</code>. Kéo thử khoảng cách vật <code>d₁</code>!',
       '👣 <b>Bước 1/4:</b> Tại đúng giả thiết <code>d₁ = 30 cm</code>, chùm tia từ <code>AB</code> qua <code>L₁</code> hội tụ tạo ảnh thật trung gian <code>A₁B₁</code> cách <code>O₁</code> đoạn <code>d₁\' = 60 cm</code>.',
@@ -3198,7 +3228,7 @@
     '👣 <b>Bước 1/4 (Quy tắc bàn tay trái):</b> Đường sức từ <code>⊗</code> xuyên vào lòng bàn tay, dòng điện <code>I</code> từ phải sang trái ⇒ Ngón cái chỉ thẳng <b>xuống dưới</b> (lực từ cùng chiều trọng lực <code>P</code>)!',
     '🔎 <b>Bước 2/4 (Tính lực tại I = 1.2 A):</b> Trọng lượng thanh <code>P = 480 mN</code>; độ lớn lực từ <code>F<sub>t</sub> = 0.50 × 1.2 × 0.40 = 0.24 N = 240 mN</code>.',
     '📐 <b>Bước 3/4 (Cân bằng tĩnh học):</b> Hai sợi dây treo phải đỡ đồng thời cả trọng lực lẫn lực điện từ hướng xuống: <code>F<sub>căng</sub> = P + F<sub>t</sub></code>.',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Tổng lực căng của hai sợi dây treo là <code>480 + 240</code> = <b>720 mN</b>!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Quan sát cặp mũi tên lực căng hướng lên cân bằng với <code>P + F<sub>t</sub></code> hướng xuống trên thanh đồng: tổng lực căng hai dây là <code>480 + 240</code> = <b>720 mN</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_205_emag = function (mountEl) {
@@ -3262,12 +3292,13 @@
   /* 205-2: Thanh trượt trên hai ray ngang trong từ trường */
   window.VARIANT_STAGE_CAPTIONS['205-2'] = {
     title: 'Thanh Dẫn MN Trượt Trên Hai Ray Ngang & Định Luật Bảo Toàn Năng Lượng Lenz',
+    guide: 'Kéo thanh trượt tốc độ kéo thanh dẫn <code>v</code> trên hai ray ngang trong từ trường để quan sát suất điện động cảm ứng, lực hãm từ Lenz và công suất nhiệt Joule tăng theo.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Thanh <code>MN</code> (<code>ℓ = 0.50 m, r = 0.2 Ω</code>) trượt trên hai ray kín qua <code>R = 0.3 Ω</code> trong từ trường <code>B = 1.0 T</code>. Kéo thử tốc độ trượt <code>v</code>!',
       '👣 <b>Bước 1/4:</b> Tại <code>v = 8.0 m/s</code>, hiệu điện thế cảm ứng sinh ra trên thanh là <code>e = B ℓ v = 1.0 × 0.50 × 8.0 = 4.0 V</code>.',
       '🔎 <b>Bước 2/4:</b> Dòng điện cảm ứng chạy qua vòng mạch tổng trở <code>R + r = 0.5 Ω</code> đạt <code>I<sub>c</sub> = 4.0 ÷ 0.5 = 8.0 A</code>.',
       '📐 <b>Bước 3/4:</b> Quy tắc Lenz sinh lực phanh từ ngược chiều vận tốc; công suất kéo cơ học <code>F × v</code> bằng đúng công suất tỏa nhiệt Joule <code>I<sub>c</sub>²(R + r) = 32 W</code>!',
-      '🎯 <b>Bước 4/4:</b> Lực kéo ngang không đổi cần tác dụng là <code>F = 32 ÷ 8.0</code> = <b>4 N</b>!'
+      '🎯 <b>Bước 4/4:</b> Đối chiếu mũi tên lực kéo cơ học cân bằng với lực hãm từ Lenz trên thanh <code>MN</code>: từ <code>F = P<sub>Joule</sub> ÷ v = 32 ÷ 8.0</code> chốt lực kéo <b>4 N</b>!'
     ]
   };
 
@@ -3331,12 +3362,13 @@
   /* 205-3: Máy biến thế truyền tải điện đi xa */
   window.VARIANT_STAGE_CAPTIONS['205-3'] = {
     title: 'Máy Biến Thế Tăng Thế & Đường Cong Giảm Hao Phí ΔP ~ 1/U²',
+    guide: 'Kéo thanh trượt hệ số tăng thế <code>k = N₂ ÷ N₁</code> của máy biến thế để quan sát dòng điện trên đường dây giảm xuống và công suất hao phí sụt nhanh theo quy luật <code>1/k²</code>.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Trạm phát <code>P = 110 kW, U₁ = 2.2 kV</code> (<code>N₁ = 400 vòng</code>) truyền qua đường dây <code>R<sub>d</sub> = 20 Ω</code>. Kéo thử hệ số tăng thế <code>k = N₂ ÷ N₁</code>!',
       '👣 <b>Bước 1/4:</b> Khi chưa tăng thế (<code>k = 1</code>): dòng truyền tải <code>I₁ = 50 A</code> làm hao phí tới <code>ΔP₁ = 50² × 20 = 50 000 W</code> (mất 45.5% công suất!).',
       '🔎 <b>Bước 2/4:</b> Vì <code>ΔP = R<sub>d</sub> P² ÷ U²</code> tỉ lệ nghịch với <code>k²</code>, muốn giảm hao phí từ <code>50 000 W</code> xuống <code>500 W</code> (<code>100 lần</code>) cần <code>k = √100 = 10</code>!',
       '📐 <b>Bước 3/4:</b> Tại <code>k = 10</code>: điện áp tăng lên <code>U₂ = 22 kV</code>, dòng dây giảm còn <code>I₂ = 5 A ⇒ ΔP₂ = 5² × 20 = 500 W</code>.',
-      '🎯 <b>Bước 4/4:</b> Số vòng dây cuộn thứ cấp máy biến thế là <code>N₂ = 10 × 400</code> = <b>4000 vòng</b>!'
+      '🎯 <b>Bước 4/4:</b> Chấm nghiệm trên đường cong giảm hao phí <code>ΔP ∝ 1/k²</code> tại tỉ số tăng thế <code>k = 10</code> xác định số vòng cuộn thứ cấp <code>N₂ = 10 × 400</code> = <b>4000 vòng</b>!'
     ]
   };
 
@@ -3390,12 +3422,13 @@
   /* 205-4: Thả nam châm rơi về phía vòng dây đồng trên cân điện tử */
   window.VARIANT_STAGE_CAPTIONS['205-4'] = {
     title: 'Tương Tác Từ Cảm Ứng Lenz & Phản Lực Newton III Lên Mặt Cân Điện Tử',
+    guide: 'Kéo thanh trượt gia tốc rơi tức thời <code>a</code> của thanh nam châm phía trên vòng dây đồng để quan sát cặp lực đẩy cảm ứng Lenz – phản lực Newton III nén thêm lên mặt cân.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Vòng dây đồng (<code>60 g → 600 mN</code>) đặt trên cân điện tử; nam châm (<code>50 g</code>) rơi thẳng đứng xuống tâm vòng. Kéo thử gia tốc rơi <code>a</code> của nam châm!',
       '👣 <b>Bước 1/4:</b> Khi nam châm tiến lại gần làm từ thông tăng, dòng cảm ứng trong vòng dây sinh lực đẩy từ <code>F<sub>t</sub></code> hướng <b>thẳng đứng lên trên</b> hãm nam châm lại!',
       '🔎 <b>Bước 2/4:</b> Với gia tốc đo được <code>a = 6.4 m/s² &lt; g</code>: lực đẩy từ lên nam châm là <code>F<sub>t</sub> = 0.050 × (10 − 6.4) = 0.18 N = 180 mN</code>.',
       '📐 <b>Bước 3/4:</b> Theo Định luật III Newton, nam châm đẩy ngược vòng dây <b>hướng thẳng đứng xuống mặt cân</b> một lực <code>F\'<sub>t</sub> = 180 mN</code>!',
-      '🎯 <b>Bước 4/4:</b> Số chỉ của cân điện tử đỡ vòng dây tại thời điểm đó là <code>600 + 180</code> = <b>780 mN</b>!'
+      '🎯 <b>Bước 4/4:</b> Màn hình LED của cân điện tử dưới vòng dây đồng cộng gộp trọng lượng vòng và phản lực từ Lenz chốt số chỉ <code>N = 600 + 180</code> = <b>780 mN</b>!'
     ]
   };
 
@@ -3518,11 +3551,12 @@
   /* 206-2: Sơ đồ Vôn kế mắc trong (Short Shunt) */
   window.VARIANT_STAGE_CAPTIONS['206-2'] = {
     title: 'Sơ Đồ Vôn Kế Mắc Trong & Khử Dòng Rẽ Qua Vôn Kế Thực Tế',
+    guide: 'Kéo thanh trượt điện trở nội <code>R<sub>V</sub></code> của vôn kế trong sơ đồ vôn kế mắc trong để quan sát dòng điện rẽ qua vôn kế làm sai lệch dòng đo trên ampe kế mạch chính.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Vôn kế (<code>U<sub>V</sub> = 12.0 V</code>) mắc song song trực tiếp với <code>R<sub>x</sub></code>; ampe kế ở ngoài chỉ <code>I<sub>A</sub> = 50.0 mA</code>. Kéo thử điện trở nội vôn kế <code>R<sub>V</sub></code>!',
       '👣 <b>Bước 1/4:</b> Vôn kế ôm trực tiếp hai đầu <code>R<sub>x</sub></code> nên <code>U<sub>x</sub> = 12.0 V</code> đúng tuyệt đối (điện trở <code>R<sub>A</sub> = 2.5 Ω</code> bên ngoài không gây sai số!).',
       '🔎 <b>Bước 2/4:</b> Với <code>R<sub>V</sub> = 1200 Ω</code>, dòng điện rẽ qua bản thân vôn kế là <code>I<sub>V</sub> = 12.0 ÷ 1200 = 0.010 A = 10.0 mA</code>.',
-      '📐 <b>Bước 3/4:</b> Dòng điện thật đi qua <code>R<sub>x</sub></code> là <code>I<sub>x</sub> = I<sub>A</sub> − I<sub>V</sub> = 50.0 − 10.0 = 40.0 mA = 0.040 A</code>.',
+      '📐 <b>Bước 3/4:</b> Theo định luật nút dòng tại đầu vào cụm song song trên sơ đồ, dòng thực qua <code>R<sub>x</sub></code> là <code>I<sub>x</sub> = I<sub>A</sub> − I<sub>V</sub> = 50.0 − 10.0 = 40.0 mA = 0.040 A</code>.',
       '🎯 <b>Bước 4/4:</b> Giá trị thật của điện trở là <code>R<sub>x</sub> = 12.0 ÷ 0.040</code> = <b>300 Ω</b> (lớn hơn hẳn giá trị thô 240 Ω)!'
     ]
   };
@@ -3579,12 +3613,13 @@
   /* 206-3: Hộp đen 3 chốt hình Sao */
   window.VARIANT_STAGE_CAPTIONS['206-3'] = {
     title: 'Giải Mã Hộp Đen 3 Chốt Mạng Hình Sao & Phép Đo Chập Chốt B ≡ C',
+    guide: 'Kéo thanh trượt chuyển đổi chế độ cắm que đo Ôm kế ngoài vỏ hộp đen 3 chốt để giải hệ phương trình tổng đối xứng mạng hình Sao và kiểm tra phép nối tắt hai chốt.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Hộp đen 3 chốt <code>A, B, C</code> chứa mạng Sao ẩn bên trong. Kéo thanh chọn chế độ cắm que đo Ôm kế!',
       '👣 <b>Bước 1/4:</b> Ba phép đo hở chốt thứ ba cho hệ tổng đối xứng: <code>R<sub>A</sub> + R<sub>B</sub> = 11 Ω</code>, <code>R<sub>B</sub> + R<sub>C</sub> = 18 Ω</code>, <code>R<sub>C</sub> + R<sub>A</sub> = 17 Ω</code>.',
       '🔎 <b>Bước 2/4:</b> Mở tia X nắp hộp: nửa tổng bằng <code>(11 + 18 + 17) ÷ 2 = 23 Ω</code> ⇒ Giải ra <code>R<sub>A</sub> = 5 Ω, R<sub>B</sub> = 6 Ω, R<sub>C</sub> = 12 Ω</code>!',
       '📐 <b>Bước 3/4:</b> Nối dây đồng chập tắt hai chốt ngoài <code>B ≡ C</code>: hai nhánh <code>R<sub>B</sub> = 6 Ω</code> và <code>R<sub>C</sub> = 12 Ω</code> mắc song song cho <code>(6 × 12) ÷ 18 = 4 Ω</code>.',
-      '🎯 <b>Bước 4/4:</b> Tổng trở đo giữa <code>A</code> và cụm <code>(BC)</code> là <code>5 + 4</code> = <b>9 Ω</b>!'
+      '🎯 <b>Bước 4/4:</b> Khi dây nối tắt chập hai chốt <code>B ≡ C</code> trên sơ đồ tia X mạng hình Sao, màn hình Ôm kế giữa <code>A</code> và <code>(BC)</code> chốt <code>R<sub>A</sub> + (R<sub>B</sub> ∥ R<sub>C</sub>) = 5 + 4</code> = <b>9 Ω</b>!'
     ]
   };
 
@@ -3654,6 +3689,7 @@
   /* 206-4: Phương pháp đường tải hộp nguồn & linh kiện phi tuyến */
   window.VARIANT_STAGE_CAPTIONS['206-4'] = {
     title: 'Phương Pháp Đường Tải Hộp Nguồn U = 12 − 4I Giao Với Đặc Tuyến U = I²',
+    guide: 'Kéo thanh trượt quét dòng điện <code>I</code> trên mặt phẳng đặc tuyến <code>U–I</code> để tìm giao điểm làm việc thực tế giữa đường tải thẳng của hộp nguồn và parabol linh kiện phi tuyến.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Hộp nguồn kín có 2 điểm đo chuẩn <code>(0.5 A; 10.0 V)</code> và <code>(2.5 A; 2.0 V)</code>, chuẩn bị đấu với linh kiện phi tuyến <code>U = I²</code>. Kéo thử dòng điện <code>I</code>!',
       '👣 <b>Bước 1/4:</b> Kẻ đường thẳng tải đi qua 2 điểm đo: độ dốc cho điện trở trong <code>r = (10 − 2) ÷ (2.5 − 0.5) = 4 Ω</code> và tung độ gốc <code>U₀ = 12.0 V</code>.',
@@ -3730,7 +3766,7 @@
     '🖼️ <b>Bước 0/4 (Máy ép thủy lực Pascal):</b> Hai xi-lanh thông đáy (<code>S₁ = 4.0 cm², S₂ = 120 cm²</code>) chứa dầu không nén được ở cùng độ cao. Kéo thanh trượt lực nén <code>F₁</code>!',
     '👣 <b>Bước 1/4 (Nguyên lý Pascal):</b> Áp suất tăng thêm do pít-tông nhỏ tạo ra (<code>p = F₁ ÷ S₁</code>) được chất lỏng truyền nguyên vẹn theo mọi hướng tới đáy pít-tông lớn <code>S₂</code>.',
     '🔎 <b>Bước 2/4 (Hệ số khuếch đại diện tích):</b> Tỉ số tiết diện hai pít-tông là <code>k = S₂ ÷ S₁ = 120 ÷ 4.0 = 30 lần</code> (tại <code>F₁ = 150 N</code>, áp suất dầu đạt <code>p = 375 kPa</code>).',
-    '📐 <b>Bước 3/4 (Tính lực nâng tối đa):</b> Từ <code>F₂ ÷ S₂ = F₁ ÷ S₁</code> suy ra <code>F₂ = 30 × 150 N = 4500 N</code>.',
+    '📐 <b>Bước 3/4 (Tính lực nâng tối đa):</b> Quan sát mũi tên lực nâng màu lục dưới pít-tông lớn <code>S₂</code>: từ <code>F₂ ÷ S₂ = F₁ ÷ S₁</code> suy ra <code>F₂ = 30 × 150 N = 4500 N</code>.',
     '🎯 <b>Bước 4/4 (Kết luận):</b> Đổi sang kilôniutơn thu được trọng lượng vật nặng tối đa nâng được là <b>F₂ = 4.5 kN</b>!'
   ];
 
@@ -3791,12 +3827,13 @@
   /* 107-2: Ống chữ U Nước – Dầu hỏa */
   window.VARIANT_STAGE_CAPTIONS['107-2'] = {
     title: 'Ống Chữ U Hai Chất Lỏng Không Trộn Lẫn & Mặt Đẳng Áp Chuẩn',
+    guide: 'Kéo thanh trượt chiều cao cột dầu hỏa <code>h₂</code> rót vào nhánh trái ống chữ U để quan sát mặt đẳng áp chuẩn tại mặt phân cách và độ chênh hai mặt thoáng.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Ống chữ U tiết diện đều chứa nước (<code>D₁ = 1000 kg/m³</code>), rót nhẹ cột dầu hỏa (<code>D₂ = 800 kg/m³</code>) vào nhánh trái. Kéo thử chiều cao cột dầu <code>h₂</code>!',
       '👣 <b>Bước 1/4:</b> Kẻ mặt phẳng ngang chuẩn <code>A–A\'</code> đi qua mặt phân cách dầu – nước ở nhánh trái: trong phần nước liên thông phía dưới, <code>p<sub>A</sub> = p<sub>A\'</sub></code>!',
       '🔎 <b>Bước 2/4:</b> Với <code>h₂ = 25.0 cm</code>: cân bằng áp suất <code>D₂ g h₂ = D₁ g h₁ ⇒ h₁ = (800 ÷ 1000) × 25.0 = 20.0 cm</code> nước ở nhánh phải.',
       '📐 <b>Bước 3/4:</b> Vì dầu nhẹ hơn nước nên mặt thoáng dầu ở nhánh trái phải dâng cao hơn mặt thoáng nước ở nhánh phải đoạn <code>Δh = h₂ − h₁</code>.',
-      '🎯 <b>Bước 4/4:</b> Độ chênh lệch độ cao giữa hai mặt thoáng là <code>25.0 − 20.0</code> = <b>5.0 cm</b>!'
+      '🎯 <b>Bước 4/4:</b> Thước đo hiệu mức chất lỏng giữa hai nhánh ống chữ U xác nhận độ chênh hai mặt thoáng <code>Δh = h₂ − h₁ = 25.0 − 20.0</code> = <b>5.0 cm</b>!'
     ]
   };
 
@@ -3866,12 +3903,13 @@
   /* 107-3: Tàu lặn khảo sát biển sâu & cửa sổ quan sát */
   window.VARIANT_STAGE_CAPTIONS['107-3'] = {
     title: 'Phân Bố Tam Giác Áp Suất Thủy Tĩnh & Lực Ép Lên Cửa Sổ Tàu Lặn',
+    guide: 'Kéo thanh trượt độ sâu lặn <code>h</code> dưới mặt biển để quan sát phân bố áp suất thủy tĩnh tăng tuyến tính và sự triệt tiêu áp suất khí quyển hai mặt cửa sổ tàu.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Tàu lặn khảo sát dưới biển (<code>ρ = 1020 kg/m³, p₀ = 100 kPa</code>) có khoang trong duy trì <code>p<sub>trong</sub> = 100 kPa</code> và cửa sổ phẳng <code>S = 0.040 m²</code>. Kéo thử độ sâu <code>h</code>!',
       '👣 <b>Bước 1/4:</b> Áp suất khí quyển <code>p₀ = 100 kPa</code> truyền từ mặt biển xuống tự triệt tiêu hoàn toàn với áp suất không khí <code>p<sub>trong</sub> = 100 kPa</code> bên trong khoang tàu!',
       '🔎 <b>Bước 2/4:</b> Tại độ sâu <code>h = 250 m</code>, độ chênh áp suất ròng chỉ còn đúng phần thủy tĩnh: <code>Δp = ρ g h = 1020 × 10 × 250 = 2 550 000 Pa = 2550 kPa</code>.',
       '📐 <b>Bước 3/4:</b> Nhân độ chênh áp suất ròng với diện tích cửa sổ: <code>F = Δp × S = 2550 kPa × 0.040 m²</code>.',
-      '🎯 <b>Bước 4/4:</b> Tổng lực ép ròng của nước biển vuông góc lên cửa sổ tàu lặn là <b>F = 102 kN</b>!'
+      '🎯 <b>Bước 4/4:</b> Huy hiệu hợp lực vuông góc trên mặt kính tàu lặn ở độ sâu <code>250 m</code> chốt lực ép ròng của nước biển là <code>F = Δp·S</code> = <b>102 kN</b>!'
     ]
   };
 
@@ -3941,12 +3979,13 @@
   /* 107-4: Viên gạch 3D isometric xoay từ nằm bẹt sang dựng đứng */
   window.VARIANT_STAGE_CAPTIONS['107-4'] = {
     title: 'Viên Gạch Hộp Chữ Nhật 3D Đổi Diện Tích Mặt Đáy Tiếp Xúc Sàn',
+    guide: 'Kéo thanh trượt góc xoay <code>θ</code> dựng đứng viên gạch để quan sát diện tích mặt đáy tiếp xúc sàn thu hẹp làm áp suất nén sàn tăng vọt dù trọng lượng không đổi.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Viên gạch đồng chất <code>5.0 × 10.0 × 20.0 cm</code>, khối lượng <code>m = 2.00 kg</code> (<code>P = 20 N</code>) xoay từ nằm bẹt sang dựng đứng. Kéo thanh trượt góc dựng <code>θ</code>!',
       '👣 <b>Bước 1/4:</b> Khi nằm bẹt trên mặt lớn nhất (<code>10 × 20 cm</code>): <code>S₁ = 200 cm² = 0.020 m² ⇒ p₁ = 20 ÷ 0.020 = 1000 Pa = 1.0 kPa</code>.',
       '🔎 <b>Bước 2/4:</b> Khi dựng đứng trên mặt nhỏ nhất (<code>5.0 × 10.0 cm</code>): diện tích tiếp xúc giảm 4 lần còn <code>S₂ = 50 cm² = 0.005 m²</code>!',
       '📐 <b>Bước 3/4:</b> Cùng áp lực <code>F = P = 20 N</code> nhưng diện tích giảm 4 lần nên áp suất tăng gấp 4 lần lên <code>p₂ = 20 ÷ 0.005 = 4000 Pa = 4.0 kPa</code>.',
-      '🎯 <b>Bước 4/4:</b> Độ tăng áp suất tác dụng lên mặt sàn là <code>Δp = p₂ − p₁ = 4.0 − 1.0</code> = <b>3.0 kPa</b>!'
+      '🎯 <b>Bước 4/4:</b> Quan sát biểu đồ cột áp suất khi viên gạch dựng đứng <code>θ = 90°</code>: độ tăng áp suất nén sàn là <code>Δp = p₂ − p₁ = 4.0 − 1.0</code> = <b>3.0 kPa</b>!'
     ]
   };
 
@@ -4098,12 +4137,13 @@
   /* 108-2: Sơ đồ mạch đèn hỗn hợp Đ1 nt (Đ2 // Đ3) */
   window.VARIANT_STAGE_CAPTIONS['108-2'] = {
     title: 'Sơ Đồ Mạch Đèn Hỗn Hợp Đ₁ Nối Tiếp Cụm Song Song (Đ₂ ∥ Đ₃)',
+    guide: 'Kéo thanh trượt hiệu điện thế nguồn <code>U</code> cấp cho mạch đèn hỗn hợp nối tiếp – song song để theo dõi sự phân bố áp trên các vôn kế và dòng nhánh ở nút rẽ.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Nguồn một chiều cấp điện cho bóng đèn <code>Đ₁</code> nối tiếp cụm song song <code>(Đ₂ ∥ Đ₃)</code> kèm các vôn kế, ampe kế lý tưởng. Kéo thử điện áp nguồn <code>U</code>!',
       '👣 <b>Bước 1/4:</b> Tại <code>U = 12.0 V</code> và vôn kế <code>U₁ = 7.0 V</code>: hiệu điện thế trên cụm song song là <code>U₂₃ = U − U₁ = 12.0 − 7.0 = 5.0 V</code> (<code>U₂ = U₃ = 5.0 V</code>).',
       '🔎 <b>Bước 2/4:</b> Áp dụng định luật nút dòng điện tại nút rẽ <code>M</code>: <code>I₃ = I₁ − I₂ = 0.80 − 0.30 = 0.50 A</code>.',
       '📐 <b>Bước 3/4:</b> Tính công suất tiêu thụ trên bóng đèn <code>Đ₃</code> bằng tích hiệu điện thế và dòng điện qua nó: <code>P₃ = U₃ × I₃ = 5.0 × 0.50</code>.',
-      '🎯 <b>Bước 4/4:</b> Công suất điện tiêu thụ trên bóng đèn <code>Đ₃</code> bằng đúng <b>2.5 W</b>!'
+      '🎯 <b>Bước 4/4:</b> Quan sát độ sáng đèn <code>Đ₃</code> và bảng thông số mạch hỗn hợp: công suất tiêu thụ trên <code>Đ₃</code> là <code>P₃ = U₃·I₃ = 5.0 × 0.50</code> = <b>2.5 W</b>!'
     ]
   };
 
@@ -4182,12 +4222,13 @@
   /* 108-3: Ấm đun nước điện & Công tơ điện năng kWh */
   window.VARIANT_STAGE_CAPTIONS['108-3'] = {
     title: 'Ấm Đun Nước Định Mức 220V–1500W & Công Tơ Đo Điện Năng Tháng (kWh)',
+    guide: 'Kéo thanh trượt số ngày đun nước trong tháng để theo dõi chỉ số điện năng thương mại tích lũy bằng <code>kWh</code> trên mặt công tơ và chi phí tiền điện tương ứng.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Ấm đun nước <code>220 V – 1500 W</code> hoạt động đúng định mức trung bình <code>40 phút/ngày</code>. Kéo thanh trượt số ngày đun trong tháng!',
       '👣 <b>Bước 1/4:</b> Đổi chuẩn đơn vị thương mại: công suất <code>P = 1500 W = 1.50 kW</code>; thời gian mỗi ngày <code>40 phút = 2/3 giờ</code>.',
       '🔎 <b>Bước 2/4:</b> Trong trọn <code>30 ngày</code> của tháng, tổng thời gian ấm hoạt động là <code>t = 30 × (2/3) = 20.0 giờ</code>.',
       '📐 <b>Bước 3/4:</b> Điện năng tiêu thụ hiện trên công tơ là <code>A = P × t = 1.50 kW × 20.0 h = 30.0 kWh</code> (30 số điện).',
-      '🎯 <b>Bước 4/4:</b> Với đơn giá <code>2500 đồng/kWh</code>, tiền điện tháng là <code>30 × 2.5</code> = <b>75 nghìn đồng</b>!'
+      '🎯 <b>Bước 4/4:</b> Đọc chỉ số <code>30.0 kWh</code> trên mặt công tơ điện tử nhân với đơn giá <code>2500 đồng/kWh</code> cho tổng tiền điện tháng là <code>30 × 2.5</code> = <b>75 nghìn đồng</b>!'
     ]
   };
 
@@ -4246,12 +4287,13 @@
   /* 108-4: Pin dự phòng 10 000 mAh qua bộ đổi DC hiệu suất 90% nuôi đèn LED */
   window.VARIANT_STAGE_CAPTIONS['108-4'] = {
     title: 'Dòng Truyền Năng Lượng Pin Dự Phòng (mAh Sang Wh) Qua Mạch Đổi Điện DC',
+    guide: 'Kéo thanh trượt thời gian thắp sáng <code>t</code> để theo dõi dòng chuyển hóa năng lượng từ dung lượng <code>mAh</code> của lõi pin qua mạch đổi áp hiệu suất <code>90%</code> tới đèn LED.',
     caps: [
-      '🖼️ <b>Bước 0/4:</b> Pin dự phòng <code>Q = 10 000 mAh</code> (<code>U = 3.70 V</code>) cấp điện qua mạch chuyển đổi <code>η = 90%</code> cho đèn LED cắm trại <code>P = 3.33 W</code>. Kéo thử thời gian sáng <code>t</code>!',
+      '🖼️ <b>Bước 0/4:</b> Pin dự phòng <code>Q = 10000 mAh</code> (<code>U = 3.70 V</code>) cấp điện qua mạch đổi áp <code>η = 90%</code> cho đèn LED cắm trại <code>P = 3.33 W</code>. Kéo thử thời gian sáng <code>t</code>!',
       '👣 <b>Bước 1/4:</b> Đổi dung lượng <code>10 000 mAh = 10.0 Ah</code> ⇒ Tổng năng lượng dự trữ trong lõi pin là <code>W<sub>pin</sub> = U × Q = 3.70 × 10.0 = 37.0 Wh</code> (<code>133.2 kJ</code>).',
       '🔎 <b>Bước 2/4:</b> Do mạch chuyển đổi có hiệu suất <code>η = 90%</code> (hao phí nhiệt <code>10%</code>), phần điện năng có ích tới đèn là <code>W<sub>ích</sub> = 0.90 × 37.0 = 33.3 Wh</code>.',
       '📐 <b>Bước 3/4:</b> Với công suất đèn không đổi <code>P = 3.33 W</code>, thời gian sáng tối đa là <code>t<sub>max</sub> = W<sub>ích</sub> ÷ P = 33.3 Wh ÷ 3.33 W</code>.',
-      '🎯 <b>Bước 4/4:</b> Đèn LED cắm trại thắp sáng liên tục được tối đa <b>10.0 giờ</b>!'
+      '🎯 <b>Bước 4/4:</b> Khi thanh dung lượng pin trên sơ đồ chạm vạch cạn <code>0%</code>, công thức <code>t<sub>max</sub> = W<sub>ích</sub> ÷ P = 33.3 ÷ 3.33</code> chốt thời gian sáng tối đa <b>10.0 giờ</b>!'
     ]
   };
 
@@ -4386,6 +4428,7 @@
   /* 207-2: Hai xi-lanh pít-tông nhẹ thông nhau 40 cm² & 60 cm² + quả cân 1.20 kg */
   window.VARIANT_STAGE_CAPTIONS['207-2'] = {
     title: 'Hệ Hai Xi-Lanh Pít-Tông Thủy Tĩnh Đặt Quả Cân Lệch Nhánh',
+    guide: 'Kéo thanh trượt khối lượng quả cân <code>m</code> đặt lên pít-tông nhánh trái để quan sát thể tích nước ép sang nhánh phải và độ chênh lệch độ cao cân bằng thủy tĩnh.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Hai nhánh trụ thông nhau <code>S₁ = 40 cm², S₂ = 60 cm²</code> chứa nước có pít-tông nhẹ không ma sát ban đầu ngang nhau. Kéo thử khối lượng quả cân <code>m</code> đặt lên <code>S₁</code>!',
       '👣 <b>Bước 1/4:</b> Khi pít-tông <code>S₁</code> đi xuống <code>x₁</code> và pít-tông <code>S₂</code> đi lên <code>x₂</code>, độ chênh lệch độ cao giữa hai pít-tông chính là tổng <code>Δh = x₁ + x₂</code> (với <code>40 x₁ = 60 x₂</code>).',
@@ -4452,12 +4495,13 @@
   /* 207-3: Phương trình liên tục ống dòng thu hẹp Venturi S1 v1 = S2 v2 */
   window.VARIANT_STAGE_CAPTIONS['207-3'] = {
     title: 'Ống Dòng Thu Hẹp Venturi & Phương Trình Liên Tục S₁v₁ = S₂v₂',
+    guide: 'Kéo thanh trượt tốc độ dòng nước đầu vào <code>v₁</code> ở đoạn ống rộng để quan sát các vectơ vận tốc dòng chảy tăng vọt qua cổ ống thu hẹp theo bình phương tỉ số đường kính.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Dòng nước không nén được chảy ổn định từ đoạn ống rộng đường kính <code>d₁ = 6.0 cm</code> sang đoạn vòi hẹp <code>d₂ = 2.0 cm</code>. Kéo thử tốc độ dòng vào <code>v₁</code>!',
       '👣 <b>Bước 1/4:</b> Bảo toàn lưu lượng thể tích qua mọi mặt cắt trong cùng một đơn vị thời gian: <code>Q = S₁ v₁ = S₂ v₂</code>.',
       '🔎 <b>Bước 2/4:</b> Vì tiết diện hình tròn <code>S = πd² ÷ 4</code> tỉ lệ với <b>bình phương</b> đường kính nên <code>S₁ ÷ S₂ = (6.0 ÷ 2.0)² = 9 lần</code> (không phải 3 lần!).',
       '📐 <b>Bước 3/4:</b> Tại <code>v₁ = 0.80 m/s</code>, tốc độ dòng chảy tại vòi hẹp tăng vọt gấp 9 lần: <code>v₂ = 9 × v₁ = 9 × 0.80</code>.',
-      '🎯 <b>Bước 4/4:</b> Tốc độ dòng nước phun qua đoạn vòi hẹp đạt <b>v₂ = 7.20 m/s</b>!'
+      '🎯 <b>Bước 4/4:</b> Quan sát chùm vectơ vận tốc dài vọt tại cổ thắt Venturi: phương trình liên tục <code>v₂ = (d₁/d₂)²·v₁ = 9 × 0.80</code> chốt tốc độ phun <b>v₂ = 7.20 m/s</b>!'
     ]
   };
 
@@ -4508,6 +4552,7 @@
   /* 207-4: Cục nước đá ngậm bi hợp kim 160 g (D = 8.0 g/cm³) tan trong bình S = 70 cm² */
   window.VARIANT_STAGE_CAPTIONS['207-4'] = {
     title: 'Cục Nước Đá Ngậm Bi Hợp Kim Tan Hết & Độ Hạ Mực Nước Bình Trụ',
+    guide: 'Kéo thanh trượt tiến trình truyền nhiệt làm tan cục nước đá ngậm bi hợp kim trong cốc trụ để thấy riêng phần đá tan giữ nguyên mức nước còn viên bi chìm làm nước hạ xuống.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Cục nước đá gắn chặt viên bi hợp kim tối màu (<code>m<sub>k</sub> = 160 g, D<sub>k</sub> = 8.00 g/cm³</code>) đang nổi cân bằng trong cốc trụ <code>S = 70 cm²</code>. Kéo thanh trượt tiến trình đá tan!',
       '👣 <b>Bước 1/4:</b> Khi hệ đang nổi cân bằng: tổng thể tích nước bị chiếm chỗ là <code>V₁ = (m<sub>đ</sub> + 160) ÷ 1.00 = m<sub>đ</sub>/D<sub>n</sub> + 160 cm³</code>.',
@@ -4580,7 +4625,7 @@
     '👣 <b>Bước 1/4 (Bẫy trồng cây 7 đỉnh = 6λ):</b> Giữa <code>7</code> đỉnh sóng liên tiếp chỉ có đúng <code>7 − 1 = 6</code> khoảng bước sóng (<code>6λ = 24.0 cm</code>)!',
     '🔎 <b>Bước 2/4 (Tính bước sóng λ):</b> Chia khoảng cách tổng cho 6 khoảng thu được bước sóng <code>λ = 24.0 ÷ 6 = 4.0 cm</code>.',
     '📐 <b>Bước 3/4 (Công thức truyền sóng tại f = 5.0 Hz):</b> Mỗi giây nguồn phát ra <code>5.0</code> bước sóng nên <code>v = λ × f = 4.0 cm × 5.0 Hz</code>.',
-    '🎯 <b>Bước 4/4 (Kết luận):</b> Tốc độ truyền sóng trên mặt nước bằng <b>v = 20.0 cm/s</b>!'
+    '🎯 <b>Bước 4/4 (Kết luận):</b> Quan sát thước đo 6 khoảng bước sóng tròn đồng tâm ứng với <code>f = 5.0 Hz</code>: công thức <code>v = λ·f = 4.0 × 5.0</code> chốt tốc độ sóng <b>v = 20.0 cm/s</b>!'
   ];
 
   window.VIZ_REGISTRY.phys_208_decibel = function (mountEl) {
@@ -4642,12 +4687,13 @@
   /* 208-2: Sóng cầu đẳng hướng & Thang logarit Decibel 80 dB -> 60 dB */
   window.VARIANT_STAGE_CAPTIONS['208-2'] = {
     title: 'Sóng Âm Cầu Đẳng Hướng I ~ 1/r² & Thang Đo Logarit Decibel (dB)',
+    guide: 'Kéo thanh trượt dịch chuyển micro thu âm ra xa nguồn âm điểm đẳng hướng để quan sát mặt cầu năng lượng giãn rộng theo <code>1/r²</code> và chỉ số mức âm giảm theo thang lôgarit <code>dB</code>.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Nguồn âm điểm phát đẳng hướng cho mức cường độ âm <code>L<sub>A</sub> = 80 dB</code> tại <code>r<sub>A</sub> = 3.0 m</code>. Kéo dịch chuyển máy đo âm <code>M</code> ra xa nguồn!',
       '👣 <b>Bước 1/4:</b> Mức âm giảm từ <code>80 dB</code> xuống <code>60 dB</code> (<code>ΔL = 20 dB = 2 B</code>) nghĩa là cường độ âm <code>I</code> giảm <code>10² = 100 lần</code> (<code>I<sub>A</sub> ÷ I<sub>B</sub> = 100</code>)!',
       '🔎 <b>Bước 2/4:</b> Do năng lượng trải đều trên mặt cầu diện tích <code>4πr²</code> nên <code>I ~ 1/r² ⇒ (r<sub>B</sub> ÷ r<sub>A</sub>)² = I<sub>A</sub> ÷ I<sub>B</sub> = 100</code>.',
       '📐 <b>Bước 3/4:</b> Lấy căn bậc hai hai vế: khoảng cách phải tăng gấp <code>√100 = 10 lần</code> so với mốc <code>r<sub>A</sub> = 3.0 m</code>.',
-      '🎯 <b>Bước 4/4:</b> Phải lùi ra tới điểm <code>B</code> cách nguồn âm đúng <code>10 × 3.0</code> = <b>30.0 m</b>!'
+      '🎯 <b>Bước 4/4:</b> Khi vạch báo trên máy đo âm <code>M</code> chạm ngưỡng <code>60 dB</code> trên đường suy giảm lôgarit, khoảng cách tới nguồn âm chốt tại <code>r<sub>B</sub> = 10 × 3.0</code> = <b>30.0 m</b>!'
     ]
   };
 
@@ -4712,12 +4758,13 @@
   /* 208-3: Ống thủy tinh cộng hưởng âm cột khí f = 425 Hz, l1 = 20.0 cm -> v = 340 m/s */
   window.VARIANT_STAGE_CAPTIONS['208-3'] = {
     title: 'Thí Nghiệm Âm Thoa & Ống Thủy Tinh Cộng Hưởng Cột Khí Trong Bình Nước',
+    guide: 'Kéo thanh trượt thay đổi chiều dài cột khí <code>ℓ</code> trong ống thủy tinh cắm vào bình nước dưới âm thoa để bắt đúng đỉnh cộng hưởng âm to nhất ứng với 1/4 bước sóng dừng.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Âm thoa <code>f = 425 Hz</code> rung sát miệng ống thủy tinh thẳng đứng cắm trong bình nước. Kéo hạ mực nước để thay đổi chiều dài cột khí <code>ℓ</code>!',
       '👣 <b>Bước 1/4:</b> Mặt nước đóng vai trò đầu phản xạ kín (<b>Nút dao động N</b>), còn miệng ống hở sát âm thoa đóng vai trò <b>Bụng dao động A</b>.',
       '🔎 <b>Bước 2/4:</b> Âm cộng hưởng nghe to nhất lần đầu tiên khi cột khí ngắn nhất chứa đúng một phần tư bó sóng dừng: <code>ℓ₁ = λ ÷ 4 = 20.0 cm = 0.20 m</code>!',
       '📐 <b>Bước 3/4:</b> Suy ra bước sóng âm trong không khí <code>λ = 4 × 0.20 = 0.80 m</code>, thay vào công thức <code>v = λ × f = 0.80 × 425</code>.',
-      '🎯 <b>Bước 4/4:</b> Tốc độ truyền âm trong không khí đo được bằng <b>v = 340 m/s</b>!'
+      '🎯 <b>Bước 4/4:</b> Tại chiều dài cột khí cộng hưởng 1/4 bó sóng dừng <code>ℓ₁ = 0.20 m</code> dưới âm thoa <code>425 Hz</code>, hệ thức <code>v = 4ℓ₁·f</code> chốt tốc độ truyền âm <b>v = 340 m/s</b>!'
     ]
   };
 
@@ -4786,12 +4833,13 @@
   /* 208-4: Hiệu ứng Doppler xe cứu thương vượt qua người đứng yên */
   window.VARIANT_STAGE_CAPTIONS['208-4'] = {
     title: 'Mặt Sóng Nén – Giãn Doppler & Độ Nhảy Tần Số Khi Xe Cứu Thương Vượt Qua',
+    guide: 'Kéo thanh trượt tọa độ xe cứu thương <code>x</code> đi ngang qua người đứng bên đường để quan sát các vòng mặt sóng bị nén ngắn phía trước đầu xe và giãn rộng phía sau đuôi xe.',
     caps: [
       '🖼️ <b>Bước 0/4:</b> Xe cứu thương phát còi <code>f₀ = 864 Hz</code> chạy thẳng đều với <code>v<sub>s</sub> = 20 m/s</code> qua người đứng yên bên đường (<code>v = 340 m/s</code>). Kéo thử tọa độ xe <code>x</code>!',
       '👣 <b>Bước 1/4:</b> Khi xe tiến lại gần (<code>x &lt; 0</code>): mặt sóng phía trước bị nén ngắn làm tần số tăng lên <code>f<sub>tiến</sub> = 864 × 340 ÷ (340 − 20) = 918 Hz</code>.',
       '🔎 <b>Bước 2/4:</b> Khi xe đã vượt qua chạy ra xa (<code>x &gt; 0</code>): mặt sóng phía sau giãn rộng làm tần số hạ xuống <code>f<sub>lùi</sub> = 864 × 340 ÷ (340 + 20) = 816 Hz</code>.',
       '📐 <b>Bước 3/4:</b> Ngay khoảnh khắc xe vượt ngang qua người nghe, cao độ tiếng còi sụt giảm đột ngột một lượng <code>Δf = f<sub>tiến</sub> − f<sub>lùi</sub> = 918 − 816</code>.',
-      '🎯 <b>Bước 4/4:</b> Độ giảm tần số âm mà người đứng bên đường nghe thấy bằng <b>Δf = 102 Hz</b>!'
+      '🎯 <b>Bước 4/4:</b> Quan sát bậc nhảy sụt tần số trên đồ thị Doppler khi xe vượt qua mốc <code>x = 0</code>: độ giảm tần số nghe thấy là <code>Δf = 918 − 816</code> = <b>102 Hz</b>!'
     ]
   };
 

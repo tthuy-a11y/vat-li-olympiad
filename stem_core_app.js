@@ -62,6 +62,7 @@
   let usedHintByExam = {};       // "101-1" -> boolean
   let viewedSolByExam = {};      // "101-1" -> boolean
   let notesMap = {};             // "101-1" -> personal scratchpad text
+  let stepMasteryMap = {};       // "101-1:W1:S1" -> boolean
 
   // 4-Question Smart Practice Sprint
   let sprintItems = [];          // [{ id, examNum, code, shortTitle }]
@@ -460,6 +461,9 @@
 
     const savedNotes = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'notes_v1') || '{}');
     if (savedNotes && typeof savedNotes === 'object') notesMap = savedNotes;
+
+    const savedSteps = JSON.parse(localStorage.getItem(STORAGE_PREFIX + 'steps_v45') || '{}');
+    if (savedSteps && typeof savedSteps === 'object') stepMasteryMap = savedSteps;
 
     const savedTheme = localStorage.getItem('olympiad_theme_v1');
     if (savedTheme === 'light' || savedTheme === 'ocean' || savedTheme === 'dark') {
@@ -1558,12 +1562,19 @@
         });
       }
 
-      // Algebraic variable assignments inside SVG labels, e.g. "x = 5", "k = 3", "h = 12 ft", "S₁ = 46"
-      if (clean.length <= 32) {
-        const varEqRe = /\b([xyznkmabcdpqrhtv]|[A-Z][₀₁₂₃₄']*)\s*[=:≈≤≥]/g;
+      // Algebraic variable & physical/chemical symbol assignments inside SVG labels, e.g. "x = 5", "ΔH = -65", "pH = 4.76", "Rf = 0.70"
+      if (clean.length <= 38) {
+        const varEqRe = /(?:^|[\s(])([xyznkmabcdpqrhtv]|[A-Z][₀₁₂₃₄']*|[Δδ][A-Za-z₀-₉]+|pH|pK[aₐb]|R[fF]|K[Dₐb]|E[aₐ]|U[H₀₁₂]?|F[A₀₁₂]?|[vVtTpP][₀₁₂₃₄tb]*)\s*[=:≈≤≥]/g;
         let vm;
         while ((vm = varEqRe.exec(clean)) !== null) {
           if (!NON_GEOM_UPPER_RE.test(vm[1])) addSvgLabelTarget(svgLabels, vm[1], t);
+        }
+        const chemFormulaRe = /\b(?:[A-Z][a-z]?[₀-₉]*(?:\([A-Za-z₀-₉]+\)[₀-₉]*)?){2,}[⁺⁻²³]*|(?:Cu|Fe|Zn|Ag|Mg|Al|Ca|Na|Cl|Br|Xe|Si)[₀-₉]*(?:[²³]?[⁺⁻])?\b/g;
+        let cm;
+        while ((cm = chemFormulaRe.exec(clean)) !== null) {
+          if (cm[0].length >= 2 && cm[0].length <= 16 && !NON_GEOM_UPPER_RE.test(cm[0]) && !PURE_UNIT_RE.test(cm[0])) {
+            addSvgLabelTarget(svgLabels, cm[0], t);
+          }
         }
       }
 
@@ -1590,9 +1601,10 @@
     });
 
     const proofContainers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #proof-primer-bridge, #final-ans');
+    const reverseTokenToDom = new Map();
     proofContainers.forEach(box => {
       box.querySelectorAll('.svg-hl-term').forEach(el => {
-        el.classList.remove('svg-hl-term');
+        el.classList.remove('svg-hl-term', 'text-coupled-pulse');
         el.onmouseenter = null;
         el.onmouseleave = null;
       });
@@ -1602,6 +1614,10 @@
         const targets = resolveSvgTargetsForToken(txt, svgLabels);
         if (!targets.length) return;
         c.classList.add('svg-hl-term');
+        targets.forEach(svgNode => {
+          if (!reverseTokenToDom.has(svgNode)) reverseTokenToDom.set(svgNode, []);
+          reverseTokenToDom.get(svgNode).push(c);
+        });
         c.onmouseenter = () => {
           highlightSvgTargets(txt, true, svgLabels);
           showVizHoverTooltip(`🔍 Đang soi "${txt}" trên mô hình trực quan`);
@@ -1613,6 +1629,32 @@
       });
     });
 
+    // Reverse SVG -> Text Coupling: Hovering or clicking labeled SVG items pulses matching formulas/terms in text!
+    reverseTokenToDom.forEach((domNodes, svgTextEl) => {
+      if (svgTextEl.getAttribute('data-v45-revcouple')) return;
+      svgTextEl.setAttribute('data-v45-revcouple', '1');
+      svgTextEl.classList.add('v45-svg-hoverable');
+      const labelClean = (svgTextEl.textContent || '').trim().slice(0, 30);
+      svgTextEl.addEventListener('mouseenter', () => {
+        svgTextEl.classList.add('svg-hl-glow');
+        let visCnt = 0;
+        domNodes.forEach(dn => {
+          dn.classList.add('text-coupled-pulse');
+          if (dn.offsetParent !== null) visCnt++;
+        });
+        if (visCnt > 0) {
+          showVizHoverTooltip(`🔗 "${labelClean}" — khớp ${visCnt} ký hiệu trong đề & lời giải`);
+        }
+      });
+      svgTextEl.addEventListener('mouseleave', () => {
+        svgTextEl.classList.remove('svg-hl-glow');
+        domNodes.forEach(dn => dn.classList.remove('text-coupled-pulse'));
+        showVizHoverTooltip('');
+      });
+    });
+
+    injectUniversalSliderSimControls();
+    attachVizCrosshairListeners();
     updateAnswerFormatCoupleTip();
   }
 
@@ -2209,7 +2251,7 @@
     try {
       const allSliders = mount.querySelectorAll('input[type="range"]').length;
       const allSvgClicks = mount.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell], .viz-drag-handle').length;
-      const btns = Array.from(mount.querySelectorAll('button'));
+      const btns = Array.from(mount.querySelectorAll('button:not([data-v45-sim])'));
 
       btns.forEach(btn => {
         if (!btn.hasAttribute('data-v34-btn-checked')) {
@@ -2282,6 +2324,7 @@
 
   window.resetCurrentVisualizer = function () {
     stopWalkthroughTimer();
+    stopAllSliderSweeps();
     const prob = problems.find(p => p.id === currentId);
     if (!prob) return;
     activeVizKey = '';
@@ -2352,6 +2395,7 @@
     const prob = problems.find(p => p.id === id);
     if (!prob) return;
     stopWalkthroughTimer();
+    stopAllSliderSweeps();
     currentId = id;
     subExam = examNum || 1;
     hintOpen = false;
@@ -2392,6 +2436,7 @@
 
   window.switchSubExam = function (num) {
     stopWalkthroughTimer();
+    stopAllSliderSweeps();
     subExam = num;
     hintOpen = false;
     hintUnlocked = 1;
@@ -2530,6 +2575,7 @@
       updateStageVisibility(prob);
       syncStepperUI(prob);
       enhanceMathAndSvgLinks();
+      highlightSyncedProofStepCard(currentStage);
     }
   }
 
@@ -2624,19 +2670,34 @@
     if (!guideEl || !prob) return;
     const mount = document.getElementById('viz-mount');
     const sliders = mount ? mount.querySelectorAll('input[type="range"]').length : 0;
-    const btns = mount ? mount.querySelectorAll('button:not(.hidden)').length : 0;
+    const btns = mount ? mount.querySelectorAll('button:not(.hidden):not([data-v45-sim])').length : 0;
     const drags = mount ? mount.querySelectorAll('.viz-drag-handle').length : 0;
     const clickNodes = mount ? mount.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell]').length : 0;
 
     const actions = [];
     if (drags > 0) actions.push('<b>Kéo trực tiếp điểm sáng</b> trên hình SVG');
-    if (clickNodes > 0) actions.push('<b>Nhấp trực tiếp vào phần tử trên hình</b> để đổi trạng thái');
-    if (sliders > 0) actions.push(`<b>Kéo ${sliders > 1 ? sliders + ' thanh trượt' : 'thanh trượt'} tham số</b> để thử nghiệm tức thì`);
-    if (btns > 0) actions.push('<b>Bấm nút điều khiển</b> dưới hình để chạy thử kịch bản');
-    actions.push('Dùng dãy <b>0·Gốc → 4·Đáp án</b> (hoặc phím <b>← / →</b>) để xem 5 bước dựng hình, bấm <b>↺</b> để đặt lại &amp; bấm <b>✎ Vẽ phụ</b> để kẻ đường phụ');
+    if (clickNodes > 0) actions.push('<b>Nhấp trực tiếp phần tử trên hình</b> để đổi trạng thái');
+    if (sliders > 0) actions.push(`<b>Kéo ${sliders > 1 ? sliders + ' thanh trượt' : 'thanh trượt'}</b> hoặc bấm <b>▶ Quét</b> để chạy mô phỏng mượt 60fps`);
+    if (btns > 0) actions.push('<b>Bấm nút kịch bản</b> dưới hình để thử nghiệm');
+    actions.push('Rê chuột vào <b>nhãn trên hình ↔ ký hiệu trong bài</b> để đối chiếu hai chiều &amp; bật <b>✥ Tia dóng</b> để đo tọa độ');
 
-    const customNote = (subExam === 1 && prob.vizGuideHtml) ? `<div style="margin-bottom:3px;">${prob.vizGuideHtml}</div>` : '';
-    guideEl.innerHTML = `${customNote}<div>💡 <b>Hướng dẫn tương tác:</b> ${actions.join(' • ')}.</div>`;
+    let customHtml = '';
+    if (subExam === 1 && prob.vizGuideHtml) {
+      customHtml = prob.vizGuideHtml;
+    } else if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
+      const vMeta = window.VARIANT_STAGE_CAPTIONS[prob.id + '-' + subExam];
+      if (vMeta && vMeta.guide) customHtml = vMeta.guide;
+    }
+    if (!customHtml && mount) {
+      const lblEl = mount.querySelector('.ctrl-label');
+      const lblTxt = lblEl ? (lblEl.textContent || '').trim().replace(/:\s*$/, '') : '';
+      if (lblTxt) {
+        customHtml = `Thử thay đổi <b>${lblTxt}</b> hoặc bấm <b>▶ Quét</b> để kiểm nghiệm quy luật biến thiên qua 5 bước.`;
+      }
+    }
+    const customNote = customHtml ? `<div style="margin-bottom:4px;">🔬 <b>Thí nghiệm Bài ${subExam}/4:</b> ${customHtml}</div>` : '';
+    const kbdRow = `<div class="kbd-hint-strip"><span>⌨ Phím tắt: <span class="kbd-chip">←</span> <span class="kbd-chip">→</span> Đổi bước · <span class="kbd-chip">Space</span> Quét tham số · <span class="kbd-chip">R</span> Đặt lại · <span class="kbd-chip">H</span> Gợi ý · <span class="kbd-chip">C</span> Tra cứu</span></div>`;
+    guideEl.innerHTML = `${customNote}<div>💡 <b>Tương tác:</b> ${actions.join(' • ')}.</div>${kbdRow}`;
     guideEl.classList.remove('hidden');
   }
 
@@ -2650,8 +2711,9 @@
   function renderVariantLadder(prob) {
     const box = document.getElementById('variant-ladder');
     if (!box || !prob) return;
+    const nWays = (prob.solutions || []).length || 2;
     const tiers = [
-      { num: 1, title: prob.shortTitle + ' — ' + prob.exam, twist: 'Bài mẫu cốt lõi với 3 cách giải độc lập.' }
+      { num: 1, title: prob.shortTitle + ' — ' + prob.exam, twist: `Bài mẫu cốt lõi với ${nWays} cách giải độc lập & kiểm chứng chéo.` }
     ];
     if (prob.exam2) tiers.push({ num: 2, title: prob.exam2.title, twist: prob.exam2.twistSummary || 'Biến đổi tương tự.' });
     if (prob.exam3) tiers.push({ num: 3, title: prob.exam3.title, twist: prob.exam3.twistSummary || prob.exam3.exam });
@@ -2860,7 +2922,7 @@
     const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
     const labels = ['1·Mẫu', '2·Tương tự', '3·Vận dụng', '4·Nâng cao'];
     const fullTitles = [
-      'Bài 1: Bài toán mẫu cốt lõi (3 cách giải)',
+      `Bài 1: Bài toán mẫu cốt lõi (${(prob.solutions || []).length || 2} cách giải độc lập)`,
       'Bài 2: Bài toán tương tự & biến đổi cấu trúc',
       'Bài 3: Bài toán vận dụng thực chiến',
       'Bài 4: Bài toán thử thách nâng cao'
@@ -3024,7 +3086,18 @@
     const fullAppsHtml = (fEnc && fEnc.applicationsHtml ? fEnc.applicationsHtml : '') +
       (deepTopic.applicationsBoostHtml ? `<div style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--border-bright);">${deepTopic.applicationsBoostHtml}</div>` : '');
 
-    const fullExtHtml = (deepProb.extensionHtml ? `<div>${deepProb.extensionHtml}</div>` : '') +
+    const extAnswerDrawer = deepProb.extensionAnswerHtml
+      ? `
+        <details class="ext-solution-drawer">
+          <summary class="ext-solution-summary">
+            <span>🔓 Xem hướng dẫn giải &amp; đáp số kiểm chứng bài toán mở rộng</span>
+            <span>▾</span>
+          </summary>
+          <div class="ext-solution-body">${deepProb.extensionAnswerHtml}</div>
+        </details>
+      `
+      : '';
+    const fullExtHtml = (deepProb.extensionHtml ? `<div>${deepProb.extensionHtml}${extAnswerDrawer}</div>` : '') +
       (prob.mindsetHtml ? `<div style="${deepProb.extensionHtml ? 'margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-bright);' : ''}">${prob.mindsetHtml}</div>` : '');
 
     if (!subObj) {
@@ -3659,15 +3732,24 @@
         return el.outerHTML;
       }).join('');
       const sNum = parseInt(g.num, 10);
+      const stepKey = `${currentExamKey()}:${wayTag || 'W1'}:S${g.num}`;
+      const isMastered = Boolean(stepMasteryMap[stepKey]);
       const syncBtnHtml = (!wayTag && !hideSyncBtn && sNum >= 1 && sNum <= 4)
         ? `<button type="button" class="sol-step-viz-sync-btn" data-sync-st="${sNum}" onclick="previewVizStageFromProofStep(${sNum}, this)" title="Minh họa Bước ${sNum}/4 ngay trên mô hình bên phải (vẫn giữ mở trọn lời giải)">👁 Hình B${sNum}</button>`
         : '';
+      const toolsHtml = !hideSyncBtn
+        ? `<div class="sol-step-tools">
+             ${syncBtnHtml}
+             <button type="button" class="sol-step-check-btn${isMastered ? ' checked' : ''}" data-step-key="${stepKey}" onclick="toggleStepMastered('${stepKey}', this)" title="Đánh dấu đã tự kiểm tra & hiểu rõ bước biến đổi này">${isMastered ? '✓ Đã hiểu' : '○ Đã hiểu?'}</button>
+             <button type="button" class="sol-step-copy-btn" onclick="copySolutionStepText(this)" title="Sao chép nhanh nội dung bước giải này">📋 Chép</button>
+           </div>`
+        : '';
       return `
-        <div class="sol-step-card${altCls}${isVerify ? ' sol-step-verify' : ''}">
+        <div class="sol-step-card${altCls}${isVerify ? ' sol-step-verify' : ''}${isMastered ? ' step-mastered' : ''}" data-step-num="${!wayTag ? sNum : ''}">
           <div class="sol-step-head">
             <span class="sol-step-badge">${isVerify ? '✓ ' : ''}${badgePrefix}BƯỚC ${g.num}</span>
             ${g.subTitle ? `<span class="sol-step-heading">${g.subTitle}</span>` : ''}
-            ${syncBtnHtml}
+            ${toolsHtml}
           </div>
           <div class="sol-step-body">${bodyHtml}</div>
         </div>
@@ -3827,6 +3909,7 @@
       const extPrintHtml = (fEnc && fEnc.applicationsHtml ? `<div><b>Ứng dụng thực tiễn:</b> ${fEnc.applicationsHtml}</div>` : '') +
         (deepTopicP.applicationsBoostHtml ? `<div style="margin-top:5px;">${deepTopicP.applicationsBoostHtml}</div>` : '') +
         (deepProbP.extensionHtml ? `<div style="margin-top:7px;">${deepProbP.extensionHtml}</div>` : '') +
+        (deepProbP.extensionAnswerHtml ? `<div style="margin-top:6px;padding:7px 10px;border-left:3px solid #7c3aed;background:#f8fafc;">${deepProbP.extensionAnswerHtml}</div>` : '') +
         (prob.mindsetHtml ? `<div style="margin-top:5px;">${prob.mindsetHtml}</div>` : '');
       solSection = `
         <div class="p-sec"><h3>1. Cách Tư Duy &amp; Phân Tích Hướng Giải Từ Gốc</h3>${thinkHtml}</div>
@@ -3913,6 +3996,7 @@
           <div class="sol-steps-timeline">${buildProgressiveProofHtml(s0.bodyHtml, true)}</div>
         </div>
       `;
+      syncSolutionBlueprintStrip(prob, null);
       return;
     }
 
@@ -3946,6 +4030,7 @@
         <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>
       </div>
     `).join('');
+    syncSolutionBlueprintStrip(prob, null);
   }
 
   function renderVariantSolutions(prob, subObj, firstWayOnly) {
@@ -3964,6 +4049,7 @@
           <div class="sol-steps-timeline">${buildProgressiveProofHtml(subObj.solutionHtml, firstWayOnly)}</div>
         </div>
       `;
+      syncSolutionBlueprintStrip(prob, subObj);
       return;
     }
 
@@ -3991,6 +4077,7 @@
           <div class="sol-steps-timeline">${buildProgressiveProofHtml(vWays[0].bodyHtml, true)}</div>
         </div>
       `;
+      syncSolutionBlueprintStrip(prob, subObj);
       return;
     }
 
@@ -4010,6 +4097,7 @@
         <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>
       </div>
     `).join('');
+    syncSolutionBlueprintStrip(prob, subObj);
   }
 
   window.setSolTab = function (idx) {
@@ -4718,6 +4806,7 @@
         nextSprintBtn = `<button type="button" class="btn btn-primary stepper-btn" onclick="jumpSprintSlot(${sprintIdx + 1})">Sang Câu ${sprintIdx + 2}/4 →</button>`;
       }
       fbNew.innerHTML = `<span>${badgeTxt} Lời giải chi tiết từng bước, đa góc nhìn và khung kiểm chứng đáp số đã mở bên dưới.</span>${nextSprintBtn}${quickCalcNote}`;
+      spawnSolveConfettiBurst(fbNew, independent);
       enhanceMathAndSvgLinks();
       return;
     }
@@ -4730,7 +4819,7 @@
       return;
     }
 
-    // Gentle shake + progressive coaching
+    // Gentle shake + progressive coaching + smart scientific error diagnosis
     attemptCountByExam[examKey] = (attemptCountByExam[examKey] || 0) + 1;
     const tries = attemptCountByExam[examKey];
     if (!solvedSet.has(examKey) && tries >= 2) {
@@ -4743,12 +4832,14 @@
       inp.classList.add('input-shake');
     }
 
+    const diagTipHtml = diagnoseScientificNumericMistake(rawInputStr, accepted, tolObj, unitStr);
     fb.style.background = 'var(--rose-soft)';
     fb.style.color = 'var(--rose)';
     if (tries === 1) {
       fb.innerHTML = `
         <span>Chưa khớp đáp số — đừng vội xem lời giải, thử kiểm tra lại điều kiện hoặc mở Gợi ý Tầng 1 nhé!</span>
         <button type="button" class="btn btn-amber stepper-btn" onclick="unlockHintTier(1)">💡 Mở Gợi ý Tầng 1</button>
+        ${diagTipHtml}
       `;
     } else {
       fb.innerHTML = `
@@ -4757,6 +4848,7 @@
           <button type="button" class="btn btn-amber stepper-btn" onclick="unlockHintTier(2)">🔑 Gợi ý Tầng 2</button>
           <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(1)">▶ Mở Bước 1</button>
         </div>
+        ${diagTipHtml}
       `;
     }
   };
@@ -4884,11 +4976,799 @@
     formatSolutionSteps: function (rawHtml) {
       return formatEditorialSolutionHtml(rawHtml, '', true);
     },
+    openScientificReference: function (examRestricted) {
+      window.toggleScientificRefDrawer(true, Boolean(examRestricted));
+    },
     playSuccessChime: playGentleSuccessChime,
     enhanceMath: enhanceMathAndSvgLinks
   };
 
+  // ==========================================================================
+  // V4.5 PART 1: 60FPS LAB SWEEP, CROSSHAIR, STEP MASTERY & DIAGNOSTIC TUTOR
+  // ==========================================================================
+  let activeSweepRaf = null;
+  let activeSweepSlider = null;
+  let activeSweepDir = 1;
+  let activeSweepSpeed = 1;
+  let activeSweepLastTs = 0;
+  let vizCrosshairEnabled = false;
+
+  function stopAllSliderSweeps() {
+    if (activeSweepRaf) {
+      cancelAnimationFrame(activeSweepRaf);
+      activeSweepRaf = null;
+    }
+    activeSweepSlider = null;
+    activeSweepLastTs = 0;
+    document.querySelectorAll('.v45-play-btn.playing').forEach(b => {
+      b.classList.remove('playing');
+      b.textContent = '▶ Quét';
+    });
+  }
+
+  function startSliderSweep(slider, playBtn) {
+    if (activeSweepSlider === slider && activeSweepRaf) {
+      stopAllSliderSweeps();
+      return;
+    }
+    stopAllSliderSweeps();
+    activeSweepSlider = slider;
+    playBtn.classList.add('playing');
+    playBtn.textContent = '⏸ Dừng';
+
+    const min = parseFloat(slider.min || '0');
+    const max = parseFloat(slider.max || '100');
+    const span = Math.max(1e-9, max - min);
+    const stepRaw = parseFloat(slider.step || '0');
+    let cur = parseFloat(slider.value || String(min));
+    if (cur >= max - span * 0.02) activeSweepDir = -1;
+    else if (cur <= min + span * 0.02) activeSweepDir = 1;
+
+    const tick = (ts) => {
+      if (activeSweepSlider !== slider || !document.body.contains(slider)) {
+        stopAllSliderSweeps();
+        return;
+      }
+      if (!activeSweepLastTs) activeSweepLastTs = ts;
+      const dt = Math.min(0.06, Math.max(0.001, (ts - activeSweepLastTs) / 1000));
+      activeSweepLastTs = ts;
+
+      cur += activeSweepDir * (span / 6.5) * activeSweepSpeed * dt;
+      if (cur >= max) { cur = max; activeSweepDir = -1; }
+      else if (cur <= min) { cur = min; activeSweepDir = 1; }
+
+      let snapped = cur;
+      if (stepRaw > 0) {
+        const decimals = (String(slider.step).split('.')[1] || '').length;
+        snapped = +(min + Math.round((cur - min) / stepRaw) * stepRaw).toFixed(Math.min(6, decimals));
+        snapped = Math.max(min, Math.min(max, snapped));
+      }
+      if (String(snapped) !== slider.value) {
+        slider.value = String(snapped);
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      activeSweepRaf = requestAnimationFrame(tick);
+    };
+    activeSweepRaf = requestAnimationFrame(tick);
+  }
+
+  function toggleFirstSliderSweep() {
+    const btn = document.querySelector('#viz-mount .v45-play-btn');
+    if (btn) btn.click();
+  }
+
+  function injectUniversalSliderSimControls() {
+    const mount = document.getElementById('viz-mount');
+    if (!mount) return;
+    mount.querySelectorAll('input[type="range"]').forEach(slider => {
+      if (slider.getAttribute('data-v45-enhanced')) return;
+      slider.setAttribute('data-v45-enhanced', '1');
+
+      const min = parseFloat(slider.min || '0');
+      const max = parseFloat(slider.max || '100');
+      const step = parseFloat(slider.step || ((max - min) / 100)) || 1;
+      const decimals = (String(slider.step || '').split('.')[1] || '').length;
+
+      const setSliderVal = (v) => {
+        const cl = Math.max(min, Math.min(max, v));
+        const sn = +(min + Math.round((cl - min) / step) * step).toFixed(Math.min(6, Math.max(decimals, 2)));
+        slider.value = String(Math.max(min, Math.min(max, sn)));
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+
+      slider.addEventListener('pointerdown', () => {
+        if (activeSweepSlider === slider) stopAllSliderSweeps();
+      });
+
+      const bar = document.createElement('div');
+      bar.className = 'v45-sim-bar';
+      bar.innerHTML = `
+        <div class="v45-sim-left">
+          <button type="button" data-v45-sim="1" class="v45-sim-btn v45-play-btn" title="Chạy quét tham số liên tục mượt 60fps (Phím Space)">▶ Quét</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-btn v45-spd-btn" title="Đổi tốc độ quét mô phỏng">${activeSweepSpeed}×</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-btn v45-dec-btn" title="Giảm 1 nấc chia nhỏ nhất">−</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-btn v45-inc-btn" title="Tăng 1 nấc chia nhỏ nhất">+</button>
+        </div>
+        <div class="v45-sim-right">
+          <button type="button" data-v45-sim="1" class="v45-sim-chip" data-pct="0" title="Nhảy về biên cực tiểu">0%</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-chip" data-pct="0.25">25%</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-chip" data-pct="0.5" title="Nhảy tới điểm giữa">50%</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-chip" data-pct="0.75">75%</button>
+          <button type="button" data-v45-sim="1" class="v45-sim-chip" data-pct="1" title="Nhảy tới biên cực đại">100%</button>
+        </div>
+      `;
+      slider.insertAdjacentElement('afterend', bar);
+
+      const playBtn = bar.querySelector('.v45-play-btn');
+      const spdBtn = bar.querySelector('.v45-spd-btn');
+      playBtn.addEventListener('click', () => startSliderSweep(slider, playBtn));
+      spdBtn.addEventListener('click', () => {
+        activeSweepSpeed = activeSweepSpeed === 1 ? 2 : (activeSweepSpeed === 2 ? 0.5 : 1);
+        document.querySelectorAll('#viz-mount .v45-spd-btn').forEach(b => { b.textContent = activeSweepSpeed + '×'; });
+      });
+      bar.querySelector('.v45-dec-btn').addEventListener('click', () => {
+        stopAllSliderSweeps();
+        setSliderVal(parseFloat(slider.value || String(min)) - step);
+      });
+      bar.querySelector('.v45-inc-btn').addEventListener('click', () => {
+        stopAllSliderSweeps();
+        setSliderVal(parseFloat(slider.value || String(min)) + step);
+      });
+      bar.querySelectorAll('.v45-sim-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          stopAllSliderSweeps();
+          const p = parseFloat(ch.getAttribute('data-pct') || '0');
+          setSliderVal(min + p * (max - min));
+        });
+      });
+    });
+  }
+
+  window.toggleVizCrosshair = function (force) {
+    vizCrosshairEnabled = typeof force === 'boolean' ? force : !vizCrosshairEnabled;
+    const btn = document.getElementById('btn-viz-crosshair');
+    if (btn) btn.classList.toggle('active-tool', vizCrosshairEnabled);
+    const svg = document.querySelector('#viz-mount svg');
+    if (svg) {
+      svg.classList.toggle('v45-crosshair-mode', vizCrosshairEnabled);
+      const g = svg.querySelector('g[data-v45-crosshair]');
+      if (g && !vizCrosshairEnabled) g.setAttribute('display', 'none');
+    }
+    if (!vizCrosshairEnabled) showVizHoverTooltip('');
+    else showVizHoverTooltip('✥ Rê chuột lên đồ thị / hình vẽ để dóng tia ngang – dọc & đọc tỉ lệ tọa độ');
+  };
+
+  function attachVizCrosshairListeners() {
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg) return;
+    svg.classList.toggle('v45-crosshair-mode', vizCrosshairEnabled);
+    if (svg.getAttribute('data-v45-xhair-bound')) return;
+    svg.setAttribute('data-v45-xhair-bound', '1');
+    const ns = 'http://www.w3.org/2000/svg';
+
+    svg.addEventListener('pointermove', (e) => {
+      if (!vizCrosshairEnabled) return;
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const vb = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width)
+        ? svg.viewBox.baseVal
+        : { x: 0, y: 0, width: 520, height: 276 };
+      const rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const sx = vb.x + rx * vb.width;
+      const sy = vb.y + ry * vb.height;
+
+      v24VizMutGuard = true;
+      try {
+        let g = svg.querySelector('g[data-v45-crosshair]');
+        if (!g) {
+          g = document.createElementNS(ns, 'g');
+          g.setAttribute('data-v45-crosshair', '1');
+          g.setAttribute('pointer-events', 'none');
+          g.innerHTML = `
+            <line data-xh="v" x1="0" y1="0" x2="0" y2="${vb.height}" stroke="#10b981" stroke-width="1.15" stroke-dasharray="4,3" stroke-opacity="0.85"/>
+            <line data-xh="h" x1="0" y1="0" x2="${vb.width}" y2="0" stroke="#10b981" stroke-width="1.15" stroke-dasharray="4,3" stroke-opacity="0.85"/>
+            <circle data-xh="c" cx="0" cy="0" r="3.2" fill="none" stroke="#10b981" stroke-width="1.4"/>
+          `;
+          svg.appendChild(g);
+        }
+        g.removeAttribute('display');
+        const lv = g.querySelector('[data-xh="v"]');
+        const lh = g.querySelector('[data-xh="h"]');
+        const cc = g.querySelector('[data-xh="c"]');
+        if (lv) { lv.setAttribute('x1', sx.toFixed(1)); lv.setAttribute('x2', sx.toFixed(1)); }
+        if (lh) { lh.setAttribute('y1', sy.toFixed(1)); lh.setAttribute('y2', sy.toFixed(1)); }
+        if (cc) { cc.setAttribute('cx', sx.toFixed(1)); cc.setAttribute('cy', sy.toFixed(1)); }
+      } finally {
+        releaseVizMutGuardMicrotask();
+      }
+      showVizHoverTooltip(`✥ Tia dóng: X = ${sx.toFixed(0)} (${(rx * 100).toFixed(1)}%) · Y = ${sy.toFixed(0)} (${((1 - ry) * 100).toFixed(1)}% từ đáy)`);
+    });
+
+    svg.addEventListener('pointerleave', () => {
+      if (!vizCrosshairEnabled) return;
+      const g = svg.querySelector('g[data-v45-crosshair]');
+      if (g) g.setAttribute('display', 'none');
+      showVizHoverTooltip('');
+    });
+  }
+
+  function highlightSyncedProofStepCard(st) {
+    document.querySelectorAll('#sol-body .sol-step-card.viz-synced-step').forEach(el => el.classList.remove('viz-synced-step'));
+    document.querySelectorAll('#sol-body .sol-step-viz-sync-btn.active').forEach(el => el.classList.remove('active'));
+    if (st < 1 || st > 4) return;
+    const card = document.querySelector(`#sol-body .sol-step-card[data-step-num="${st}"]`);
+    if (card) {
+      card.classList.add('viz-synced-step');
+      const btn = card.querySelector('.sol-step-viz-sync-btn');
+      if (btn) btn.classList.add('active');
+    }
+  }
+
+  window.toggleStepMastered = function (stepKey, btnEl) {
+    if (!stepKey) return;
+    if (stepMasteryMap[stepKey]) delete stepMasteryMap[stepKey];
+    else stepMasteryMap[stepKey] = true;
+    try { localStorage.setItem(STORAGE_PREFIX + 'steps_v45', JSON.stringify(stepMasteryMap)); } catch (_) {}
+    const on = Boolean(stepMasteryMap[stepKey]);
+    if (btnEl) {
+      btnEl.classList.toggle('checked', on);
+      btnEl.textContent = on ? '✓ Đã hiểu' : '○ Đã hiểu?';
+      const card = btnEl.closest('.sol-step-card');
+      if (card) card.classList.toggle('step-mastered', on);
+    }
+    const prob = problems.find(p => p.id === currentId);
+    if (prob) syncSolutionBlueprintStrip(prob, getSubExamObj(prob));
+  };
+
+  window.copySolutionStepText = function (btnEl) {
+    if (!btnEl) return;
+    const card = btnEl.closest('.sol-step-card');
+    if (!card) return;
+    const headTxt = (card.querySelector('.sol-step-badge') ? card.querySelector('.sol-step-badge').textContent : '') +
+      (card.querySelector('.sol-step-heading') ? ': ' + card.querySelector('.sol-step-heading').textContent : '');
+    const bodyEl = card.querySelector('.sol-step-body');
+    const bodyTxt = bodyEl ? (bodyEl.innerText || bodyEl.textContent || '').replace(/\n{3,}/g, '\n\n').trim() : '';
+    const full = (headTxt ? headTxt + '\n' : '') + bodyTxt;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(() => {
+        const old = btnEl.textContent;
+        btnEl.textContent = '✓ Đã chép!';
+        setTimeout(() => { btnEl.textContent = old; }, 1300);
+      }).catch(() => {});
+    }
+  };
+
+  window.copyCoreCalcSummary = function (btnEl) {
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    const activeObj = getSubExamObj(prob) || prob;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = (activeObj.answerCalcHtml || '') + '\n' + (activeObj.finalAnswerHtml || '');
+    const txt = `${prob.code} · Bài ${subExam}/4: ${(tmp.textContent || '').trim()}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        if (btnEl) {
+          const old = btnEl.textContent;
+          btnEl.textContent = '✓ Đã chép tóm tắt!';
+          setTimeout(() => { btnEl.textContent = old; }, 1400);
+        }
+      }).catch(() => {});
+    }
+  };
+
+  function syncSolutionBlueprintStrip(prob, subObj) {
+    const solSec = document.getElementById('sol-section');
+    if (!solSec || !prob) return;
+    let strip = document.getElementById('sol-blueprint-strip');
+    if (!strip) {
+      strip = document.createElement('div');
+      strip.id = 'sol-blueprint-strip';
+      strip.className = 'sol-blueprint-strip';
+      solSec.insertBefore(strip, solSec.firstChild);
+    }
+    const waysCnt = !subObj ? ((prob.solutions || []).length || 2) : (subObj.secondWayHtml ? 2 : 1);
+    const cards = Array.from(document.querySelectorAll('#sol-body .sol-step-card .sol-step-check-btn'));
+    const totalSteps = cards.length;
+    const doneSteps = cards.filter(b => b.classList.contains('checked')).length;
+    const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    const activeObj = subObj || prob;
+    strip.innerHTML = `
+      <div class="sol-bp-tags">
+        <span class="sol-bp-pill">🧭 ${waysCnt} cách giải độc lập</span>
+        <span class="sol-bp-pill">📑 ${totalSteps || 4} nhịp biến đổi không nhảy bước</span>
+        ${activeObj.answerUnit ? `<span class="sol-bp-pill">📏 Đơn vị đích: <code>${activeObj.answerUnit}</code></span>` : ''}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        ${totalSteps > 0 ? `
+          <div class="sol-bp-mastery" title="Tích chọn ○ Đã hiểu? ở từng bước để tự kiểm soát mức độ nắm vững">
+            <span>✓ Hiểu sâu: ${doneSteps}/${totalSteps} bước</span>
+            <span class="sol-bp-bar"><span class="sol-bp-bar-fill" style="width:${pct}%"></span></span>
+          </div>
+        ` : ''}
+        <button type="button" class="btn-strip-action" onclick="copyCoreCalcSummary(this)" title="Sao chép chuỗi phép tính cốt lõi & đáp số">📋 Chép tóm tắt</button>
+      </div>
+    `;
+  }
+
+  function diagnoseScientificNumericMistake(rawInputStr, acceptedList, tolObj, unitStr) {
+    const uVal = parseScientificNumericValue(rawInputStr, unitStr);
+    if (Number.isNaN(uVal) || !Number.isFinite(uVal)) return '';
+    let target = (tolObj && typeof tolObj.value === 'number') ? tolObj.value : NaN;
+    if (Number.isNaN(target) && Array.isArray(acceptedList) && acceptedList.length) {
+      target = parseScientificNumericValue(acceptedList[0], unitStr);
+    }
+    if (Number.isNaN(target) || !Number.isFinite(target) || target === 0) return '';
+
+    if (Math.abs(uVal + target) <= Math.max(1e-6, Math.abs(target) * 0.025)) {
+      return `<div class="ans-diag-callout">🧭 <b>Chẩn đoán dấu (±):</b> Độ lớn số học của bạn đã rất sát nhưng bị <b>ngược dấu âm/dương</b> — hãy kiểm tra lại chiều dương trục tọa độ hoặc quy ước dấu thu nhiệt (+) / tỏa nhiệt (−)!</div>`;
+    }
+    const absRatio = Math.abs(uVal / target);
+    if (absRatio > 0) {
+      const log10 = Math.log10(absRatio);
+      const nearPow = Math.round(log10);
+      if (Math.abs(nearPow) >= 1 && Math.abs(nearPow) <= 6 && Math.abs(log10 - nearPow) < 0.012) {
+        return `<div class="ans-diag-callout">📏 <b>Chẩn đoán bậc đơn vị (×10<sup>${nearPow}</sup>):</b> Kết quả của bạn lệch đúng cỡ <code>10<sup>${Math.abs(nearPow)}</sup></code> lần — hãy kiểm tra lại bước đổi đơn vị SI (ví dụ <code>cm ↔ m</code>, <code>mL ↔ L</code>, <code>g ↔ kg</code>, <code>kJ ↔ J</code>, <code>mV ↔ V</code>) hoặc đơn vị yêu cầu ở ô nhập!</div>`;
+      }
+      if (Math.abs(absRatio - 2) < 0.028 || Math.abs(absRatio - 0.5) < 0.015) {
+        return `<div class="ans-diag-callout">⚖️ <b>Chẩn đoán hệ số 2:</b> Giá trị của bạn lệch xấp xỉ <b>2 lần</b> (hoặc <b>1/2</b>) — hãy rà lại xem bài toán có quãng đường khứ hồi <code>2L</code>, đường kính vs bán kính <code>d = 2r</code>, hệ số <code>1/2</code> động năng/tụ điện hay hệ số tỉ lượng phản ứng <code>1 : 2</code> không!</div>`;
+      }
+      if (Math.abs(absRatio - 1) < 0.048) {
+        return `<div class="ans-diag-callout">🔬 <b>Rất sát đáp số chuẩn (lệch &lt; 4.8%):</b> Hướng giải của bạn có vẻ đã đúng nhưng bị trượt làm tròn trung gian — hãy giữ ít nhất 4 chữ số có nghĩa (hoặc biểu thức phân số) đến phép tính cuối cùng!</div>`;
+      }
+    }
+    return '';
+  }
+
+  function spawnSolveConfettiBurst(hostEl, isStar) {
+    if (!hostEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    hostEl.classList.add('v45-confetti-host');
+    const colors = isStar
+      ? ['#10b981', '#fbbf24', '#38bdf8', '#a78bfa', '#34d399']
+      : ['#10b981', '#38bdf8', '#34d399'];
+    const count = isStar ? 18 : 10;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'v45-confetti-dot';
+      const ang = (Math.PI * 2 * i) / count + (Math.random() * 0.35 - 0.17);
+      const dist = 28 + Math.random() * 48;
+      dot.style.left = (18 + Math.random() * 64) + '%';
+      dot.style.top = '45%';
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      dot.style.setProperty('--dy', (Math.sin(ang) * dist - 18).toFixed(1) + 'px');
+      dot.style.setProperty('--rot', Math.round(Math.random() * 260 - 130) + 'deg');
+      hostEl.appendChild(dot);
+      setTimeout(() => dot.remove(), 880);
+    }
+  }
+
+  // ==========================================================================
+  // V4.5 PART 2: INTERACTIVE SCIENTIFIC REFERENCE, PERIODIC TABLE & CONVERTERS
+  // ==========================================================================
+  let sciRefOpen = false;
+  let sciRefRestricted = false;
+  let sciRefTab = 'tab1';
+  let ptableSelectedZ = 29;
+  let ptableQuery = '';
+
+  const PHYS_CONSTS = [
+    { sym: 'c', val: '2.99792458 × 10⁸ m/s', copy: '3e8', name: 'Tốc độ ánh sáng chân không (SI chính xác)' },
+    { sym: 'h', val: '6.62607015 × 10⁻³⁴ J·s', copy: '6.626e-34', name: 'Hằng số lượng tử Planck' },
+    { sym: 'e', val: '1.602176634 × 10⁻¹⁹ C', copy: '1.602e-19', name: 'Điện tích nguyên tố' },
+    { sym: 'Nₐ', val: '6.02214076 × 10²³ mol⁻¹', copy: '6.022e23', name: 'Hằng số Avogadro' },
+    { sym: 'R', val: '8.3144626 J/(mol·K)', copy: '8.314', name: 'Hằng số khí lý tưởng phổ quát' },
+    { sym: 'k_B', val: '1.380649 × 10⁻²³ J/K', copy: '1.381e-23', name: 'Hằng số Boltzmann' },
+    { sym: 'mₑ', val: '9.10938 × 10⁻³¹ kg (0.511 MeV/c²)', copy: '9.109e-31', name: 'Khối lượng nghỉ electron' },
+    { sym: 'mₚ', val: '1.67262 × 10⁻²⁷ kg (938.27 MeV/c²)', copy: '1.673e-27', name: 'Khối lượng nghỉ proton' },
+    { sym: '1 u', val: '1.66054 × 10⁻²⁷ kg (931.494 MeV/c²)', copy: '931.5', name: 'Đơn vị khối lượng nguyên tử' },
+    { sym: 'ε₀', val: '8.85419 × 10⁻¹² F/m (k = 8.988×10⁹)', copy: '8.854e-12', name: 'Hằng số điện môi chân không' },
+    { sym: 'μ₀', val: '4π × 10⁻⁷ N/A² (1.2566 × 10⁻⁶)', copy: '1.2566e-6', name: 'Độ từ thẩm chân không' },
+    { sym: 'G', val: '6.67430 × 10⁻¹¹ N·m²/kg²', copy: '6.674e-11', name: 'Hằng số hấp dẫn Newton' },
+    { sym: 'σ', val: '5.67037 × 10⁻⁸ W/(m²·K⁴)', copy: '5.67e-8', name: 'Hằng số bức xạ Stefan–Boltzmann' },
+    { sym: 'hc', val: '1239.84 eV·nm (1.9864 × 10⁻²⁵ J·m)', copy: '1240', name: 'Tích lượng tử phôtôn tính nhanh' }
+  ];
+
+  const CHEM_ELEMENTS = [
+    [1,'H','Hiđro',1.008,'1','1s¹',2.20,'+1, −1','nm','Khí không màu, nhẹ nhất'],
+    [2,'He','Heli',4.003,'4','1s²',0,'0','ng','Khí hiếm trơ'],
+    [3,'Li','Liti',6.94,'7','[He] 2s¹',0.98,'+1','alk','Ngọn lửa đỏ tía'],
+    [6,'C','Cacbon',12.011,'12','[He] 2s²2p²',2.55,'−4..+4','nm','Kim cương sp³ / Graphit sp²'],
+    [7,'N','Nitơ',14.007,'14','[He] 2s²2p³',3.04,'−3..+5','nm','N≡N bền (945 kJ/mol)'],
+    [8,'O','Oxi',15.999,'16','[He] 2s²2p⁴',3.44,'−2, −1','nm','Thuận từ (2e độc thân π*₂p)'],
+    [9,'F','Flo',18.998,'19','[He] 2s²2p⁵',3.98,'−1','nm','Độ âm điện lớn nhất'],
+    [11,'Na','Natri',22.990,'23','[Ne] 3s¹',0.93,'+1','alk','Ngọn lửa vàng tươi (589 nm)'],
+    [12,'Mg','Magie',24.305,'24','[Ne] 3s²',1.31,'+2','alk','Cháy sáng trắng; Mg(OH)₂↓ trắng'],
+    [13,'Al','Nhôm',26.982,'27','[Ne] 3s²3p¹',1.61,'+3','pm','Al(OH)₃↓ keo trắng lưỡng tính'],
+    [14,'Si','Silic',28.085,'28','[Ne] 3s²3p²',1.90,'+4','nm','Bán dẫn mạng kim cương'],
+    [15,'P','Photpho',30.974,'31','[Ne] 3s²3p³',2.19,'−3,+3,+5','nm','Ag₃PO₄↓ vàng'],
+    [16,'S','Lưu huỳnh',32.06,'32','[Ne] 3s²3p⁴',2.58,'−2,+4,+6','nm','BaSO₄↓ trắng bền axit'],
+    [17,'Cl','Clo',35.453,'35.5','[Ne] 3s²3p⁵',3.16,'−1..+7','nm','³⁵Cl(75%)/³⁷Cl(25%); AgCl↓ trắng'],
+    [18,'Ar','Argon',39.948,'40','[Ne] 3s²3p⁶',0,'0','ng','Khí hiếm ~0.93% khí quyển'],
+    [19,'K','Kali',39.098,'39','[Ar] 4s¹',0.82,'+1','alk','Ngọn lửa tím hoa cà'],
+    [20,'Ca','Canxi',40.078,'40','[Ar] 4s²',1.00,'+2','alk','Ngọn lửa đỏ cam; CaCO₃↓ trắng'],
+    [22,'Ti','Titan',47.867,'48','[Ar] 3d²4s²',1.54,'+3, +4','tm','[Ti(H₂O)₆]³⁺ tím đỏ (3d¹)'],
+    [24,'Cr','Crom',51.996,'52','[Ar] 3d⁵4s¹ ★',1.66,'+2,+3,+6','tm','Bán bão hòa d⁵! Cr³⁺ lục, Cr₂O₇²⁻ cam'],
+    [25,'Mn','Mangan',54.938,'55','[Ar] 3d⁵4s²',1.55,'+2,+4,+7','tm','MnO₄⁻ tím hồng → Mn²⁺ hồng nhạt'],
+    [26,'Fe','Sắt',55.845,'56','[Ar] 3d⁶4s²',1.83,'+2, +3','tm','Fe(OH)₂ trắng xanh → Fe(OH)₃ nâu đỏ'],
+    [27,'Co','Coban',58.933,'59','[Ar] 3d⁷4s²',1.88,'+2, +3','tm','[Co(H₂O)₆]²⁺ hồng / CoCl₄²⁻ xanh'],
+    [28,'Ni','Niken',58.693,'58.7','[Ar] 3d⁸4s²',1.91,'+2','tm','[Ni(H₂O)₆]²⁺ xanh lục'],
+    [29,'Cu','Đồng',63.546,'64','[Ar] 3d¹⁰4s¹ ★',1.90,'+1, +2','tm','Bão hòa d¹⁰! Cu²⁺(aq) xanh lam'],
+    [30,'Zn','Kẽm',65.38,'65','[Ar] 3d¹⁰4s²',1.65,'+2','tm','Zn(OH)₂ lưỡng tính, tạo [Zn(NH₃)₄]²⁺'],
+    [35,'Br','Brom',79.904,'80','[Ar] 3d¹⁰4s²4p⁵',2.96,'−1..+5','nm','⁷⁹Br:⁸¹Br = 1:1; AgBr↓ vàng nhạt'],
+    [47,'Ag','Bạc',107.87,'108','[Kr] 4d¹⁰5s¹ ★',1.93,'+1','tm','Tan trong NH₃ tạo [Ag(NH₃)₂]⁺'],
+    [50,'Sn','Thiếc',118.71,'119','[Kr] 4d¹⁰5s²5p²',1.96,'+2, +4','pm','Sn²⁺ khử mạnh'],
+    [53,'I','Iot',126.90,'127','[Kr] 4d¹⁰5s²5p⁵',2.66,'−1..+7','nm','AgI↓ vàng đậm; xanh tím với hồ tinh bột'],
+    [54,'Xe','Xenon',131.29,'131.3','[Kr] 4d¹⁰5s²5p⁶',2.60,'0,+2,+4,+6','ng','Tạo XeF₂ (thẳng), XeF₄ (vuông phẳng)'],
+    [56,'Ba','Bari',137.33,'137','[Xe] 6s²',0.89,'+2','alk','Ngọn lửa lục vàng; BaSO₄↓ trắng'],
+    [78,'Pt','Platin',195.08,'195','[Xe] 4f¹⁴5d⁹6s¹',2.28,'+2, +4','tm','Điện cực trơ & xúc tác bề mặt'],
+    [79,'Au','Vàng',196.97,'197','[Xe] 4f¹⁴5d¹⁰6s¹',2.54,'+1, +3','tm','Chỉ tan trong nước cường toan / CN⁻'],
+    [80,'Hg','Thủy ngân',200.59,'200.6','[Xe] 4f¹⁴5d¹⁰6s²',2.00,'+1, +2','tm','Kim loại lỏng ở nhiệt độ phòng (760 mmHg)'],
+    [82,'Pb','Chì',207.2,'207','[Xe] 4f¹⁴5d¹⁰6s²6p²',2.33,'+2, +4','pm','PbS↓ đen, PbI₂↓ vàng óng'],
+    [92,'U','Urani',238.03,'238','[Rn] 5f³6d¹7s²',1.38,'+4, +6','tm','²³⁸U → ²⁰⁶Pb (t₁/₂ = 4.47 tỉ năm)']
+  ];
+
+  window.copySciConstToken = function (tok, btnEl) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tok).then(() => {
+        if (btnEl) {
+          const old = btnEl.textContent;
+          btnEl.textContent = '✓ ' + tok;
+          setTimeout(() => { btnEl.textContent = old; }, 1200);
+        }
+      }).catch(() => {});
+    }
+  };
+
+  window.selectPtableElement = function (z) {
+    ptableSelectedZ = z;
+    renderScientificRefPanel();
+  };
+
+  window.onPtableSearch = function (val) {
+    ptableQuery = String(val || '').trim().toLowerCase();
+    renderScientificRefPanel();
+  };
+
+  window.setSciRefTab = function (tab) {
+    sciRefTab = tab;
+    renderScientificRefPanel();
+  };
+
+  window.onPhysUnitConvert = function () {
+    const valEl = document.getElementById('v45-uconv-val');
+    const modeEl = document.getElementById('v45-uconv-mode');
+    const outEl = document.getElementById('v45-uconv-out');
+    if (!valEl || !modeEl || !outEl) return;
+    const x = parseFloat(valEl.value);
+    if (Number.isNaN(x)) { outEl.textContent = 'Nhập số hợp lệ để quy đổi tức thì...'; return; }
+    const m = modeEl.value;
+    let res = '';
+    if (m === 'kmh_ms') res = `${x} km/h = ${(x / 3.6).toFixed(4)} m/s  |  ${x} m/s = ${(x * 3.6).toFixed(3)} km/h`;
+    else if (m === 'c_k') res = `${x} °C = ${(x + 273.15).toFixed(2)} K  |  ${x} K = ${(x - 273.15).toFixed(2)} °C`;
+    else if (m === 'atm_pa') res = `${x} atm = ${(x * 101325).toFixed(1)} Pa = ${(x * 101.325).toFixed(3)} kPa = ${(x * 760).toFixed(2)} mmHg`;
+    else if (m === 'mmhg_pa') res = `${x} mmHg = ${(x / 760).toFixed(5)} atm = ${(x * 133.322).toFixed(1)} Pa`;
+    else if (m === 'ev_j') res = `${x} eV = ${(x * 1.6021766e-19).toExponential(4)} J  |  ${x} kWh = ${(x * 3.6e6).toExponential(4)} J`;
+    else if (m === 'gcm_kgm') res = `${x} g/cm³ = ${(x * 1000).toFixed(2)} kg/m³  |  ${x} kg/m³ = ${(x / 1000).toFixed(4)} g/cm³`;
+    outEl.textContent = res;
+  };
+
+  window.onChemQuickCalc = function () {
+    const phIn = document.getElementById('v45-chem-ph');
+    const phOut = document.getElementById('v45-chem-ph-out');
+    if (phIn && phOut) {
+      const ph = parseFloat(phIn.value);
+      if (!Number.isNaN(ph) && ph >= -2 && ph <= 16) {
+        const h = Math.pow(10, -ph);
+        const poh = 14 - ph;
+        const oh = Math.pow(10, -poh);
+        phOut.textContent = `[H⁺] = ${h.toExponential(3)} M · pOH = ${poh.toFixed(2)} · [OH⁻] = ${oh.toExponential(3)} M`;
+      }
+    }
+    const vIn = document.getElementById('v45-chem-vgas');
+    const vOut = document.getElementById('v45-chem-vgas-out');
+    if (vIn && vOut) {
+      const vL = parseFloat(vIn.value);
+      if (!Number.isNaN(vL) && vL >= 0) {
+        vOut.textContent = `Đkc (25 °C, 1 bar): n = ${(vL / 24.79).toFixed(4)} mol · Đktc cũ (0 °C, 1 atm): n = ${(vL / 22.4).toFixed(4)} mol`;
+      }
+    }
+  };
+
+  window.onBioQuickCalc = function () {
+    const pIn = document.getElementById('v45-bio-p');
+    const pOut = document.getElementById('v45-bio-p-out');
+    if (pIn && pOut) {
+      const p = parseFloat(pIn.value);
+      if (!Number.isNaN(p) && p >= 0 && p <= 1) {
+        const q = 1 - p;
+        pOut.textContent = `q = ${q.toFixed(4)} ⇒ p²(AA) = ${(p * p).toFixed(4)} (${(p * p * 100).toFixed(2)}%) · 2pq(Aa) = ${(2 * p * q).toFixed(4)} (${(2 * p * q * 100).toFixed(2)}%) · q²(aa) = ${(q * q).toFixed(4)} (${(q * q * 100).toFixed(2)}%)`;
+      }
+    }
+  };
+
+  function renderScientificRefPanel() {
+    const panel = document.getElementById('sci-reference-panel');
+    if (!panel) return;
+    if (!sciRefOpen) {
+      panel.classList.add('hidden');
+      return;
+    }
+    panel.classList.remove('hidden');
+    const subj = CFG.subjectKey || 'physics';
+
+    let tabs = [];
+    let bodyHtml = '';
+
+    if (subj === 'chemistry') {
+      tabs = [
+        { k: 'tab1', lbl: '⚛️ Bảng Tuần Hoàn & Nguyên Tử Khối' },
+        { k: 'tab2', lbl: '⚡ Dãy Điện Hóa E° • Kết Tủa • Phổ IR/NMR' }
+      ];
+      if (!sciRefRestricted) tabs.push({ k: 'tab3', lbl: '🧮 Hằng Số & Máy Tính pH / Khí' });
+      else tabs.push({ k: 'tab3', lbl: '📐 Hằng Số Hóa Lý Chuẩn' });
+
+      if (sciRefTab === 'tab1') {
+        const list = CHEM_ELEMENTS.filter(e => {
+          if (!ptableQuery) return true;
+          return (e[1] + ' ' + e[2] + ' z=' + e[0] + ' ' + e[4]).toLowerCase().includes(ptableQuery);
+        });
+        const sel = CHEM_ELEMENTS.find(e => e[0] === ptableSelectedZ) || CHEM_ELEMENTS[0];
+        bodyHtml = `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+            <span style="font-size:12.4px;color:var(--muted);">Nhấp vào ô nguyên tố để xem cấu hình electron, độ âm điện Pauling <code>χ</code>, số oxi hóa &amp; màu đặc trưng:</span>
+            <input type="search" class="search-input" style="max-width:230px;padding:5px 10px;" placeholder="Tìm ký hiệu, tên, Z, M..." value="${ptableQuery.replace(/"/g, '&quot;')}" oninput="onPtableSearch(this.value)" />
+          </div>
+          <div class="ptable-chip-grid">
+            ${list.map(e => `
+              <button type="button" class="ptable-el-btn cat-${e[8]} ${e[0] === sel[0] ? 'active' : ''}" onclick="selectPtableElement(${e[0]})">
+                <span class="ptable-el-z">Z=${e[0]}</span>
+                <span class="ptable-el-sym">${e[1]}</span>
+                <span class="ptable-el-m">${e[4]}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="ptable-inspector-card">
+            <div>
+              <div style="font-size:15px;font-weight:900;color:var(--fg);">[${sel[0]}] <b>${sel[1]} — ${sel[2]}</b> &nbsp;·&nbsp; <code>M = ${sel[3]} g/mol</code> <span style="font-size:12.2px;color:var(--primary);">(Thường lấy: <b>${sel[4]}</b>)</span></div>
+              <div style="font-size:12.8px;margin-top:4px;"><b>Cấu hình e:</b> <code>${sel[5]}</code> &nbsp;•&nbsp; <b>Độ âm điện χ:</b> <code>${sel[6] || '—'}</code> &nbsp;•&nbsp; <b>Số OXH:</b> <code>${sel[7]}</code></div>
+              <div style="font-size:12.4px;color:var(--muted);margin-top:3px;">🔬 <b>Nhận biết &amp; Đặc trưng Olympiad:</b> ${sel[9]}</div>
+            </div>
+            <button type="button" class="btn-strip-action" onclick="copySciConstToken('${sel[3]}', this)">📋 Chép M=${sel[3]}</button>
+          </div>
+        `;
+      } else if (sciRefTab === 'tab2') {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--blue);margin-bottom:5px;">⚡ Thế Điện Cực Chuẩn E° (25 °C, 1 M)</div>
+              <div style="font-size:12.2px;line-height:1.6;"><code>K⁺/K (−2.93 V)</code> &lt; <code>Ca²⁺/Ca (−2.87)</code> &lt; <code>Na⁺/Na (−2.71)</code> &lt; <code>Mg²⁺/Mg (−2.37)</code> &lt; <code>Al³⁺/Al (−1.66)</code> &lt; <code>Zn²⁺/Zn (−0.76)</code> &lt; <code>Fe²⁺/Fe (−0.44)</code> &lt; <code>Ni²⁺/Ni (−0.26)</code> &lt; <code>Sn²⁺/Sn (−0.14)</code> &lt; <code>Pb²⁺/Pb (−0.13)</code> &lt; <b><code>2H⁺/H₂ (0.00 V)</code></b> &lt; <code>Cu²⁺/Cu (+0.34)</code> &lt; <code>I₂/2I⁻ (+0.54)</code> &lt; <code>Fe³⁺/Fe²⁺ (+0.77)</code> &lt; <code>Ag⁺/Ag (+0.80)</code> &lt; <code>Br₂/2Br⁻ (+1.07)</code> &lt; <code>Cr₂O₇²⁻/2Cr³⁺ (+1.33)</code> &lt; <code>Cl₂/2Cl⁻ (+1.36)</code> &lt; <code>MnO₄⁻/Mn²⁺ (+1.51 V)</code>.</div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--primary);margin-bottom:5px;">🌈 Vùng Phổ Hồng Ngoại IR &amp; Cộng Hưởng Từ ¹H-NMR</div>
+              <div style="font-size:12.2px;line-height:1.58;">
+                <b>• Phổ IR (cm⁻¹):</b> <code>O–H</code> ancol <code>3200–3600</code> (tù) · <code>O–H</code> axit <code>2500–3300</code> (rất rộng) · <code>C≡N / C≡C</code> <code>2100–2260</code> · <code>C=O</code> este <code>1735–1750</code>, xeton/anđehit <code>1705–1725</code> · <code>C=C</code> <code>1600–1680</code>.<br/>
+                <b>• Phổ ¹H-NMR (δ ppm):</b> <code>R–CH₃</code> <code>0.8–1.2</code> · <code>CH₂–C=O</code> <code>2.0–2.6</code> · <code>–OCH₃ / –OCH₂</code> <code>3.3–4.3</code> · <code>=CH–</code> anken <code>4.6–6.5</code> · <code>Ar–H</code> thơm <code>6.8–8.2</code> · <code>–CHO</code> <code>9.5–10.2</code> · <code>–COOH</code> <code>10.5–12.5</code>.
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="sci-const-grid" style="margin-bottom:10px;">
+            <div class="sci-const-card"><div><div class="sci-const-sym">R (SI &amp; Khí)</div><div class="sci-const-val">8.314 J/(mol·K) · 0.08206 L·atm/(mol·K)</div></div><button type="button" class="btn-strip-action" onclick="copySciConstToken('8.314', this)">Chép</button></div>
+            <div class="sci-const-card"><div><div class="sci-const-sym">F (Faraday)</div><div class="sci-const-val">96485 C/mol (thường lấy 96500)</div></div><button type="button" class="btn-strip-action" onclick="copySciConstToken('96500', this)">Chép</button></div>
+            <div class="sci-const-card"><div><div class="sci-const-sym">Vₘ (đkc 25 °C, 1 bar)</div><div class="sci-const-val">24.79 L/mol (0 °C, 1 atm: 22.4 L/mol)</div></div><button type="button" class="btn-strip-action" onclick="copySciConstToken('24.79', this)">Chép</button></div>
+            <div class="sci-const-card"><div><div class="sci-const-sym">ln(10)·RT/F (25 °C)</div><div class="sci-const-val">0.05916 V (Phương trình Nernst)</div></div><button type="button" class="btn-strip-action" onclick="copySciConstToken('0.0592', this)">Chép</button></div>
+          </div>
+          ${!sciRefRestricted ? `
+            <div class="sci-conv-box">
+              <div class="sci-conv-card">
+                <div style="font-size:12.4px;font-weight:850;color:var(--blue);">🧪 Máy đổi nhanh pH ↔ [H⁺] / [OH⁻] (ở 25 °C)</div>
+                <input id="v45-chem-ph" type="number" step="0.1" value="4.76" class="sci-conv-input" oninput="onChemQuickCalc()" />
+                <div id="v45-chem-ph-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--primary);">[H⁺] = 1.738e-5 M · pOH = 9.24 · [OH⁻] = 5.754e-10 M</div>
+              </div>
+              <div class="sci-conv-card">
+                <div style="font-size:12.4px;font-weight:850;color:var(--blue);">🎈 Quy đổi Thể tích khí V (Lít) → Số mol n</div>
+                <input id="v45-chem-vgas" type="number" step="0.1" value="2.479" class="sci-conv-input" oninput="onChemQuickCalc()" />
+                <div id="v45-chem-vgas-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--primary);">Đkc (25 °C, 1 bar): n = 0.1000 mol · Đktc cũ (0 °C, 1 atm): n = 0.1107 mol</div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+    } else if (subj === 'biology') {
+      tabs = [
+        { k: 'tab1', lbl: '🧬 Mã Di Truyền & Hằng Số Phân Tử' },
+        { k: 'tab2', lbl: '📊 Cân Bằng Hardy–Weinberg & Thống Kê χ²' }
+      ];
+      if (sciRefTab === 'tab1') {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--primary);margin-bottom:5px;">🧬 Các Bộ Ba Trọng Tâm &amp; Hằng Số ADN / ARN</div>
+              <div style="font-size:12.3px;line-height:1.6;">
+                • <b>Bộ ba mở đầu (5'→3'):</b> <code>5'-AUG-3'</code> (mã hóa <i>Methionine</i> ở nhân thực / <i>fMet</i> ở nhân sơ).<br/>
+                • <b>3 Bộ ba kết thúc (không mã hóa aa):</b> <code>5'-UAA-3'</code>, <code>5'-UAG-3'</code>, <code>5'-UGA-3'</code>.<br/>
+                • <b>Hình học B-ADN:</b> <code>1</code> chu kỳ xoắn = <code>10</code> cặp nu = <code>34 Å = 3.4 nm</code>; <code>H = 2A + 3G</code>; <code>M_tb(nu) = 300 đvC</code>; <code>M_tb(aa) = 110 đvC</code>.
+              </div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--blue);margin-bottom:5px;">🔬 Thang Kích Thước Hiển Vi &amp; Sinh Lý</div>
+              <div style="font-size:12.3px;line-height:1.6;">
+                • <code>1 mm = 10³ μm = 10⁶ nm = 10⁷ Å</code> (<code>1 nm = 10 Å</code>).<br/>
+                • <b>Tần số hoán vị gen:</b> <code>1 cM (centiMorgan) = 1%</code> giao tử hoán vị (tối đa <code>f ≤ 50%</code>).<br/>
+                • <b>Thủy phân ATP chuẩn sinh lý:</b> <code>ΔG°' ≈ −30.5 kJ/mol</code> (~<code>30–32 ATP / 1 Glucose</code>).
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            ${!sciRefRestricted ? `
+              <div class="sci-conv-card">
+                <div style="font-size:12.4px;font-weight:850;color:var(--primary);">🧮 Máy tính nhanh Quần thể Hardy–Weinberg (nhập p ∈ [0, 1])</div>
+                <input id="v45-bio-p" type="number" min="0" max="1" step="0.05" value="0.7" class="sci-conv-input" oninput="onBioQuickCalc()" />
+                <div id="v45-bio-p-out" style="font-size:11.8px;margin-top:6px;font-weight:750;color:var(--blue);">q = 0.3000 ⇒ p²(AA) = 0.4900 (49.00%) · 2pq(Aa) = 0.4200 (42.00%) · q²(aa) = 0.0900 (9.00%)</div>
+              </div>
+            ` : ''}
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--blue);margin-bottom:5px;">📈 Ngưỡng Tới Hạn Kiểm Định Khi-Bình Phương χ² (α = 0.05)</div>
+              <div style="font-size:12.3px;line-height:1.6;"><code>df = 1</code> (2 lớp KH): <b><code>3.84</code></b> &nbsp;•&nbsp; <code>df = 2</code> (3 lớp KH): <b><code>5.99</code></b> &nbsp;•&nbsp; <code>df = 3</code> (4 lớp KH, ví dụ 9:3:3:1): <b><code>7.81</code></b> &nbsp;•&nbsp; <code>df = 5</code>: <b><code>11.07</code></b>.<br/><span style="color:var(--muted);">Nếu <code>χ² = ∑[(O−E)²/E] &lt; χ²(0.05)</code> ⇒ Khác biệt ngẫu nhiên, giả thuyết di truyền <b>được chấp nhận</b>!</span></div>
+            </div>
+          </div>
+        `;
+      }
+    } else {
+      // Default: Physics
+      tabs = [
+        { k: 'tab1', lbl: '⚛️ Hằng Số Vật Lí Quốc Tế CODATA SI' },
+        { k: 'tab3', lbl: '📏 Tiền Tố Lũy Thừa 10 & Thứ Nguyên SI' }
+      ];
+      if (!sciRefRestricted) tabs.splice(1, 0, { k: 'tab2', lbl: '🔄 Máy Quy Đổi Đơn Vị Tức Thì' });
+      else if (sciRefTab === 'tab2') sciRefTab = 'tab1';
+
+      if (sciRefTab === 'tab1') {
+        bodyHtml = `
+          <div class="sci-const-grid">
+            ${PHYS_CONSTS.map(c => `
+              <div class="sci-const-card">
+                <div>
+                  <div class="sci-const-sym">${c.sym} = <span class="sci-const-val">${c.val}</span></div>
+                  <div class="sci-const-name">${c.name}</div>
+                </div>
+                <button type="button" class="btn-strip-action" onclick="copySciConstToken('${c.copy}', this)" title="Chép số dạng khoa học ${c.copy}">📋 ${c.copy}</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (sciRefTab === 'tab2' && !sciRefRestricted) {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            <div class="sci-conv-card">
+              <div style="font-size:12.6px;font-weight:850;color:var(--blue);margin-bottom:4px;">🔄 Chọn cặp đại lượng vật lí &amp; nhập giá trị cần quy đổi</div>
+              <select id="v45-uconv-mode" class="sci-conv-input" onchange="onPhysUnitConvert()">
+                <option value="kmh_ms">Tốc độ: km/h ↔ m/s (hệ số 3.6)</option>
+                <option value="c_k">Nhiệt độ: Độ C (°C) ↔ Kelvin (K = t + 273.15)</option>
+                <option value="atm_pa">Áp suất: atm → Pa / kPa / mmHg (Torr)</option>
+                <option value="mmhg_pa">Áp suất: mmHg (Torr) → atm &amp; Pa</option>
+                <option value="ev_j">Năng lượng: eV → Joule &amp; kWh → Joule</option>
+                <option value="gcm_kgm">Khối lượng riêng: g/cm³ ↔ kg/m³</option>
+              </select>
+              <input id="v45-uconv-val" type="number" step="any" value="72" class="sci-conv-input" oninput="onPhysUnitConvert()" />
+              <div id="v45-uconv-out" style="margin-top:8px;font-size:12.6px;font-weight:800;color:var(--primary);">72 km/h = 20.0000 m/s  |  72 m/s = 259.200 km/h</div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:12.8px;color:var(--fg);margin-bottom:5px;">⚡ Mốc Quy Đổi Cực Nhanh Phòng Thi</div>
+              <div style="font-size:12.2px;line-height:1.62;color:var(--muted);">
+                • <code>36 km/h = 10 m/s</code> · <code>54 km/h = 15 m/s</code> · <code>72 km/h = 20 m/s</code><br/>
+                • <code>1 cm² = 10⁻⁴ m²</code> · <code>1 mm² = 10⁻⁶ m²</code> · <code>1 L = 1 dm³ = 10⁻³ m³</code><br/>
+                • <code>1 g/cm³ = 1000 kg/m³</code> · <code>1 bar = 10⁵ Pa</code> · <code>1 atm = 101 325 Pa = 760 mmHg</code><br/>
+                • <code>1 kWh = 3.6 × 10⁶ J</code> · <code>1 eV = 1.602 × 10⁻¹⁹ J</code> · <code>1 cal = 4.184 J</code>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="sci-conv-box">
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--blue);margin-bottom:5px;">🔢 Dải Tiền Tố Hệ Đo Lường Quốc Tế SI</div>
+              <div style="font-size:12.3px;line-height:1.62;">
+                <code>f (femto) = 10⁻¹⁵</code> · <code>p (pico) = 10⁻¹²</code> · <code>n (nano) = 10⁻⁹</code> · <code>μ (micro) = 10⁻⁶</code> · <code>m (mili) = 10⁻³</code> · <code>c (xenti) = 10⁻²</code> · <code>k (kilo) = 10³</code> · <code>M (mega) = 10⁶</code> · <code>G (giga) = 10⁹</code> · <code>T (tera) = 10¹²</code>.
+              </div>
+            </div>
+            <div class="sci-conv-card">
+              <div style="font-weight:900;font-size:13px;color:var(--primary);margin-bottom:5px;">📐 Phân Tích Thứ Nguyên Qua 7 Đơn Vị Cơ Bản (kg, m, s, A, K, mol, cd)</div>
+              <div style="font-size:12.2px;line-height:1.62;">
+                • Lực <code>[F] = N = kg·m·s⁻²</code> &nbsp;•&nbsp; Năng lượng/Công <code>[E] = J = kg·m²·s⁻²</code><br/>
+                • Công suất <code>[P] = W = kg·m²·s⁻³</code> &nbsp;•&nbsp; Áp suất <code>[p] = Pa = kg·m⁻¹·s⁻²</code><br/>
+                • Điện áp <code>[U] = V = kg·m²·s⁻³·A⁻¹</code> &nbsp;•&nbsp; Điện trở <code>[R] = Ω = kg·m²·s⁻³·A⁻²</code><br/>
+                • Điện dung <code>[C] = F = kg⁻¹·m⁻²·s⁴·A²</code> &nbsp;•&nbsp; Cảm ứng từ <code>[B] = T = kg·s⁻²·A⁻¹</code>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    const titleMap = {
+      physics: '⚛️ Sổ Tay Hằng Số Vật Lí CODATA, Thứ Nguyên & Quy Đổi Đơn Vị SI',
+      chemistry: '🧪 Bảng Tuần Hoàn Tương Tác, Dãy Điện Hóa E°, Phổ Học & Hằng Số Hóa Lý',
+      biology: '🧬 Bảng Tra Cứu Mã Di Truyền, Hardy–Weinberg, Kiểm Định χ² & Hiển Vi'
+    };
+
+    panel.innerHTML = `
+      <div class="sci-ref-head">
+        <div>
+          <div style="font-size:14.8px;font-weight:900;color:var(--fg);">${titleMap[subj] || titleMap.physics}</div>
+          <div style="font-size:11.8px;color:var(--muted);">Tra cứu tức thì không làm mất dữ liệu đang nhập ${sciRefRestricted ? '(Chế độ Thi bấm giờ: chỉ hiển thị bảng dữ liệu chuẩn Olympiad)' : '(Phím tắt đóng/mở nhanh: C hoặc Esc)'}</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <div class="sci-ref-tabs">
+            ${tabs.map(t => `<button type="button" class="sci-ref-tab ${sciRefTab === t.k ? 'active' : ''}" onclick="setSciRefTab('${t.k}')">${t.lbl}</button>`).join('')}
+          </div>
+          <button type="button" class="btn-strip-action" onclick="toggleScientificRefDrawer(false)">✕ Đóng</button>
+        </div>
+      </div>
+      <div>${bodyHtml}</div>
+    `;
+  }
+
+  window.toggleScientificRefDrawer = function (force, restrictedMode) {
+    sciRefOpen = typeof force === 'boolean' ? force : !sciRefOpen;
+    if (typeof restrictedMode === 'boolean') sciRefRestricted = restrictedMode;
+    else if (activeAppView !== 'vault') sciRefRestricted = false;
+    document.querySelectorAll('#btn-sci-ref, #btn-topbar-sciref').forEach(b => b.classList.toggle('active-tool', sciRefOpen));
+    renderScientificRefPanel();
+    if (sciRefOpen) {
+      const p = document.getElementById('sci-reference-panel');
+      if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  function initV45ToolbarButtons() {
+    const mainEl = document.querySelector('main.container');
+    if (mainEl && !document.getElementById('sci-reference-panel')) {
+      const refPanel = document.createElement('section');
+      refPanel.id = 'sci-reference-panel';
+      refPanel.className = 'sci-ref-floating-panel hidden';
+      refPanel.setAttribute('aria-label', 'Sổ tay tra cứu khoa học tương tác');
+      mainEl.insertBefore(refPanel, mainEl.firstChild);
+    }
+
+    const stripTools = document.querySelector('#problem-panel-card .strip-right-tools');
+    if (stripTools && !document.getElementById('btn-sci-ref')) {
+      const refBtn = document.createElement('button');
+      refBtn.type = 'button';
+      refBtn.id = 'btn-sci-ref';
+      refBtn.className = 'btn-strip-action';
+      refBtn.title = 'Mở Sổ tay Hằng số Quốc tế, Bảng tuần hoàn & Máy quy đổi đơn vị SI (Phím C)';
+      refBtn.textContent = CFG.subjectKey === 'chemistry' ? '⚛️ Tuần hoàn & Hằng số' : '⚛️ Tra cứu SI';
+      refBtn.onclick = () => window.toggleScientificRefDrawer();
+      const padBtn = document.getElementById('btn-scratchpad');
+      if (padBtn) stripTools.insertBefore(refBtn, padBtn);
+      else stripTools.appendChild(refBtn);
+    }
+
+    const vizTools = document.querySelector('#viz-studio-card .viz-zoom-tools');
+    if (vizTools && !document.getElementById('btn-viz-crosshair')) {
+      const xhBtn = document.createElement('button');
+      xhBtn.type = 'button';
+      xhBtn.id = 'btn-viz-crosshair';
+      xhBtn.className = 'btn-strip-action';
+      xhBtn.title = 'Bật/tắt thước tia dóng tọa độ (X, Y) trên đồ thị & mô hình SVG (Phím X)';
+      xhBtn.textContent = '✥ Tia dóng';
+      xhBtn.onclick = () => window.toggleVizCrosshair();
+      const zoomBtn = document.getElementById('btn-viz-zoom');
+      if (zoomBtn && zoomBtn.nextSibling) vizTools.insertBefore(xhBtn, zoomBtn.nextSibling);
+      else vizTools.appendChild(xhBtn);
+    }
+  }
+
   function bootApp() {
+    initV45ToolbarButtons();
     sanitizeAllStatementsAndVizTitlesAtBoot();
     syncDynamicCatalogCounters();
     applyThemeClasses();
@@ -4948,9 +5828,9 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && cinemaOpen) {
-        window.toggleVizCinema(false);
-        return;
+      if (e.key === 'Escape') {
+        if (cinemaOpen) { window.toggleVizCinema(false); return; }
+        if (sciRefOpen) { window.toggleScientificRefDrawer(false); return; }
       }
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -4960,6 +5840,24 @@
       } else if (e.key === 'ArrowLeft' && currentStage > 0) {
         e.preventDefault();
         window.stepWalkthrough(-1);
+      } else if (e.key === ' ' && activeAppView === 'studio') {
+        const playBtn = document.querySelector('#viz-mount .v45-play-btn');
+        if (playBtn) {
+          e.preventDefault();
+          toggleFirstSliderSweep();
+        }
+      } else if ((e.key === 'r' || e.key === 'R') && activeAppView === 'studio') {
+        e.preventDefault();
+        window.resetCurrentVisualizer();
+      } else if ((e.key === 'h' || e.key === 'H') && activeAppView === 'studio') {
+        e.preventDefault();
+        window.toggleHint();
+      } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        window.toggleScientificRefDrawer();
+      } else if ((e.key === 'x' || e.key === 'X') && activeAppView === 'studio') {
+        e.preventDefault();
+        window.toggleVizCrosshair();
       }
     });
 

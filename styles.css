@@ -4426,3 +4426,546 @@ html[data-subject="biology"] .brand-logo {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   10. V45 — LIVE 60FPS LAB SWEEP, BIDIRECTIONAL SVG↔TEXT INSPECTOR,
+       STEP MASTERY TRACKER, DIAGNOSTIC TUTOR, EXTENSION DRAWER & SCI-REF SUITE
+   ========================================================================== */
+
+/* 10A. Universal 60fps Slider Simulation & Micro-Step Bar */
+.v45-sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.v45-sim-left,
+.v45-sim-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.v45-sim-btn {
+  border: 1px solid var(--border-bright);
+  background: var(--card-alt);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 11.2px;
+  font-weight: 800;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.35;
+  transition: all 0.14s ease;
+}
+
+.v45-sim-btn:hover {
+  border-color: var(--blue-strong);
+  color: var(--blue);
+}
+
+.v45-sim-btn.v45-play-btn {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.v45-sim-btn.v45-play-btn.playing {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24);
+}
+
+.v45-sim-chip {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 750;
+  padding: 2px 5.5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.v45-sim-chip:hover,
+.v45-sim-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* 10B. Reverse SVG -> Text Coupling & SVG Measurement Crosshair */
+@keyframes v45TextCouplePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  50% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.30); }
+}
+
+.text-coupled-pulse {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-radius: 4px;
+  outline: 1.5px solid var(--primary);
+  animation: v45TextCouplePulse 1.1s ease-in-out infinite;
+}
+
+.viz-svg text.v45-svg-hoverable {
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.viz-svg.v45-crosshair-mode {
+  cursor: crosshair;
+}
+
+.btn-strip-action.active-tool {
+  background: var(--primary-soft) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  font-weight: 850 !important;
+}
+
+/* Smooth Stage Morph & Card Entrance */
+@keyframes v45StageMorph {
+  0% { opacity: 0.72; transform: translateY(2px) scale(0.996); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.viz-mount-stage.viz-stage-anim svg {
+  animation: v45StageMorph 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 10C. Executive Solution Blueprint Strip & Interactive Step Mastery Checkoff */
+.sol-blueprint-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 11px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-soft), var(--card-alt) 72%);
+  border: 1px solid var(--border-bright);
+}
+
+html.light .sol-blueprint-strip {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), #f8fafc 76%);
+}
+
+.sol-bp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sol-bp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 8.5px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border-bright);
+  color: var(--fg);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.sol-bp-mastery {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.8px;
+  font-weight: 850;
+  color: var(--primary);
+}
+
+.sol-bp-bar {
+  width: 68px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.sol-bp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--blue));
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+
+.sol-step-tools {
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.sol-step-tools .sol-step-viz-sync-btn {
+  margin-left: 0;
+}
+
+.sol-step-check-btn,
+.sol-step-copy-btn {
+  border: 1px solid var(--border-bright);
+  background: var(--card);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11.1px;
+  font-weight: 800;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.sol-step-check-btn:hover,
+.sol-step-copy-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sol-step-check-btn.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.sol-step-card.step-mastered {
+  border-left-color: #10b981;
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+/* 10D. Diagnostic Tutor Callout & Solve Celebration Confetti */
+.ans-diag-callout {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px dashed var(--amber);
+  color: var(--fg);
+  font-size: 12.6px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.v45-confetti-host {
+  position: relative;
+  overflow: visible;
+}
+
+@keyframes v45ConfettiBurst {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx, 30px), var(--dy, -44px)) scale(0.35) rotate(var(--rot, 160deg)); opacity: 0; }
+}
+
+.v45-confetti-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 40;
+  animation: v45ConfettiBurst 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 10E. Section-6 Extension Challenge Worked Solution Drawer */
+.ext-solution-drawer {
+  margin-top: 9px;
+  border-radius: 9px;
+  background: var(--card-alt);
+  border: 1.5px dashed rgba(139, 92, 246, 0.52);
+  overflow: hidden;
+}
+
+html.light .ext-solution-drawer {
+  background: #f8fafc;
+}
+
+.ext-solution-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12.8px;
+  font-weight: 850;
+  color: var(--violet);
+  user-select: none;
+}
+
+.ext-solution-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ext-solution-drawer[open] .ext-solution-summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--violet-soft);
+}
+
+.ext-solution-body {
+  padding: 10px 13px;
+  font-size: 13.6px;
+  line-height: 1.64;
+  color: var(--fg);
+}
+
+.ext-solution-body > p {
+  margin: 0 0 6px;
+}
+
+.ext-solution-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.ext-solution-body ul {
+  margin: 4px 0 7px;
+  padding-left: 18px;
+}
+
+/* 10F. Interactive Scientific Reference & Calculator Suite (#sci-reference-panel) */
+.sci-ref-floating-panel {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 2px solid var(--blue-strong);
+  box-shadow: var(--shadow);
+}
+
+.sci-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sci-ref-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sci-ref-tab {
+  border: 1px solid var(--border-bright);
+  background: var(--card-alt);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.2px;
+  font-weight: 850;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sci-ref-tab:hover {
+  color: var(--fg);
+  border-color: var(--blue-strong);
+}
+
+.sci-ref-tab.active {
+  background: var(--blue-strong);
+  border-color: var(--blue-strong);
+  color: #ffffff;
+}
+
+.sci-const-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 8px;
+}
+
+.sci-const-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+}
+
+.sci-const-sym {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--blue);
+}
+
+.sci-const-val {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.3px;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.sci-const-name {
+  font-size: 11.4px;
+  color: var(--muted);
+}
+
+.ptable-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.ptable-el-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 3px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--card-alt);
+  color: var(--fg);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+
+.ptable-el-btn:hover,
+.ptable-el-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.ptable-el-z {
+  font-size: 9.6px;
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.ptable-el-sym {
+  font-size: 13.8px;
+  font-weight: 900;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.ptable-el-m {
+  font-size: 9.6px;
+  font-weight: 750;
+  color: var(--blue);
+  line-height: 1.1;
+}
+
+.ptable-el-btn.cat-alk { border-bottom: 3px solid #ef4444; }
+.ptable-el-btn.cat-tm  { border-bottom: 3px solid #f59e0b; }
+.ptable-el-btn.cat-pm  { border-bottom: 3px solid #10b981; }
+.ptable-el-btn.cat-nm  { border-bottom: 3px solid #0ea5e9; }
+.ptable-el-btn.cat-ng  { border-bottom: 3px solid #8b5cf6; }
+
+.ptable-inspector-card {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--card-alt) 74%);
+  border: 1.5px solid var(--primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sci-conv-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.sci-conv-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-alt);
+  border: 1px solid var(--border-bright);
+}
+
+.sci-conv-input {
+  width: 100%;
+  margin-top: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-bright);
+  background: var(--card);
+  color: var(--fg);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.kbd-hint-strip {
+  margin-top: 5px;
+  font-size: 11.2px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kbd-chip {
+  display: inline-block;
+  padding: 0.5px 5px;
+  border-radius: 4px;
+  background: var(--card);
+  border: 1px solid var(--border-bright);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 10.4px;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .sol-step-head {
+    flex-wrap: wrap;
+  }
+  .sol-step-tools {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v45-confetti-dot,
+  .text-coupled-pulse,
+  .viz-mount-stage.viz-stage-anim svg {
+    animation: none !important;
+  }
+}

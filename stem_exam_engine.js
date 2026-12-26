@@ -30,6 +30,7 @@
   let examUserAnswers = {};    // qIndex -> string (for 'short' / 'mcq') or {0:true/false,1:...,2:...,3:...} (for 'tf4')
   let examFlags = {};          // qIndex -> boolean
   let examRevealedQuestions = {}; // qIndex -> boolean (per-question check in Open Practice mode)
+  let examReviewFilter = 'all'; // 'all' | 'missed' | 'flagged'
   let examLastReport = null;
   let examHistory = {};        // examId -> { bestPct, bestScore, maxScore, attempts, lastAt }
 
@@ -284,6 +285,7 @@
     examUserAnswers = {};
     examFlags = {};
     examRevealedQuestions = {};
+    examReviewFilter = 'all';
     examLastReport = null;
     examElapsedSec = 0;
     examRemainingSec = (found.durationMinutes || 60) * 60;
@@ -347,7 +349,16 @@
     renderExamStudioPanel();
   };
 
+  window.setExamReviewFilter = function (f) {
+    examReviewFilter = f || 'all';
+    renderExamStudioPanel();
+  };
+
   window.scrollToExamQuestion = function (qIdx) {
+    if (examSubmitted && examReviewFilter !== 'all') {
+      examReviewFilter = 'all';
+      renderExamStudioPanel();
+    }
     const el = document.getElementById('exam-qcard-' + qIdx);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
@@ -667,6 +678,8 @@
         `;
       }).filter(Boolean).join('');
 
+      const missedCnt = r.qReports.filter(qr => qr.status !== 'correct').length;
+      const flaggedCnt = ex.questions.filter((_, qi) => Boolean(examFlags[qi])).length;
       resultBannerHtml = `
         <div class="exam-score-hero">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
@@ -681,6 +694,12 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px;">${domBars}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:11px;padding-top:10px;border-top:1px dashed var(--border-bright);">
+            <span style="font-size:12px;font-weight:850;color:var(--muted);">Lọc nhanh câu hỏi sau khi chấm:</span>
+            <button type="button" class="mini-gpill ${examReviewFilter === 'all' ? 'active' : ''}" onclick="setExamReviewFilter('all')">Tất cả (${ex.questions.length})</button>
+            <button type="button" class="mini-gpill ${examReviewFilter === 'missed' ? 'active' : ''}" onclick="setExamReviewFilter('missed')">✗ Chưa trọn điểm (${missedCnt})</button>
+            <button type="button" class="mini-gpill ${examReviewFilter === 'flagged' ? 'active' : ''}" onclick="setExamReviewFilter('flagged')">⚑ Đã đánh dấu (${flaggedCnt})</button>
+          </div>
         </div>
       `;
     }
@@ -690,6 +709,10 @@
       : (h || '');
 
     const questionsHtml = ex.questions.map((q, idx) => {
+      if (examSubmitted && examLastReport) {
+        if (examReviewFilter === 'missed' && examLastReport.qReports[idx].status === 'correct') return '';
+        if (examReviewFilter === 'flagged' && !examFlags[idx]) return '';
+      }
       const isQRevealed = examSubmitted || (!examTimedMode && Boolean(examRevealedQuestions[idx]));
       const qRep = (examSubmitted && examLastReport)
         ? examLastReport.qReports[idx]
@@ -822,6 +845,7 @@
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn stepper-btn" onclick="window.OLYMPIAD_RUNTIME && window.OLYMPIAD_RUNTIME.openScientificReference(${examTimedMode && !examSubmitted ? 'true' : 'false'})" title="Mở Bảng hằng số / Bảng tuần hoàn chính thức của đề thi">⚛️ Bảng dữ liệu</button>
           ${examTimedMode
             ? `<span id="exam-live-timer" class="exam-timer-badge">⏱ ${formatMMSS(examRemainingSec)}</span>`
             : `<span class="exam-lvl-pill">📖 Chế độ Luyện đề mở</span>`}

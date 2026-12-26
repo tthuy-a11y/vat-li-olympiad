@@ -178,7 +178,7 @@
     '👣 <b>Bước 1/4:</b> Phản lực sàn thẳng đứng nên chỉ thành phần <b>động lượng ngang</b> <code>pₓ = m·v₀</code> của hệ <code>(m + M)</code> được bảo toàn.',
     '🔎 <b>Bước 2/4:</b> Khi vật đạt đỉnh cao nhất <code>h<sub>max</sub></code>, vận tốc tỉ đối trên nêm bằng <code>0</code> nên cả hai cùng trôi ngang với <code>V = 2 m/s</code>.',
     '📐 <b>Bước 3/4:</b> Động năng chung lúc đạt đỉnh giữ lại <code>½(m + M)V² = 6 J</code> từ <code>18 J</code> ban đầu, phần còn lại chuyển hóa thành <code>mgh<sub>max</sub></code>.',
-    '🎯 <b>Bước 4/4:</b> Từ <code>mgh<sub>max</sub> = 18 − 6 = 12 J</code> xác định chính xác độ cao cực đại <b>h<sub>max</sub> = 1.2 m</b>!'
+    '🎯 <b>Bước 4/4:</b> Quan sát thanh cơ năng bên phải khi viên bi dừng tương đối trên sườn nêm: từ <code>mgh<sub>max</sub> = 18 − 6 = 12 J</code> chốt độ cao cực đại <b>h<sub>max</sub> = 1.2 m</b>!'
   ], {
     header: 'CĐ 301 · Bài 1 — Vật m Trượt Lên Nêm Nhẵn M Tự Do (Sàn Không Ma Sát)',
     sliderLabel: 'Tiến độ leo dốc',
@@ -251,9 +251,9 @@
   registerVariant('301-2', 'Mô Hình Vật Trượt Từ Đỉnh Rãnh Cong Của Nêm Giật Lùi Tự Do', [
     '🖼️ <b>Bước 0/4:</b> Hệ đứng yên ban đầu: vật <code>m = 1 kg</code> ở độ cao <code>H = 2.4 m</code> trên rãnh cong nhẵn của nêm <code>M = 3 kg</code>.',
     '👣 <b>Bước 1/4:</b> Tổng động lượng ngang ban đầu bằng <code>0</code>; khi vật trượt sang phải thì nêm <code>M</code> giật lùi sang trái.',
-    '🔎 <b>Bước 2/4:</b> Khi vật rời chân rãnh tiếp tuyến ngang: <code>m·v − M·V = 0 ⇒ V = v / 3</code>.',
+    '🔎 <b>Bước 2/4:</b> Quan sát cặp vectơ vận tốc ngược chiều ở chân rãnh tiếp tuyến ngang: bảo toàn động lượng ngang <code>m·v − M·V = 0</code> khóa tỉ số giật lùi <code>V = v / 3</code>.',
     '📐 <b>Bước 3/4:</b> Bảo toàn cơ năng chia thế năng <code>mgH = 24 J</code> theo tỉ lệ nghịch khối lượng <code>K<sub>m</sub> : K<sub>M</sub> = 3 : 1</code>.',
-    '🎯 <b>Bước 4/4:</b> Từ <code>(2/3)v² = 24</code> suy ra tốc độ của vật đối với sàn khi rời nêm là <b>v = 6 m/s</b>!'
+    '🎯 <b>Bước 4/4:</b> Khi vật vừa trượt thoát khỏi chân rãnh cong trên hình, thế <code>V = v/3</code> vào bảo toàn cơ năng <code>(2/3)v² = 24</code> chốt tốc độ đối với sàn <b>v = 6 m/s</b>!'
   ], {
     header: 'CĐ 301 · Bài 2 — Nêm M = 3 kg Giật Lùi Khi Vật m = 1 kg Trượt Xuống Từ H = 2.4 m',
     sliderLabel: 'Tiến độ trượt xuống',
@@ -329,7 +329,7 @@
     '👣 <b>Bước 1/4:</b> Chừng nào xe sau còn nhanh hơn xe trước, khoảng cách hai xe còn thu hẹp và lò xo còn tiếp tục bị nén.',
     '🔎 <b>Bước 2/4:</b> Độ nén đạt cực đại đúng tại thời điểm hai xe có cùng vận tốc khối tâm <code>V = (2×8 + 6×2)/8 = 3.5 m/s</code>.',
     '📐 <b>Bước 3/4:</b> Thế năng đàn hồi cực đại bằng độ hụt động năng: <code>W<sub>đh,max</sub> = 76 J − 49 J = 27 J</code>.',
-    '🎯 <b>Bước 4/4:</b> Từ <code>½·600·Δx<sub>max</sub>² = 27 J</code> suy ra độ nén cực đại <b>Δx<sub>max</sub> = 30 cm</b>!'
+    '🎯 <b>Bước 4/4:</b> Ngay tại điểm giao hai vectơ vận tốc bằng nhau trên ray, thế năng lò xo nén cực đại <code>½·600·Δx<sub>max</sub>² = 27 J</code> chốt <b>Δx<sub>max</sub> = 30 cm</b>!'
   ], {
     header: 'CĐ 301 · Bài 3 — Va Chạm Đàn Hồi Qua Lò Xo k = 600 N/m Trên Ray Nhẵn',
     sliderLabel: 'Pha tương tác lò xo',
@@ -388,7 +388,7 @@
     '👣 <b>Bước 1/4:</b> Giai đoạn 1 (va chạm mềm cực nhanh): dây đang thẳng đứng nên xe <code>M</code> chưa chạy, chỉ khối <code>m<sub>g</sub> = 2 kg</code> nhận <code>u = 4.0 m/s</code>.',
     '🔎 <b>Bước 2/4:</b> Giai đoạn 2: khi dây nghiêng góc <code>θ</code>, lực căng dây kéo xe <code>M</code> tăng tốc; tại <code>θ<sub>max</sub></code> toàn hệ cùng có <code>V = 1.6 m/s</code>.',
     '📐 <b>Bước 3/4:</b> Cơ năng chỉ bảo toàn ở Giai đoạn 2: độ giảm động năng <code>16 J − 6.4 J = 9.6 J</code> chuyển thành thế năng nâng cầu.',
-    '🎯 <b>Bước 4/4:</b> Từ <code>19.2·(1 − cos θ<sub>max</sub>) = 9.6</code> suy ra <code>cos θ<sub>max</sub> = 0.5</code> ⇒ <b>θ<sub>max</sub> = 60°</b>!'
+    '🎯 <b>Bước 4/4:</b> Quan sát cung văng cực đại của dây treo dưới xe goòng: phương trình thế năng <code>19.2·(1 − cos θ<sub>max</sub>) = 9.6 ⇒ cos θ<sub>max</sub> = 0.5</code> chốt góc lệch <b>θ<sub>max</sub> = 60°</b>!'
   ], {
     header: 'CĐ 301 · Bài 4 — Con Lắc Đạn Đạo Trên Xe Goòng M = 3 kg (L = 0.96 m)',
     sliderLabel: 'Góc văng dây θ',
@@ -454,7 +454,7 @@
     '👣 <b>Bước 1/4:</b> Chu trình thuận chiều kim đồng hồ sinh công dương bằng diện tích hình chữ nhật <code>A = p₀V₀</code>.',
     '🔎 <b>Bước 2/4:</b> Chỉ có nhánh đẳng tích tăng áp <code>1 → 2</code> (<code>Q₁₂ = 3p₀V₀</code>) và đẳng áp dãn nở <code>2 → 3</code> (<code>Q₂₃ = 5p₀V₀</code>) nhận nhiệt!',
     '📐 <b>Bước 3/4:</b> Tổng nhiệt lượng nhận từ nguồn nóng là <code>Q<sub>nhận</sub> = 3p₀V₀ + 5p₀V₀ = 8p₀V₀</code> (hai nhánh 3→4, 4→1 tỏa nhiệt).',
-    '🎯 <b>Bước 4/4:</b> Hiệu suất động cơ nhiệt <b>η = A / Q<sub>nhận</sub> = 1/8 = 12.5%</b>!'
+    '🎯 <b>Bước 4/4:</b> Chia diện tích công tô màu lục bên trong chu trình chữ nhật <code>p–V</code> cho tổng nhiệt nhận ở hai nhánh trên chốt hiệu suất <b>η = A / Q<sub>nhận</sub> = 1/8 = 12.5%</b>!'
   ], {
     header: 'CĐ 302 · Bài 1 — Chu Trình Chữ Nhật Khí Đơn Nguyên Tử (i = 3) Trên Mặt Phẳng p–V',
     sliderLabel: 'Vị trí trên chu trình',
@@ -529,7 +529,7 @@
     '👣 <b>Bước 1/4:</b> Dù hai đầu mút <code>2</code> và <code>3</code> có cùng nhiệt độ <code>3T₁ = 900 K</code>, đoạn thẳng vồng cao hơn đường hypebol đẳng nhiệt <code>900 K</code>!',
     '🔎 <b>Bước 2/4:</b> Phương trình đoạn thẳng <code>p/p₀ = 4 − V/V₀</code> cho hàm nhiệt độ parabol <code>T(x) = T₁·x(4 − x)</code>.',
     '📐 <b>Bước 3/4:</b> Đỉnh parabol đạt được tại trung điểm đối xứng <code>x = V/V₀ = 2</code>, nơi đoạn thẳng tiếp xúc đường đẳng nhiệt cao nhất.',
-    '🎯 <b>Bước 4/4:</b> Tại <code>(2V₀, 2p₀)</code>, nhiệt độ đạt cực đại <b>T<sub>max</sub> = 4T₁ = 1200 K</b>!'
+    '🎯 <b>Bước 4/4:</b> Tại tiếp điểm trung tâm <code>(2V₀, 2p₀)</code> nơi đoạn thẳng chạm đường hypebol đẳng nhiệt cao nhất trên giản đồ <code>p–V</code>, nhiệt độ đạt đỉnh <b>T<sub>max</sub> = 4T₁ = 1200 K</b>!'
   ], {
     header: 'CĐ 302 · Bài 2 — Tiếp Điểm Đẳng Nhiệt Cực Đại Trên Đoạn Thẳng (3p₀,V₀) → (p₀,3V₀)',
     sliderLabel: 'Tỉ số thể tích x = V/V₀',
@@ -663,8 +663,8 @@
     '🖼️ <b>Bước 0/4:</b> Xi-lanh cách nhiệt trong chân không chứa <code>n = 2 mol</code> khí đơn nguyên tử dưới pít-tông nhẹ gắn lò xo (<code>T₁ = 300 K → T₂ = 500 K</code>).',
     '👣 <b>Bước 1/4:</b> Vì lò xo không biến dạng khi <code>V = 0</code>, cân bằng lực <code>pS = kz</code> với <code>V = Sz</code> tạo đường thẳng <code>p ∝ V</code> đi qua gốc tọa độ!',
     '🔎 <b>Bước 2/4:</b> Diện tích hình thang dưới tia qua gốc tọa độ cho công khí sinh ra <code>A = ½(p₂V₂ − p₁V₁) = ½nRΔT</code>.',
-    '📐 <b>Bước 3/4:</b> Theo Nguyên lý I: <code>Q = ΔU + A = (3/2)nRΔT + (1/2)nRΔT = 2nR(T₂ − T₁)</code>.',
-    '🎯 <b>Bước 4/4:</b> Thay <code>n = 2 mol, R = 8.31 J/(mol·K), ΔT = 200 K</code> thu được <b>Q = 6648 J</b>!'
+    '📐 <b>Bước 3/4:</b> Cộng cột biến thiên nội năng và diện tích tam giác công dưới đường <code>p ∝ V</code> theo Nguyên lý I: <code>Q = ΔU + A = (3/2)nRΔT + (1/2)nRΔT = 2nR(T₂ − T₁)</code>.',
+    '🎯 <b>Bước 4/4:</b> Khi pít-tông nén lò xo tới trạng thái <code>T₂ = 500 K</code> trên hình, thay <code>n = 2 mol, R = 8.31 J/(mol·K), ΔT = 200 K</code> vào <code>2nRΔT</code> chốt nhiệt lượng <b>Q = 6648 J</b>!'
   ], {
     header: 'CĐ 302 · Bài 4 — Pít-Tông Gắn Lò Xo Trong Chân Không (Quy Luật Tuyến Tính p ∝ V)',
     sliderLabel: 'Nhiệt độ khí T',
@@ -727,7 +727,7 @@
     '👣 <b>Bước 1/4:</b> Chọn <code>V<sub>B</sub> = 0</code>, đặt <code>U<sub>AB</sub> = V<sub>A</sub></code>: dòng tổng quát từ hai nguồn hướng tới nút <code>A</code> là <code>(E₁ − U<sub>AB</sub>)/r₁</code> và <code>(E₂ − U<sub>AB</sub>)/r₂</code>.',
     '🔎 <b>Bước 2/4:</b> Định lý nút Millman <code>(15/1 + 6/2) = U<sub>AB</sub>(1/1 + 1/2 + 1/2)</code> xác định ngay điện thế nút <code>U<sub>AB</sub> = 9.0 V</code>!',
     '📐 <b>Bước 3/4:</b> Vì <code>U<sub>AB</sub> = 9.0 V &gt; E₂ = 6 V</code>, nguồn 1 phát <code>6.0 A</code> trong khi nguồn 2 bị nạp ngược <code>1.5 A</code>!',
-    '🎯 <b>Bước 4/4:</b> Cường độ dòng điện thực chạy qua tải <code>R = 2 Ω</code> là <b>I = U<sub>AB</sub> / R = 4.5 A</b>!'
+    '🎯 <b>Bước 4/4:</b> Theo mũi tên dòng điện trên nhánh tải ngoài nối giữa hai nút <code>A–B</code> (<code>U<sub>AB</sub> = 9.0 V</code>), định luật Ohm chốt dòng qua <code>R = 2 Ω</code> là <b>I = U<sub>AB</sub> / R = 4.5 A</b>!'
   ], {
     header: 'CĐ 303 · Bài 1 — Định Lý Điện Thế Nút Millman & Hiện Tượng Nạp Ngược Nguồn Yếu',
     sliderLabel: 'Điện thế thử U(AB)',
@@ -794,11 +794,11 @@
   });
 
   registerVariant('303-2', 'Mô Hình Mạch Cầu Điện Trở Lệch Đối Xứng Chéo (R₁ = R₄, R₂ = R₃)', [
-    '🖼️ <b>Bước 0/4:</b> Nguồn <code>U = 7 V</code> cấp cho mạch cầu đối xứng chéo (<code>R₁, R₄</code> cùng <code>1 Ω</code>; <code>R₂, R₃</code> cùng <code>2 Ω</code>; nhánh cầu giữa <code>R₅</code>).',
+    '🖼️ <b>Bước 0/4:</b> Quan sát sơ đồ mạch cầu đối xứng chéo nối vào nguồn không đổi <code>U = 7.0 V</code> với cặp nhánh chéo <code>R₁ = R₄</code>, cặp <code>R₂ = R₃ = 2R₁</code> và điện trở cầu giữa <code>R₅</code>.',
     '👣 <b>Bước 1/4:</b> Tích chéo <code>R₁R₄ = 1 ≠ R₂R₃ = 4</code> nên cầu KHÔNG cân bằng; đối xứng tâm bảo đảm <code>V<sub>M</sub> + V<sub>N</sub> = 7 V</code>.',
-    '🔎 <b>Bước 2/4:</b> Phương trình nút tại <code>M</code>: <code>(V<sub>M</sub> − 7)/1 + V<sub>M</sub>/2 + (2V<sub>M</sub> − 7)/1 = 0 ⇒ 3.5V<sub>M</sub> = 14</code>.',
-    '📐 <b>Bước 3/4:</b> Điện thế hai đầu cầu là <code>V<sub>M</sub> = 4.0 V</code> và <code>V<sub>N</sub> = 3.0 V</code> (chênh lệch đúng <code>1.0 V</code>).',
-    '🎯 <b>Bước 4/4:</b> Cường độ dòng điện qua cầu <code>R₅ = 1 Ω</code> là <b>I₅ = (4 − 3)/1 = 1 A</b> (từ M xuống N)!'
+    '🔎 <b>Bước 2/4:</b> Theo dõi 3 mũi tên dòng rời nút <code>M</code> trên sơ đồ cầu để lập phương trình Kirchhoff I: <code>(V<sub>M</sub> − 7)/1 + V<sub>M</sub>/2 + (2V<sub>M</sub> − 7)/1 = 0 ⇒ 3.5V<sub>M</sub> = 14</code>.',
+    '📐 <b>Bước 3/4:</b> Bảng đo thế nút trên hình hiển thị hai đầu nhánh cầu đạt <code>V<sub>M</sub> = 4.0 V</code> và <code>V<sub>N</sub> = 7.0 − 4.0 = 3.0 V</code> (hiệu điện thế cầu <code>U<sub>MN</sub> = 1.0 V</code>).',
+    '🎯 <b>Bước 4/4:</b> Mũi tên dòng điện thẳng đứng hướng từ nút <code>M</code> xuống nút <code>N</code> qua nhánh cầu <code>R₅ = 1 Ω</code> chốt cường độ <b>I₅ = (4.0 − 3.0) / 1 = 1 A</b>!'
   ], {
     header: 'CĐ 303 · Bài 2 — Mạch Cầu Lệch Đối Xứng Chéo (U = 7 V, R₁=R₄=1 Ω, R₂=R₃=2 Ω)',
     sliderLabel: 'Điện trở cầu R₅',
@@ -859,7 +859,7 @@
     '👣 <b>Bước 1/4:</b> Khi khóa <code>K</code> mở, hai bản tụ gắn với nút cô lập <code>M</code> tích điện trái dấu <code>−32 μC</code> và <code>+32 μC</code> nên <code>Q<sub>M,trước</sub> = 0</code>!',
     '🔎 <b>Bước 2/4:</b> Khi đóng khóa <code>K</code> ổn định, dòng 1 chiều <code>0.8 A</code> qua <code>R₁, R₂</code> ghim điện thế <code>V<sub>M</sub> = V<sub>N</sub> = 16 V</code>.',
     '📐 <b>Bước 3/4:</b> Lúc sau tại nút <code>M</code>: bản phải <code>C₁</code> mang <code>−2×(24−16) = −16 μC</code>, bản trái <code>C₂</code> mang <code>+4×16 = +64 μC</code>.',
-    '🎯 <b>Bước 4/4:</b> Tổng điện tích mới tại <code>M</code> là <code>+48 μC</code> ⇒ Điện lượng qua khóa <code>K</code> là <b>|Δq| = 48 μC</b>!'
+    '🎯 <b>Bước 4/4:</b> Đối chiếu tổng điện tích đảo cô lập <code>M</code> trước (<code>0 μC</code>) và sau khi đóng khóa (<code>+48 μC</code>) trên sơ đồ tụ – trở chốt điện lượng qua khóa <code>K</code> là <b>|Δq| = 48 μC</b>!'
   ], {
     header: 'CĐ 303 · Bài 3 — Chuyển Khóa K Giữa Nút Tụ M (2 μF – 4 μF) & Nút Trở N (10 Ω – 20 Ω)',
     sliderLabel: 'Trạng thái khóa K',
@@ -929,7 +929,7 @@
     '👣 <b>Bước 1/4:</b> Năng lượng tĩnh điện trong tụ đầu và cuối đều là <code>½CE² = 3 mJ</code> nên độ biến thiên <code>ΔW<sub>C</sub> = 0</code>!',
     '🔎 <b>Bước 2/4:</b> Bản tụ đổi từ <code>−CE</code> sang <code>+CE</code> nên điện lượng chảy qua nguồn theo chiều lực lạ là <code>Δq = 2CE</code>.',
     '📐 <b>Bước 3/4:</b> Nguồn thực hiện công <code>A<sub>nguồn</sub> = E·(2CE) = 2CE²</code>; toàn bộ công này tiêu tán thành nhiệt trên <code>R</code>.',
-    '🎯 <b>Bước 4/4:</b> Tổng nhiệt lượng tỏa ra trên điện trở là <b>Q = 2 × 15×10⁻⁶ × 20² = 12 mJ</b>!'
+    '🎯 <b>Bước 4/4:</b> Khi đường cong quá độ nạp ngược trên đồ thị tiến tới tiệm cận <code>+20 V</code>, bảo toàn năng lượng <code>Q = A<sub>nguồn</sub> = 2CE² = 2 × 15×10⁻⁶ × 20²</code> chốt nhiệt lượng <b>12 mJ</b>!'
   ], {
     header: 'CĐ 303 · Bài 4 — Quá Trình Quá Độ Đảo Cực Nguồn E = 20 V Qua Mạch R–C (C = 15 μF)',
     sliderLabel: 'Thời gian chuẩn hóa t/τ',
@@ -1016,8 +1016,8 @@
     '🖼️ <b>Bước 0/4:</b> Tia sáng đơn sắc chiếu tới lăng kính tam giác đều <code>A = 60°</code>, chiết suất <code>n = √2</code> đặt trong không khí.',
     '👣 <b>Bước 1/4:</b> Khảo sát đồ thị góc lệch <code>D(i₁)</code>: đường cong chữ U đạt đáy cực tiểu duy nhất khi tia sáng đi <b>đối xứng</b> qua lăng kính!',
     '🔎 <b>Bước 2/4:</b> Điều kiện đối xứng <code>r₁ = r₂ = A / 2 = 30°</code> cho phép tính ngay góc tới từ định luật Snell.',
-    '📐 <b>Bước 3/4:</b> Từ <code>sin i = √2 · sin 30° = √2 / 2</code> suy ra góc tới đối xứng <code>i₁ = i₂ = 45°</code>.',
-    '🎯 <b>Bước 4/4:</b> Góc lệch cực tiểu qua lăng kính là <b>D<sub>min</sub> = 2×45° − 60° = 30°</b>!'
+    '📐 <b>Bước 3/4:</b> Khi tia khúc xạ trong lòng lăng kính nằm ngang song song đáy trên hình vẽ, định luật Snell <code>sin i = √2 · sin 30° = √2 / 2</code> chốt góc tới đối xứng <code>i₁ = i₂ = 45°</code>.',
+    '🎯 <b>Bước 4/4:</b> Điểm đáy thấp nhất trên đường cong chữ U của đồ thị <code>D(i₁)</code> xác nhận góc lệch cực tiểu qua lăng kính đều là <b>D<sub>min</sub> = 2×45° − 60° = 30°</b>!'
   ], {
     header: 'CĐ 304 · Bài 1 — Đường Đi Tia Sáng & Cực Tiểu Góc Lệch Qua Lăng Kính (A = 60°, n = √2)',
     sliderLabel: 'Góc tới mặt bên i₁',
@@ -1133,10 +1133,10 @@
 
   registerVariant('304-2', 'Mô Hình Hệ Vân Giao Thoa Khe Young — Vân Sáng & Vân Tối Khác Phía', [
     '🖼️ <b>Bước 0/4:</b> Hai khe Young cách nhau <code>a = 1.0 mm</code>, màn cách <code>L = 2.0 m</code> chiếu sáng bởi bức xạ <code>λ = 0.60 μm</code>.',
-    '👣 <b>Bước 1/4:</b> Khoảng vân giao thoa chuẩn trên màn là <code>i = λL / a = 1.2 mm</code>.',
-    '🔎 <b>Bước 2/4:</b> Vân sáng bậc 3 ở phía dương nằm tại <code>x<sub>s3</sub> = +3i = +3.6 mm</code>.',
+    '👣 <b>Bước 1/4:</b> Quan sát bước lặp đều đặn giữa các vạch sáng trên màn giao thoa Young: khoảng vân chuẩn xác định từ <code>i = λL / a = (0.60 × 2.0) / 1.0 = 1.2 mm</code>.',
+    '🔎 <b>Bước 2/4:</b> Đếm từ vân sáng trung tâm <code>O</code> lên nửa trên màn quan sát: vạch đánh dấu vân sáng bậc 3 nằm tại tọa độ dương <code>x<sub>s3</sub> = +3i = +3 × 1.2 = +3.6 mm</code>.',
     '📐 <b>Bước 3/4:</b> Vân tối thứ 4 ở phía đối diện ứng với bậc bán nguyên <code>−3.5i = −4.2 mm</code> (không phải <code>−4.5i</code>!).',
-    '🎯 <b>Bước 4/4:</b> Khoảng cách giữa hai vân nằm hai phía tâm <code>O</code> là <b>Δx = 3.6 − (−4.2) = 7.8 mm</b>!'
+    '🎯 <b>Bước 4/4:</b> Thước đo kẹp giữa vạch sáng bậc 3 phía trên và vạch tối thứ 4 phía dưới tâm <code>O</code> trên màn chốt khoảng cách <b>Δx = 3.6 − (−4.2) = 7.8 mm</b>!'
   ], {
     header: 'CĐ 304 · Bài 2 — Định Vị Vân Sáng Bậc 3 & Vân Tối Thứ 4 Khác Phía Trên Màn Young',
     sliderLabel: 'Bước sóng thử λ',
@@ -1200,7 +1200,7 @@
     '👣 <b>Bước 1/4:</b> Bản thủy tinh làm chậm pha tia sáng từ <code>S₁</code>, tăng quang lộ nhánh trên thêm một lượng <code>Δδ = (n − 1)e</code>.',
     '🔎 <b>Bước 2/4:</b> Để hiệu quang lộ bằng <code>0</code>, vân trung tâm <code>O\'</code> phải dịch lên phía khe <code>S₁</code> rút ngắn đường hình học!',
     '📐 <b>Bước 3/4:</b> Cân bằng <code>(a·Δy)/L = (n − 1)e</code> cho công thức dịch vân hoàn toàn độc lập với bước sóng <code>λ</code>.',
-    '🎯 <b>Bước 4/4:</b> Độ dịch chuyển của vân sáng trung tâm là <b>Δy = 0.5 × 12 μm × 1500 = 9 mm</b>!'
+    '🎯 <b>Bước 4/4:</b> Mũi tên dịch vân trên màn từ gốc <code>O</code> lên <code>O\'</code> về phía khe gắn bản mỏng <code>S₁</code> xác nhận độ dời <code>Δy = (n − 1)e·L / a = 0.5 × 12 μm × 1500</code> = <b>9 mm</b>!'
   ], {
     header: 'CĐ 304 · Bài 3 — Dịch Chuyển Vân Trung Tâm Do Bản Thủy Tinh (n = 1.50, e = 12 μm)',
     sliderLabel: 'Bề dày bản mỏng e',
@@ -1257,7 +1257,7 @@
     '👣 <b>Bước 1/4:</b> Quang phổ bậc <code>k</code> trải dài từ mép tím <code>0.80k (mm)</code> đến mép đỏ <code>1.52k (mm)</code>, chồng lấn lên nhau khi <code>k</code> tăng.',
     '🔎 <b>Bước 2/4:</b> Điều kiện cho vân sáng tại <code>x<sub>M</sub> = 7.2 mm</code> là hiệu quang lộ <code>δ<sub>M</sub> = 3.6 μm = k·λ ⇒ λ = 3.6 / k (μm)</code>.',
     '📐 <b>Bước 3/4:</b> Chặn <code>0.40 ≤ 3.6 / k ≤ 0.76</code> cho <code>4.74 ≤ k ≤ 9.0</code> (lấy cả biên tím <code>k = 9, λ = 0.40 μm</code>!).',
-    '🎯 <b>Bước 4/4:</b> Có đúng <b>5 bức xạ đơn sắc</b> (<code>k = 5, 6, 7, 8, 9</code>) cho vân sáng trùng tại điểm M!'
+    '🎯 <b>Bước 4/4:</b> Đếm trên đường gióng thẳng đứng tại <code>x<sub>M</sub> = 7.2 mm</code> cắt qua các dải phổ cầu vồng bậc <code>k</code> thấy đúng <b>5 bức xạ đơn sắc</b> (<code>k = 5, 6, 7, 8, 9</code>) cho vân sáng!'
   ], {
     header: 'CĐ 304 · Bài 4 — Bản Đồ Phổ Giao Thoa Ánh Sáng Trắng Bậc k = 1..10 Trên Màn',
     sliderLabel: 'Tọa độ điểm dò x',
@@ -1323,7 +1323,7 @@
     '👣 <b>Bước 1/4:</b> Tại vị trí cân bằng <code>O (x = 0)</code>, lò xo đã dãn tĩnh <code>Δl₀ = mg/k = 10 cm</code>; tần số góc <code>ω = √(40/0.4) = 10 rad/s</code>.',
     '🔎 <b>Bước 2/4:</b> Vị trí lò xo <b>không biến dạng</b> nằm phía trên VTCB tại li độ <code>x = −Δl₀ = −10 cm</code> (ranh giới giữa miền nén và miền dãn)!',
     '📐 <b>Bước 3/4:</b> Áp dụng hệ thức elip pha độc lập thời gian <code>v = ω·√(A² − x²)</code> với bộ ba Pythagore <code>10 – 24 – 26 cm</code>.',
-    '🎯 <b>Bước 4/4:</b> Tốc độ của vật tại vị trí lò xo không biến dạng là <b>v = 240 cm/s = 2.4 m/s</b>!'
+    '🎯 <b>Bước 4/4:</b> Khi quả nặng đi qua vạch ngang chiều dài tự nhiên <code>x = −10 cm</code> trên elip pha, hệ thức <code>v = ω√(A² − x²)</code> chốt tốc độ <b>v = 240 cm/s = 2.4 m/s</b>!'
   ], {
     header: 'CĐ 305 · Bài 1 — Con Lắc Lò Xo Thẳng Đứng: Vị Trí Tự Nhiên (x = −10 cm) vs VTCB (x = 0)',
     sliderLabel: 'Pha dao động φ',
@@ -1379,7 +1379,7 @@
     '👣 <b>Bước 1/4:</b> Phản lực tiếp xúc <code>N = m(g − a<sub>xuống</sub>)</code> nhỏ nhất tại biên trên cùng nơi gia tốc hướng xuống đạt cực đại <code>ω²A</code>.',
     '🔎 <b>Bước 2/4:</b> Tần số góc của hệ gắn liền hai vật là <code>ω² = k / (M + m) = 150 / 1.5 = 100 (rad/s)²</code>.',
     '📐 <b>Bước 3/4:</b> Điều kiện không tách rời <code>N<sub>min</sub> ≥ 0 ⇔ ω²A ≤ g</code> (biên trên không vượt quá vị trí lò xo tự nhiên!).',
-    '🎯 <b>Bước 4/4:</b> Biên độ cực đại cho phép là <b>A<sub>max</sub> = (M + m)g / k = 10 cm</b>!'
+    '🎯 <b>Bước 4/4:</b> Ngay tại ngưỡng mũi tên phản lực tiếp xúc <code>N<sub>min</sub></code> ở biên trên chạm <code>0 N</code> mà vật chưa rời đĩa, biên độ cực đại chốt tại <b>A<sub>max</sub> = (M + m)g / k = 10 cm</b>!'
   ], {
     header: 'CĐ 305 · Bài 2 — Giới Hạn Phản Lực N ≥ 0 Ở Biên Trên Hệ Hai Vật (M = 1 kg, m = 0.5 kg)',
     sliderLabel: 'Biên độ thử A',
@@ -1437,8 +1437,8 @@
     '🖼️ <b>Bước 0/4:</b> Dây dài <code>L = 1.5 m</code> một đầu ngàm cố định (Nút), một đầu vòng nhẫn tự do (Bụng) cộng hưởng liên tiếp ở <code>45 Hz</code> và <code>75 Hz</code>.',
     '👣 <b>Bước 1/4:</b> Điều kiện biên 1 Nút – 1 Bụng đòi hỏi <code>L = (2k − 1)·λ/4</code> nên dây chỉ có các <b>họa âm bậc lẻ</b> <code>f₀, 3f₀, 5f₀...</code>',
     '🔎 <b>Bước 2/4:</b> Hiệu hai tần số cộng hưởng liên tiếp bằng <code>2f₀</code> (không phải <code>1f₀</code>!): <code>2f₀ = 75 − 45 = 30 Hz ⇒ f₀ = 15 Hz</code>.',
-    '📐 <b>Bước 3/4:</b> Vậy <code>45 Hz = 3f₀</code> (3 phần tư bước sóng) và <code>75 Hz = 5f₀</code> (5 phần tư bước sóng).',
-    '🎯 <b>Bước 4/4:</b> Tốc độ truyền sóng trên dây là <b>v = 4·L·f₀ = 4 × 1.5 × 15 = 90 m/s</b>!'
+    '📐 <b>Bước 3/4:</b> Quan sát hình ảnh bó sóng dừng giữa đầu ngàm Nút và đầu vòng nhẫn Bụng: <code>45 Hz = 3f₀</code> chứa <code>3·(λ/4)</code> và <code>75 Hz = 5f₀</code> chứa <code>5·(λ/4)</code> dọc chiều dài dây.',
+    '🎯 <b>Bước 4/4:</b> Từ họa âm cơ bản <code>f₀ = 15 Hz</code> ứng với <code>λ₀ = 4L = 6.0 m</code> trên sơ đồ sóng dừng một đầu tự do, tốc độ truyền sóng chốt tại <b>v = 4·L·f₀ = 90 m/s</b>!'
   ], {
     header: 'CĐ 305 · Bài 3 — Sóng Dừng Một Đầu Tự Do (L = 1.5 m, Hai Họa Âm Liên Tiếp 45 Hz & 75 Hz)',
     sliderLabel: 'Bậc lẻ (2k − 1)',
@@ -1562,8 +1562,8 @@
     '🖼️ <b>Bước 0/4:</b> Đồ thị thực nghiệm <code>T² (s²)</code> theo chiều dài dây <code>L (m)</code> đi qua <code>P₁(0.25; 1.05)</code> và <code>P₂(1.05; 4.25)</code> kèm thanh sai số.',
     '👣 <b>Bước 1/4:</b> Do chưa cộng bán kính quả nặng <code>r</code>, đường thẳng <code>T² = (4π²/g)(L + r)</code> có tung độ gốc <code>b ≠ 0</code> (không qua gốc O!).',
     '🔎 <b>Bước 2/4:</b> Hệ số góc của đường hồi quy khử hoàn toàn sai số hệ thống <code>r</code>: <code>a = (4.25 − 1.05)/(1.05 − 0.25) = 4.00 s²/m</code>.',
-    '📐 <b>Bước 3/4:</b> Đồng nhất hệ số góc lý thuyết <code>a = 4π² / g</code> với dữ kiện <code>π² = 9.87</code>.',
-    '🎯 <b>Bước 4/4:</b> Gia tốc trọng trường đo được chính xác là <b>g = 4 × 9.87 / 4.00 = 9.87 m/s²</b>!'
+    '📐 <b>Bước 3/4:</b> Đối chiếu độ dốc <code>a = ΔT² / ΔL = 4.00 s²/m</code> của đường thẳng hồi quy trên đồ thị với hệ số góc lý thuyết <code>a = 4π² / g</code> (lấy <code>π² = 9.87</code>).',
+    '🎯 <b>Bước 4/4:</b> Nhờ đạo hàm bậc nhất khử sạch sai số hệ thống bán kính cầu trên đồ thị <code>T²(L)</code>, gia tốc trọng trường xác định chính xác là <b>g = 4 × 9.87 / 4.00 = 9.87 m/s²</b>!'
   ], {
     header: 'CĐ 306 · Bài 1 — Hồi Quy Tuyến Tính T² Theo L Khử Sai Số Hệ Thống Bán Kính Quả Cầu',
     sliderLabel: 'Điểm đo dây L',
@@ -1626,7 +1626,7 @@
     '👣 <b>Bước 1/4:</b> Khối tâm quả cầu đặc nằm tại tâm hình học nên chiều dài hiệu dụng là <code>L<sub>hd</sub> = L + r</code>.',
     '🔎 <b>Bước 2/4:</b> Đồng nhất <code>T² = a·(L + r) = a·L + a·r</code> cho thấy tung độ gốc <code>b = 0.12 s²</code> bằng đúng tích <code>a·r</code>!',
     '📐 <b>Bước 3/4:</b> Ngoại suy đường thẳng về <code>T² = 0</code> cắt trục hoành âm tại <code>L = −b/a = −r</code> (không cần dùng <code>π</code> hay <code>g</code>!).',
-    '🎯 <b>Bước 4/4:</b> Bán kính quả cầu kim loại là <b>r = 0.12 / 4.00 = 0.03 m = 3 cm</b>!'
+    '🎯 <b>Bước 4/4:</b> Đọc hoành độ giao điểm ngoại suy nét đứt với trục âm <code>L = −b / a</code> trên đồ thị hồi quy chốt bán kính quả cầu kim loại <b>r = 0.12 / 4.00 = 0.03 m = 3 cm</b>!'
   ], {
     header: 'CĐ 306 · Bài 2 — Trích Xuất Bán Kính Quả Cầu r = b / a Từ Đồ Thị T² = 4.00·L + 0.12',
     sliderLabel: 'Chiều dài dây L',
@@ -1678,9 +1678,9 @@
   registerVariant('306-3', 'Mô Hình Ngân Sách Truyền Sai Số Tỉ Đối Phép Đo g = 4π²L / T²', [
     '🖼️ <b>Bước 0/4:</b> Đo <code>L = 100.0 ± 0.4 cm</code> và bấm giây <code>N = 50</code> chu kỳ được <code>t = 100.0 ± 0.3 s</code> để tính <code>g = 4π²L / T²</code>.',
     '👣 <b>Bước 1/4:</b> Đếm <code>N = 50</code> chu kỳ giúp giữ sai số tỉ đối chu kỳ nhỏ bằng <code>δT = Δt / t = 0.3 / 100.0 = 0.3%</code>.',
-    '🔎 <b>Bước 2/4:</b> Sai số tỉ đối của chiều dài là <code>δL = ΔL / L = 0.4 / 100.0 = 0.4%</code>.',
+    '🔎 <b>Bước 2/4:</b> Quan sát thanh ngân sách sai số màu lam của phép đo thước dài trên bảng phân tích: sai số tỉ đối chiều dài dây là <code>δL = ΔL / L = 0.4 / 100.0 = 0.4%</code>.',
     '📐 <b>Bước 3/4:</b> Vì <code>T</code> mang bậc mũ <code>2</code> ở mẫu số, vi phân lôgarit cực đại cộng tuyệt đối: <code>δg = δL + 2·δT</code>!',
-    '🎯 <b>Bước 4/4:</b> Sai số tỉ đối cực đại của gia tốc trọng trường là <b>δg = 0.4% + 2×0.3% = 1.0%</b>!'
+    '🎯 <b>Bước 4/4:</b> Cộng thanh sai số chiều dài với thanh sai số chu kỳ nhân đôi trên biểu đồ truyền sai số chốt <b>δg = δL + 2·δT = 0.4% + 2×0.3% = 1.0%</b>!'
   ], {
     header: 'CĐ 306 · Bài 3 — Quy Tắc Cộng Tuyệt Đối & Nhân Đôi Bậc Mũ Trong Truyền Sai Số δg',
     sliderLabel: 'Số chu kỳ đếm N',
@@ -1737,7 +1737,7 @@
     '👣 <b>Bước 1/4:</b> Sau mỗi chu kỳ <code>T₀</code>, con lắc khảo sát nhích vượt pha lên trước con lắc chuẩn một góc nhỏ <code>Δφ</code>.',
     '🔎 <b>Bước 2/4:</b> Khi trùng phùng <b>cùng chiều</b> trở lại lần đầu, con lắc nhanh hơn đã vượt đúng 1 vòng pha <code>2π</code> (nhiều hơn <code>1</code> dao động toàn phần!).',
     '📐 <b>Bước 3/4:</b> Trong thời gian con lắc chuẩn thực hiện <code>N = 49</code> chu kỳ <code>T₀</code>, con lắc khảo sát thực hiện <code>N + 1 = 50</code> chu kỳ <code>T</code>.',
-    '🎯 <b>Bước 4/4:</b> Chu kỳ của con lắc khảo sát là <b>T = (49 / 50) × 2.00 = 1.96 s</b>!'
+    '🎯 <b>Bước 4/4:</b> Ngay tại vạch trùng phùng cùng chiều trở lại <code>n = 49</code> trên thước pha Borda, tỉ số <code>50T = 49T₀</code> chốt chu kỳ con lắc khảo sát <b>T = (49 / 50) × 2.00 = 1.96 s</b>!'
   ], {
     header: 'CĐ 306 · Bài 4 — Phách Cơ Học Hai Con Lắc Trùng Phùng Cùng Chiều Sau N = 49 Chu Kỳ T₀',
     sliderLabel: 'Số chu kỳ chuẩn n',
@@ -1868,7 +1868,7 @@
     '👣 <b>Bước 1/4:</b> Ma sát trượt tiêu hao cơ năng, nhưng có giá đi qua điểm cố định <code>A</code> trên mặt sàn nên <b>mô-men động lượng L<sub>A</sub> bảo toàn</b>!',
     '🔎 <b>Bước 2/4:</b> Theo thời gian, <code>v(t) = v₀ − μgt</code> giảm dần còn vận tốc dài vành <code>Rω(t) = 2μgt</code> tăng nhanh gấp đôi.',
     '📐 <b>Bước 3/4:</b> Từ <code>L<sub>A,đầu</sub> = Mv₀R</code> bằng <code>L<sub>A,cuối</sub> = MvR + (½MR²)(v/R) = (3/2)MvR</code> (độc lập với <code>μ</code>!).',
-    '🎯 <b>Bước 4/4:</b> Khi bắt đầu lăn không trượt, tốc độ khối tâm ổn định ở <b>v = (2/3)v₀ = 6 m/s</b>!'
+    '🎯 <b>Bước 4/4:</b> Ngay tại giao điểm đường <code>v(t)</code> xanh chạm đường <code>Rω(t)</code> cam làm ma sát trượt tắt hẳn trên đồ thị, tốc độ khối tâm ổn định ở <b>v = (2/3)v₀ = 6 m/s</b>!'
   ], {
     header: 'CĐ 401 · Bài 2 — Bảo Toàn Mô-Men Động Lượng Đối Với Điểm Sàn A (v₀ = 9 m/s, ω₀ = 0)',
     sliderLabel: 'Tiến trình chuyển pha',
@@ -1917,11 +1917,11 @@
   });
 
   registerVariant('401-3', 'Mô Hình Phụt Động Cơ Chuyển Quỹ Đạo Tròn Sang Elip Kepler (R₀ → 8R₀)', [
-    '🖼️ <b>Bước 0/4:</b> Tàu vũ trụ trên quỹ đạo tròn bán kính <code>R₀</code> (<code>v₀ = 6.0 km/s</code>) phụt tiếp tuyến tại <code>P</code> sang elip có viễn điểm <code>A(8R₀)</code>.',
-    '👣 <b>Bước 1/4:</b> Quỹ đạo tròn ban đầu định chuẩn trường hấp dẫn của hành tinh: <code>G·M = R₀·v₀²</code>.',
+    '🖼️ <b>Bước 0/4:</b> Quan sát tàu vũ trụ trên quỹ đạo tròn bán kính <code>R₀</code> (<code>v₀ = 6.0 km/s</code>) phụt động cơ tiếp tuyến tại cận điểm <code>P</code> để chuyển sang quỹ đạo elip lớn tới viễn điểm <code>A</code>.',
+    '👣 <b>Bước 1/4:</b> Đối chiếu vòng tròn nét đứt xanh bán kính <code>R₀</code> quanh tiêu điểm hành tinh: cân bằng lực hướng tâm định chuẩn tham số hấp dẫn <code>G·M = R₀·v₀²</code>.',
     '🔎 <b>Bước 2/4:</b> Định luật II Kepler (bảo toàn mô-men động lượng giữa <code>P</code> và <code>A</code>): <code>v<sub>P</sub>·R₀ = v<sub>A</sub>·(8R₀) ⇒ v<sub>A</sub> = v<sub>P</sub> / 8</code>.',
     '📐 <b>Bước 3/4:</b> Bán trục lớn <code>a = (R₀ + 8R₀)/2 = 4.5R₀</code>; phương trình Vis-Viva cho <code>v<sub>P</sub>² = v₀²·(2 − 1/4.5) = (16/9)v₀²</code>.',
-    '🎯 <b>Bước 4/4:</b> Tốc độ tại cận điểm ngay sau khi phụt động cơ là <b>v<sub>P</sub> = (4/3) × 6.0 = 8 km/s</b>!'
+    '🎯 <b>Bước 4/4:</b> Đưa tàu về cận điểm đỏ <code>P (θ = 0°)</code> trên elip Kepler bán trục lớn <code>a = 4.5R₀</code>, hệ thức Vis-Viva chốt tốc độ phóng <b>v<sub>P</sub> = (4/3) × 6.0 = 8 km/s</b>!'
   ], {
     header: 'CĐ 401 · Bài 3 — Chuyển Tiếp Quỹ Đạo Tròn (v₀ = 6 km/s) Sang Elip Cận Điểm R₀ – Viễn Điểm 8R₀',
     sliderLabel: 'Góc tâm sai θ',
@@ -1982,8 +1982,8 @@
     '🖼️ <b>Bước 0/4:</b> Thanh mảnh đồng chất dài <code>L = 1.20 m</code> treo tại trục nhẵn đầu trên <code>O</code> (<code>I<sub>O</sub> = ⅓ML²</code>), chịu xung lực ngang tại <code>P</code>.',
     '👣 <b>Bước 1/4:</b> Gõ quá cao gần khối tâm (<code>x &lt; ⅔L</code>) làm ổ trục <code>O</code> bị giật ngược; gõ quá thấp (<code>x &gt; ⅔L</code>) làm ổ trục bị đẩy xuôi!',
     '🔎 <b>Bước 2/4:</b> Hệ xung lượng: <code>J + J<sub>O</sub> = M·ω·(L/2)</code> và mô-men xung lượng quanh <code>O</code>: <code>J·x = (1/3)ML²·ω</code>.',
-    '📐 <b>Bước 3/4:</b> Điều kiện không giật trục <code>J<sub>O</sub> = 0</code> khử sạch <code>J, M, ω</code> cho tỉ số vàng <code>x = (2/3)L</code>!',
-    '🎯 <b>Bước 4/4:</b> Khoảng cách tới tâm va chạm ("điểm ngọt") là <b>x = (2/3) × 1.20 = 0.80 m</b>!'
+    '📐 <b>Bước 3/4:</b> Khi mũi tên phản xung đỏ tại ổ trục <code>O</code> trên hình co về <code>J<sub>O</sub> = 0</code>, chia hai phương trình xung lượng khử sạch <code>J, M, ω</code> cho tỉ số tâm va chạm <code>x = (2/3)L</code>!',
+    '🎯 <b>Bước 4/4:</b> Vòng tròn xanh báo hiệu êm tuyệt đối tại ổ trục <code>O</code> xuất hiện khi điểm gõ đặt đúng tâm va chạm ("điểm ngọt") <b>x = (2/3) × 1.20 = 0.80 m</b>!'
   ], {
     header: 'CĐ 401 · Bài 4 — Triệt Tiêu Phản Lực Xung Kích Ổ Trục J(O) = 0 Trên Thanh L = 1.20 m',
     sliderLabel: 'Vị trí gõ x = OP',
@@ -2044,8 +2044,8 @@
     '🖼️ <b>Bước 0/4:</b> Động cơ nhiệt Carnot thuận nghịch làm việc giữa nguồn nóng <code>t₁ = 227 °C</code> và nguồn lạnh <code>t₂ = 27 °C</code> nhận <code>Q₁ = 1500 J</code>.',
     '👣 <b>Bước 1/4:</b> Đổi sang thang nhiệt động tuyệt đối Kelvin: <code>T₁ = 227 + 273 = 500 K</code> và <code>T₂ = 27 + 273 = 300 K</code>.',
     '🔎 <b>Bước 2/4:</b> Chu trình gồm 2 đường đẳng nhiệt và 2 đường đoạn nhiệt Poisson khép kín không sinh entropy (<code>Q₁/T₁ = |Q₂|/T₂</code>).',
-    '📐 <b>Bước 3/4:</b> Hiệu suất Carnot cực đại là <code>η = 1 − T₂ / T₁ = 1 − 300 / 500 = 0.40 (40%)</code>.',
-    '🎯 <b>Bước 4/4:</b> Công cơ học sinh ra trong một chu trình là <b>A = 0.40 × 1500 = 600 J</b>!'
+    '📐 <b>Bước 3/4:</b> Quan sát độ mở giữa đường đẳng nhiệt đỏ <code>500 K</code> và xanh <code>300 K</code> trên giản đồ <code>p–V</code>: định lý Carnot cho hiệu suất cực đại <code>η = 1 − 300 / 500 = 0.40 (40%)</code>.',
+    '🎯 <b>Bước 4/4:</b> Diện tích miền khép kín màu lục <code>A</code> giữa 4 nhánh Carnot ứng với nhiệt nhận <code>Q₁ = 1500 J</code> chốt công cơ học sinh ra là <b>A = 0.40 × 1500 = 600 J</b>!'
   ], {
     header: 'CĐ 402 · Bài 1 — Chu Trình Carnot Thuận Nghịch (T₁ = 500 K, T₂ = 300 K, Q₁ = 1500 J)',
     sliderLabel: 'Nhiệt độ nguồn lạnh t₂',
@@ -2097,7 +2097,7 @@
     '👣 <b>Bước 1/4:</b> Đường đoạn nhiệt Poisson <code>pV<sup>5/3</sup> = const</code> dốc vọt lên cao hơn hẳn đường nén đẳng nhiệt Boyle <code>pV = const</code>!',
     '🔎 <b>Bước 2/4:</b> Kết hợp <code>pV = nRT</code> đưa phương trình Poisson về cặp biến nhiệt độ – thể tích: <code>T·V<sup>γ−1</sup> = const</code>.',
     '📐 <b>Bước 3/4:</b> Với <code>γ − 1 = 5/3 − 1 = 2/3</code> và tỉ số nén <code>V₁ / V₂ = 8 = 2³</code>, hệ số tăng nhiệt độ là <code>8<sup>2/3</sup> = 4</code>.',
-    '🎯 <b>Bước 4/4:</b> Nhiệt độ cuối sau khi nén đoạn nhiệt là <b>T₂ = 4 × 300 = 1200 K</b>!'
+    '🎯 <b>Bước 4/4:</b> Tại vạch nén cuối <code>V₂ = 1.0 L</code> nơi đường đỏ Poisson vọt lên <code>32p₁</code> trên đồ thị, hệ thức <code>T₂ = T₁·8<sup>2/3</sup></code> chốt nhiệt độ cuối <b>T₂ = 4 × 300 = 1200 K</b>!'
   ], {
     header: 'CĐ 402 · Bài 2 — So Sánh Đường Nén Đoạn Nhiệt Poisson (γ = 5/3) Với Đường Đẳng Nhiệt',
     sliderLabel: 'Thể tích nén V',
@@ -2156,11 +2156,11 @@
   });
 
   registerVariant('402-3', 'Mô Hình Dao Động Đoạn Nhiệt Của Pít-Tông Trong Ống Rüchardt Ngang', [
-    '🖼️ <b>Bước 0/4:</b> Bình cách nhiệt <code>V₀ = 14.0 L</code> chứa khí <code>γ = 1.40, p₀ = 1.0 × 10⁵ Pa</code> nối ống ngang (tiết diện <code>S</code>: <code>10 cm²</code>, pít-tông <code>m = 0.10 kg</code>).',
+    '🖼️ <b>Bước 0/4:</b> Quan sát bình cách nhiệt <code>V₀ = 14.0 L</code> chứa khí <code>γ = 1.40, p₀ = 100 kPa</code> thông với ống trụ ngang có tiết diện <code>S = 0.0010 m²</code> và pít-tông <code>m = 0.10 kg</code>.',
     '👣 <b>Bước 1/4:</b> Khi pít-tông lệch đoạn nhỏ <code>x</code>, thể tích biến thiên <code>ΔV = S·x ≪ V₀</code> làm áp suất biến thiên đoạn nhiệt.',
     '🔎 <b>Bước 2/4:</b> Vi phân lôgarit <code>pV<sup>γ</sup> = const</code> cho <code>Δp = −(γp₀S / V₀)·x</code> ⇒ Lực hồi phục <code>Fₓ = −(γp₀S² / V₀)·x</code>!',
     '📐 <b>Bước 3/4:</b> Khối khí đóng vai trò lò xo có độ cứng <code>k<sub>khí</sub> = (1.40 × 10⁵ × 10⁻⁶)/(1.40 × 10⁻²) = 10 N/m</code>.',
-    '🎯 <b>Bước 4/4:</b> Tần số góc dao động nhỏ của pít-tông là <b>ω = √(10 / 0.10) = 10 rad/s</b>!'
+    '🎯 <b>Bước 4/4:</b> Thay độ cứng lò xo khí đoạn nhiệt <code>k<sub>khí</sub> = 10 N/m</code> và khối lượng pít-tông trên ống Rüchardt vào <code>ω = √(k<sub>khí</sub> / m)</code> chốt tần số góc <b>ω = 10 rad/s</b>!'
   ], {
     header: 'CĐ 402 · Bài 3 — Lò Xo Khí Đoạn Nhiệt Rüchardt (V₀ = 14 L, γ = 1.40, S = 10 cm², m = 0.10 kg)',
     sliderLabel: 'Pha dao động pít-tông',
@@ -2270,11 +2270,11 @@
      CHUYÊN ĐỀ 403: THANH DẪN TRƯỢT TRONG TỪ TRƯỜNG & CỰC TRỊ RLC (4 LABS)
      ======================================================================== */
   registerPrimary('phys_403_induct', [
-    '🖼️ <b>Bước 0/4:</b> Thanh dẫn <code>m = 0.20 kg</code> trượt trên hai ray nghiêng <code>α = 30°</code> cách nhau <code>L = 1.0 m</code> nối tải <code>R (2.0 Ω)</code> trong từ trường vuông góc <code>B = 1.0 T</code>.',
+    '🖼️ <b>Bước 0/4:</b> Quan sát thanh dẫn <code>m = 0.20 kg</code> trượt dọc hai ray nghiêng nhẵn <code>α = 30°</code> cách nhau <code>L = 1.0 m</code> khép kín qua điện trở tải <code>R</code> trong từ trường vuông góc <code>B = 1.0 T</code>.',
     '👣 <b>Bước 1/4:</b> Khi thanh trượt với vận tốc <code>v</code>, suất điện động <code>e = BLv</code> sinh dòng cảm ứng <code>I = BLv / R</code>.',
     '🔎 <b>Bước 2/4:</b> Lực từ Ampère <code>F<sub>t</sub> = BIL = (B²L² / R)·v</code> hướng ngược lên dọc mặt ray, tăng tỉ lệ thuận với vận tốc!',
     '📐 <b>Bước 3/4:</b> Gia tốc triệt tiêu (<code>a → 0</code>) khi lực hãm từ cân bằng thành phần trọng lực <code>mg·sin 30° = 1.0 N</code>.',
-    '🎯 <b>Bước 4/4:</b> Vận tốc giới hạn ổn định của thanh là <b>v<sub>max</sub> = mgR·sin α / (B²L²) = 2 m/s</b>!'
+    '🎯 <b>Bước 4/4:</b> Khi đường cong <code>v(t)</code> chạm đường tiệm cận ngang và mũi tên lực từ cân bằng <code>mg·sin 30°</code>, tốc độ ổn định cực đại chốt tại <b>v<sub>max</sub> = mgR·sin α / (B²L²) = 2 m/s</b>!'
   ], {
     header: 'CĐ 403 · Bài 1 — Phanh Điện Từ Thanh Dẫn Trên Ray Nghiêng 30° (B = 1 T, R = 2 Ω)',
     sliderLabel: 'Thời gian chuẩn t/τ',
@@ -2398,9 +2398,9 @@
   registerVariant('403-3', 'Mô Hình Đường Cong Cực Trị U(C)(Z(C)) & Giản Đồ Vectơ Vuông Pha RLC', [
     '🖼️ <b>Bước 0/4:</b> Mạch <code>RLC</code> nối tiếp có <code>U = 120 V, R = 60 Ω, Z<sub>L</sub> = 80 Ω</code> và tụ <code>C</code> biến thiên (<code>Z<sub>C</sub></code> thay đổi).',
     '👣 <b>Bước 1/4:</b> Tại cộng hưởng <code>Z<sub>C</sub> = Z<sub>L</sub> = 80 Ω</code>, <code>I<sub>max</sub> = 2.0 A</code> mới chỉ cho <code>U<sub>C</sub> = 160 V</code> (vẫn đang trên sườn đi lên!).',
-    '🔎 <b>Bước 2/4:</b> Tổng trở nhánh cuộn dây – điện trở cố định là <code>Z<sub>RL</sub> = √(60² + 80²) = 100 Ω</code>.',
-    '📐 <b>Bước 3/4:</b> Trên giản đồ Fresnel, <code>U<sub>C</sub></code> đạt đỉnh khi <code>U<sub>RL</sub> ⊥ U</code> tại <code>Z<sub>C</sub> = Z<sub>RL</sub>² / Z<sub>L</sub> = 125 Ω</code>.',
-    '🎯 <b>Bước 4/4:</b> Điện áp hiệu dụng cực đại trên tụ điện là <b>U<sub>C,max</sub> = 120 × 100 / 60 = 200 V</b>!'
+    '🔎 <b>Bước 2/4:</b> Trên giản đồ vectơ Fresnel bên phải, cạnh huyền của cụm điện trở – cuộn cảm cố định có tổng trở không đổi <code>Z<sub>RL</sub> = √(R² + Z<sub>L</sub>²) = √(60² + 80²) = 100 Ω</code>.',
+    '📐 <b>Bước 3/4:</b> Quan sát góc vuông xuất hiện giữa vectơ <code>U<sub>RL</sub></code> và điện áp nguồn <code>U</code> trên giản đồ Fresnel: đỉnh <code>U<sub>C,max</sub></code> đạt được tại <code>Z<sub>C</sub> = Z<sub>RL</sub>² / Z<sub>L</sub> = 125 Ω</code>.',
+    '🎯 <b>Bước 4/4:</b> Chấm đỉnh cao nhất trên đường cong <code>U<sub>C</sub>(Z<sub>C</sub>)</code> vượt hẳn mức cộng hưởng xác nhận điện áp tụ cực đại <b>U<sub>C,max</sub> = U·Z<sub>RL</sub> / R = 120 × 100 / 60 = 200 V</b>!'
   ], {
     header: 'CĐ 403 · Bài 3 — Đỉnh Điện Áp Tụ Điện U(C)(Z(C)) Vượt Trên Điểm Cộng Hưởng (U = 120 V)',
     sliderLabel: 'Dung kháng Z(C)',
@@ -2480,7 +2480,7 @@
     '👣 <b>Bước 1/4:</b> Cùng dòng cảm ứng <code>I</code> chạy ngược chiều qua hai thanh tạo cặp nội lực trực đối <code>F<sub>t1</sub> = −F<sub>t2</sub></code> ⇒ <b>Động lượng bảo toàn</b>!',
     '🔎 <b>Bước 2/4:</b> Khi dòng cảm ứng tắt, hai thanh chuyển động cùng vận tốc khối tâm <code>V<sub>∞</sub> = (0.20×10)/(0.50) = 4.0 m/s</code>.',
     '📐 <b>Bước 3/4:</b> Tích phân phương trình chuyển động thanh 2: <code>m₂·dv₂ = B·L·dq ⇒ m₂V<sub>∞</sub> = B·L·|Δq|</code> (độc lập với <code>R₁, R₂</code>!).',
-    '🎯 <b>Bước 4/4:</b> Tổng điện lượng chạy qua mạch là <b>|Δq| = (0.30 × 4.0) / (2.0 × 0.50) = 1.2 C</b>!'
+    '🎯 <b>Bước 4/4:</b> Khi hai đường vận tốc trên đồ thị hội tụ về <code>V<sub>∞</sub> = 4.0 m/s</code> làm tắt dòng cảm ứng, định lý xung lượng – điện lượng chốt <b>|Δq| = m₂V<sub>∞</sub> / (BL) = 1.2 C</b>!'
   ], {
     header: 'CĐ 403 · Bài 4 — Hội Tụ Vận Tốc Hai Thanh Dẫn & Điện Lượng Tích Lũy (B·L = 1.0 T·m)',
     sliderLabel: 'Thời gian tương tác',
@@ -2549,8 +2549,8 @@
     '🖼️ <b>Bước 0/4:</b> Vật sáng và màn ảnh cố định cách nhau <code>D = 90 cm</code>; dịch thấu kính hội tụ tìm hai vị trí ảnh nét cách nhau <code>l = 30 cm</code>.',
     '👣 <b>Bước 1/4:</b> Theo tính thuận nghịch tia sáng, hai vị trí liên hợp đối xứng nhau qua trung điểm: <code>d₁ + d₁\' = D</code> và <code>d₁\' − d₁ = l</code>.',
     '🔎 <b>Bước 2/4:</b> Giải tổng – hiệu tìm ngay hai vị trí thấu kính tại <code>d₁ = (90 − 30)/2 = 30 cm</code> và <code>d₂ = 60 cm</code>!',
-    '📐 <b>Bước 3/4:</b> Công thức thực nghiệm Bessel <code>f = (D² − l²) / (4D)</code> (hoặc <code>d₁d₁\' / D</code>).',
-    '🎯 <b>Bước 4/4:</b> Tiêu cự thấu kính hội tụ là <b>f = (90² − 30²) / (4 × 90) = 20 cm</b>!'
+    '📐 <b>Bước 3/4:</b> Thay cặp vị trí đối xứng của thấu kính trên băng quang học vào hệ thức Gauss rút ra công thức thực nghiệm Bessel <code>f = (D² − l²) / (4D) = d₁d₁\' / D</code>.',
+    '🎯 <b>Bước 4/4:</b> Từ khoảng cách vật – màn <code>D = 90 cm</code> và độ dịch kính <code>l = 30 cm</code> hiển thị trên thước quang học, công thức Bessel chốt tiêu cự <b>f = (90² − 30²) / 360 = 20 cm</b>!'
   ], {
     header: 'CĐ 404 · Bài 1 — Băng Quang Học Bessel (Vật – Màn Cố Định D = 90 cm, Khoảng Dịch l = 30 cm)',
     sliderLabel: 'Vị trí kính d',
@@ -2618,10 +2618,10 @@
 
   registerVariant('404-2', 'Mô Hình Bất Biến Trung Bình Nhân Chiều Cao Hai Ảnh Liên Hợp Bessel', [
     '🖼️ <b>Bước 0/4:</b> Vật sáng ẩn có chiều cao <code>h</code> tạo hai ảnh thật rõ nét trên màn ở hai vị trí Bessel cao <code>h₁ = 16 mm</code> và <code>h₂ = 4 mm</code>.',
-    '👣 <b>Bước 1/4:</b> Ở vị trí 1 gần vật, ảnh được phóng đại với tỉ số <code>|k₁| = h₁ / h = d₁\' / d₁</code>.',
+    '👣 <b>Bước 1/4:</b> Quan sát cấu hình thấu kính ở vị trí 1 gần vật trên băng quang học: chùm tia hội tụ tạo ảnh thật lớn trên màn với độ phóng đại <code>|k₁| = h₁ / h = d₁\' / d₁</code>.',
     '🔎 <b>Bước 2/4:</b> Ở vị trí 2 gần màn, <code>d₂ = d₁\'</code> và <code>d₂\' = d₁</code> nên độ phóng đại nghịch đảo: <code>|k₂| = h₂ / h = d₁ / d₁\' = 1 / |k₁|</code>!',
-    '📐 <b>Bước 3/4:</b> Nhân hai độ phóng đại cho bất biến <code>(h₁ / h)·(h₂ / h) = 1 ⇒ h² = h₁·h₂</code>.',
-    '🎯 <b>Bước 4/4:</b> Chiều cao thực của vật là trung bình nhân <b>h = √(16 × 4) = 8 mm</b>!'
+    '📐 <b>Bước 3/4:</b> Đối chiếu hai ảnh thật cao <code>h₁ = 16 mm</code> và <code>h₂ = 4 mm</code> trên màn: nhân hai độ phóng đại liên hợp cho bất biến Abbe <code>(h₁ / h)·(h₂ / h) = 1 ⇒ h² = h₁·h₂</code>.',
+    '🎯 <b>Bước 4/4:</b> Khử hoàn toàn khoảng cách và tiêu cự nhờ tính đối xứng thuận nghịch trên sơ đồ tia sáng, trung bình nhân chốt chiều cao thật của vật <b>h = √(16 × 4) = 8 mm</b>!'
   ], {
     header: 'CĐ 404 · Bài 2 — Đối Chiếu Cặp Ảnh Liên Hợp Nghịch Đảo (h₁ = 16 mm & h₂ = 4 mm)',
     sliderLabel: 'Chuyển cấu hình kính',
@@ -2679,7 +2679,7 @@
     '👣 <b>Bước 1/4:</b> Sau kính hội tụ <code>O₁</code>, chùm tia hội tụ về tiêu điểm ảnh <code>F₁\'</code> nằm cách <code>O₁</code> đoạn <code>30 cm</code>.',
     '🔎 <b>Bước 2/4:</b> Để chùm ló khỏi kính phân kỳ <code>O₂</code> lại song song trục chính, <code>F₁\'</code> phải trùng tiêu điểm vật ảo <code>F₂</code> (tức <code>a = 30 − 10 = 20 cm</code>)!',
     '📐 <b>Bước 3/4:</b> Xét nón tia sáng hướng về đỉnh chung <code>F₁\' ≡ F₂</code>: tam giác đồng dạng cho <code>D₂ / D₁ = |f₂| / |f₁| = 10 / 30 = 1/3</code>.',
-    '🎯 <b>Bước 4/4:</b> Đường kính tiết diện chùm sáng laser ló ra là <b>D₂ = 24 / 3 = 8 mm</b>!'
+    '🎯 <b>Bước 4/4:</b> Khi khoảng cách hai kính đạt cấu hình vô tiêu <code>a = 20 cm</code> làm chùm laser ló ra song song trên hình, tỉ số tiêu cự chốt đường kính chùm ló <b>D₂ = 24 / 3 = 8 mm</b>!'
   ], {
     header: 'CĐ 404 · Bài 3 — Ống Thu Hẹp Chùm Laser Vô Tiêu Galileo (f₁ = +30 cm, f₂ = −10 cm)',
     sliderLabel: 'Khoảng cách hai kính a',
@@ -2740,11 +2740,11 @@
   });
 
   registerVariant('404-4', 'Mô Hình Phóng Đại Dọc Trục k² & Tốc Độ Ảnh Qua Thấu Kính Hội Tụ', [
-    '🖼️ <b>Bước 0/4:</b> Điểm sáng <code>S</code> tiến dọc trục chính về phía thấu kính hội tụ (tiêu cự <code>20 cm</code>) với tốc độ <code>5.0 cm/s</code> qua mốc <code>d = 30 cm</code>.',
+    '🖼️ <b>Bước 0/4:</b> Quan sát điểm sáng <code>S</code> tiến dọc trục chính về phía thấu kính hội tụ mỏng (tiêu cự <code>f = 0.20 m</code>) với tốc độ <code>v<sub>S</sub> = 5.0 cm/s</code> đi qua mốc <code>d = 30 cm</code>.',
     '👣 <b>Bước 1/4:</b> Tại <code>d = 30 cm</code>, ảnh thật <code>S\'</code> nằm tại <code>d\' = (30×20)/(30−20) = 60 cm</code> (độ phóng đại ngang <code>|k| = 2</code>).',
     '🔎 <b>Bước 2/4:</b> Đạo hàm theo thời gian <code>1/d + 1/d\' = 1/f</code> cho <code>−(1/d²)(dd/dt) − (1/d\'²)(dd\'/dt) = 0</code>!',
     '📐 <b>Bước 3/4:</b> Vận tốc dọc trục nhân với <b>bình phương</b> số phóng đại: <code>v<sub>S\'</sub> = (d\'/d)²·v<sub>S</sub> = k²·v<sub>S</sub> = 4·v<sub>S</sub></code>!',
-    '🎯 <b>Bước 4/4:</b> Tốc độ tức thời của ảnh tại thời điểm xét là <b>v<sub>S\'</sub> = 4 × 5.0 = 20 cm/s</b>!'
+    '🎯 <b>Bước 4/4:</b> So sánh độ dài vectơ vận tốc ảnh <code>v<sub>S\'</sub></code> gấp <code>k² = 4</code> lần vectơ <code>v<sub>S</sub></code> tại mốc <code>d = 30 cm</code> trên trục chính chốt tốc độ ảnh <b>v<sub>S\'</sub> = 4 × 5.0 = 20 cm/s</b>!'
   ], {
     header: 'CĐ 404 · Bài 4 — Quy Luật Vận Tốc Dọc Trục v(S)\' = k²·v(S) (f = 20 cm, v(S) = 5 cm/s)',
     sliderLabel: 'Vị trí điểm sáng d',
@@ -2814,8 +2814,8 @@
     '🖼️ <b>Bước 0/4:</b> Khảo sát tế bào quang điện với hai điểm đo chuẩn: <code>λ₁ = 496 nm → U<sub>h1</sub> = 0.50 V</code> và <code>λ₂ = 310 nm → U<sub>h2</sub> = 2.00 V</code>.',
     '👣 <b>Bước 1/4:</b> Trên mặt phẳng <code>U<sub>h</sub></code> theo nghịch đảo bước sóng <code>X = 1/λ</code>, hệ thức Einstein <code>eU<sub>h</sub> = hc(1/λ − 1/λ₀)</code> là đường thẳng!',
     '🔎 <b>Bước 2/4:</b> Lập tỉ số <code>U<sub>h2</sub> / U<sub>h1</sub> = 2.00 / 0.50 = 4</code> khử sạch hằng số <code>hc / e</code> không cần làm tròn!',
-    '📐 <b>Bước 3/4:</b> Giải <code>1/310 − 1/λ₀ = 4·(1/496 − 1/λ₀) ⇒ 3/λ₀ = 2.5/310 − 1/310 = 1.5/310</code>.',
-    '🎯 <b>Bước 4/4:</b> Giới hạn quang điện của catốt là <b>λ₀ = 620 nm</b> (công thoát <code>A = 2.00 eV</code>)!'
+    '📐 <b>Bước 3/4:</b> Ngoại suy đường thẳng Millikan – Einstein cắt trục hoành <code>U<sub>h</sub> = 0</code>: giải <code>1/310 − 1/λ₀ = 4·(1/496 − 1/λ₀) ⇒ 3/λ₀ = 1.5/310</code> tìm giao điểm ngưỡng.',
+    '🎯 <b>Bước 4/4:</b> Giao điểm cắt trục hoành <code>1/λ₀</code> trên đồ thị tuyến tính quang điện xác định chính xác giới hạn quang điện của catốt là <b>λ₀ = 620 nm</b> (công thoát <code>A = 2.00 eV</code>)!'
   ], {
     header: 'CĐ 405 · Bài 1 — Đường Thẳng Điện Thế Hãm Quang Điện Uₕ Theo 1/λ (Millikan – Einstein)',
     sliderLabel: 'Bước sóng chiếu λ',
@@ -2867,10 +2867,10 @@
 
   registerVariant('405-2', 'Mô Hình Thang Mức Năng Lượng Nguyên Tử Bohr & Các Vạch Phát Xạ Hydro', [
     '🖼️ <b>Bước 0/4:</b> Đám khí nguyên tử Hydro ở trạng thái cơ bản <code>E₁ = −13.6 eV</code> hấp thụ phôtôn <code>ε = 12.75 eV</code>.',
-    '👣 <b>Bước 1/4:</b> Năng lượng mức kích thích là <code>E<sub>n</sub> = −13.6 + 12.75 = −0.85 eV</code>.',
+    '👣 <b>Bước 1/4:</b> Theo mũi tên hấp thụ phôtôn hướng lên từ vạch đáy <code>E₁ = −13.6 eV</code> trên giản đồ mức Bohr, năng lượng trạng thái kích thích đạt <code>E<sub>n</sub> = −13.6 + 12.75 = −0.85 eV</code>.',
     '🔎 <b>Bước 2/4:</b> Từ <code>−13.6 / n² = −0.85 ⇒ n² = 16</code> xác định nguyên tử nhảy lên quỹ đạo dừng <code>n = 4</code> (mức <code>N</code>)!',
     '📐 <b>Bước 3/4:</b> Trong một <b>đám khí</b> gồm vô số nguyên tử ở mức <code>n = 4</code>, mọi cặp chuyển mức <code>j → i</code> (<code>1 ≤ i &lt; j ≤ 4</code>) đều xảy ra.',
-    '🎯 <b>Bước 4/4:</b> Số vạch quang phổ phát xạ tối đa của đám khí là <b>N<sub>max</sub> = 4×3 / 2 = 6 vạch</b>!'
+    '🎯 <b>Bước 4/4:</b> Đếm tổng hợp cả 3 dãy mũi tên chuyển mức (3 Lyman + 2 Balmer + 1 Paschen) trên thang năng lượng Bohr chốt số vạch phát xạ tối đa <b>N<sub>max</sub> = 4×3 / 2 = 6 vạch</b>!'
   ], {
     header: 'CĐ 405 · Bài 2 — Sơ Đồ Chuyển Mức Lượng Tử Bohr Của Đám Khí Hydro (ε = 12.75 eV)',
     sliderLabel: 'Nhóm vạch quan sát',
@@ -2918,8 +2918,8 @@
     '🖼️ <b>Bước 0/4:</b> Hạt <code>α (4u, K<sub>α</sub> = 6.00 MeV)</code> bắn vào bia <code>¹⁴N (14u)</code> đứng yên sinh ra <code>p (1u)</code> bay vuông góc và <code>¹⁷O (17u)</code>.',
     '👣 <b>Bước 1/4:</b> Phản ứng <b>thu năng lượng</b> <code>ΔE = 1.20 MeV</code> nên tổng động năng sau phản ứng là <code>K<sub>p</sub> + K<sub>O</sub> = 6.00 − 1.20 = 4.80 MeV</code>!',
     '🔎 <b>Bước 2/4:</b> Vì <code>p<sub>p</sub> ⊥ p<sub>α</sub></code> và <code>p<sub>O</sub> = p<sub>α</sub> − p<sub>p</sub></code>, cạnh huyền tam giác vuông động lượng là <code>p<sub>O</sub></code>: <code>p<sub>O</sub>² = p<sub>α</sub>² + p<sub>p</sub>²</code>!',
-    '📐 <b>Bước 3/4:</b> Thay <code>p² = 2mK</code>: <code>17K<sub>O</sub> = 4K<sub>α</sub> + K<sub>p</sub> ⇒ 17(4.80 − K<sub>p</sub>) = 24.0 + K<sub>p</sub></code>.',
-    '🎯 <b>Bước 4/4:</b> Từ <code>18K<sub>p</sub> = 57.6</code> suy ra động năng hạt prôtôn là <b>K<sub>p</sub> = 3.2 MeV</b>!'
+    '📐 <b>Bước 3/4:</b> Thay liên hệ phi tương đối tính <code>p² = 2mK</code> vào tam giác vuông động lượng trên hình: <code>17K<sub>O</sub> = 4K<sub>α</sub> + K<sub>p</sub> ⇒ 17(4.80 − K<sub>p</sub>) = 24.0 + K<sub>p</sub></code>.',
+    '🎯 <b>Bước 4/4:</b> Khi vectơ động lượng hạt prôtôn vuông góc <code>θ<sub>p</sub> = 90°</code> với chùm hạt <code>α</code> tới trên sơ đồ va chạm, phương trình <code>18K<sub>p</sub> = 57.6</code> chốt động năng <b>K<sub>p</sub> = 3.2 MeV</b>!'
   ], {
     header: 'CĐ 405 · Bài 3 — Phản Ứng Hạt Nhân Thu Năng Lượng α + ¹⁴N → p + ¹⁷O (pₚ ⊥ p(α))',
     sliderLabel: 'Góc bay prôtôn θₚ',
@@ -2969,10 +2969,10 @@
 
   registerVariant('405-4', 'Mô Hình Tán Xạ Ngược Compton Tương Đối Tính & Bờ Động Năng Cực Đại', [
     '🖼️ <b>Bước 0/4:</b> Phôtôn tia gamma <code>ε₀ = 510 keV</code> tán xạ Compton lên êlectron tự do đứng yên (<code>m<sub>e</sub>c² = 510 keV</code>).',
-    '👣 <b>Bước 1/4:</b> Hệ thức Compton theo năng lượng: <code>1/ε\' − 1/ε₀ = (1 − cos θ) / (m<sub>e</sub>c²)</code>.',
+    '👣 <b>Bước 1/4:</b> Quan sát sơ đồ va chạm phôtôn – êlectron tương đối tính: chia công thức dịch bước sóng cho <code>hc</code> thu được hệ thức nghịch đảo năng lượng <code>1/ε\' − 1/ε₀ = (1 − cos θ) / (m<sub>e</sub>c²)</code>.',
     '🔎 <b>Bước 2/4:</b> Động năng êlectron <code>K<sub>e</sub> = ε₀ − ε\'</code> đạt cực đại khi phôtôn bị bật ngược trực diện <code>θ = 180°</code> (<code>1 − cos 180° = 2</code>)!',
-    '📐 <b>Bước 3/4:</b> Tại <code>θ = 180°</code>: <code>1/ε\' = 1/510 + 2/510 = 3/510 ⇒ ε\' = 170 keV</code>.',
-    '🎯 <b>Bước 4/4:</b> Bờ Compton cực đại của êlectron giật lùi là <b>K<sub>e,max</sub> = 510 − 170 = 340 keV</b>!'
+    '📐 <b>Bước 3/4:</b> Đưa góc tán xạ phôtôn về hướng bật ngược <code>θ = 180°</code> trên đồ thị phổ: <code>1/ε\' = 1/510 + 2/510 = 3/510</code> làm năng lượng phôtôn tán xạ giảm chạm đáy <code>ε\' = 170 keV</code>.',
+    '🎯 <b>Bước 4/4:</b> Vạch mép phải cao nhất (bờ Compton) trên phổ động năng êlectron giật lùi xác nhận giá trị cực đại <b>K<sub>e,max</sub> = ε₀ − ε\'<sub>min</sub> = 510 − 170 = 340 keV</b>!'
   ], {
     header: 'CĐ 405 · Bài 4 — Tán Xạ Compton Tương Đối Tính (ε₀ = mₑ·c² = 510 keV, θ → 180°)',
     sliderLabel: 'Góc tán xạ phôtôn θ',
@@ -3035,10 +3035,10 @@
      ======================================================================== */
   registerPrimary('phys_406_iphoexp', [
     '🖼️ <b>Bước 0/4:</b> Cầu lửa sóng xung kích G.I. Taylor <code>R = C·E<sup>α</sup>·ρ₀<sup>β</sup>·t<sup>γ</sup></code>: chuẩn <code>(E₁, 1.0 ms → 10 cm)</code>, thử <code>(243E₁, 32.0 ms)</code>.',
-    '👣 <b>Bước 1/4:</b> Phân tích thứ nguyên <code>[R] = L</code>, <code>[E] = ML²T⁻²</code>, <code>[ρ₀] = ML⁻³</code>, <code>[t] = T</code>.',
+    '👣 <b>Bước 1/4:</b> Đối chiếu bảng ma trận thứ nguyên bên phải mặt cầu xung kích Taylor trên hình: biểu diễn <code>[R] = L</code>, <code>[E] = M·L²·T⁻²</code>, <code>[ρ₀] = M·L⁻³</code> và <code>[t] = T</code> qua cơ sở <code>(M, L, T)</code>.',
     '🔎 <b>Bước 2/4:</b> Cân bằng mũ <code>M, L, T</code>: <code>α + β = 0</code>, <code>2α − 3β = 1</code>, <code>−2α + γ = 0</code> ⇒ <code>α = 1/5, β = −1/5, γ = 2/5</code>!',
     '📐 <b>Bước 3/4:</b> Quy luật đồng dạng <code>R₂ / R₁ = (E₂ / E₁)<sup>1/5</sup> · (t₂ / t₁)<sup>2/5</sup> = 243<sup>1/5</sup> × 32<sup>2/5</sup> = 3 × 4 = 12</code>.',
-    '🎯 <b>Bước 4/4:</b> Bán kính mặt cầu lửa ở thí nghiệm thứ hai là <b>R₂ = 12 × 10 = 120 cm</b>!'
+    '🎯 <b>Bước 4/4:</b> Quan sát vòm cầu lửa thứ hai nở rộng gấp <code>3 × 4 = 12</code> lần vòm chuẩn trên hình vẽ theo luật đồng dạng Taylor chốt bán kính <b>R₂ = 12 × 10 = 120 cm</b>!'
   ], {
     header: 'CĐ 406 · Bài 1 — Định Lý Thứ Nguyên Buckingham Π Cho Cầu Lửa Sóng Xung Kích G.I. Taylor',
     sliderLabel: 'Thời điểm chụp t₂',
@@ -3089,7 +3089,7 @@
     '👣 <b>Bước 1/4:</b> Suất căng bề mặt là lực trên chiều dài nên <code>[σ] = (MLT⁻²)/L = MT⁻²</code> (không chứa <code>L</code>!).',
     '🔎 <b>Bước 2/4:</b> Cân bằng <code>[ω] = T⁻¹</code> với <code>[ρ] = ML⁻³, [k] = L⁻¹</code> cho <code>a = 1/2, b = −1/2, c = 3/2</code> (<code>ω ∝ √(σk³/ρ)</code>).',
     '📐 <b>Bước 3/4:</b> Tốc độ truyền pha <code>v<sub>p</sub> = ω / k = C·√(σk / ρ) ∝ 1 / √λ</code> (bước sóng càng ngắn chạy càng nhanh!).',
-    '🎯 <b>Bước 4/4:</b> Khi bước sóng <code>λ</code> giảm <code>9</code> lần, tốc độ pha tăng gấp <b>√9 = 3 lần</b>!'
+    '🎯 <b>Bước 4/4:</b> Quan sát gợn sóng mao dẫn nén dày gấp 9 lần trên mặt thoáng chất lỏng: theo quy luật tán sắc dị thường <code>v<sub>p</sub> ∝ 1/√λ</code>, tốc độ truyền pha tăng gấp <b>√9 = 3 lần</b>!'
   ], {
     header: 'CĐ 406 · Bài 2 — Hệ Thức Tán Sắc Sóng Mao Dẫn ω ∝ √(σ·k³/ρ) & Tốc Độ Pha vₚ = ω/k',
     sliderLabel: 'Hệ số nén bước sóng λ₁/λ₂',
@@ -3146,7 +3146,7 @@
     '👣 <b>Bước 1/4:</b> Quy luật lũy thừa <code>P = A·R<sup>n</sup></code> biến thành đường thẳng <code>Y = ln A + n·X</code> trên mặt phẳng Log–Log.',
     '🔎 <b>Bước 2/4:</b> Độ dốc đường thẳng cho bậc thực nghiệm <code>n = (5.00 − (−1.40)) / (3.50 − 1.50) = 6.40 / 2.00 = 3.20</code>!',
     '📐 <b>Bước 3/4:</b> Kết hợp bức xạ Stefan–Boltzmann <code>P ∝ T⁴</code> và điện trở <code>R ∝ T<sup>β</sup></code> suy ra <code>P ∝ T<sup>β·n</sup> ⇒ β·n = 4</code>.',
-    '🎯 <b>Bước 4/4:</b> Số mũ phụ thuộc nhiệt độ của Vonfram là <b>β = 4 / 3.20 = 1.25</b>!'
+    '🎯 <b>Bước 4/4:</b> Từ hệ số góc <code>n = 3.20</code> của đường thẳng hồi quy qua hai điểm chuẩn trên mặt phẳng Log–Log <code>ln P – ln R</code>, tỉ số <code>β = 4 / n</code> chốt số mũ Vonfram <b>β = 1.25</b>!'
   ], {
     header: 'CĐ 406 · Bài 3 — Đồ Thị Log–Log ln(P) Theo ln(R) Đo Số Mũ Điện Trở Vonfram β (IPhO)',
     sliderLabel: 'Điểm đo X = ln(R)',
@@ -3200,7 +3200,7 @@
     '👣 <b>Bước 1/4:</b> Quy luật hàm mũ <code>U(t) = U₀·e<sup>−t/τ</sup></code> lấy lôgarit tự nhiên thành đường thẳng <code>Y = ln U₀ − (1/τ)·t</code>!',
     '🔎 <b>Bước 2/4:</b> Độ dốc âm trên đồ thị bán lôgarit: <code>−1/τ = (1.10 − 2.10) / (60 − 10) = −0.020 s⁻¹</code>.',
     '📐 <b>Bước 3/4:</b> Hằng số thời gian phóng điện của mạch là <code>τ = R<sub>V</sub>·C = 50 s</code> (với <code>R<sub>V</sub> = 2.50 × 10⁵ Ω</code>).',
-    '🎯 <b>Bước 4/4:</b> Điện dung của siêu tụ trong hộp đen là <b>C = 50 / (2.5×10⁵) = 200 μF</b>!'
+    '🎯 <b>Bước 4/4:</b> Từ độ dốc đường bán lôgarit <code>ln U(t)</code> suy ra hằng số thời gian <code>τ = 50 s</code>, chia cho điện trở vôn kế <code>R<sub>V</sub> = 250 kΩ</code> chốt điện dung hộp đen <b>C = 200 μF</b>!'
   ], {
     header: 'CĐ 406 · Bài 4 — Đồ Thị Bán Lôgarit ln(U) Theo Thời Gian t (Rᵥ = 250 kΩ)',
     sliderLabel: 'Thời điểm đo t',
@@ -3402,7 +3402,7 @@
   registerVariant('307-3', 'Mô Hình Vòng Quay Dây Thẳng Đứng & Hiệu Lực Căng Bất Biến T(đáy) − T(đỉnh) = 6mg', [
     '🖼️ <b>Bước 0/4:</b> Quả cầu <code>m = 0.50 kg</code> buộc đầu sợi dây mảnh không dãn <code>ℓ = 0.80 m</code> quay tròn trong mặt phẳng thẳng đứng quanh tâm <code>O</code> (<code>g = 10 m/s²</code>).',
     '👣 <b>Bước 1/4:</b> Sợi dây dễ bị chùng nhất tại đỉnh cao nhất <code>B</code>; điều kiện dây căng khắp vòng tròn là <code>T<sub>đỉnh</sub> = m·v<sub>B</sub>²/ℓ − mg ≥ 0</code>!',
-    '🔎 <b>Bước 2/4:</b> Bảo toàn cơ năng giữa đáy <code>A</code> và đỉnh <code>B</code> (chênh độ cao <code>2ℓ</code>) cho <code>v<sub>A</sub>² = v<sub>B</sub>² + 4gℓ</code>.',
+    '🔎 <b>Bước 2/4:</b> Đối chiếu quỹ đạo tròn thẳng đứng từ đáy <code>A</code> lên đỉnh cao nhất <code>B</code> (chênh độ cao <code>2ℓ</code>): bảo toàn cơ năng cho hệ thức <code>v<sub>A</sub>² = v<sub>B</sub>² + 4gℓ</code>.',
     '📐 <b>Bước 3/4:</b> Trừ hai phương trình hướng tâm cho bất biến hình học: <code>T<sub>đáy</sub> − T<sub>đỉnh</sub> = 2mg + m(4gℓ)/ℓ = 6mg</code> (độc lập với <code>ℓ</code>!).',
     '🎯 <b>Bước 4/4:</b> Ứng với ngưỡng tới hạn <code>T<sub>đỉnh,min</sub> = 0</code>, lực căng tối thiểu ở đáy là <b>T<sub>đáy,min</sub> = 6 × 0.50 × 10 = 30 N</b>!'
   ], {
@@ -3618,7 +3618,7 @@
     '👣 <b>Bước 1/4:</b> Từ trường trong hai hộp D chỉ uốn cong quỹ đạo (không sinh công); proton chỉ tăng tốc mỗi khi bay vượt qua khe điện trường!',
     '🔎 <b>Bước 2/4:</b> Trong <b>1 vòng quay hoàn chỉnh</b> (2 nửa vòng tròn), proton bay qua khe gia tốc đúng <b>2 lần</b> nên nhận <code>ΔK₁ = 2·e·U₀ = 50.0 keV</code>!',
     '📐 <b>Bước 3/4:</b> Đổi động năng mục tiêu sang cùng đơn vị: <code>K<sub>max</sub> = 4.00 MeV = 4000 keV</code>; bán kính xoắn ốc mở rộng theo <code>R ∝ √n</code>.',
-    '🎯 <b>Bước 4/4:</b> Tổng số vòng quay hoàn chỉnh cần thiết là <b>N = 4000 / 50.0 = 80 vòng</b>!'
+    '🎯 <b>Bước 4/4:</b> Theo quỹ đạo xoắn ốc mở rộng ra mép ngoài hộp chữ D với bậc tăng <code>50.0 keV/vòng</code>, tổng số vòng quay để proton đạt <code>4000 keV</code> là <b>N = 4000 / 50.0 = 80 vòng</b>!'
   ], {
     header: 'CĐ 308 · Bài 2 — Quỹ Đạo Xoắn Ốc Cyclotron Lawrence (U₀ = 25.0 kV, Kₘₐₓ = 4.00 MeV)',
     sliderLabel: 'Số vòng gia tốc n',
@@ -3696,7 +3696,7 @@
   registerVariant('308-3', 'Mô Hình Phối Cảnh 3D Quỹ Đạo Đinh Ốc (Helix) Của Electron Trong Từ Trường', [
     '🖼️ <b>Bước 0/4:</b> Electron (<code>e/m = 1.76×10¹¹ C/kg</code>) bay vào từ trường đều <code>B = 2.50×10⁻³ T</code> với <code>v = 3.52×10⁷ m/s</code> hợp góc <code>α = 30°</code> với <code>B</code>.',
     '👣 <b>Bước 1/4:</b> Phân tích vận tốc thành <code>v<sub>∥</sub> = v·cos α</code> dọc theo <code>B</code> (trôi thẳng đều) và <code>v<sub>⊥</sub> = v·sin α</code> vuông góc với <code>B</code> (quay tròn đều)!',
-    '🔎 <b>Bước 2/4:</b> Chỉ thành phần vuông góc <code>v<sub>⊥</sub></code> sinh lực Lorentz hướng tâm: <code>e·v<sub>⊥</sub>·B = m·v<sub>⊥</sub>² / R</code>.',
+    '🔎 <b>Bước 2/4:</b> Quan sát hình chiếu mặt cắt tròn trên ống trụ xoắn ốc 3D: chỉ thành phần vuông góc <code>v<sub>⊥</sub> = v·sin α</code> sinh lực Lorentz hướng tâm <code>e·v<sub>⊥</sub>·B = m·v<sub>⊥</sub>² / R</code>.',
     '📐 <b>Bước 3/4:</b> Bán kính mặt trụ đinh ốc là <code>R = (v·sin α) / [(e/m)·B]</code> với <code>v / [(e/m)·B] = 0.080 m = 8.0 cm</code>.',
     '🎯 <b>Bước 4/4:</b> Với góc bắn <code>α = 30°</code> (<code>sin 30° = 0.50</code>), bán kính hình trụ xoắn ốc là <b>R = 8.0 × 0.50 = 4.0 cm</b>!'
   ], {
@@ -3979,7 +3979,7 @@
     '👣 <b>Bước 1/4:</b> Bài toán phụ 1 — Bơm dòng <code>I</code> vào nút <code>A</code> (thu ở <code>∞</code>): do đối xứng quay bậc 4, dòng chia đều <code>4</code> hướng nên cạnh <code>AB</code> nhận <code>I₁ = I / 4</code>!',
     '🔎 <b>Bước 2/4:</b> Bài toán phụ 2 — Hút dòng <code>I</code> ra khỏi nút <code>B</code> (cấp từ <code>∞</code>): do đối xứng bậc 4 quanh <code>B</code>, mỗi cạnh đổ vào <code>B</code> dòng <code>I/4</code> nên <code>AB</code> nhận thêm <code>I₂ = I / 4</code>!',
     '📐 <b>Bước 3/4:</b> Chồng chất hai trạng thái (dòng ở <code>∞</code> tự triệt tiêu!): dòng thực qua cạnh <code>AB</code> là <code>I<sub>AB</sub> = I/4 + I/4 = I/2</code> ⇒ <code>U<sub>AB</sub> = (I/2)·R</code>.',
-    '🎯 <b>Bước 4/4:</b> Điện trở tương đương giữa hai nút kề nhau là <b>R<sub>eq</sub> = U<sub>AB</sub> / I = R / 2 = 9.0 Ω</b>!'
+    '🎯 <b>Bước 4/4:</b> Ở chế độ chồng chất 3 trên lưới vuông vô hạn, dòng hợp thành <code>I / 2</code> qua cạnh <code>AB</code> chốt điện trở tương đương giữa hai nút kề là <b>R<sub>eq</sub> = R / 2 = 9.0 Ω</b>!'
   ], {
     header: 'CĐ 407 · Bài 3 — Nguyên Lý Chồng Chất Dòng Điện Trên Lưới Ô Vuông Vô Hạn (R = 18.0 Ω)',
     sliderLabel: 'Chế độ chồng chất',
@@ -4051,7 +4051,7 @@
     '👣 <b>Bước 1/4:</b> Khi <code>I(t₁) = I₀ / 2</code> (tại <code>t₁ = R·C·ln 2</code>), sụt áp trên <code>R</code> còn <code>ℰ/2 = 50 V</code> nên điện áp trên tụ vừa đúng bằng <code>u<sub>C</sub>(t₁) = ℰ/2 = 50 V</code>!',
     '🔎 <b>Bước 2/4:</b> Điện tích tụ đã nhận là <code>q₁ = C·ℰ/2</code> ⇒ Nguồn đã thực hiện công <code>A<sub>nguồn</sub> = ℰ·q₁ = ½Cℰ² = 400 mJ</code>.',
     '📐 <b>Bước 3/4:</b> Năng lượng điện trường tích trong tụ lúc đó mới chỉ đạt <code>W<sub>C</sub> = ½C(ℰ/2)² = ⅛Cℰ² = 100 mJ</code> (tỉ lệ <code>A<sub>ng</sub> : W<sub>C</sub> : Q = 4 : 1 : 3</code>!).',
-    '🎯 <b>Bước 4/4:</b> Nhiệt lượng Joule–Lenz tỏa ra trên <code>R</code> từ <code>0</code> đến <code>t₁</code> là <b>Q = 400 − 100 = 300 mJ</b>!'
+    '🎯 <b>Bước 4/4:</b> Đối chiếu ba cột năng lượng tỉ lệ <code>4 : 1 : 3</code> tại mốc <code>t₁ = τ·ln 2</code> trên đồ thị quá độ RC chốt nhiệt lượng tỏa ra trên điện trở <b>Q = 400 − 100 = 300 mJ</b>!'
   ], {
     header: 'CĐ 407 · Bài 4 — Quá Độ Nạp Tụ RC (C = 80 μF, R = 500 Ω, ℰ = 100 V) Tới Lúc I(t₁) = I₀/2',
     sliderLabel: 'Thời điểm chuẩn t/τ',
@@ -4271,7 +4271,7 @@
     '👣 <b>Bước 1/4:</b> Photon truyền một phần năng lượng và động lượng làm electron giật lùi, nên photon tán xạ giảm tần số và <b>tăng bước sóng</b> (<code>λ\' &gt; λ₀</code>)!',
     '🔎 <b>Bước 2/4:</b> Bảo toàn năng lượng và động lượng tương đối tính dẫn tới công thức Arthur Compton: <code>Δλ = λ\' − λ₀ = λ<sub>C</sub>·(1 − cos θ)</code>.',
     '📐 <b>Bước 3/4:</b> Ở va chạm trực diện bật ngược <code>θ = 180°</code>, thừa số góc đạt đỉnh <code>1 − cos 180° = 1 − (−1) = 2</code> ⇒ <code>Δλ<sub>max</sub> = 2·λ<sub>C</sub> = 4.86 pm</code>!',
-    '🎯 <b>Bước 4/4:</b> Bước sóng tia X sau tán xạ ngược là <b>λ\' = 10.00 + 4.86 = 14.86 pm</b>!'
+    '🎯 <b>Bước 4/4:</b> So sánh bó sóng tia X bật ngược giãn dài thêm <code>2λ<sub>C</sub> = 4.86 pm</code> so với bó sóng tới trên hình chốt bước sóng tán xạ ngược <b>λ\' = 10.00 + 4.86 = 14.86 pm</b>!'
   ], {
     header: 'CĐ 408 · Bài 3 — Giãn Bước Sóng Bó Sóng Tia X Tán Xạ Ngược Compton (λ₀ = 10.00 pm, λ(C) = 2.43 pm)',
     sliderLabel: 'Góc tán xạ tia X θ',
@@ -4408,4 +4408,55 @@
       return { svg, banner: banners[st], readout: ro };
     }
   });
+  /* ========================================================================
+     HƯỚNG DẪN TƯƠNG TÁC THANH TRƯỢT CHO 48 BIẾN THỂ CẤP 3 & 4 (ANTI-SPOILER)
+     ======================================================================== */
+  window.VARIANT_STAGE_CAPTIONS['301-2'].guide = 'Kéo thanh trượt tiến độ trượt xuống để quan sát vật nhỏ lao xuống rãnh cong sang phải đồng thời đẩy chiếc nêm tự do giật lùi sang trái theo định luật bảo toàn động lượng ngang.';
+  window.VARIANT_STAGE_CAPTIONS['301-3'].guide = 'Kéo thanh trượt pha tương tác lò xo giữa hai xe trên ray nhẵn để bắt đúng thời điểm hai xe đạt cùng vận tốc khối tâm làm độ nén và thế năng đàn hồi đạt cực đại.';
+  window.VARIANT_STAGE_CAPTIONS['301-4'].guide = 'Kéo thanh trượt góc văng dây <code>θ</code> của con lắc thử đạn treo dưới xe goòng tự do để tách bạch giai đoạn va chạm mềm tức thời với giai đoạn cả hệ cùng trôi ngang.';
+  window.VARIANT_STAGE_CAPTIONS['302-2'].guide = 'Kéo thanh trượt tỉ số thể tích <code>x = V/V₀</code> dọc đoạn biến đổi thẳng giảm áp trên giản đồ <code>p–V</code> để tìm tiếp điểm nơi đoạn thẳng chạm đường hypebol đẳng nhiệt cao nhất.';
+  window.VARIANT_STAGE_CAPTIONS['302-3'].guide = 'Kéo thanh trượt hoành độ thể tích <code>x = V/V₀</code> dọc đoạn thẳng <code>AB</code> trên mặt phẳng <code>p–V</code> để phát hiện điểm tới hạn đổi dấu truyền nhiệt từ miền thu nhiệt sang miền tỏa nhiệt.';
+  window.VARIANT_STAGE_CAPTIONS['302-4'].guide = 'Kéo thanh trượt tăng nhiệt độ khí <code>T</code> dưới pít-tông gắn lò xo trong chân không để quan sát áp suất tăng tỉ lệ bậc nhất với thể tích dọc tia thẳng qua gốc tọa độ.';
+  window.VARIANT_STAGE_CAPTIONS['303-2'].guide = 'Kéo thanh trượt thay đổi giá trị điện trở nhánh cầu giữa <code>R₅</code> để quan sát sự phân bố lại điện thế đối xứng tâm tại hai nút <code>M, N</code> và chiều dòng điện chạy qua cầu.';
+  window.VARIANT_STAGE_CAPTIONS['303-3'].guide = 'Kéo thanh trượt trạng thái đóng khóa <code>K</code> giữa nhánh tụ điện và nhánh điện trở để theo dõi sự dịch chuyển điện tích vào đảo cô lập <code>M</code> khi thế nút bị ghim bởi cầu phân áp.';
+  window.VARIANT_STAGE_CAPTIONS['303-4'].guide = 'Kéo thanh trượt thời gian chuẩn hóa <code>t/τ</code> sau khi gạt cầu dao đảo ngược cực nguồn để quan sát điện tích bản tụ đổi dấu từ <code>−CE</code> sang <code>+CE</code> và nhiệt lượng tích lũy trên điện trở.';
+  window.VARIANT_STAGE_CAPTIONS['304-2'].guide = 'Kéo thanh trượt bước sóng ánh sáng đơn sắc <code>λ</code> trong thí nghiệm khe Young để quan sát khoảng vân giãn nở đồng bộ và định vị khoảng cách giữa vân sáng – vân tối nằm khác phía tâm.';
+  window.VARIANT_STAGE_CAPTIONS['304-3'].guide = 'Kéo thanh trượt tăng bề dày <code>e</code> của bản thủy tinh mỏng đặt sau khe <code>S₁</code> để quan sát toàn bộ hệ vân giao thoa dịch chuyển về phía khe có bản mỏng do trễ quang lộ.';
+  window.VARIANT_STAGE_CAPTIONS['304-4'].guide = 'Kéo thanh trượt dịch chuyển vạch dò tọa độ <code>x</code> trên màn giao thoa ánh sáng trắng để đếm số dải quang phổ cầu vồng bậc cao chồng lấn cho vân sáng trùng nhau tại một điểm.';
+  window.VARIANT_STAGE_CAPTIONS['305-2'].guide = 'Kéo thanh trượt tăng dần biên độ dao động thử <code>A</code> của hệ đĩa lò xo thẳng đứng để quan sát mũi tên phản lực tiếp xúc ở vị trí biên trên giảm dần tới ngưỡng sắp tách rời.';
+  window.VARIANT_STAGE_CAPTIONS['305-3'].guide = 'Kéo thanh trượt chọn bậc họa âm lẻ <code>(2k − 1)</code> trên sợi dây một đầu ngàm cố định – một đầu vòng nhẫn tự do để quan sát cấu trúc nút – bụng và khoảng cách tần số cộng hưởng.';
+  window.VARIANT_STAGE_CAPTIONS['305-4'].guide = 'Kéo thanh trượt qua giai đoạn rơi tự do và va chạm mềm dính vào đĩa lò xo để quan sát vị trí cân bằng mới dịch xuống dưới tạo tam giác vuông pha xác định biên độ mới.';
+  window.VARIANT_STAGE_CAPTIONS['306-2'].guide = 'Kéo thanh trượt chiều dài dây treo <code>L</code> về phía ngoại suy âm trên đồ thị hồi quy tuyến tính <code>T²(L)</code> để đọc bán kính quả cầu từ giao điểm cắt trục hoành mà không cần biết <code>g</code>.';
+  window.VARIANT_STAGE_CAPTIONS['306-3'].guide = 'Kéo thanh trượt thay đổi số chu kỳ đếm gộp <code>N</code> khi bấm giây con lắc đơn để quan sát thanh sai số tỉ đối thời gian co nhỏ lại trong ngân sách truyền sai số <code>δg = δL + 2δT</code>.';
+  window.VARIANT_STAGE_CAPTIONS['306-4'].guide = 'Kéo thanh trượt đếm từng chu kỳ chuẩn <code>n</code> của hệ hai con lắc đặt song song để quan sát độ lệch pha tích lũy dần tới khoảnh khắc hai dây treo trùng phùng cùng chiều trở lại.';
+  window.VARIANT_STAGE_CAPTIONS['307-2'].guide = 'Kéo thanh trượt thay đổi góc ném <code>α</code> tại chân sườn đồi nghiêng để quan sát quỹ đạo parabol chạm đường bao parabol an toàn khi hướng ném đi theo tia phân giác tối ưu.';
+  window.VARIANT_STAGE_CAPTIONS['307-3'].guide = 'Kéo thanh trượt hệ số tốc độ tại đáy vòng tròn thẳng đứng để kiểm tra lực căng dây ở đỉnh cao nhất và nghiệm lại hiệu số bất biến <code>T<sub>đáy</sub> − T<sub>đỉnh</sub> = 6mg</code>.';
+  window.VARIANT_STAGE_CAPTIONS['307-4'].guide = 'Kéo thanh trượt gia tốc ngang <code>a</code> của toa tàu để quan sát vectơ trọng trường biểu kiến nghiêng về sau đẩy quả bóng khí heli nhẹ hơn không khí chúi nghiêng về phía trước.';
+  window.VARIANT_STAGE_CAPTIONS['308-2'].guide = 'Kéo thanh trượt số vòng gia tốc <code>n</code> trong máy Cyclotron hai cực chữ D để quan sát bán kính quỹ đạo mở rộng theo <code>√n</code> và bậc thang động năng tăng thêm hai lần mỗi vòng.';
+  window.VARIANT_STAGE_CAPTIONS['308-3'].guide = 'Kéo thanh trượt góc bắn <code>α</code> của electron hợp với đường sức từ trường để quan sát sự phân tách vận tốc thành chuyển động quay tròn vuông góc và bước trượt dọc trục xoắn đinh ốc 3D.';
+  window.VARIANT_STAGE_CAPTIONS['308-4'].guide = 'Kéo thanh trượt cường độ dòng nuôi <code>I</code> chạy dọc bản bán dẫn Hall để quan sát sự tích tụ điện tích hai mép bên thiết lập điện trường ngang cân bằng với lực từ Lorentz.';
+  window.VARIANT_STAGE_CAPTIONS['401-2'].guide = 'Kéo thanh trượt tiến trình chuyển pha trên sàn nhám để quan sát đường vận tốc khối tâm <code>v(t)</code> giảm xuống hội tụ với vận tốc dài vành <code>Rω(t)</code> tăng lên nhờ bảo toàn mô-men động lượng quanh điểm sàn.';
+  window.VARIANT_STAGE_CAPTIONS['401-3'].guide = 'Kéo thanh trượt góc quỹ đạo <code>θ</code> từ cận điểm <code>P</code> ra viễn điểm <code>A</code> để quan sát bán kính vectơ tàu vũ trụ quét diện tích trên quỹ đạo chuyển tiếp elip Kepler.';
+  window.VARIANT_STAGE_CAPTIONS['401-4'].guide = 'Kéo thanh trượt dịch chuyển vị trí điểm gõ xung kích <code>x = OP</code> dọc theo chiều dài thanh treo để tìm tâm va chạm làm mũi tên phản xung giật ngang tại ổ trục <code>O</code> triệt tiêu hoàn toàn.';
+  window.VARIANT_STAGE_CAPTIONS['402-2'].guide = 'Kéo thanh trượt giảm thể tích nén <code>V</code> của khối khí đơn nguyên tử để so sánh đường cong nén đoạn nhiệt Poisson dốc vọt cao hơn hẳn đường nén đẳng nhiệt Boyle.';
+  window.VARIANT_STAGE_CAPTIONS['402-3'].guide = 'Kéo thanh trượt pha dao động của pít-tông trong ống ngang Rüchardt để quan sát mũi tên lực hồi phục đàn hồi sinh bởi biến thiên áp suất đoạn nhiệt trong bình khí.';
+  window.VARIANT_STAGE_CAPTIONS['402-4'].guide = 'Kéo thanh trượt tiến trình dao động tắt dần nhớt sau khi buông đột ngột gia trọng lên pít-tông để đối chiếu trạng thái dừng cuối theo Nguyên lý I với giới hạn thuận nghịch Poisson.';
+  window.VARIANT_STAGE_CAPTIONS['403-2'].guide = 'Kéo thanh trượt thời gian kéo <code>t</code> của thanh dẫn trên hai ray từ khép mạch qua siêu tụ điện để thấy dòng nạp tụ tỉ lệ trực tiếp với gia tốc, tạo ra khối lượng quán tính điện từ hiệu dụng.';
+  window.VARIANT_STAGE_CAPTIONS['403-3'].guide = 'Kéo thanh trượt thay đổi dung kháng <code>Z<sub>C</sub></code> trong mạch xoay chiều RLC để theo dõi giản đồ vectơ Fresnel quay tới cấu hình vuông pha đưa điện áp hiệu dụng trên tụ lên đỉnh cực đại.';
+  window.VARIANT_STAGE_CAPTIONS['403-4'].guide = 'Kéo thanh trượt thời gian tương tác giữa hai thanh dẫn tự do trên ray từ nhẵn để quan sát cặp nội lực Ampère trực đối đưa hai thanh về vận tốc chung và tích lũy điện lượng.';
+  window.VARIANT_STAGE_CAPTIONS['404-2'].guide = 'Kéo thanh trượt chuyển cấu hình thấu kính giữa hai vị trí liên hợp Bessel trên băng quang học để đối chiếu cặp ảnh thật phóng đại – thu nhỏ nghịch đảo và nghiệm lại bất biến trung bình nhân.';
+  window.VARIANT_STAGE_CAPTIONS['404-3'].guide = 'Kéo thanh trượt điều chỉnh khoảng cách <code>a</code> giữa thấu kính hội tụ và thấu kính phân kỳ đồng trục để đạt cấu hình vô tiêu Galileo biến chùm laser rộng thành chùm song song thu hẹp.';
+  window.VARIANT_STAGE_CAPTIONS['404-4'].guide = 'Kéo thanh trượt vị trí điểm sáng <code>d</code> tiến về phía thấu kính hội tụ để quan sát vectơ vận tốc dọc trục của ảnh thật phóng đại gấp bình phương số phóng đại ngang <code>k²</code>.';
+  window.VARIANT_STAGE_CAPTIONS['405-2'].guide = 'Kéo thanh trượt chuyển đổi nhóm dãy vạch quan sát trên sơ đồ mức năng lượng lượng tử Bohr để kiểm đếm đầy đủ các chuyển mức phát xạ Lyman, Balmer và Paschen của đám khí Hydro.';
+  window.VARIANT_STAGE_CAPTIONS['405-3'].guide = 'Kéo thanh trượt góc bay của hạt prôtôn trong phản ứng hạt nhân thu năng lượng Rutherford để quan sát tam giác động lượng khép kín vuông góc giữa hạt đạn <code>α</code>, prôtôn và hạt nhân <code>¹⁷O</code>.';
+  window.VARIANT_STAGE_CAPTIONS['405-4'].guide = 'Kéo thanh trượt tăng góc tán xạ phôtôn <code>θ</code> tiến tới va chạm bật ngược <code>180°</code> để quan sát động năng êlectron giật lùi tương đối tính tiến sát vạch bờ Compton cực đại.';
+  window.VARIANT_STAGE_CAPTIONS['406-2'].guide = 'Kéo thanh trượt hệ số nén bước sóng của sóng mao dẫn trên mặt thoáng chất lỏng để quan sát hiện tượng tán sắc dị thường: bước sóng càng ngắn thì tốc độ truyền pha càng lớn.';
+  window.VARIANT_STAGE_CAPTIONS['406-3'].guide = 'Kéo thanh trượt di chuyển điểm đo dọc đường thẳng hồi quy trên mặt phẳng Log–Log <code>ln P – ln R</code> của đèn dây tóc Vonfram để trích xuất độ dốc thực nghiệm và số mũ nhiệt điện trở.';
+  window.VARIANT_STAGE_CAPTIONS['406-4'].guide = 'Kéo thanh trượt thời điểm đo <code>t</code> trên đồ thị bán lôgarit <code>ln U(t)</code> khi siêu tụ hộp đen phóng điện qua vôn kế thực để xác định hằng số thời gian tắt dần từ hệ số góc âm.';
+  window.VARIANT_STAGE_CAPTIONS['407-2'].guide = 'Kéo thanh trượt tăng số mắt xích chữ <code>Γ</code> hữu hạn <code>N</code> của mạng thang điện trở để quan sát điện trở tương đương đầu vào hội tụ cực nhanh về nghiệm bất biến tự đồng dạng vô hạn.';
+  window.VARIANT_STAGE_CAPTIONS['407-3'].guide = 'Kéo thanh trượt chuyển qua 3 chế độ bơm dòng, hút dòng và chồng chất trên lưới ô vuông điện trở vô hạn để thấy đối xứng quay bậc 4 chia đúng một nửa dòng điện đi qua cạnh kề.';
+  window.VARIANT_STAGE_CAPTIONS['407-4'].guide = 'Kéo thanh trượt thời điểm chuẩn hóa <code>t/τ</code> trong quá trình nạp tụ RC để theo dõi ba cột năng lượng của nguồn, tụ điện và nhiệt lượng Joule đạt tỉ lệ <code>4 : 1 : 3</code> khi dòng giảm một nửa.';
+  window.VARIANT_STAGE_CAPTIONS['408-2'].guide = 'Kéo thanh trượt tăng tốc độ <code>u/c</code> của mỗi chùm proton bay ngược chiều trong ống gia tốc để quan sát đường cong cộng vận tốc tương đối tính Einstein uốn cong tiệm cận dưới ngưỡng <code>c</code>.';
+  window.VARIANT_STAGE_CAPTIONS['408-3'].guide = 'Kéo thanh trượt góc tán xạ <code>θ</code> của chùm tia X va chạm với electron tự do để quan sát bó sóng tán xạ giãn bước sóng mạnh dần tới độ dịch cực đại <code>2λ<sub>C</sub></code> ở hướng bật ngược.';
+  window.VARIANT_STAGE_CAPTIONS['408-4'].guide = 'Kéo thanh trượt thử giá trị năng lượng phôtôn gamma <code>E<sub>γ</sub></code> sau phân rã hạt mẹ đứng yên để kiểm tra sự khép kín tam giác vuông bất biến tứ xung lượng Minkowski của hạt con giật lùi.';
 })();

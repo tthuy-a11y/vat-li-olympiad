@@ -1,6 +1,6 @@
 /* ==========================================================================
    VẬT LÍ OLYMPIAD STUDIO v3.5 — 12 BỘ ĐỀ THI TUẦN TỰ ĐA CẤP ĐỘ (96 CÂU HỎI)
-   & 12 MÁY PHÁT BIẾN SỐ THỰC NGHIỆM TỰ ĐỘNG (PARAMETRIC DRILL GENERATORS)
+   & 32 MÁY PHÁT BIẾN SỐ THỰC NGHIỆM TỰ ĐỘNG (32/32 PARAMETRIC DRILL GENERATORS)
    ========================================================================== */
 
 (function () {
@@ -1799,8 +1799,8 @@
   ];
 
   /* ========================================================================
-     PHẦN 2: 12 MÁY PHÁT BIẾN SỐ THỰC NGHIỆM TỰ ĐỘNG
-     (101, 103, 107, 201, 203, 207, 301, 302, 308, 401, 403, 408)
+     PHẦN 2: 32 MÁY PHÁT BIẾN SỐ THỰC NGHIỆM TỰ ĐỘNG (100% 32/32 CHUYÊN ĐỀ)
+     (101–108 • 201–208 • 301–308 • 401–408)
      ======================================================================== */
   window.PARAMETRIC_DRILL_GENERATORS = {
     101: function (rng) {
@@ -1820,6 +1820,43 @@
         answerDisplay: String(tMeet),
         hintHtml: 'Khi hai xe đi ngược chiều lại gần nhau, tốc độ thu hẹp khoảng cách bằng tổng hai tốc độ: <code>t = S / (v₁ + v₂)</code>.',
         solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Chọn trục tọa độ):</b> Khoảng cách ban đầu giữa hai xe là <code>S = ${dist} km</code>; hai xe xuất phát cùng lúc đi ngược chiều với tốc độ không đổi <code>v₁ = ${v1} km/h</code> và <code>v₂ = ${v2} km/h</code> (đồng nhất hệ đơn vị <code>km</code> và <code>h</code>).</p><p><b>Bước 2 (Thiết lập phương trình gặp nhau):</b> Chọn gốc tọa độ tại <code>A (x₀₁ = 0)</code>, chiều dương từ <code>A</code> sang <code>B (x₀₂ = S)</code>, phương trình tọa độ hai xe là <code>x₁ = v₁ · t</code> và <code>x₂ = S − v₂ · t</code>. Khi hai xe gặp nhau thì <code>x₁ = x₂ ⇔ (v₁ + v₂) · t = S</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Tốc độ thu hẹp khoảng cách tương đối là <code>v<sub>gặp</sub> = ${v1} + ${v2} = ${v1 + v2} km/h</code>, suy ra thời gian gặp nhau:</p><div class="math-block">t = ${F('S', 'v₁ + v₂')} = ${F(`${dist}`, `${v1} + ${v2}`)} = ${F(`${dist}`, `${v1 + v2}`)} = <b>${tMeet} h</b></div><p><b>Bước 4 (Kiểm chứng kết quả):</b> Sau <code>${tMeet} h</code>, xe 1 đi được <code>S₁ = ${v1} × ${tMeet} = ${s1} km</code> và xe 2 đi được <code>S₂ = ${v2} × ${tMeet} = ${s2} km</code>; tổng quãng đường <code>S₁ + S₂ = ${s1} + ${s2} = ${dist} km = S</code> (khớp 100%, tránh bẫy lấy hiệu hai tốc độ <code>|v₁ − v₂|</code> của bài toán đuổi kịp cùng chiều).</p>`
+      };
+    },
+
+    102: function (rng) {
+      rng = ensureRng(rng);
+      const metal = rng.pick([
+        { name: 'nhôm đặc', Dg: 2.7, Dsi: 2700 },
+        { name: 'kẽm đặc', Dg: 7.0, Dsi: 7000 },
+        { name: 'sắt đặc', Dg: 7.8, Dsi: 7800 },
+        { name: 'đồng đặc', Dg: 8.9, Dsi: 8900 }
+      ]);
+      const Vcm3 = rng.pick([200, 400, 600, 800]);
+      const arms = rng.pick([
+        { oa: 15, ob: 30 },
+        { oa: 20, ob: 25 },
+        { oa: 18, ob: 30 },
+        { oa: 30, ob: 20 },
+        { oa: 25, ob: 20 }
+      ]);
+      const D0g = 1.0;
+      const mAg = Math.round(metal.Dg * Vcm3);
+      const P_A = +(mAg * 0.01).toFixed(2);
+      const F_A = +(D0g * Vcm3 * 0.01).toFixed(2);
+      const T_A = +((mAg - Vcm3) * 0.01).toFixed(2);
+      const mBg = Math.round(((metal.Dg - D0g) * Vcm3 * arms.oa) / arms.ob);
+      const P_B = +(mBg * 0.01).toFixed(2);
+      const naiveNoBuoy = Math.round((mAg * arms.oa) / arms.ob);
+      const ansStr = String(mBg);
+      return {
+        title: 'Cân Bằng Đòn Bẩy Khi Vật Kim Loại Nhúng Chìm Trong Nước (CĐ 102)',
+        statementHtml: `<p>Một thanh đòn bẩy cứng rất nhẹ có trục quay cố định nằm ngang tại <code>O</code> với hai cánh tay đòn <code>OA = ${arms.oa} cm</code> và <code>OB = ${arms.ob} cm</code>. Ở đầu <code>A</code> treo một khối <b>${metal.name}</b> có thể tích <code>V = ${Vcm3} cm³</code> (khối lượng riêng <code>D = ${metal.Dg.toFixed(1)} g/cm³</code>) được nhúng chìm hoàn toàn trong bể nước ngọt (<code>D₀ = 1.0 g/cm³ = 1000 kg/m³</code>, vật không chạm đáy và thành bể). Lấy <code>g = 10 N/kg</code>. Tính khối lượng quả cân <code>m<sub>B</sub></code> cần treo ở đầu <code>B</code> ngoài không khí để đòn bẩy nằm ngang cân bằng (theo đơn vị <code>g</code>).</p>`,
+        unit: 'g',
+        acceptedAnswers: [ansStr, `${mBg}.0`],
+        tolerance: { value: mBg, relTol: 0.005, absTol: 0.5 },
+        answerDisplay: ansStr,
+        hintHtml: `Lực căng dây tại đầu <code>A</code> giảm đi một lượng bằng lực đẩy Archimedes: <code>T<sub>A</sub> = (D − D₀)·V·g</code>; áp dụng quy tắc mô-men đòn bẩy <code>T<sub>A</sub>·OA = m<sub>B</sub>·g·OB</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Thể tích vật <code>V = ${Vcm3} cm³ = ${Vcm3} × 10<sup>−6</sup> m³</code>; khối lượng riêng ${metal.name} <code>D = ${metal.Dg.toFixed(1)} g/cm³ = ${metal.Dsi} kg/m³</code>; khối lượng riêng nước <code>D₀ = 1000 kg/m³</code>; tỉ số cánh tay đòn không thứ nguyên <code>${F('OA', 'OB')} = ${F(`${arms.oa} cm`, `${arms.ob} cm`)}</code>; khối lượng khối kim loại là <code>m<sub>A</sub> = D · V = ${mAg} g = ${(mAg / 1000).toFixed(3)} kg</code>.</p><p><b>Bước 2 (Thiết lập hợp lực Archimedes &amp; Quy tắc mô-men đòn bẩy):</b> Khi khối kim loại ngập hoàn toàn trong nước, dây treo tại đầu <code>A</code> chịu lực kéo hiệu dụng <code>T<sub>A</sub> = P<sub>A</sub> − F<sub>A</sub> = (D − D₀) · V · g</code>. Điều kiện cân bằng mô-men lực quanh điểm tựa <code>O</code> là <code>T<sub>A</sub> · OA = P<sub>B</sub> · OB = m<sub>B</sub> · g · OB</code>.</p><p><b>Bước 3 (Biến đổi đại số &amp; Thay số tường minh):</b> Giản ước gia tốc trọng trường <code>g</code> ở hai vế (<code>P<sub>A</sub> = ${P_A} N</code>, <code>F<sub>A</sub> = ${F_A} N</code> ⇒ <code>T<sub>A</sub> = ${T_A} N</code>):</p><div class="math-block">m<sub>B</sub> = (D − D₀) · V · ${F('OA', 'OB')} = (${metal.Dg.toFixed(1)} − 1.0) × ${Vcm3} × ${F(`${arms.oa}`, `${arms.ob}`)} = ${mAg - Vcm3} × ${F(`${arms.oa}`, `${arms.ob}`)} = <b>${ansStr} g</b></div><p><b>Bước 4 (Kiểm chứng mô-men &amp; Cảnh báo bẫy):</b> Kiểm tra mô-men lực chuẩn SI quanh trục <code>O</code>: vế trái <code>T<sub>A</sub> · OA = ${T_A} N × ${(arms.oa / 100).toFixed(2)} m = ${+(T_A * arms.oa / 100).toFixed(3)} N·m</code>; vế phải <code>P<sub>B</sub> · OB = ${P_B} N × ${(arms.ob / 100).toFixed(2)} m = ${+(P_B * arms.ob / 100).toFixed(3)} N·m</code> (khớp tuyệt đối; tránh bẫy quên trừ lực đẩy Archimedes ra <code>${naiveNoBuoy} g</code> hoặc quên nhân tỉ số cánh tay đòn <code>${F('OA', 'OB')}</code> ra <code>${mAg - Vcm3} g</code>!).</p>`
       };
     },
 
@@ -1845,6 +1882,90 @@
       };
     },
 
+    104: function (rng) {
+      rng = ensureRng(rng);
+      const triple = rng.pick([
+        { d0: 3, H0: 4, L0: 5, split: [1, 3] },
+        { d0: 4, H0: 3, L0: 5, split: [1, 2] },
+        { d0: 5, H0: 12, L0: 13, split: [5, 7] },
+        { d0: 12, H0: 5, L0: 13, split: [2, 3] },
+        { d0: 8, H0: 15, L0: 17, split: [6, 9] },
+        { d0: 15, H0: 8, L0: 17, split: [3, 5] },
+        { d0: 7, H0: 24, L0: 25, split: [9, 15] },
+        { d0: 24, H0: 7, L0: 25, split: [3, 4] }
+      ]);
+      const scale = rng.pick([2, 3, 4, 5]);
+      const d = triple.d0 * scale;
+      const h1 = triple.split[0] * scale;
+      const h2 = triple.split[1] * scale;
+      const Hsum = triple.H0 * scale;
+      const L = triple.L0 * scale;
+      const xAI = +((d * h1) / Hsum).toFixed(2);
+      const directSM = +(Math.hypot(d, h2 - h1)).toFixed(2);
+      const ansStr = String(L);
+      return {
+        title: 'Quãng Đường Truyền Tia Phản Xạ Gương Phẳng — Nguyên Lý Fermat (CĐ 104)',
+        statementHtml: `<p>Phía trên mặt một gương phẳng nằm ngang <code>G</code> có đặt một nguồn sáng điểm <code>S</code> ở độ cao <code>SA = h₁ = ${h1} cm</code> và một đầu thu quang học nhỏ <code>M</code> ở độ cao <code>MB = h₂ = ${h2} cm</code> (với <code>A, B</code> là chân các đường vuông góc hạ từ <code>S, M</code> xuống mặt gương và <code>AB = d = ${d} cm</code>). Xét tia sáng xuất phát từ <code>S</code> tới phản xạ trên mặt gương tại điểm <code>I</code> rồi truyền thẳng vào đầu thu <code>M</code>. Tính tổng chiều dài đường truyền ánh sáng <code>L = SI + IM</code> (theo đơn vị <code>cm</code>).</p>`,
+        unit: 'cm',
+        acceptedAnswers: [ansStr, `${L}.0`],
+        tolerance: { value: L, relTol: 0.005, absTol: 0.1 },
+        answerDisplay: ansStr,
+        hintHtml: `Lấy ảnh ảo <code>S'</code> đối xứng với <code>S</code> qua mặt gương phẳng (<code>AS' = h₁</code>): theo định luật phản xạ ánh sáng, ba điểm <code>S', I, M</code> thẳng hàng nên <code>L = S'M = √[d² + (h₁ + h₂)²]</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện hình học &amp; Quy đổi chuẩn SI):</b> Độ cao nguồn sáng <code>h₁ = ${h1} cm = ${(h1 / 100).toFixed(2)} m</code>, độ cao máy thu <code>h₂ = ${h2} cm = ${(h2 / 100).toFixed(2)} m</code>, khoảng cách ngang dọc theo mặt gương <code>d = AB = ${d} cm = ${(d / 100).toFixed(2)} m</code> (giữ đồng nhất đơn vị <code>cm</code> để tính độ dài theo yêu cầu đề bài).</p><p><b>Bước 2 (Phép đối xứng ảnh ảo qua gương &amp; Nguyên lý Fermat):</b> Dựng ảnh ảo <code>S'</code> đối xứng với nguồn sáng <code>S</code> qua mặt phẳng gương <code>G</code> (<code>AS' = AS = h₁</code> nằm phía dưới mặt gương). Vì mặt gương là đường trung trực của <code>SS'</code> nên với mọi điểm <code>I</code> trên gương ta có <code>SI = S'I</code>; tia phản xạ đi qua <code>M</code> ứng với đường kéo dài đi qua ảnh ảo <code>S'</code> (ba điểm <code>S', I, M</code> thẳng hàng, đạt cực tiểu đường truyền Fermat): <code>L = SI + IM = S'I + IM = S'M</code>.</p><p><b>Bước 3 (Áp dụng định lý Pythagore &amp; Thay số tường minh):</b> Hạ hình chiếu vuông góc từ <code>S'</code> lên đường thẳng đứng <code>MB</code> kéo dài, ta thu được tam giác vuông có cạnh góc vuông ngang <code>d = ${d} cm</code> và cạnh góc vuông đứng <code>h₁ + h₂ = ${h1} + ${h2} = ${Hsum} cm</code>:</p><div class="math-block">L = S'M = √(d² + (h₁ + h₂)²) = √(${d}² + (${h1} + ${h2})²) = √(${d * d} + ${Hsum * Hsum}) = √${L * L} = <b>${ansStr} cm</b></div><p><b>Bước 4 (Kiểm chứng vị trí điểm tới &amp; Cảnh báo bẫy):</b> Từ tam giác đồng dạng <code>△SAI ∼ △MBI</code>, điểm phản xạ <code>I</code> cách <code>A</code> đoạn <code>AI = d · ${F('h₁', 'h₁ + h₂')} = ${xAI} cm</code> (nằm đúng giữa đoạn <code>AB</code>). <i>Bẫy sai lầm phổ biến:</i> thay nhầm hiệu độ cao <code>|h₂ − h₁| = ${Math.abs(h2 - h1)} cm</code> vào định lý Pythagore (đó là đoạn thẳng đi tắt trực tiếp <code>SM ≈ ${directSM} cm</code> không chạm mặt gương!).</p>`
+      };
+    },
+
+    105: function (rng) {
+      rng = ensureRng(rng);
+      const mode = rng.pick([
+        { vehicle: 'đầu máy xe lửa', target: 'vách núi đá phẳng', medium: 'không khí', wave: 'tiếng còi âm thanh', v: 340, uList: [10, 15, 20, 25, 30], dtList: [2.0, 2.4, 3.0, 3.6, 4.0] },
+        { vehicle: 'tàu khảo sát hải dương', target: 'vách đá ngầm thẳng đứng', medium: 'nước biển', wave: 'xung siêu âm Sonar', v: 1500, uList: [10, 12, 15, 20], dtList: [1.6, 2.0, 2.4, 3.0] }
+      ]);
+      const u = rng.pick(mode.uList);
+      const dt = rng.pick(mode.dtList);
+      const sVeh = +(u * dt).toFixed(2);
+      const sWave = +(mode.v * dt).toFixed(2);
+      const L1 = +(((mode.v - u) * dt) / 2).toFixed(2);
+      const L0 = +(L1 + sVeh).toFixed(2);
+      const naiveStatic = +((mode.v * dt) / 2).toFixed(2);
+      const ansStr = String(L1);
+      return {
+        title: 'Định Vị Tiếng Vang Sonar Khi Nguồn Đang Tiến Về Vật Phản Xạ (CĐ 105)',
+        statementHtml: `<p>Một <b>${mode.vehicle}</b> chuyển động thẳng đều với tốc độ không đổi <code>u = ${u} m/s</code> hướng thẳng góc về phía một <b>${mode.target}</b> đứng yên phía trước. Tại vị trí <code>A</code>, phương tiện phát ra một ${mode.wave} ngắn và sau khoảng thời gian <code>Δt = ${dt} s</code> (khi đã tiến tới vị trí <code>B</code>) thì thu nhận được tín hiệu tiếng vang phản xạ trở lại. Biết tốc độ truyền âm trong ${mode.medium} là <code>v = ${mode.v} m/s</code>. Tính khoảng cách <code>L₁</code> từ phương tiện tới ${mode.target} <b>ngay tại thời điểm thu được tiếng vang</b> (theo đơn vị <code>m</code>).</p>`,
+        unit: 'm',
+        acceptedAnswers: Array.from(new Set([ansStr, L1.toFixed(1)])),
+        tolerance: { value: L1, relTol: 0.005, absTol: 0.5 },
+        answerDisplay: ansStr,
+        hintHtml: `Gọi <code>L₁ = BH</code> là khoảng cách lúc thu được âm phản xạ: sóng đi từ <code>A → H</code> (<code>L₁ + u·Δt</code>) rồi dội từ <code>H → B</code> (<code>L₁</code>), nên tổng đường truyền sóng là <code>2L₁ + u·Δt = v·Δt</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện động học chuẩn SI):</b> Tốc độ phương tiện <code>u = ${u} m/s</code>, tốc độ truyền sóng âm trong ${mode.medium} <code>v = ${mode.v} m/s</code> (<code>v &gt; u</code>), thời gian trễ thu tiếng vang <code>Δt = ${dt} s</code>. Trong thời gian <code>Δt</code>, phương tiện tiến từ <code>A</code> đến <code>B</code> đoạn <code>AB = u · Δt = ${u} × ${dt} = ${sVeh} m</code> còn sóng âm truyền tổng quãng đường <code>S<sub>âm</sub> = v · Δt = ${mode.v} × ${dt} = ${sWave} m</code>.</p><p><b>Bước 2 (Thiết lập phương trình khép kín hình học đường truyền sóng):</b> Gọi <code>H</code> là mặt phản xạ và <code>L₁ = BH</code> là khoảng cách tại thời điểm nhận tiếng vang (khi đó khoảng cách lúc phát tín hiệu là <code>L₀ = AH = L₁ + AB</code>). Hành trình của xung sóng gồm chặng đi <code>AH</code> cộng chặng dội ngược <code>HB</code> đón phương tiện tại <code>B</code>: <code>S<sub>âm</sub> = AH + HB = (L₁ + u · Δt) + L₁ = 2L₁ + u · Δt</code>.</p><p><b>Bước 3 (Biến đổi đại số &amp; Thay số tường minh):</b> Chuyển vế rút <code>2L₁ = (v − u) · Δt</code> rồi thay các giá trị chuẩn SI:</p><div class="math-block">L₁ = ${F('(v − u) · Δt', '2')} = ${F(`(${mode.v} − ${u}) × ${dt}`, '2')} = ${F(`${sWave - sVeh}`, '2')} = <b>${ansStr} m</b></div><p><b>Bước 4 (Kiểm chứng hành trình khứ hồi &amp; Cảnh báo bẫy):</b> Khoảng cách lúc phát xung tại <code>A</code> là <code>L₀ = ${ansStr} + ${sVeh} = ${L0} m</code> ⇒ tổng đường sóng đi <code>L₀ + L₁ = ${L0} + ${ansStr} = ${sWave} m = v · Δt</code> (khớp 100%). <i>Hai bẫy kinh điển cần tránh:</i> (1) dùng công thức nguồn đứng yên <code>${F('v · Δt', '2')} = ${naiveStatic} m</code>; (2) trả lời nhầm khoảng cách lúc <i>bắt đầu phát xung</i> <code>L₀ = ${F('(v + u) · Δt', '2')} = ${L0} m</code> thay vì lúc <i>thu tiếng vang</i> <code>L₁</code>!</p>`
+      };
+    },
+
+    106: function (rng) {
+      rng = ensureRng(rng);
+      const vernier = rng.pick([
+        { N: 20, span: 19, res: 0.05, kList: [3, 6, 7, 9, 11, 13, 14, 17, 18] },
+        { N: 50, span: 49, res: 0.02, kList: [8, 12, 16, 21, 24, 27, 33, 38, 42] }
+      ]);
+      const L0 = rng.pick([12, 15, 18, 21, 24, 27, 32, 36]);
+      const k = rng.pick(vernier.kList);
+      const fracMm = +(k * vernier.res).toFixed(2);
+      const dTotal = +(L0 + fracMm).toFixed(2);
+      const mainHit = L0 + k;
+      const pitch = +(vernier.span / vernier.N).toFixed(2);
+      const ansStr = dTotal.toFixed(2);
+      return {
+        title: 'Đọc Thước Kẹp Du Xích Vernier Thực Nghiệm Chính Xác Cao (CĐ 106)',
+        statementHtml: `<p>Dùng một thước kẹp du xích Vernier (trên thước phụ du xích có <code>N = ${vernier.N}</code> khoảng chia đều nhau có tổng chiều dài đúng bằng <code>${vernier.span} mm</code> trên thân thước chính chia theo từng milimét) để đo đường kính ngoài <code>d</code> của một trục thép hình trụ. Khi hai mỏ kẹp ôm khít trục thép, vạch số <code>0</code> của du xích nằm vượt qua vạch <code>${L0} mm</code> (nhưng chưa tới vạch <code>${L0 + 1} mm</code>) trên thước chính, đồng thời quan sát thấy vạch thứ <code>k = ${k}</code> của du xích trùng thẳng hàng khít nhất với một vạch chia milimét trên thước chính. Tính đường kính ngoài <code>d</code> của trục thép (theo đơn vị <code>mm</code>).</p>`,
+        unit: 'mm',
+        acceptedAnswers: Array.from(new Set([ansStr, String(dTotal)])),
+        tolerance: { value: dTotal, relTol: 0.001, absTol: 0.005 },
+        answerDisplay: ansStr,
+        hintHtml: `Độ chia chính xác của du xích là <code>Δ = 1 mm − (${vernier.span}/${vernier.N}) mm = ${vernier.res.toFixed(2)} mm</code>; ghép phần nguyên trước vạch <code>0</code> du xích với phần lẻ: <code>d = L₀ + k · Δ</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt thông số dụng cụ &amp; Quy đổi đơn vị chuẩn):</b> Khoảng chia nhỏ nhất trên thước chính là <code>a = 1.00 mm</code>; chiều dài mỗi khoảng chia trên thước phụ du xích là <code>b = ${F(`${vernier.span} mm`, `${vernier.N}`)} = ${pitch.toFixed(2)} mm</code>; chỉ số phần nguyên trước vạch <code>0</code> du xích là <code>L₀ = ${L0} mm = ${(L0 / 1000).toFixed(3)} m</code>, thứ tự vạch du xích trùng khít là <code>k = ${k}</code>.</p><p><b>Bước 2 (Xác định độ phân giải du xích &amp; Công thức đọc vạch):</b> Độ chính xác (hiệu bước chia) của thước kẹp Vernier bằng <code>Δ = a − b = 1.00 − ${pitch.toFixed(2)} = ${F('1', `${vernier.N}`)} mm = ${vernier.res.toFixed(2)} mm</code>. Vì vạch thứ <code>k</code> của du xích trùng thẳng hàng với vạch milimét nguyên trên thước chính nên khoảng lệch lẻ giữa vạch <code>0</code> du xích và vạch <code>L₀</code> đúng bằng <code>k · Δ</code>:</p><div class="math-block">d = L₀ + k · Δ = ${L0} + ${k} × ${vernier.res.toFixed(2)} = ${L0} + ${fracMm.toFixed(2)} = <b>${ansStr} mm</b></div><p><b>Bước 3 (Kiểm tra tọa độ trùng vạch trên thước chính):</b> Tọa độ thực của vạch du xích thứ <code>k = ${k}</code> trên thân thước chính là <code>x<sub>k</sub> = d + k · b = ${ansStr} + ${k} × ${pitch.toFixed(2)} = ${mainHit}.00 mm</code> — trùng khít tuyệt đối với vạch nguyên <code>${mainHit} mm</code> trên thước chính!</p><p><b>Bước 4 (Kiểm chứng sai số dụng cụ &amp; Bẫy cần tránh):</b> Kết quả đo <code>d = ${ansStr} mm</code> nằm chặt trong khoảng hợp lệ <code>(${L0}.00 mm; ${L0 + 1}.00 mm)</code> với độ phân giải <code>±${vernier.res.toFixed(2)} mm</code>. <i>Bẫy sai lầm phổ biến nhất:</i> nhìn nhầm sang con số <code>${mainHit} mm</code> trên thước chính tại nơi hai vạch trùng nhau để ghi làm phần nguyên thay vì đọc phần nguyên <code>L₀ = ${L0} mm</code> ngay trước vạch <code>0</code> của du xích!</p>`
+      };
+    },
+
     107: function (rng) {
       rng = ensureRng(rng);
       const s1 = rng.pick([2.5, 4.0, 5.0, 8.0]);
@@ -1864,6 +1985,25 @@
         answerDisplay: ansStr,
         hintHtml: `Theo nguyên lý Pascal <code>F₂ / S₂ = F₁ / S₁ ⇒ F₂ = F₁ · (S₂ / S₁)</code> (tỉ số diện tích là <code>${mult}</code>), sau đó chia cho <code>1000</code> để đổi từ <code>N</code> sang <code>kN</code>.`,
         solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Tiết diện hai nhánh pít-tông là <code>S₁ = ${s1} cm² = ${s1} × 10<sup>−4</sup> m²</code> và <code>S₂ = ${s2} cm² = ${s2} × 10<sup>−4</sup> m²</code> (lập tỉ số không thứ nguyên <code>${F('S₂', 'S₁')} = ${F(`${s2}`, `${s1}`)} = ${mult}</code>); lực ép đầu vào <code>F₁ = ${f1} N</code>; đơn vị yêu cầu ở đầu ra là <code>kN</code> (<code>1 kN = 1000 N</code>).</p><p><b>Bước 2 (Thiết lập phương trình truyền áp suất Pascal):</b> Độ tăng áp suất <code>Δp = ${F('F₁', 'S₁')} = ${pKpa} kPa</code> do pít-tông nhỏ gây ra được dầu thủy lực truyền nguyên vẹn tới mặt dưới của pít-tông lớn: <code>${F('F₂', 'S₂')} = ${F('F₁', 'S₁')}</code>.</p><p><b>Bước 3 (Thay số tường minh &amp; Đổi sang kilôniutơn):</b> Nhân lực <code>F₁</code> với hệ số khuếch đại diện tích <code>${mult}</code> rồi chia cho <code>1000</code>:</p><div class="math-block">F₂ = F₁ · ${F('S₂', 'S₁')} = ${f1} × ${F(`${s2}`, `${s1}`)} = ${f1} × ${mult} = ${f2N} N = <b>${ansStr} kN</b></div><p><b>Bước 4 (Kiểm chứng Định luật về công &amp; Tránh bẫy):</b> Máy cho lợi <code>${mult}</code> lần về lực nhưng theo bảo toàn thể tích dầu (<code>S₁h₁ = S₂h₂</code>) pít-tông nhỏ phải đi xuống quãng đường gấp <code>${mult}</code> lần độ nâng của pít-tông lớn (công <code>F₁h₁ = F₂h₂</code> bảo toàn; tránh bẫy quên chia <code>1000</code> đổi từ <code>${f2N} N</code> sang <code>${ansStr} kN</code>!).</p>`
+      };
+    },
+
+    108: function (rng) {
+      rng = ensureRng(rng);
+      const I = rng.pick([0.32, 0.48, 0.64, 0.80, 0.96, 1.28, 1.60]);
+      const tSec = rng.pick([5, 10, 15, 20, 25, 30]);
+      const qCoul = +(I * tSec).toFixed(2);
+      const n19 = +(qCoul / 1.6).toFixed(2);
+      const ansStr = String(n19);
+      return {
+        title: 'Định Nghĩa Dòng Điện (I = q/t) & Đếm Số Hạt Êlectron Tự Do (CĐ 108)',
+        statementHtml: `<p>Một dòng điện một chiều không đổi có cường độ <code>I = ${I.toFixed(2)} A</code> chạy qua dây tóc kim loại của một bóng đèn trong khoảng thời gian <code>t = ${tSec} s</code>. Biết mỗi êlectron tự do mang điện tích nguyên tố có độ lớn <code>e = 1.60 × 10⁻¹⁹ C</code>. Tính tổng số hạt êlectron tự do <code>N</code> đã dịch chuyển có hướng qua tiết diện thẳng của dây dẫn trong khoảng thời gian đó (biểu diễn kết quả theo đơn vị <code>×10¹⁹ hạt</code>).</p>`,
+        unit: '×10¹⁹ hạt',
+        acceptedAnswers: Array.from(new Set([ansStr, n19.toFixed(1)])),
+        tolerance: { value: n19, relTol: 0.005, absTol: 0.05 },
+        answerDisplay: ansStr,
+        hintHtml: `Tính tổng điện lượng <code>q = I · t</code> (đơn vị Coulomb), sau đó chia cho điện tích nguyên tố <code>e = 1.60 × 10⁻¹⁹ C</code> để suy ra số hạt theo đơn vị <code>×10¹⁹ hạt</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện chuẩn SI):</b> Cường độ dòng điện không đổi <code>I = ${I.toFixed(2)} A</code>, thời gian dòng điện chạy qua <code>t = ${tSec} s</code>, độ lớn điện tích nguyên tố của mỗi êlectron <code>e = 1.60 × 10<sup>−19</sup> C</code>. Tất cả đại lượng đều đã ở hệ đơn vị chuẩn SI (<code>1 C = 1 A·s</code>).</p><p><b>Bước 2 (Thiết lập định nghĩa cường độ dòng điện &amp; Lượng tử điện tích):</b> Theo định nghĩa dòng điện không đổi <code>I = ${F('q', 't')} ⇒ q = I · t</code>. Mặt khác, tổng điện lượng <code>q</code> do <code>N</code> êlectron tự do tải qua tiết diện dây dẫn là <code>q = N · e</code>, suy ra <code>N = ${F('I · t', 'e')}</code>.</p><p><b>Bước 3 (Thay số tường minh &amp; Quy về đơn vị <code>×10¹⁹ hạt</code>):</b> Điện lượng dịch chuyển qua tiết diện là <code>q = ${I.toFixed(2)} × ${tSec} = ${qCoul} C</code>:</p><div class="math-block">N = ${F('q', 'e')} = ${F(`${qCoul} C`, '1.60 × 10<sup>−19</sup> C')} = ${F(`${qCoul}`, '1.60')} × 10<sup>19</sup> = <b>${ansStr} × 10<sup>19</sup> hạt</b></div><p><b>Bước 4 (Kiểm chứng thứ nguyên &amp; Cảnh báo bẫy):</b> Thứ nguyên <code>${F('A · s', 'C')} = ${F('C', 'C')} = 1</code> (số đếm hạt không thứ nguyên, hoàn toàn chuẩn xác). Kiểm tra ngược: <code>(${ansStr} × 10<sup>19</sup>) × (1.60 × 10<sup>−19</sup> C) = ${qCoul} C = ${I.toFixed(2)} A × ${tSec} s</code>. <i>Bẫy cần tránh:</i> lấy nhầm <code>${F('I', 't')}</code> thay vì <code>I · t</code>, hoặc đổi sai dấu số mũ <code>10<sup>−19</sup></code> ở mẫu số thành <code>10<sup>−19</sup></code> thay vì <code>10<sup>+19</sup></code>!</p>`
       };
     },
 
@@ -1889,6 +2029,37 @@
       };
     },
 
+    202: function (rng) {
+      rng = ensureRng(rng);
+      const cfg = rng.pick([
+        { r: 2, qList: [45, 48, 50, 52] },
+        { r: 3, qList: [30, 32, 35, 36] },
+        { r: 4, qList: [22, 24, 25, 28] },
+        { r: 5, qList: [18, 20, 22, 24] }
+      ]);
+      const q = rng.pick(cfg.qList);
+      const tEq = cfg.r * q - 80;
+      const t1 = tEq + q;
+      const mIceG = rng.pick([100, 150, 200, 250]);
+      const mWatG = cfg.r * mIceG;
+      const mIceKg = +(mIceG / 1000).toFixed(3);
+      const mWatKg = +(mWatG / 1000).toFixed(3);
+      const qMeltJ = Math.round(mIceKg * 336000);
+      const qMaxHotJ = Math.round(mWatKg * 4200 * t1);
+      const naiveNoLatent = +((mWatG * t1) / (mIceG + mWatG)).toFixed(1);
+      const ansStr = String(tEq);
+      return {
+        title: 'Cân Bằng Nhiệt Chuyển Pha Nước Đá Đang Tan Trong Nước Ấm (CĐ 202)',
+        statementHtml: `<p>Thả nhẹ một cục nước đá sạch có khối lượng <code>m₁ = ${mIceG} g</code> đang ở nhiệt độ nóng chảy <code>t₀ = 0 °C</code> vào một bình nhiệt lượng kế cách nhiệt lý tưởng đang chứa <code>m₂ = ${mWatG} g</code> nước ấm ở nhiệt độ <code>t₂ = ${t1} °C</code>. Biết nhiệt nóng chảy riêng của nước đá ở <code>0 °C</code> là <code>λ = 3.36 × 10⁵ J/kg</code> và nhiệt dung riêng của nước lỏng là <code>c = 4200 J/(kg·K)</code> (bỏ qua nhiệt dung của bình và thất thoát nhiệt). Tính nhiệt độ cân bằng cuối cùng <code>t</code> của hệ (theo đơn vị <code>°C</code>).</p>`,
+        unit: '°C',
+        acceptedAnswers: [ansStr, `${tEq}.0`],
+        tolerance: { value: tEq, relTol: 0.005, absTol: 0.15 },
+        answerDisplay: ansStr,
+        hintHtml: `Kiểm tra điều kiện đá tan hết (<code>m₂·c·t₂ &gt; m₁·λ</code>), sau đó lập phương trình cân bằng nhiệt gồm cả 2 giai đoạn của đá (nóng chảy ở <code>0 °C</code> + tăng nhiệt từ <code>0 °C</code> lên <code>t</code>): <code>m₁λ + m₁ct = m₂c(t₂ − t)</code> (lưu ý tỉ số rất đẹp <code>λ / c = 80 K</code>!).`,
+        solutionHtml: `<p><b>Bước 1 (Đổi đơn vị chuẩn SI &amp; Kiểm định trạng thái pha cuối):</b> Đổi khối lượng sang kilôgam: khối nước đá <code>m₁ = ${mIceG} g = ${mIceKg} kg</code> ở <code>0 °C</code>; nước ấm <code>m₂ = ${mWatG} g = ${mWatKg} kg</code> ở <code>t₂ = ${t1} °C</code>. Nhiệt lượng cần để làm tan hoàn toàn cục đá ở <code>0 °C</code> là <code>Q<sub>tan</sub> = m₁ · λ = ${mIceKg} × 3.36 × 10<sup>5</sup> = ${qMeltJ} J</code>, nhỏ hơn hẳn nhiệt lượng tối đa nước ấm có thể tỏa ra khi hạ về <code>0 °C</code> (<code>Q<sub>tỏa,max</sub> = m₂ · c · t₂ = ${mWatKg} × 4200 × ${t1} = ${qMaxHotJ} J &gt; ${qMeltJ} J</code>). Vậy nước đá <b>tan hết 100%</b> và hệ đạt nhiệt độ cân bằng <code>t &gt; 0 °C</code>!</p><p><b>Bước 2 (Thiết lập phương trình cân bằng nhiệt hai giai đoạn):</b> Phần nước đá thu nhiệt để chuyển pha rắn → lỏng ở <code>0 °C</code> rồi lượng nước lạnh vừa tan này tiếp tục tăng nhiệt độ từ <code>0 °C</code> lên <code>t</code>: <code>Q<sub>thu</sub> = m₁ · λ + m₁ · c · (t − 0)</code>; nước ấm tỏa nhiệt <code>Q<sub>tỏa</sub> = m₂ · c · (t₂ − t)</code>. Chia cả hai vế phương trình <code>Q<sub>thu</sub> = Q<sub>tỏa</sub></code> cho <code>c = 4200 J/(kg·K)</code> (sử dụng tỉ số chuẩn xác <code>${F('λ', 'c')} = ${F('336000', '4200')} = 80 °C</code>):</p><div class="math-block">m₁ · (80 + t) = m₂ · (t₂ − t) &nbsp;⇒&nbsp; t = ${F('m₂ · t₂ − 80 · m₁', 'm₁ + m₂')}</div><p><b>Bước 3 (Thay số tường minh):</b> Vì tỉ số khối lượng xuất hiện đồng bậc ở tử và mẫu nên thay trực tiếp theo gam (<code>m₂ = ${cfg.r}m₁</code>):</p><div class="math-block">t = ${F(`${mWatG} × ${t1} − 80 × ${mIceG}`, `${mIceG} + ${mWatG}`)} = ${F(`${mWatG * t1 - 80 * mIceG}`, `${mIceG + mWatG}`)} = <b>${ansStr} °C</b></div><p><b>Bước 4 (Kiểm chứng bảo toàn năng lượng &amp; Cảnh báo bẫy):</b> Nhiệt thu tổng cộng là <code>${qMeltJ} + ${mIceKg} × 4200 × ${tEq} = ${Math.round(qMeltJ + mIceKg * 4200 * tEq)} J</code>, khớp khít nhiệt tỏa của nước ấm <code>${mWatKg} × 4200 × (${t1} − ${tEq}) = ${Math.round(mWatKg * 4200 * (t1 - tEq))} J</code>! <i>Hai bẫy sai lầm chí mạng:</i> (1) quên ẩn nhiệt nóng chảy <code>m₁λ</code> tính như trộn hai lượng nước lỏng ra <code>${naiveNoLatent} °C</code>; (2) nhớ <code>m₁λ</code> nhưng quên cộng hạng tử <code>m₁ct</code> làm nóng lượng nước vừa tan từ <code>0 °C</code> lên <code>t</code>!</p>`
+      };
+    },
+
     203: function (rng) {
       rng = ensureRng(rng);
       const r0 = rng.pick([2, 3, 4, 5, 6]);
@@ -1907,6 +2078,91 @@
         answerDisplay: String(pMax),
         hintHtml: 'Gộp điện trở bảo vệ vào điện trở trong thành nguồn tương đương có <code>r<sub>td</sub> = r + R₀</code>: công suất trên biến trở đạt cực đại khi <code>Rₓ = r + R₀</code> với <code>P<sub>max</sub> = E² / [4(r + R₀)]</code>.',
         solutionHtml: `<p><b>Bước 1 (Gộp nguồn tương đương chuẩn SI):</b> Vì điện trở bảo vệ <code>R₀ = ${r0} Ω</code> mắc nối tiếp cố định với điện trở trong <code>r = ${rIn} Ω</code> của nguồn <code>E = ${E} V</code>, ta gộp chúng thành điện trở trong tương đương <code>r<sub>td</sub> = r + R₀ = ${rIn} + ${r0} = ${rTot} Ω</code>.</p><p><b>Bước 2 (Thiết lập hàm công suất &amp; BĐT Cauchy):</b> Dòng điện toàn mạch là <code>I = ${F('E', 'r<sub>td</sub> + Rₓ')}</code>. Công suất tỏa nhiệt trên biến trở là <code>Pₓ = I² · Rₓ = ${F('E²', `(√Rₓ + ${F('r<sub>td</sub>', '√Rₓ')})²`)}</code>. Theo bất đẳng thức Cauchy, <code>√Rₓ + ${F('r<sub>td</sub>', '√Rₓ')} ≥ 2√r<sub>td</sub></code> nên mẫu số nhỏ nhất bằng <code>4r<sub>td</sub></code> khi phối hợp trở kháng <code>Rₓ = r<sub>td</sub> = ${rTot} Ω</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Thay <code>E = ${E} V</code> và <code>r<sub>td</sub> = ${rTot} Ω</code> vào công thức cực đại:</p><div class="math-block">P<sub>max</sub> = ${F('E²', '4 · (r + R₀)')} = ${F(`${E}²`, `4 × ${rTot}`)} = ${F(`${E * E}`, `${4 * rTot}`)} = <b>${pMax} W</b></div><p><b>Bước 4 (Kiểm chứng trực tiếp &amp; Tránh bẫy):</b> Tại <code>Rₓ = ${rTot} Ω</code>, dòng điện trong mạch là <code>I = ${F(`${E}`, `${rTot} + ${rTot}`)} = ${iOpt} A</code> ⇒ công suất trên biến trở <code>Pₓ = ${iOpt}² × ${rTot} = ${pMax} W</code> (tránh bẫy kinh điển chỉ cho <code>Rₓ = r = ${rIn} Ω</code> mà bỏ quên điện trở bảo vệ <code>R₀ = ${r0} Ω</code>!).</p>`
+      };
+    },
+
+    204: function (rng) {
+      rng = ensureRng(rng);
+      const lens = rng.pick([
+        { f: 12, d: 16 },
+        { f: 12, d: 18 },
+        { f: 12, d: 36 },
+        { f: 15, d: 20 },
+        { f: 15, d: 25 },
+        { f: 15, d: 30 },
+        { f: 15, d: 45 },
+        { f: 18, d: 27 },
+        { f: 20, d: 25 },
+        { f: 20, d: 30 },
+        { f: 20, d: 60 },
+        { f: 24, d: 36 }
+      ]);
+      const hObj = rng.pick([6, 8, 10, 12, 14, 16]);
+      const dImg = +((lens.d * lens.f) / (lens.d - lens.f)).toFixed(2);
+      const kAbs = +(lens.f / (lens.d - lens.f)).toFixed(2);
+      const hImg = Math.round(hObj * kAbs);
+      const ansStr = String(hImg);
+      return {
+        title: 'Tạo Ảnh Thật & Độ Phóng Đại Tuyến Tính Qua Thấu Kính Hội Tụ Mỏng (CĐ 204)',
+        statementHtml: `<p>Đặt một vật sáng phẳng nhỏ <code>AB</code> có chiều cao <code>h = ${hObj} mm</code> vuông góc với trục chính của một thấu kính hội tụ mỏng có tiêu cự <code>f = ${lens.f} cm</code> (điểm <code>A</code> nằm trên trục chính) và cách quang tâm <code>O</code> một khoảng <code>d = ${lens.d} cm</code>. Dịch chuyển màn chắn sáng vuông góc với trục chính ở phía sau thấu kính tới vị trí thu được ảnh thật <code>A'B'</code> rõ nét nhất. Tính chiều cao <code>h'</code> của ảnh thật <code>A'B'</code> thu được trên màn (theo đơn vị <code>mm</code>).</p>`,
+        unit: 'mm',
+        acceptedAnswers: [ansStr, `${hImg}.0`],
+        tolerance: { value: hImg, relTol: 0.005, absTol: 0.05 },
+        answerDisplay: ansStr,
+        hintHtml: `Áp dụng công thức thấu kính mỏng <code>1/f = 1/d + 1/d' ⇒ d' = d·f / (d − f)</code> và tỉ số đồng dạng độ phóng đại <code>h' / h = |k| = d' / d = f / (d − f)</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện quang hình &amp; Hệ đơn vị đồng bộ):</b> Tiêu cự thấu kính hội tụ <code>f = ${lens.f} cm = ${(lens.f / 100).toFixed(2)} m</code>; khoảng cách vật <code>d = ${lens.d} cm = ${(lens.d / 100).toFixed(2)} m</code> (thỏa mãn <code>d &gt; f</code> nên thấu kính tạo ảnh thật ngược chiều hứng được trên màn); chiều cao vật <code>h = ${hObj} mm</code>.</p><p><b>Bước 2 (Thiết lập công thức Gauss &amp; Độ phóng đại dài):</b> Từ hai cặp tam giác đồng dạng qua quang tâm <code>O</code> (<code>△A'B'O ∼ △ABO</code>) và qua tiêu điểm ảnh chính <code>F'</code>, ta có phương trình thấu kính mỏng <code>${F('1', 'f')} = ${F('1', 'd')} + ${F('1', "d'")} ⇒ d' = ${F('d · f', 'd − f')}</code>, kéo theo độ lớn số phóng đại ảnh <code>|k| = ${F("h'", 'h')} = ${F("d'", 'd')} = ${F('f', 'd − f')}</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Vị trí đặt màn ảnh cách thấu kính là <code>d' = ${F(`${lens.d} × ${lens.f}`, `${lens.d} − ${lens.f}`)} = ${dImg} cm</code> (ứng với hệ số phóng đại <code>|k| = ${kAbs}</code>), suy ra chiều cao ảnh trên màn:</p><div class="math-block">h' = h · ${F('f', 'd − f')} = ${hObj} × ${F(`${lens.f}`, `${lens.d} − ${lens.f}`)} = ${hObj} × ${kAbs} = <b>${ansStr} mm</b></div><p><b>Bước 4 (Kiểm chứng tính chất ảnh &amp; Cảnh báo bẫy):</b> Thử lại vào phương trình Gauss: <code>${F('1', `${lens.d}`)} + ${F('1', `${dImg}`)} = ${F('1', `${lens.f}`)}</code> (khớp 100%, và chú ý khi <code>d ${lens.d < 2 * lens.f ? '&lt;' : (lens.d === 2 * lens.f ? '=' : '&gt;')} 2f = ${2 * lens.f} cm</code> thì ảnh thật ${lens.d < 2 * lens.f ? 'lớn hơn' : (lens.d === 2 * lens.f ? 'cao bằng' : 'nhỏ hơn')} vật đúng quy luật!). <i>Bẫy cần tránh:</i> trộn lẫn đơn vị <code>h (mm)</code> với <code>d, f (cm)</code> mà không kiểm tra thứ nguyên tỉ số, hoặc viết sai mẫu số thành <code>d + f</code> (của thấu kính phân kỳ)!</p>`
+      };
+    },
+
+    205: function (rng) {
+      rng = ensureRng(rng);
+      const rail = rng.pick([
+        { B: 0.40, L: 0.50 },
+        { B: 0.50, L: 0.80 },
+        { B: 0.80, L: 0.50 },
+        { B: 1.00, L: 0.50 },
+        { B: 1.00, L: 0.60 },
+        { B: 1.20, L: 0.50 }
+      ]);
+      const I = rng.pick([2.0, 3.0, 4.0, 5.0, 6.0]);
+      const mu = rng.pick([0.20, 0.25, 0.40, 0.50]);
+      const fAmp = +(rail.B * I * rail.L).toFixed(2);
+      const mGram = Math.round((100 * fAmp) / mu);
+      const mKg = +(mGram / 1000).toFixed(3);
+      const ansStr = String(I);
+      return {
+        title: 'Cân Bằng Lực Từ Ampère Đẩy Thanh Dẫn Trượt Đều Trên Ray Ngang (CĐ 205)',
+        statementHtml: `<p>Hai thanh ray dẫn điện thẳng nằm ngang đặt cố định song song cách nhau một khoảng <code>L = ${rail.L.toFixed(2)} m</code> trong một từ trường đều có các đường sức từ hướng thẳng đứng, cảm ứng từ <code>B = ${rail.B.toFixed(2)} T</code>. Một thanh kim loại thẳng có khối lượng <code>m = ${mGram} g</code> đặt nằm ngang vuông góc với hai ray; hệ số ma sát trượt giữa thanh kim loại và hai ray là <code>μ = ${mu.toFixed(2)}</code>. Lấy <code>g = 10 m/s²</code>. Cần cho dòng điện không đổi có cường độ <code>I</code> bằng bao nhiêu ampe chạy qua thanh để lực từ Ampère đẩy thanh trượt thẳng đều dọc theo hai ray?</p>`,
+        unit: 'A',
+        acceptedAnswers: Array.from(new Set([ansStr, I.toFixed(1)])),
+        tolerance: { value: I, relTol: 0.005, absTol: 0.02 },
+        answerDisplay: ansStr,
+        hintHtml: `Đổi khối lượng thanh sang kilôgam (<code>m = ${mKg} kg</code>): lực từ nằm ngang <code>F<sub>t</sub> = B · I · L</code> cân bằng với lực ma sát trượt <code>F<sub>ms</sub> = μ · m · g</code> khi thanh trượt đều.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Khoảng cách giữa hai ray (chiều dài đoạn dòng điện chịu lực từ trong lòng ray) <code>L = ${rail.L.toFixed(2)} m</code>; cảm ứng từ thẳng đứng vuông góc với thanh (<code>α = 90° ⇒ sin 90° = 1</code>) có độ lớn <code>B = ${rail.B.toFixed(2)} T</code>; khối lượng thanh dẫn <code>m = ${mGram} g = ${mKg} kg</code>; hệ số ma sát trượt <code>μ = ${mu.toFixed(2)}</code>; <code>g = 10 m/s²</code>.</p><p><b>Bước 2 (Phân tích lực theo quy tắc bàn tay trái &amp; Điều kiện trượt đều):</b> Vì từ trường <code>B</code> thẳng đứng còn dòng điện <code>I</code> nằm ngang vuông góc với hai ray, quy tắc bàn tay trái cho lực từ Ampère <code>F<sub>t</sub> = B · I · L</code> hướng nằm ngang dọc theo ray. Theo phương thẳng đứng, phản lực của ray cân bằng trọng lực (<code>N = m · g</code>); theo phương ngang, thanh trượt thẳng đều (<code>a = 0</code>) khi <code>F<sub>t</sub> = F<sub>ms</sub> = μ · N = μ · m · g</code>.</p><p><b>Bước 3 (Biến đổi đại số &amp; Thay số tường minh):</b> Lực ma sát trượt cần thắng là <code>F<sub>ms</sub> = ${mu.toFixed(2)} × ${mKg} × 10 = ${fAmp} N</code>, suy ra cường độ dòng điện:</p><div class="math-block">I = ${F('μ · m · g', 'B · L')} = ${F(`${mu.toFixed(2)} × ${mKg} × 10`, `${rail.B.toFixed(2)} × ${rail.L.toFixed(2)}`)} = ${F(`${fAmp}`, `${+(rail.B * rail.L).toFixed(2)}`)} = <b>${ansStr} A</b></div><p><b>Bước 4 (Kiểm chứng thứ nguyên &amp; Cảnh báo bẫy):</b> Thứ nguyên <code>${F('N', 'T · m')} = ${F('N', '(N/(A·m)) · m')} = A</code> (chuẩn xác tuyệt đối). <i>Hai bẫy sai lầm thường gặp:</i> (1) quên đổi khối lượng từ gam (<code>${mGram} g</code>) sang kilôgam (<code>${mKg} kg</code>) làm kết quả sai gấp <code>1000</code> lần; (2) quên nhân hệ số ma sát trượt <code>μ = ${mu.toFixed(2)}</code>!</p>`
+      };
+    },
+
+    206: function (rng) {
+      rng = ensureRng(rng);
+      const Rx = rng.pick([150, 200, 240, 300, 400, 450, 600]);
+      const kv = rng.pick([3, 4, 5, 6]);
+      const iUnitMa = rng.pick([5, 10, 15, 20]);
+      const Rv = kv * Rx;
+      const IxMa = kv * iUnitMa;
+      const IvMa = iUnitMa;
+      const IaMa = (kv + 1) * iUnitMa;
+      const Uv = +((Rx * IxMa) / 1000).toFixed(2);
+      const rApparent = +((Uv * 1000) / IaMa).toFixed(1);
+      const ansStr = String(Rx);
+      return {
+        title: 'Khử Sai Số Hệ Thống Dòng Rẽ Trong Sơ Đồ Vôn Kế Mắc Trong (CĐ 206)',
+        statementHtml: `<p>Để đo giá trị thực của một điện trở <code>Rₓ</code> bằng các dụng cụ đo thực tế (không lý tưởng), học sinh mắc mạch theo sơ đồ <b>vôn kế mắc trong</b> (Short Shunt): vôn kế có điện trở nội <code>R<sub>V</sub> = ${Rv} Ω</code> được mắc song song trực tiếp với hai đầu <code>Rₓ</code>, còn ampe kế được mắc nối tiếp ở mạch chính bên ngoài cụm song song đó. Khi cấp điện ổn định, vôn kế chỉ <code>U<sub>V</sub> = ${Uv} V</code> và ampe kế chỉ <code>I<sub>A</sub> = ${IaMa} mA</code>. Tính giá trị thực của điện trở <code>Rₓ</code> (theo đơn vị <code>Ω</code>).</p>`,
+        unit: 'Ω',
+        acceptedAnswers: [ansStr, `${Rx}.0`],
+        tolerance: { value: Rx, relTol: 0.005, absTol: 0.5 },
+        answerDisplay: ansStr,
+        hintHtml: `Số chỉ ampe kế <code>I<sub>A</sub></code> gồm cả dòng điện rẽ qua vôn kế <code>I<sub>V</sub> = U<sub>V</sub> / R<sub>V</sub></code>; hãy trừ dòng rẽ để tìm dòng thực <code>Iₓ = I<sub>A</sub> − I<sub>V</sub></code> rồi tính <code>Rₓ = U<sub>V</sub> / Iₓ</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi chuẩn SI):</b> Điện áp đo trực tiếp giữa hai đầu cụm song song <code>{Rₓ ∥ R<sub>V</sub>}</code> là <code>Uₓ = U<sub>V</sub> = ${Uv} V</code>; dòng điện mạch chính qua ampe kế <code>I<sub>A</sub> = ${IaMa} mA = ${(IaMa / 1000).toFixed(3)} A</code>; điện trở nội của vôn kế <code>R<sub>V</sub> = ${Rv} Ω</code> (chú ý điện trở nội của ampe kế nằm ngoài cụm song song nên hoàn toàn không ảnh hưởng tới phép tính!).</p><p><b>Bước 2 (Phân tích dòng rẽ tại nút &amp; Công thức khử sai số hệ thống):</b> Tại nút rẽ trước cụm song song, định luật bảo toàn dòng điện Kirchhoff I cho <code>I<sub>A</sub> = Iₓ + I<sub>V</sub></code>, với dòng rẽ qua vôn kế là <code>I<sub>V</sub> = ${F('U<sub>V</sub>', 'R<sub>V</sub>')}</code>. Do đó dòng điện thực chạy qua <code>Rₓ</code> là <code>Iₓ = I<sub>A</sub> − ${F('U<sub>V</sub>', 'R<sub>V</sub>')}</code> và giá trị thực của điện trở là <code>Rₓ = ${F('U<sub>V</sub>', 'Iₓ')}</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Dòng điện rẽ qua vôn kế là <code>I<sub>V</sub> = ${F(`${Uv} V`, `${Rv} Ω`)} = ${(IvMa / 1000).toFixed(3)} A = ${IvMa} mA</code> ⇒ dòng thực qua điện trở mẫu là <code>Iₓ = ${IaMa} − ${IvMa} = ${IxMa} mA = ${(IxMa / 1000).toFixed(3)} A</code>:</p><div class="math-block">Rₓ = ${F('U<sub>V</sub>', `I<sub>A</sub> − ${F('U<sub>V</sub>', 'R<sub>V</sub>')}`)} = ${F(`${Uv}`, `${(IxMa / 1000).toFixed(3)}`)} = <b>${ansStr} Ω</b></div><p><b>Bước 4 (Kiểm chứng tổng trở song song &amp; Cảnh báo bẫy):</b> Điện trở tương đương của cụm song song là <code>${F(`${Rx} × ${Rv}`, `${Rx} + ${Rv}`)} = ${rApparent} Ω = ${F(`${Uv} V`, `${(IaMa / 1000).toFixed(3)} A`)}</code> (khớp 100%). <i>Bẫy sai số hệ thống kinh điển:</i> lấy thẳng tỉ số thô <code>${F('U<sub>V</sub>', 'I<sub>A</sub>')} = ${rApparent} Ω</code> (nhỏ hơn giá trị thật <code>${ansStr} Ω</code> do chưa trừ dòng rẽ qua vôn kế!), hoặc quên đổi <code>mA → 10<sup>−3</sup> A</code>!</p>`
       };
     },
 
@@ -1929,6 +2185,33 @@
         answerDisplay: ansStr,
         hintHtml: `Tiết diện tròn tỉ lệ với bình phương đường kính <code>S = πd² / 4</code>, nên phương trình bảo toàn lưu lượng <code>S₁v₁ = S₂v₂</code> cho <code>v₂ = v₁ · (d₁ / d₂)²</code>.`,
         solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Tỉ số hình học tiết diện):</b> Đường kính trong hai đoạn ống tròn là <code>d₁ = ${d1} cm</code> và <code>d₂ = ${d2} cm</code> (tỉ số đường kính <code>${F('d₁', 'd₂')} = ${ratioD}</code>); tốc độ dòng chảy ở đoạn rộng <code>v₁ = ${v1} m/s</code>. Vì diện tích hình tròn là <code>S = ${F('π · d²', '4')}</code> nên tỉ số diện tích tiết diện bằng <b>bình phương</b> tỉ số đường kính: <code>${F('S₁', 'S₂')} = (${F('d₁', 'd₂')})² = ${ratioD}² = ${areaRatio}</code>.</p><p><b>Bước 2 (Thiết lập phương trình liên tục bảo toàn lưu lượng):</b> Với chất lỏng không nén được chảy dừng lấp đầy ống, thể tích nước đi qua mọi mặt cắt ngang trong một đơn vị thời gian phải bằng nhau: <code>Q = S₁ · v₁ = S₂ · v₂</code>.</p><p><b>Bước 3 (Biến đổi đại số &amp; Thay số tường minh):</b> Rút tốc độ tại vòi hẹp <code>v₂</code> theo bình phương tỉ số đường kính rồi thay số:</p><div class="math-block">v₂ = v₁ · ${F('S₁', 'S₂')} = v₁ · (${F('d₁', 'd₂')})² = ${v1} × (${F(`${d1}`, `${d2}`)})² = ${v1} × ${areaRatio} = <b>${ansStr} m/s</b></div><p><b>Bước 4 (Kiểm chứng lưu lượng thể tích &amp; Bẫy cần tránh):</b> Lưu lượng thể tích ở cả hai tiết diện đều bằng <code>Q = ${F('π', '4')}d₁²v₁ = ${F('π', '4')}d₂²v₂ ≈ ${qLitPerSec} L/s</code> (khớp 100%; tránh bẫy cực kỳ phổ biến là quên bình phương tỉ số đường kính, tính nhầm <code>v₁ · ${F('d₁', 'd₂')} = ${+(v1 * ratioD).toFixed(2)} m/s</code>!).</p>`
+      };
+    },
+
+    208: function (rng) {
+      rng = ensureRng(rng);
+      const vSound = 340;
+      const cfg = rng.pick([
+        { vs: 17, num: 20, den: 19, kList: [20, 25, 30, 35, 40] },
+        { vs: 20, num: 17, den: 16, kList: [25, 30, 35, 40, 45, 50] },
+        { vs: 34, num: 10, den: 9, kList: [50, 60, 70, 80, 90] },
+        { vs: 40, num: 17, den: 15, kList: [30, 36, 40, 48, 50] }
+      ]);
+      const k = rng.pick(cfg.kList);
+      const f0 = cfg.den * k;
+      const fApp = cfg.num * k;
+      const fRec = +((f0 * vSound) / (vSound + cfg.vs)).toFixed(1);
+      const naiveObs = +((f0 * (vSound + cfg.vs)) / vSound).toFixed(1);
+      const ansStr = String(fApp);
+      return {
+        title: 'Tần Số Âm Thu Được Khi Nguồn Âm Tiến Lại Gần — Hiệu Ứng Doppler (CĐ 208)',
+        statementHtml: `<p>Một xe cứu thương phát ra tiếng còi có tần số riêng không đổi <code>f₀ = ${f0} Hz</code> đang chạy thẳng đều với tốc độ <code>v<sub>s</sub> = ${cfg.vs} m/s</code> tiến thẳng về phía một người quan sát đang đứng yên bên lề đường. Biết không khí đứng yên và tốc độ truyền âm trong không khí là <code>v = ${vSound} m/s</code>. Tính tần số âm <code>f'</code> mà người quan sát nghe được khi xe đang tiến lại gần (theo đơn vị <code>Hz</code>).</p>`,
+        unit: 'Hz',
+        acceptedAnswers: [ansStr, `${fApp}.0`],
+        tolerance: { value: fApp, relTol: 0.004, absTol: 0.5 },
+        answerDisplay: ansStr,
+        hintHtml: `Khi nguồn âm chuyển động tiến về phía người nghe đứng yên, các mặt sóng phía trước đầu xe bị nén ngắn lại thành <code>λ' = (v − v<sub>s</sub>) / f₀</code>, nên tần số thu được là <code>f' = f₀ · v / (v − v<sub>s</sub>)</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện chuẩn SI):</b> Tần số riêng của còi phát <code>f₀ = ${f0} Hz</code> (chu kỳ phát <code>T₀ = ${F('1', 'f₀')}</code>); tốc độ nguồn âm tiến lại gần <code>v<sub>s</sub> = ${cfg.vs} m/s</code>; tốc độ người quan sát <code>v<sub>o</sub> = 0 m/s</code>; tốc độ truyền âm trong không khí tĩnh <code>v = ${vSound} m/s</code>.</p><p><b>Bước 2 (Thiết lập bước sóng nén phía trước nguồn &amp; Công thức Doppler):</b> Trong một chu kỳ <code>T₀</code>, mặt sóng trước truyền đi đoạn <code>v · T₀</code> trong khi xe đuổi theo cùng chiều đoạn <code>v<sub>s</sub> · T₀</code>, làm khoảng cách giữa hai mặt sóng liên tiếp phía trước xe bị nén ngắn lại còn <code>λ' = (v − v<sub>s</sub>) · T₀ = ${F('v − v<sub>s</sub>', 'f₀')}</code>. Tần số các mặt sóng đập vào tai người đứng yên là <code>f' = ${F('v', "λ'")} = f₀ · ${F('v', 'v − v<sub>s</sub>')}</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Hiệu tốc độ ở mẫu số là <code>v − v<sub>s</sub> = ${vSound} − ${cfg.vs} = ${vSound - cfg.vs} m/s</code>:</p><div class="math-block">f' = f₀ · ${F('v', 'v − v<sub>s</sub>')} = ${f0} × ${F(`${vSound}`, `${vSound} − ${cfg.vs}`)} = ${f0} × ${F(`${cfg.num}`, `${cfg.den}`)} = <b>${ansStr} Hz</b></div><p><b>Bước 4 (Kiểm chứng vật lí &amp; Cảnh báo bẫy):</b> Vì nguồn tiến lại gần nên âm nghe cao hơn tần số gốc (<code>f' = ${ansStr} Hz &gt; f₀ = ${f0} Hz</code>). <i>Hai bẫy sai lầm phổ biến nhất:</i> (1) đặt nhầm dấu cộng ở mẫu số <code>${F('v', 'v + v<sub>s</sub>')}</code> ra <code>${fRec} Hz &lt; f₀</code> (đó là lúc xe đã vượt qua và chạy ra xa!); (2) dùng nhầm công thức của <i>người nghe chuyển động</i> <code>f₀ · ${F('v + v<sub>s</sub>', 'v')} ≈ ${naiveObs} Hz</code>!</p>`
       };
     },
 
@@ -1985,6 +2268,190 @@
       };
     },
 
+    303: function (rng) {
+      rng = ensureRng(rng);
+      const caps = rng.pick([
+        { c1: 20, c2: 20, cnt: 10 },
+        { c1: 30, c2: 60, cnt: 20 },
+        { c1: 60, c2: 30, cnt: 20 },
+        { c1: 40, c2: 120, cnt: 30 },
+        { c1: 120, c2: 40, cnt: 30 },
+        { c1: 60, c2: 120, cnt: 40 },
+        { c1: 120, c2: 60, cnt: 40 },
+        { c1: 100, c2: 100, cnt: 50 }
+      ]);
+      const U0 = rng.pick([60, 120, 180, 240, 300]);
+      const cSum = caps.c1 + caps.c2;
+      const q0Mc = +((caps.c1 * U0) / 1000).toFixed(2);
+      const uFinal = (caps.c1 * U0) / cSum;
+      const wInitMj = (0.5 * caps.c1 * U0 * U0) / 1000;
+      const wFinalMj = (0.5 * cSum * uFinal * uFinal) / 1000;
+      const dWMj = (0.5 * caps.cnt * U0 * U0) / 1000;
+      const ansStr = String(dWMj);
+      return {
+        title: 'Bảo Toàn Điện Tích & Năng Lượng Tiêu Tán Khi Đóng Khóa Ghép Hai Tụ Điện (CĐ 303)',
+        statementHtml: `<p>Một tụ điện phẳng có điện dung <code>C₁ = ${caps.c1} μF</code> được tích điện đến hiệu điện thế <code>U₀ = ${U0} V</code> rồi ngắt hoàn toàn khỏi nguồn điện. Sau đó, người ta đóng khóa <code>K</code> nối song song tụ <code>C₁</code> với một tụ điện thứ hai <code>C₂ = ${caps.c2} μF</code> ban đầu chưa tích điện qua các dây dẫn có điện trở nhỏ hữu hạn. Tính tổng năng lượng điện trường đã chuyển hóa thành nhiệt lượng và bức xạ (độ hụt năng lượng <code>ΔW</code>) trong mạch kể từ lúc đóng khóa đến khi hệ đạt cân bằng tĩnh điện ổn định (theo đơn vị <code>mJ</code>).</p>`,
+        unit: 'mJ',
+        acceptedAnswers: [ansStr, `${dWMj}.0`],
+        tolerance: { value: dWMj, relTol: 0.005, absTol: 0.2 },
+        answerDisplay: ansStr,
+        hintHtml: `Áp dụng định luật bảo toàn điện tích <code>(C₁ + C₂)·U' = C₁·U₀</code> để tìm hiệu điện thế chung <code>U'</code>, từ đó suy ra năng lượng tiêu tán <code>ΔW = ½C₁U₀² − ½(C₁ + C₂)U'² = ½ · [C₁C₂ / (C₁ + C₂)] · U₀²</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi chuẩn SI):</b> Điện dung hai tụ <code>C₁ = ${caps.c1} μF = ${caps.c1} × 10<sup>−6</sup> F</code>, <code>C₂ = ${caps.c2} μF = ${caps.c2} × 10<sup>−6</sup> F</code> (tổng điện dung ghép song song <code>C₁ + C₂ = ${cSum} μF</code>); hiệu điện thế đầu của tụ 1 là <code>U₀ = ${U0} V</code>, của tụ 2 là <code>0 V</code>; điện tích ban đầu của hệ cô lập là <code>Q₀ = C₁ · U₀ = ${q0Mc} mC</code>.</p><p><b>Bước 2 (Bảo toàn điện tích trên hệ cô lập &amp; Định lý năng lượng rút gọn):</b> Sau khi đóng khóa và dòng quá độ tắt hẳn, hai tụ có cùng hiệu điện thế cân bằng <code>U'</code>. Theo định luật bảo toàn điện tích: <code>(C₁ + C₂) · U' = C₁ · U₀ ⇒ U' = ${F('C₁', 'C₁ + C₂')} · U₀ = ${uFinal} V</code>. Độ giảm năng lượng tĩnh điện chuyển hóa thành nhiệt Joule trên dây dẫn không phụ thuộc giá trị điện trở dây và bằng đúng công thức điện dung rút gọn:</p><div class="math-block">ΔW = W<sub>đầu</sub> − W<sub>cuối</sub> = ${F('1', '2')}C₁U₀² − ${F('1', '2')}(C₁ + C₂)U'² = ${F('1', '2')} · ${F('C₁ · C₂', 'C₁ + C₂')} · U₀²</div><p><b>Bước 3 (Thay số tường minh &amp; Đổi sang miligiuyn):</b> Với điện dung rút gọn <code>C<sub>nt</sub> = ${F(`${caps.c1} × ${caps.c2}`, `${caps.c1} + ${caps.c2}`)} = ${caps.cnt} μF = ${caps.cnt} × 10<sup>−6</sup> F</code> (và <code>1 J = 1000 mJ</code>):</p><div class="math-block">ΔW = ${F('1', '2')} × (${caps.cnt} × 10<sup>−6</sup>) × ${U0}² = ${(dWMj / 1000).toFixed(3)} J = <b>${ansStr} mJ</b></div><p><b>Bước 4 (Kiểm chứng trừ trực tiếp hai trạng thái &amp; Cảnh báo bẫy):</b> Năng lượng ban đầu <code>W<sub>đầu</sub> = ${F('1', '2')} × ${caps.c1} × 10<sup>−6</sup> × ${U0}² = ${wInitMj} mJ</code>; năng lượng cuối <code>W<sub>cuối</sub> = ${F('1', '2')} × ${cSum} × 10<sup>−6</sup> × ${uFinal}² = ${wFinalMj} mJ</code> ⇒ <code>W<sub>đầu</sub> − W<sub>cuối</sub> = ${wInitMj} − ${wFinalMj} = ${ansStr} mJ</code> (khớp 100%!). <i>Bẫy cần tránh:</i> ngộ nhận dây dẫn điện trở rất nhỏ thì năng lượng điện trường bảo toàn (<code>ΔW = 0</code>), hoặc nhầm lẫn giữ nguyên <code>U' = U₀</code>!</p>`
+      };
+    },
+
+    304: function (rng) {
+      rng = ensureRng(rng);
+      const setup = rng.pick([
+        { a: 0.50, D: 1.50, lam: 0.50 },
+        { a: 0.50, D: 2.00, lam: 0.60 },
+        { a: 0.80, D: 1.60, lam: 0.40 },
+        { a: 0.80, D: 2.00, lam: 0.64 },
+        { a: 1.00, D: 1.50, lam: 0.60 },
+        { a: 1.00, D: 2.00, lam: 0.50 },
+        { a: 1.00, D: 2.00, lam: 0.60 },
+        { a: 1.20, D: 1.80, lam: 0.60 },
+        { a: 1.20, D: 2.40, lam: 0.55 },
+        { a: 1.50, D: 2.25, lam: 0.60 }
+      ]);
+      const ks = rng.pick([2, 3, 4, 5]);
+      const mt = rng.pick([2, 3, 4, 5]);
+      const iMm = +((setup.lam * setup.D) / setup.a).toFixed(2);
+      const xs = +(ks * iMm).toFixed(2);
+      const xtAbs = +((mt - 0.5) * iMm).toFixed(2);
+      const dx = +((ks + mt - 0.5) * iMm).toFixed(2);
+      const wrongSameSide = +(Math.abs(xs - xtAbs)).toFixed(2);
+      const wrongIntDark = +((ks + mt) * iMm).toFixed(2);
+      const ansStr = String(dx);
+      return {
+        title: 'Định Vị Khoảng Cách Vân Sáng – Vân Tối Khác Phía Trong Giao Thoa Young (CĐ 304)',
+        statementHtml: `<p>Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc, hai khe hẹp song song cách nhau <code>a = ${setup.a.toFixed(2)} mm</code>, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là <code>D = ${setup.D.toFixed(2)} m</code> và bước sóng ánh sáng chiếu tới là <code>λ = ${setup.lam.toFixed(2)} μm</code>. Trên màn quan sát, xét vân sáng bậc <code>${ks}</code> và vân tối thứ <code>${mt}</code> (tính từ vân sáng trung tâm <code>O</code>) nằm ở <b>hai phía đối diện nhau</b> qua vân sáng trung tâm. Tính khoảng cách <code>Δx</code> giữa hai vân đó (theo đơn vị <code>mm</code>).</p>`,
+        unit: 'mm',
+        acceptedAnswers: Array.from(new Set([ansStr, dx.toFixed(1), dx.toFixed(2)])),
+        tolerance: { value: dx, relTol: 0.005, absTol: 0.02 },
+        answerDisplay: ansStr,
+        hintHtml: `Tính khoảng vân <code>i = λD / a</code> (đơn vị <code>mm</code>); vân sáng bậc <code>${ks}</code> ở tọa độ <code>+${ks}i</code> còn vân tối thứ <code>${mt}</code> ở phía đối diện có tọa độ <code>−(${mt} − 0.5)i</code>!`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Khoảng cách hai khe <code>a = ${setup.a.toFixed(2)} mm = ${setup.a.toFixed(2)} × 10<sup>−3</sup> m</code>; khoảng cách tới màn <code>D = ${setup.D.toFixed(2)} m</code>; bước sóng <code>λ = ${setup.lam.toFixed(2)} μm = ${setup.lam.toFixed(2)} × 10<sup>−6</sup> m</code>. Chọn trục tọa độ <code>Ox</code> trên màn vuông góc với các vân giao thoa, gốc <code>O (x = 0)</code> tại vân sáng trung tâm.</p><p><b>Bước 2 (Công thức khoảng vân &amp; Tọa độ vân sáng – vân tối ngược phía):</b> Khoảng vân giao thoa là <code>i = ${F('λ · D', 'a')}</code>. Chọn chiều dương về phía vân sáng bậc <code>${ks}</code> thì tọa độ của nó là <code>x<sub>s${ks}</sub> = +${ks} · i</code>. Vân tối thứ <code>${mt}</code> kể từ tâm <code>O</code> về phía âm ứng với hiệu quang lộ bán nguyên <code>−(${mt} − ${F('1', '2')})λ</code>, có tọa độ <code>x<sub>t${mt}</sub> = −(${mt - 0.5}) · i</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Khoảng vân <code>i = ${F(`${setup.lam.toFixed(2)} × 10<sup>−6</sup> × ${setup.D.toFixed(2)}`, `${setup.a.toFixed(2)} × 10<sup>−3</sup>`)} = ${iMm.toFixed(2)} × 10<sup>−3</sup> m = ${iMm} mm</code>, suy ra khoảng cách giữa hai vân khác phía:</p><div class="math-block">Δx = x<sub>s${ks}</sub> − x<sub>t${mt}</sub> = (${ks} + ${mt - 0.5}) · i = ${ks + mt - 0.5} × ${iMm} = <b>${ansStr} mm</b></div><p><b>Bước 4 (Kiểm chứng từng tọa độ &amp; Cảnh báo bẫy):</b> Vân sáng bậc <code>${ks}</code> cách tâm <code>O</code> đoạn <code>${xs} mm</code> và vân tối thứ <code>${mt}</code> cách tâm <code>O</code> về phía bên kia đoạn <code>${xtAbs} mm</code> ⇒ tổng khoảng cách <code>${xs} + ${xtAbs} = ${ansStr} mm</code>. <i>Hai bẫy sai lầm phổ biến nhất:</i> (1) gán sai tọa độ vân tối thứ <code>${mt}</code> thành <code>−${mt}i</code> ra <code>${wrongIntDark} mm</code> (quên trừ <code>0.5i</code>!); (2) lấy hiệu <code>|${xs} − ${xtAbs}| = ${wrongSameSide} mm</code> của trường hợp hai vân nằm <i>cùng một phía</i> so với vân trung tâm!</p>`
+      };
+    },
+
+    305: function (rng) {
+      rng = ensureRng(rng);
+      const sys = rng.pick([
+        { k: 40, m: 0.20 },
+        { k: 40, m: 0.40 },
+        { k: 50, m: 0.20 },
+        { k: 50, m: 0.40 },
+        { k: 80, m: 0.40 },
+        { k: 100, m: 0.40 },
+        { k: 100, m: 0.50 },
+        { k: 100, m: 0.80 },
+        { k: 120, m: 0.60 },
+        { k: 150, m: 0.60 },
+        { k: 200, m: 0.80 },
+        { k: 200, m: 1.00 }
+      ]);
+      const Acm = rng.pick([6, 8, 10, 12, 15]);
+      const Am = +(Acm / 100).toFixed(2);
+      const dl0m = +((sys.m * 10) / sys.k).toFixed(2);
+      const dl0cm = Math.round(dl0m * 100);
+      const fRestMax = +(sys.k * Am).toFixed(2);
+      const fElMax = +(sys.k * (dl0m + Am)).toFixed(2);
+      const fElMin = Acm >= dl0cm ? 0 : +(sys.k * (dl0m - Am)).toFixed(2);
+      const ansStr = String(fElMax);
+      return {
+        title: 'Lực Đàn Hồi Cực Đại Của Con Lắc Lò Xo Treo Thẳng Đứng (CĐ 305)',
+        statementHtml: `<p>Một con lắc lò xo treo thẳng đứng gồm lò xo nhẹ có độ cứng <code>k = ${sys.k} N/m</code>, đầu trên gắn cố định, đầu dưới treo vật nhỏ có khối lượng <code>m = ${sys.m.toFixed(2)} kg</code>. Lấy gia tốc trọng trường <code>g = 10 m/s²</code>. Kích thích cho vật dao động điều hòa theo phương thẳng đứng quanh vị trí cân bằng với biên độ <code>A = ${Acm} cm</code>. Tính độ lớn cực đại của <b>lực đàn hồi</b> <code>F<sub>đh,max</sub></code> do lò xo tác dụng vào điểm treo trong quá trình dao động (theo đơn vị <code>N</code>).</p>`,
+        unit: 'N',
+        acceptedAnswers: Array.from(new Set([ansStr, fElMax.toFixed(1)])),
+        tolerance: { value: fElMax, relTol: 0.005, absTol: 0.05 },
+        answerDisplay: ansStr,
+        hintHtml: `Ở con lắc lò xo thẳng đứng, tại vị trí cân bằng lò xo đã dãn sẵn <code>Δl₀ = mg / k</code>; do đó độ biến dạng cực đại ở biên dưới là <code>Δl<sub>max</sub> = Δl₀ + A</code> và <code>F<sub>đh,max</sub> = k·(Δl₀ + A)</code> (khác với lực kéo về cực đại <code>kA</code>!).`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Độ cứng lò xo <code>k = ${sys.k} N/m</code>, khối lượng vật nặng <code>m = ${sys.m.toFixed(2)} kg</code>, gia tốc trọng trường <code>g = 10 m/s²</code>, biên độ dao động <code>A = ${Acm} cm = ${Am.toFixed(2)} m</code>.</p><p><b>Bước 2 (Phân biệt độ dãn tĩnh tại VTCB và lực đàn hồi cực đại):</b> Khi vật nằm tại vị trí cân bằng <code>O</code>, lực đàn hồi cân bằng với trọng lực nên lò xo đã dãn sẵn một đoạn tĩnh <code>Δl₀ = ${F('m · g', 'k')} = ${F(`${sys.m.toFixed(2)} × 10`, `${sys.k}`)} = ${dl0m.toFixed(2)} m</code> (<code>${dl0cm} cm</code>). Khi vật xuống tới vị trí biên dưới cùng, tổng độ dãn của lò xo so với chiều dài tự nhiên đạt cực đại <code>Δl<sub>max</sub> = Δl₀ + A</code>, sinh ra lực đàn hồi cực đại <code>F<sub>đh,max</sub> = k · (Δl₀ + A) = m · g + k · A</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Thay các đại lượng chuẩn SI vào biểu thức lực đàn hồi cực đại:</p><div class="math-block">F<sub>đh,max</sub> = k · (Δl₀ + A) = ${sys.k} × (${dl0m.toFixed(2)} + ${Am.toFixed(2)}) = ${sys.k} × ${(dl0m + Am).toFixed(2)} = <b>${ansStr} N</b></div><p><b>Bước 4 (Kiểm chứng so sánh lực kéo về &amp; Cảnh báo bẫy):</b> Trọng lượng vật <code>m · g = ${+(sys.m * 10).toFixed(1)} N</code> cộng với lực kéo về cực đại <code>F<sub>kv,max</sub> = k · A = ${fRestMax} N</code> cho đúng <code>F<sub>đh,max</sub> = ${ansStr} N</code> (trong khi lực đàn hồi cực tiểu trong bài này là <code>F<sub>đh,min</sub> = ${fElMin} N</code> ${Acm >= dl0cm ? 'vì <code>A ≥ Δl₀</code> nên lò xo đi qua vị trí tự nhiên!' : 'tại biên trên vì <code>A &lt; Δl₀</code>'}). <i>Bẫy sai lầm kinh điển nhất:</i> đánh đồng lực đàn hồi cực đại với hợp lực kéo về cực đại <code>k · A = ${fRestMax} N</code> của con lắc lò xo nằm ngang!</p>`
+      };
+    },
+
+    306: function (rng) {
+      rng = ensureRng(rng);
+      const group = rng.pick([
+        {
+          L: 100.0, dLList: [0.2, 0.4, 0.5],
+          timeList: [
+            { N: 20, t: 40.0, dt: 0.1 }, { N: 20, t: 40.0, dt: 0.2 }, { N: 20, t: 40.0, dt: 0.3 },
+            { N: 25, t: 50.0, dt: 0.1 }, { N: 25, t: 50.0, dt: 0.2 }, { N: 25, t: 50.0, dt: 0.3 },
+            { N: 50, t: 100.0, dt: 0.2 }, { N: 50, t: 100.0, dt: 0.3 }, { N: 50, t: 100.0, dt: 0.4 }
+          ]
+        },
+        {
+          L: 64.0, dLList: [0.16, 0.32],
+          timeList: [
+            { N: 25, t: 40.0, dt: 0.1 }, { N: 25, t: 40.0, dt: 0.2 },
+            { N: 50, t: 80.0, dt: 0.2 }, { N: 50, t: 80.0, dt: 0.4 }
+          ]
+        },
+        {
+          L: 81.0, dLList: [0.81],
+          timeList: [
+            { N: 50, t: 90.0, dt: 0.18 }, { N: 50, t: 90.0, dt: 0.27 }, { N: 50, t: 90.0, dt: 0.45 }
+          ]
+        },
+        {
+          L: 144.0, dLList: [0.72],
+          timeList: [
+            { N: 25, t: 60.0, dt: 0.15 }, { N: 25, t: 60.0, dt: 0.30 }
+          ]
+        }
+      ]);
+      const dL = rng.pick(group.dLList);
+      const tm = rng.pick(group.timeList);
+      const relLPct = +((dL / group.L) * 100).toFixed(2);
+      const relTPct = +((tm.dt / tm.t) * 100).toFixed(2);
+      const relGPct = +(relLPct + 2 * relTPct).toFixed(2);
+      const Tmean = +(tm.t / tm.N).toFixed(2);
+      const gMean = +((4 * 9.87 * (group.L / 100)) / (Tmean * Tmean)).toFixed(2);
+      const naiveNo2 = +(relLPct + relTPct).toFixed(2);
+      const ansStr = String(relGPct);
+      return {
+        title: 'Quy Tắc Truyền Sai Số Tỉ Đối Cực Đại Trong Phép Đo g Bằng Con Lắc Đơn (CĐ 306)',
+        statementHtml: `<p>Trong bài thực nghiệm xác định gia tốc trọng trường theo công thức <code>g = 4π²L / T²</code> bằng con lắc đơn dao động nhỏ, học sinh đo chiều dài hiệu dụng của con lắc được <code>L = ${group.L.toFixed(1)} ± ${dL} cm</code> và dùng đồng hồ bấm giây đo thời gian thực hiện <code>N = ${tm.N}</code> dao động toàn phần liên tiếp được <code>t = ${tm.t.toFixed(1)} ± ${tm.dt} s</code>. Bỏ qua sai số của hằng số <code>π</code>. Tính sai số tỉ đối cực đại <code>δg = (Δg / g<sub>tb</sub>) × 100%</code> của phép đo gián tiếp gia tốc trọng trường (theo đơn vị <code>%</code>).</p>`,
+        unit: '%',
+        acceptedAnswers: Array.from(new Set([ansStr, relGPct.toFixed(1), relGPct.toFixed(2)])),
+        tolerance: { value: relGPct, relTol: 0.005, absTol: 0.01 },
+        answerDisplay: ansStr,
+        hintHtml: `Chu kỳ <code>T = t / N</code> có sai số tỉ đối <code>δT = ΔT / T = Δt / t</code>; lấy vi phân lôgarit <code>g = 4π²L / T²</code> và cộng trị tuyệt đối các sai số thành phần thu được <code>δg = δL + 2·δT</code>!`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện đo lường &amp; Chu kỳ trung bình chuẩn SI):</b> Chiều dài hiệu dụng trung bình <code>L<sub>tb</sub> = ${(group.L / 100).toFixed(2)} m</code> (<code>${group.L.toFixed(1)} cm</code>, sai số tuyệt đối <code>ΔL = ${dL} cm</code>); chu kỳ trung bình của một dao động <code>T<sub>tb</sub> = ${F('t<sub>tb</sub>', 'N')} = ${F(`${tm.t.toFixed(1)}`, `${tm.N}`)} = ${Tmean.toFixed(2)} s</code> (ứng với giá trị trung bình thực nghiệm hợp lí <code>g<sub>tb</sub> ≈ ${gMean} m/s²</code>).</p><p><b>Bước 2 (Thiết lập công thức truyền sai số tỉ đối bằng vi phân lôgarit):</b> Vì <code>T = ${F('t', 'N')}</code> với số đếm nguyên <code>N = ${tm.N}</code> chính xác nên <code>δT = ${F('ΔT', 'T<sub>tb</sub>')} = ${F('Δt / N', 't<sub>tb</sub> / N')} = ${F('Δt', 't<sub>tb</sub>')}</code>. Lấy lôgarit tự nhiên hai vế <code>ln g = ln(4π²) + ln L − 2 ln T</code>, vi phân rồi lấy tổng trị tuyệt đối cực đại (vì sai số ngẫu nhiên <code>ΔL</code> và <code>ΔT</code> có thể lệch ngược dấu nhau làm sai số <code>g</code> cộng hưởng lớn nhất!):</p><div class="math-block">δg = ${F('Δg', 'g<sub>tb</sub>')} = ${F('ΔL', 'L<sub>tb</sub>')} + 2 · ${F('ΔT', 'T<sub>tb</sub>')} = ${F('ΔL', 'L<sub>tb</sub>')} + 2 · ${F('Δt', 't<sub>tb</sub>')}</div><p><b>Bước 3 (Thay số tường minh sang phần trăm):</b> Ta có <code>δL = ${F(`${dL}`, `${group.L.toFixed(1)}`)} × 100% = ${relLPct}%</code> và <code>δT = ${F(`${tm.dt}`, `${tm.t.toFixed(1)}`)} × 100% = ${relTPct}%</code>:</p><div class="math-block">δg = ${relLPct}% + 2 × ${relTPct}% = <b>${ansStr}%</b></div><p><b>Bước 4 (Kiểm chứng ý nghĩa thực nghiệm &amp; Ba bẫy kinh điển):</b> Việc bấm gộp <code>N = ${tm.N}</code> chu kỳ đã giúp hạ nhỏ <code>δT = ${relTPct}%</code> dù <code>δT</code> bị nhân hệ số <code>2</code> trong công thức! <i>Ba bẫy sai lầm phải tuyệt đối tránh:</i> (1) quên nhân hệ số mũ <code>2</code> trước <code>δT</code> ra <code>${naiveNo2}%</code>; (2) thấy <code>T²</code> nằm dưới mẫu số nên viết nhầm dấu trừ <code>|δL − 2δT|</code>; (3) đem chia thêm <code>δT</code> cho <code>N = ${tm.N}</code> một lần nữa!</p>`
+      };
+    },
+
+    307: function (rng) {
+      rng = ensureRng(rng);
+      const curve = rng.pick([
+        { tanStr: '0.50', tanVal: 0.5, muStr: '1/3', muVal: 1 / 3, Knum: 1, Kden: 1, rList: [40, 90, 160, 250] },
+        { tanStr: '0.25', tanVal: 0.25, muStr: '0.60', muVal: 0.6, Knum: 1, Kden: 1, rList: [40, 90, 160, 250] },
+        { tanStr: '0.50', tanVal: 0.5, muStr: '0.50', muVal: 0.5, Knum: 4, Kden: 3, rList: [30, 120, 270] },
+        { tanStr: '0.25', tanVal: 0.25, muStr: '0.25', muVal: 0.25, Knum: 8, Kden: 15, rList: [75, 108, 192, 300] },
+        { tanStr: '0.20', tanVal: 0.2, muStr: '0.20', muVal: 0.2, Knum: 5, Kden: 12, rList: [54, 96, 150, 216] },
+        { tanStr: '0.20', tanVal: 0.2, muStr: '1/3', muVal: 1 / 3, Knum: 4, Kden: 7, rList: [70, 280] }
+      ]);
+      const R = rng.pick(curve.rList);
+      const g = 10;
+      const vSq = Math.round((g * R * curve.Knum) / curve.Kden);
+      const vMax = Math.round(Math.sqrt(vSq));
+      const vIdeal = +(Math.sqrt(g * R * curve.tanVal)).toFixed(1);
+      const vNaive = +(Math.sqrt(g * R * (curve.tanVal + curve.muVal))).toFixed(1);
+      const ansStr = String(vMax);
+      return {
+        title: 'Tốc Độ Giới Hạn Cực Đại Qua Khúc Cua Mặt Đường Nghiêng Có Ma Sát (CĐ 307)',
+        statementHtml: `<p>Một đoạn đường đua ô tô uốn theo cung tròn nằm ngang có bán kính <code>R = ${R} m</code>; mặt đường được thiết kế nghiêng góc <code>θ</code> hướng thấp vào phía tâm quỹ đạo với <code>tan θ = ${curve.tanStr}</code>. Hệ số ma sát nghỉ cực đại giữa lốp xe và mặt đường là <code>μ = ${curve.muStr}</code>. Coi ô tô như chất điểm chuyển động tròn đều trong mặt phẳng nằm ngang và lấy <code>g = 10 m/s²</code>. Tính tốc độ tối đa <code>v<sub>max</sub></code> để ô tô qua khúc cua an toàn mà không bị trượt văng ra ngoài (theo đơn vị <code>m/s</code>).</p>`,
+        unit: 'm/s',
+        acceptedAnswers: [ansStr, `${vMax}.0`],
+        tolerance: { value: vMax, relTol: 0.005, absTol: 0.1 },
+        answerDisplay: ansStr,
+        hintHtml: `Ở ngưỡng sắp trượt văng lên phía ngoài dốc, lực ma sát nghỉ cực đại <code>f<sub>ms</sub> = μN</code> hướng dọc xuống mặt nghiêng; chiếu phương trình vectơ <code><b>N</b> + <b>f</b><sub>ms</sub> + m·<b>g</b> = m·<b>a</b><sub>ht</sub></code> lên phương thẳng đứng và phương ngang hướng tâm (tâm tròn nằm trên mặt phẳng ngang chứ không nằm dọc mặt dốc!).`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Chọn hệ trục tọa độ quán tính chuẩn SI):</b> Bán kính cung tròn ngang <code>R = ${R} m</code>, độ dốc mặt đường <code>tan θ = ${curve.tanStr}</code>, hệ số ma sát nghỉ <code>μ = ${curve.muStr}</code>, <code>g = 10 m/s²</code>. Chọn trục <code>Oy</code> thẳng đứng hướng lên và trục <code>Ox</code> <b>nằm ngang hướng vào tâm quỹ đạo tròn</b> (vì quỹ đạo xe là đường tròn nằm trong mặt phẳng ngang!).</p><p><b>Bước 2 (Chiếu phương trình Newton II ở ngưỡng trượt văng ra ngoài):</b> Khi xe chạy ở tốc độ cực đại <code>v<sub>max</sub></code>, xe có xu hướng trượt văng lên phía mép ngoài nên lực ma sát nghỉ đạt cực đại <code>f<sub>ms,max</sub> = μ · N</code> hướng xiên xuống dọc mặt dốc nghiêng. Chiếu các lực lên hai trục <code>Oy</code> (<code>a<sub>y</sub> = 0</code>) và <code>Ox</code> (<code>a<sub>x</sub> = ${F('v<sub>max</sub>²', 'R')}</code>): <code>N(cos θ − μ · sin θ) = m · g</code> và <code>N(sin θ + μ · cos θ) = ${F('m · v<sub>max</sub>²', 'R')}</code>. Chia vế theo vế rồi chia cả tử lẫn mẫu cho <code>cos θ</code>:</p><div class="math-block">${F('v<sub>max</sub>²', 'g · R')} = ${F('tan θ + μ', '1 − μ · tan θ')} = ${F(`${curve.tanStr} + ${curve.muStr}`, `1 − (${curve.muStr}) × ${curve.tanStr}`)} = ${F(`${curve.Knum}`, `${curve.Kden}`)}</div><p><b>Bước 3 (Thay số tường minh &amp; Khai căn):</b> Thế <code>g = 10 m/s²</code> và <code>R = ${R} m</code> vào biểu thức <code>v<sub>max</sub></code>:</p><div class="math-block">v<sub>max</sub> = √(g · R · ${F(`${curve.Knum}`, `${curve.Kden}`)}) = √(10 × ${R} × ${F(`${curve.Knum}`, `${curve.Kden}`)}) = √${vSq} = <b>${ansStr} m/s</b></div><p><b>Bước 4 (Kiểm chứng thứ nguyên &amp; Cảnh báo bẫy hệ trục):</b> Thứ nguyên <code>√[(m/s²) · m] = m/s</code> (đúng) và <code>v<sub>max</sub> = ${ansStr} m/s &gt; v<sub>0</sub> = √(gR tan θ) ≈ ${vIdeal} m/s</code> (tốc độ thiết kế không cần ma sát). <i>Bẫy sai lầm phổ biến nhất:</i> chiếu lực dọc theo mặt phẳng nghiêng như bài toán vật trượt trên nêm tĩnh (ngộ nhận <code>N = mg cos θ</code>, dẫn tới công thức thiếu mẫu số <code>√[gR(tan θ + μ)] ≈ ${vNaive} m/s</code> sai bản chất vì phản lực <code>N</code> còn phải gánh thành phần gia tốc hướng tâm ngang!).</p>`
+      };
+    },
+
     308: function (rng) {
       rng = ensureRng(rng);
       const plate = rng.pick([
@@ -2032,6 +2499,46 @@
       };
     },
 
+    402: function (rng) {
+      rng = ensureRng(rng);
+      const branch = rng.pick([
+        {
+          gasName: 'đơn nguyên tử (như He, Ar có chỉ số đoạn nhiệt <code>γ = 5/3</code>)',
+          gammaStr: '5/3', gm1Num: 2, gm1Den: 3, vMult: 8, pDiv: 32,
+          p1List: [160, 320, 480, 640, 960], v1List: [1.0, 1.5, 2.0, 2.5, 3.0, 4.0]
+        },
+        {
+          gasName: 'đơn nguyên tử (chỉ số đoạn nhiệt <code>γ = 5/3</code>)',
+          gammaStr: '5/3', gm1Num: 2, gm1Den: 3, vMult: 27, pDiv: 243,
+          p1List: [243, 486, 729], v1List: [1.0, 2.0]
+        },
+        {
+          gasName: 'lưỡng nguyên tử (như N₂, H₂ có chỉ số đoạn nhiệt <code>γ = 7/5 = 1.40</code>)',
+          gammaStr: '7/5', gm1Num: 2, gm1Den: 5, vMult: 32, pDiv: 128,
+          p1List: [256, 384, 512, 640], v1List: [0.5, 1.0, 1.5, 2.0]
+        }
+      ]);
+      const p1 = rng.pick(branch.p1List);
+      const v1 = rng.pick(branch.v1List);
+      const v2 = +(v1 * branch.vMult).toFixed(1);
+      const p2 = p1 / branch.pDiv;
+      const p1v1J = Math.round(p1 * v1);
+      const p2v2J = Math.round(p2 * v2);
+      const workJ = Math.round(((p1v1J - p2v2J) * branch.gm1Den) / branch.gm1Num);
+      const isoWorkJ = Math.round(p1v1J * Math.log(branch.vMult));
+      const ansStr = String(workJ);
+      return {
+        title: 'Công Cơ Học Trong Quá Trình Dãn Nở Đoạn Nhiệt Thuận Nghịch Poisson (CĐ 402)',
+        statementHtml: `<p>Một khối khí lý tưởng ${branch.gasName} ở trạng thái đầu có áp suất <code>p₁ = ${p1} kPa</code> và thể tích <code>V₁ = ${v1} L</code> thực hiện quá trình <b>dãn nở đoạn nhiệt thuận nghịch</b> trong xi-lanh cách nhiệt cho tới khi thể tích đạt <code>V₂ = ${v2} L</code>. Tính công cơ học <code>A</code> mà khối khí đã thực hiện được trong quá trình dãn nở đó (theo đơn vị <code>J</code>).</p>`,
+        unit: 'J',
+        acceptedAnswers: [ansStr, `${workJ}.0`],
+        tolerance: { value: workJ, relTol: 0.004, absTol: 1 },
+        answerDisplay: ansStr,
+        hintHtml: `Dùng phương trình đoạn nhiệt Poisson <code>p₁V₁<sup>γ</sup> = p₂V₂<sup>γ</sup></code> để tìm áp suất cuối <code>p₂</code>, sau đó áp dụng Nguyên lý I với <code>Q = 0</code>: <code>A = −ΔU = (p₁V₁ − p₂V₂) / (γ − 1)</code> (lưu ý <code>1 kPa · 1 L = 1 J</code>!).`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Áp suất đầu <code>p₁ = ${p1} kPa = ${p1} × 10³ Pa</code>; thể tích đầu <code>V₁ = ${v1} L = ${v1} × 10<sup>−3</sup> m³</code>; thể tích cuối <code>V₂ = ${v2} L = ${v2} × 10<sup>−3</sup> m³</code> (tỉ số dãn thể tích <code>${F('V₂', 'V₁')} = ${branch.vMult}</code>); chỉ số đoạn nhiệt <code>γ = ${branch.gammaStr}</code> (<code>γ − 1 = ${F(`${branch.gm1Num}`, `${branch.gm1Den}`)}</code>). Lưu ý tích đơn vị khử lũy thừa mười tuyệt đẹp: <code>1 kPa × 1 L = 10³ Pa × 10<sup>−3</sup> m³ = 1 Pa·m³ = 1 J</code>, nên <code>p₁V₁ = ${p1v1J} J</code>.</p><p><b>Bước 2 (Xác định áp suất cuối theo Poisson &amp; Công đoạn nhiệt từ Nguyên lý I):</b> Vì quá trình đoạn nhiệt thuận nghịch (<code>δQ = 0</code>), áp suất tuân theo định luật Poisson <code>p₂ = p₁ · (${F('V₁', 'V₂')})<sup>γ</sup></code>. Theo Nguyên lý I nhiệt động lực học <code>Q = ΔU + A = 0</code>, công khí sinh ra bằng độ giảm nội năng: <code>A = −ΔU = −${F('n · R · (T₂ − T₁)', 'γ − 1')} = ${F('p₁V₁ − p₂V₂', 'γ − 1')}</code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Từ <code>(${F('1', `${branch.vMult}`)})<sup>${branch.gammaStr}</sup> = ${F('1', `${branch.pDiv}`)}</code> suy ra áp suất cuối <code>p₂ = ${F(`${p1}`, `${branch.pDiv}`)} = ${p2} kPa</code> và tích <code>p₂V₂ = ${p2} × ${v2} = ${p2v2J} J</code>:</p><div class="math-block">A = ${F('p₁V₁ − p₂V₂', 'γ − 1')} = ${F(`${p1v1J} − ${p2v2J}`, `${F(`${branch.gm1Num}`, `${branch.gm1Den}`)}`)} = ${p1v1J - p2v2J} × ${F(`${branch.gm1Den}`, `${branch.gm1Num}`)} = <b>${ansStr} J</b></div><p><b>Bước 4 (Kiểm chứng nhiệt động lực học &amp; Cảnh báo bẫy):</b> Khi dãn đoạn nhiệt không được cấp nhiệt từ ngoài, nhiệt độ khí giảm đi <code>${F('T₁', 'T₂')} = ${F('p₁V₁', 'p₂V₂')} = ${ +(p1v1J / p2v2J).toFixed(2) }</code> lần nên công sinh ra <code>A = ${ansStr} J</code> nhỏ hơn công dãn đẳng nhiệt cùng tỉ số thể tích (<code>p₁V₁ ln ${branch.vMult} ≈ ${isoWorkJ} J</code>). <i>Hai bẫy cần tránh:</i> (1) áp dụng nhầm định luật đẳng nhiệt Boyle <code>p₁V₁ = p₂V₂</code> dẫn tới <code>A = 0</code>; (2) nhầm dấu mẫu số <code>1 − γ</code> với <code>γ − 1</code> hoặc đổi sai đơn vị <code>L → m³</code>!</p>`
+      };
+    },
+
     403: function (rng) {
       rng = ensureRng(rng);
       const m = rng.pick([0.2, 0.4, 0.5, 0.8]);
@@ -2050,6 +2557,123 @@
         answerDisplay: String(vLim),
         hintHtml: 'Thanh đạt tốc độ giới hạn khi lực hãm từ trường cân bằng với thành phần trọng lực dọc mặt nghiêng: <code>B²L²v<sub>max</sub> / R = mg·sin 30°</code>.',
         solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện chuẩn SI):</b> Khối lượng thanh <code>m = ${m} kg</code>, góc nghiêng <code>α = 30°</code> (<code>sin 30° = 0.5</code>), khoảng cách ray <code>L = ${L} m</code>, điện trở tải <code>R = ${R} Ω</code>, cảm ứng từ vuông góc mặt phẳng ray <code>B = ${B} T</code>, <code>g = 10 m/s²</code>.</p><p><b>Bước 2 (Thiết lập lực hãm điện từ &amp; Điều kiện dừng gia tốc):</b> Khi thanh trượt xuống với tốc độ <code>v</code>, suất điện động cảm ứng là <code>e = B · L · v</code> sinh dòng điện <code>I = ${F('B · L · v', 'R')}</code> và lực từ Ampère hãm ngược lên dốc <code>F<sub>t</sub> = B · I · L = ${F('B² · L² · v', 'R')}</code>. Thanh đạt tốc độ ổn định cực đại <code>v<sub>max</sub></code> khi gia tốc <code>a = 0 ⇔ F<sub>t</sub> = m · g · sin 30°</code>.</p><p><b>Bước 3 (Biến đổi &amp; Thay số tường minh):</b> Giải phương trình cân bằng lực dọc mặt phẳng nghiêng theo <code>v<sub>max</sub></code>:</p><div class="math-block">v<sub>max</sub> = ${F('m · g · R · sin 30°', 'B² · L²')} = ${F(`${m} × 10 × ${R} × 0.5`, `${B}² × ${L}²`)} = ${F(`${+(fGrav * R).toFixed(2)}`, `${+(B * B * L * L).toFixed(2)}`)} = <b>${vLim} m/s</b></div><p><b>Bước 4 (Kiểm chứng bảo toàn công suất điện – cơ):</b> Tại chế độ dừng, công suất trọng lực kéo thanh là <code>P<sub>trọng lực</sub> = (m · g · sin 30°) · v<sub>max</sub> = ${fGrav} × ${vLim} = ${pJoule} W</code>, bằng khít công suất tỏa nhiệt Joule trên điện trở <code>I² · R = ${pJoule} W</code> (tránh bẫy chiếu thiếu góc khi từ trường thẳng đứng thay vì vuông góc mặt nghiêng!).</p>`
+      };
+    },
+
+    404: function (rng) {
+      rng = ensureRng(rng);
+      const cfg = rng.pick([
+        { f: 10, d: 15 },
+        { f: 12, d: 16 },
+        { f: 12, d: 18 },
+        { f: 15, d: 20 },
+        { f: 15, d: 25 },
+        { f: 15, d: 45 },
+        { f: 18, d: 24 },
+        { f: 20, d: 25 },
+        { f: 20, d: 30 },
+        { f: 20, d: 60 },
+        { f: 24, d: 36 },
+        { f: 24, d: 40 }
+      ]);
+      const v0 = rng.pick([4, 8, 12, 16, 20]);
+      const dImg = +((cfg.d * cfg.f) / (cfg.d - cfg.f)).toFixed(2);
+      const kAbs = +(cfg.f / (cfg.d - cfg.f)).toFixed(2);
+      const kSq = +(kAbs * kAbs).toFixed(4);
+      const vImg = Math.round(v0 * kSq);
+      const naiveLin = +(v0 * kAbs).toFixed(1);
+      const ansStr = String(vImg);
+      return {
+        title: 'Độ Phóng Đại Dọc Trục k² & Vận Tốc Tức Thời Của Ảnh Qua Thấu Kính (CĐ 404)',
+        statementHtml: `<p>Một nguồn sáng điểm <code>S</code> chuyển động dọc theo trục chính tiến lại gần một thấu kính hội tụ mỏng đứng yên có tiêu cự <code>f = ${cfg.f} cm</code>. Ngay tại thời điểm nguồn sáng <code>S</code> đi qua vị trí cách quang tâm thấu kính đoạn <code>d = ${cfg.d} cm</code>, tốc độ tức thời của <code>S</code> là <code>v₀ = ${v0} cm/s</code>. Tính tốc độ tức thời <code>v'</code> của ảnh thật <code>S'</code> dọc theo trục chính tại thời điểm đó (theo đơn vị <code>cm/s</code>).</p>`,
+        unit: 'cm/s',
+        acceptedAnswers: [ansStr, `${vImg}.0`],
+        tolerance: { value: vImg, relTol: 0.005, absTol: 0.1 },
+        answerDisplay: ansStr,
+        hintHtml: `Đạo hàm hai vế phương trình thấu kính mỏng <code>1/d + 1/d' = 1/f</code> theo thời gian <code>t</code> cho thấy tốc độ dọc trục của ảnh tỉ lệ với <b>bình phương</b> số phóng đại ngang: <code>v' = (d' / d)² · v₀ = [f / (d − f)]² · v₀</code>!`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Xác định vị trí ảnh tức thời):</b> Tiêu cự thấu kính hội tụ <code>f = ${cfg.f} cm = ${(cfg.f / 100).toFixed(2)} m</code>; khoảng cách vật tức thời <code>d = ${cfg.d} cm</code> (<code>d &gt; f</code>); tốc độ tức thời của vật dọc trục <code>v₀ = |${F('dd', 'dt')}| = ${v0} cm/s</code>. Tại thời điểm xét, tọa độ ảnh thật là <code>d' = ${F('d · f', 'd − f')} = ${F(`${cfg.d} × ${cfg.f}`, `${cfg.d} − ${cfg.f}`)} = ${dImg} cm</code> và độ lớn số phóng đại ngang là <code>|k| = ${F("d'", 'd')} = ${F('f', 'd − f')} = ${kAbs}</code>.</p><p><b>Bước 2 (Lấy vi phân theo thời gian phương trình Gauss):</b> Vì tiêu cự <code>f</code> không đổi, lấy đạo hàm theo thời gian <code>t</code> hai vế phương trình <code>${F('1', 'd(t)')} + ${F('1', "d'(t)")} = ${F('1', 'f')}</code> ta thu được quy luật phóng đại dọc trục <code>k<sub>dọc</sub> = k²</code>:</p><div class="math-block">−${F('1', 'd²')} · ${F('dd', 'dt')} − ${F('1', "d'²")} · ${F("dd'", 'dt')} = 0 &nbsp;⇒&nbsp; ${F("dd'", 'dt')} = −(${F("d'", 'd')})² · ${F('dd', 'dt')} &nbsp;⇒&nbsp; v' = k² · v₀</div><p><b>Bước 3 (Thay số tường minh):</b> Hệ số phóng đại dọc trục tại thời điểm này là <code>k² = (${kAbs})² = ${kSq}</code>, suy ra tốc độ tức thời của ảnh:</p><div class="math-block">v' = (${F('f', 'd − f')})² · v₀ = (${F(`${cfg.f}`, `${cfg.d} − ${cfg.f}`)})² × ${v0} = ${kSq} × ${v0} = <b>${ansStr} cm/s</b></div><p><b>Bước 4 (Kiểm chứng chiều dịch chuyển &amp; Cảnh báo bẫy):</b> Dấu âm trong <code>${F("dd'", 'dt')} = −k² ${F('dd', 'dt')}</code> chứng tỏ khi vật tiến lại gần thấu kính (<code>${F('dd', 'dt')} &lt; 0</code>) thì ảnh thật lùi ra xa thấu kính (<code>${F("dd'", 'dt')} &gt; 0</code>, tức vật và ảnh luôn chạy <b>cùng chiều</b> trong không gian!). <i>Bẫy sai lầm kinh điển:</i> nhân tốc độ vật với độ phóng đại bậc nhất <code>|k| · v₀ = ${naiveLin} cm/s</code> (đó là tốc độ chuyển động <i>vuông góc</i> với trục chính, còn dọc trục chính phải là bình phương <code>k²</code>!).</p>`
+      };
+    },
+
+    405: function (rng) {
+      rng = ensureRng(rng);
+      const lamNm = rng.pick([155, 200, 248, 250, 310, 400]);
+      const cathode = rng.pick([
+        { name: 'Xêzi (Cs)', A: 1.90 },
+        { name: 'Kali (K)', A: 2.25 },
+        { name: 'Natri (Na)', A: 2.30 },
+        { name: 'Bari (Ba)', A: 2.50 },
+        { name: 'Canxi (Ca)', A: 2.90 }
+      ]);
+      const hcEvNm = 1240;
+      const epsEv = +(hcEvNm / lamNm).toFixed(2);
+      const Uh = +(epsEv - cathode.A).toFixed(2);
+      const lam0Nm = +(hcEvNm / cathode.A).toFixed(1);
+      const kMaxJ = +((Uh * 1.6).toFixed(3));
+      const ansStr = String(Uh);
+      return {
+        title: 'Điện Thế Hãm Tế Bào Quang Điện Theo Hệ Thức Lượng Tử Einstein (CĐ 405)',
+        statementHtml: `<p>Chiếu một chùm bức xạ tử ngoại – tím đơn sắc có bước sóng <code>λ = ${lamNm} nm</code> vào catốt của một tế bào quang điện chân không làm bằng kim loại <b>${cathode.name}</b> có công thoát êlectron là <code>A = ${cathode.A.toFixed(2)} eV</code>. Lấy tích hằng số Planck và tốc độ ánh sáng trong chân không là <code>h·c = 1240 eV·nm</code>, độ lớn điện tích êlectron <code>e = 1.60 × 10⁻¹⁹ C</code> (<code>1 eV = 1.60 × 10⁻¹⁹ J</code>). Tính độ lớn hiệu điện thế hãm <code>U<sub>h</sub></code> vừa đủ để triệt tiêu hoàn toàn dòng quang điện (theo đơn vị <code>V</code>).</p>`,
+        unit: 'V',
+        acceptedAnswers: Array.from(new Set([ansStr, Uh.toFixed(1), Uh.toFixed(2)])),
+        tolerance: { value: Uh, relTol: 0.005, absTol: 0.01 },
+        answerDisplay: ansStr,
+        hintHtml: `Tính năng lượng mỗi phôtôn tới theo đơn vị eV bằng <code>ε = (h·c) / λ = 1240 / ${lamNm} (eV)</code>, sau đó áp dụng hệ thức Einstein <code>e·U<sub>h</sub> = K<sub>max</sub> = ε − A</code>.`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện lượng tử &amp; Kiểm tra ngưỡng quang điện):</b> Bước sóng kích thích <code>λ = ${lamNm} nm = ${lamNm} × 10<sup>−9</sup> m</code>; công thoát kim loại ${cathode.name} <code>A = ${cathode.A.toFixed(2)} eV</code> (ứng với giới hạn quang điện <code>λ₀ = ${F('h · c', 'A')} = ${F('1240', `${cathode.A.toFixed(2)}`)} ≈ ${lam0Nm} nm &gt; ${lamNm} nm</code> nên hiện tượng quang điện ngoài chắc chắn xảy ra!).</p><p><b>Bước 2 (Phương trình quang điện Einstein &amp; Định lý động năng điện trường hãm):</b> Mỗi phôtôn bị hấp thụ truyền trọn năng lượng <code>ε = ${F('h · c', 'λ')}</code> cho một êlectron; phần vượt quá công thoát biến thành động năng ban đầu cực đại <code>K<sub>max</sub> = ${F('h · c', 'λ')} − A</code>. Để dòng quang điện tắt hoàn toàn, điện trường cản giữa anốt và catốt phải thắng được những êlectron nhanh nhất: <code>e · U<sub>h</sub> = K<sub>max</sub></code>.</p><p><b>Bước 3 (Thay số tường minh):</b> Năng lượng mỗi phôtôn tới là <code>ε = ${F('1240 eV·nm', `${lamNm} nm`)} = ${epsEv.toFixed(2)} eV</code>; chia hai vế hệ thức <code>e · U<sub>h</sub> = ε − A</code> cho điện tích nguyên tố <code>e</code> (vì <code>${F('1 eV', 'e')} = 1 V</code>):</p><div class="math-block">U<sub>h</sub> = ${F('ε − A', 'e')} = ${epsEv.toFixed(2)} − ${cathode.A.toFixed(2)} = <b>${ansStr} V</b></div><p><b>Bước 4 (Kiểm chứng trong hệ SI chuẩn Joule &amp; Cảnh báo bẫy):</b> Đổi sang hệ SI: <code>K<sub>max</sub> = ${Uh.toFixed(2)} eV = ${Uh.toFixed(2)} × 1.60 × 10<sup>−19</sup> J = ${kMaxJ} × 10<sup>−19</sup> J</code> ⇒ <code>U<sub>h</sub> = ${F('K<sub>max</sub>', 'e')} = ${ansStr} V</code> (khớp tuyệt đối). <i>Bẫy cần tránh:</i> quên đổi <code>nm → 10<sup>−9</sup> m</code> khi tính bằng <code>h · c ≈ 1.986 × 10<sup>−25</sup> J·m</code>, hoặc quên chia năng lượng theo Joule cho <code>e = 1.60 × 10<sup>−19</sup> C</code>!</p>`
+      };
+    },
+
+    406: function (rng) {
+      rng = ensureRng(rng);
+      const law = rng.pick([
+        { alpha: 4.0, beta: 1.25, slope: 3.20 },
+        { alpha: 4.0, beta: 1.00, slope: 4.00 },
+        { alpha: 4.0, beta: 1.60, slope: 2.50 },
+        { alpha: 4.2, beta: 1.20, slope: 3.50 },
+        { alpha: 4.2, beta: 1.40, slope: 3.00 },
+        { alpha: 4.5, beta: 1.25, slope: 3.60 },
+        { alpha: 4.5, beta: 1.50, slope: 3.00 },
+        { alpha: 4.8, beta: 1.20, slope: 4.00 },
+        { alpha: 4.8, beta: 1.50, slope: 3.20 }
+      ]);
+      const X1 = rng.pick([1.00, 1.50, 2.00]);
+      const dX = rng.pick([1.50, 2.00, 2.50]);
+      const X2 = +(X1 + dX).toFixed(2);
+      const Y1 = rng.pick([-1.40, -0.80, 0.50]);
+      const dY = +(law.slope * dX).toFixed(2);
+      const Y2 = +(Y1 + dY).toFixed(2);
+      const ansStr = String(law.beta);
+      return {
+        title: 'Tuyến Tính Hóa Hồi Quy Log–Log Xác Định Số Mũ Nhiệt Điện Trở IPhO (CĐ 406)',
+        statementHtml: `<p>Trong bài thi thực nghiệm phong cách IPhO khảo sát đặc tính bức xạ nhiệt của dây tóc kim loại chịu nhiệt ở nhiệt độ cao <code>T</code> (Kelvin), công suất bức xạ toàn phần tuân theo quy luật lũy thừa <code>P = C₁ · T<sup>${law.alpha.toFixed(1)}</sup></code> trong khi điện trở dây tóc phụ thuộc nhiệt độ theo quy luật <code>R = C₂ · T<sup>β</sup></code> (với <code>C₁, C₂</code> là các hằng số dương). Khi học sinh tuyến tính hóa dữ liệu đo bằng đồ thị Log–Log của <code>Y = ln(P / 1 W)</code> theo <code>X = ln(R / 1 Ω)</code>, đường thẳng hồi quy đi qua hai điểm chuẩn <code>M₁(X₁ = ${X1.toFixed(2)}; Y₁ = ${Y1.toFixed(2)})</code> và <code>M₂(X₂ = ${X2.toFixed(2)}; Y₂ = ${Y2.toFixed(2)})</code>. Tính giá trị số mũ nhiệt điện trở <code>β</code> của kim loại làm dây tóc.</p>`,
+        unit: '',
+        acceptedAnswers: Array.from(new Set([ansStr, law.beta.toFixed(1), law.beta.toFixed(2)])),
+        tolerance: { value: law.beta, relTol: 0.005, absTol: 0.005 },
+        answerDisplay: ansStr,
+        hintHtml: `Khử ẩn nhiệt độ tuyệt đối <code>T ∝ R<sup>1/β</sup></code> thế vào <code>P ∝ T<sup>${law.alpha.toFixed(1)}</sup></code> cho <code>P ∝ R<sup>${law.alpha.toFixed(1)}/β</sup></code>; hệ số góc của đường thẳng Log–Log chính bằng <code>k = (Y₂ − Y₁)/(X₂ − X₁) = ${law.alpha.toFixed(1)} / β</code>!`,
+        solutionHtml: `<p><b>Bước 1 (Chuẩn hóa biến không thứ nguyên &amp; Tọa độ trên giản đồ Log–Log):</b> Các biến lôgarit tự nhiên <code>X = ln(${F('R', '1 Ω')})</code> và <code>Y = ln(${F('P', '1 W')})</code> đã được không thứ nguyên hóa đúng chuẩn IPhO. Hai điểm chuẩn trên đường hồi quy là <code>M₁(${X1.toFixed(2)}; ${Y1.toFixed(2)})</code> và <code>M₂(${X2.toFixed(2)}; ${Y2.toFixed(2)})</code>, với số mũ bức xạ nhiệt <code>α = ${law.alpha.toFixed(1)}</code>.</p><p><b>Bước 2 (Khử biến ẩn nhiệt độ <code>T</code> &amp; Tuyến tính hóa quy luật lũy thừa):</b> Từ <code>R = C₂ · T<sup>β</sup> ⇒ T = (${F('R', 'C₂')})<sup>1/β</sup></code>, thế vào phương trình bức xạ <code>P = C₁ · T<sup>α</sup></code> thu được quy luật đồng dạng <code>P = A · R<sup>α/β</sup></code> (với hằng số gộp <code>A = C₁ · C₂<sup>−α/β</sup></code>). Lấy lôgarit tự nhiên hai vế cho phương trình đường thẳng <code>Y = ln A + (${F('α', 'β')}) · X</code> có hệ số góc <code>k = ${F('α', 'β')}</code>.</p><p><b>Bước 3 (Tính hệ số góc thực nghiệm &amp; Suy ra số mũ <code>β</code>):</b> Độ dốc đường thẳng qua <code>M₁M₂</code> là <code>k = ${F('Y₂ − Y₁', 'X₂ − X₁')} = ${F(`${Y2.toFixed(2)} − (${Y1.toFixed(2)})`, `${X2.toFixed(2)} − ${X1.toFixed(2)}`)} = ${F(`${dY.toFixed(2)}`, `${dX.toFixed(2)}`)} = ${law.slope.toFixed(2)}</code>:</p><div class="math-block">β = ${F('α', 'k')} = ${F(`${law.alpha.toFixed(1)}`, `${law.slope.toFixed(2)}`)} = <b>${ansStr}</b></div><p><b>Bước 4 (Kiểm chứng thứ nguyên &amp; Cảnh báo bẫy thực nghiệm):</b> Vì <code>α</code> và hệ số góc Log–Log <code>k = ${F('Δ ln P', 'Δ ln R')}</code> đều không thứ nguyên nên <code>β = ${ansStr}</code> là số mũ thuần túy không thứ nguyên (nằm đúng vùng vật lí của dây tóc kim loại ở nhiệt độ nóng sáng). <i>Hai bẫy cần tránh:</i> (1) trả lời nhầm hệ số góc <code>k = ${law.slope.toFixed(2)}</code> làm <code>β</code> hoặc nhân ngược <code>α · k</code>; (2) lấy tỉ số một điểm đơn lẻ <code>${F('Y₂', 'X₂')}</code> bỏ quên tung độ gốc <code>ln A ≠ 0</code>!</p>`
+      };
+    },
+
+    407: function (rng) {
+      rng = ensureRng(rng);
+      const qUc = rng.pick([2.0, 4.0, 6.0, 8.0, 10.0, 12.0]);
+      const hCm = rng.pick([5, 6, 10, 15, 30]);
+      const hM = +(hCm / 100).toFixed(2);
+      const dist2hM = +(2 * hM).toFixed(2);
+      const forceN = +(22.5 * ((qUc * qUc) / (hCm * hCm))).toFixed(2);
+      const naive4x = +(4 * forceN).toFixed(2);
+      const workInfMj = +(forceN * hM * 1000).toFixed(1);
+      const ansStr = String(forceN);
+      return {
+        title: 'Phương Pháp Ảnh Điện Kelvin: Lực Hút Của Mặt Phẳng Dẫn Nối Đất (CĐ 407)',
+        statementHtml: `<p>Một điện tích điểm dương <code>q = +${qUc.toFixed(1)} μC</code> được giữ đứng yên trong chân không ở khoảng cách vuông góc <code>h = ${hCm} cm</code> trước một tấm kim loại phẳng nhẵn rất rộng (xem như mặt phẳng dẫn rộng vô hạn) được nối đất (<code>V = 0</code>). Lấy hằng số tĩnh điện Coulomb <code>k = 1/(4πε₀) = 9.0 × 10⁹ N·m²/C²</code>. Tính độ lớn lực hút tĩnh điện <code>F</code> do toàn bộ lớp điện tích cảm ứng trên bề mặt tấm kim loại tác dụng lên điện tích điểm <code>q</code> (theo đơn vị <code>N</code>).</p>`,
+        unit: 'N',
+        acceptedAnswers: Array.from(new Set([ansStr, forceN.toFixed(1)])),
+        tolerance: { value: forceN, relTol: 0.005, absTol: 0.02 },
+        answerDisplay: ansStr,
+        hintHtml: `Theo phương pháp ảnh điện Kelvin, trường tĩnh điện của các điện tích cảm ứng ở nửa không gian chứa <code>q</code> tương đương hệt trường của một điện tích ảnh <code>q' = −q</code> đặt đối xứng qua mặt phẳng dẫn (tức cách <code>q</code> một khoảng <code>r = 2h</code>, không phải <code>h</code>!).`,
+        solutionHtml: `<p><b>Bước 1 (Tóm tắt dữ kiện &amp; Quy đổi đơn vị chuẩn SI):</b> Điện tích điểm <code>q = +${qUc.toFixed(1)} μC = ${qUc.toFixed(1)} × 10<sup>−6</sup> C</code>; khoảng cách từ điện tích tới mặt dẫn nối đất <code>h = ${hCm} cm = ${hM.toFixed(2)} m</code>; hằng số Coulomb <code>k = 9.0 × 10<sup>9</sup> N·m²/C²</code>.</p><p><b>Bước 2 (Định lý duy nhất nghiệm Poisson &amp; Cấu hình ảnh điện đối xứng):</b> Mặt phẳng dẫn nối đất là một mặt đẳng thế <code>V = 0</code>. Nếu thay tấm kim loại bằng một điện tích điểm ảnh <code>q' = −q = −${qUc.toFixed(1)} μC</code> đặt tại vị trí đối xứng gương phía sau mặt phẳng (cách mặt phẳng đoạn <code>h</code>), tổng điện thế của cặp <code>(q, −q)</code> trên toàn bộ mặt phẳng trung trực bằng <code>0</code> và phân bố điện tích trong nửa không gian thực giữ nguyên! Theo định lý duy nhất, lực hút lên <code>q</code> đúng bằng lực Coulomb giữa <code>q</code> và ảnh <code>q' = −q</code> đặt cách nhau khoảng <code>r = 2h = ${dist2hM.toFixed(2)} m</code>:</p><div class="math-block">F = ${F('k · |q · q\'|', '(2h)²')} = ${F('k · q²', '4 · h²')}</div><p><b>Bước 3 (Thay số tường minh):</b> Thay các giá trị chuẩn SI vào công thức ảnh điện:</p><div class="math-block">F = ${F(`9.0 × 10<sup>9</sup> × (${qUc.toFixed(1)} × 10<sup>−6</sup>)²`, `4 × (${hM.toFixed(2)})²`)} = <b>${ansStr} N</b></div><p><b>Bước 4 (Kiểm chứng thứ nguyên, năng lượng liên kết &amp; Cảnh báo bẫy):</b> Thứ nguyên <code>${F('(N·m²/C²) · C²', 'm²')} = N</code> (chuẩn xác; lưu ý công cần để kéo <code>q</code> ra xa vô cùng là <code>A<sub>∞</sub> = ∫<sub>h</sub><sup>∞</sup> ${F('kq²', '4z²')}dz = ${F('kq²', '4h')} = F · h = ${workInfMj} mJ</code>). <i>Bẫy sai lầm kinh điển nhất:</i> thay khoảng cách bằng <code>h</code> thay vì <code>2h</code> trong định luật Coulomb (tính ra <code>${F('kq²', 'h²')} = ${naive4x} N</code>, sai lớn gấp <b>4 lần</b>!).</p>`
       };
     },
 
